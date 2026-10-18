@@ -1,0 +1,170 @@
+{
+  "release": "HealthCar Iteration 19 - evidence-locked research audit",
+  "scope": "RESEARCH_ONLY; not validated onboard failure prediction or vehicle repair",
+  "data_evidence": {
+    "bmw": {
+      "road_ev_trips": 8,
+      "derived_windows": 563,
+      "mae_kw": 2.5519,
+      "baseline_mae_kw": 8.0867,
+      "review_flags": 55,
+      "notifications": 24,
+      "source": "REAL_TRIP_QUANTIZED_AGGREGATES",
+      "no_fault_ground_truth": true
+    },
+    "nasa": [
+      {
+        "horizon_cycles": 1,
+        "independent_cells": 4,
+        "forecast_origins": 612,
+        "selected_mae_pp": 0.4687,
+        "persistence_mae_pp": 0.566,
+        "selected_coverage": 0.8775
+      },
+      {
+        "horizon_cycles": 5,
+        "independent_cells": 4,
+        "forecast_origins": 596,
+        "selected_mae_pp": 1.2592,
+        "persistence_mae_pp": 1.5615,
+        "selected_coverage": 0.802
+      },
+      {
+        "horizon_cycles": 10,
+        "independent_cells": 4,
+        "forecast_origins": 576,
+        "selected_mae_pp": 1.6464,
+        "persistence_mae_pp": 2.2872,
+        "selected_coverage": 0.8021
+      }
+    ],
+    "calce": [
+      {
+        "horizon_cycles": 1,
+        "external_cells": 6,
+        "forecast_origins": 5626,
+        "nasa_fixed_coverage": 0.9108,
+        "nasa_fixed_width_pp": 2.516,
+        "online_coverage": 0.9314,
+        "online_width_pp": 8.162,
+        "source_record_verification": "AGGREGATES_ONLY_IN_LOCAL_PACKAGE"
+      },
+      {
+        "horizon_cycles": 5,
+        "external_cells": 6,
+        "forecast_origins": 5602,
+        "nasa_fixed_coverage": 0.919,
+        "nasa_fixed_width_pp": 6.353,
+        "online_coverage": 0.9334,
+        "online_width_pp": 11.681,
+        "source_record_verification": "AGGREGATES_ONLY_IN_LOCAL_PACKAGE"
+      },
+      {
+        "horizon_cycles": 10,
+        "external_cells": 6,
+        "forecast_origins": 5572,
+        "nasa_fixed_coverage": 0.918,
+        "nasa_fixed_width_pp": 8.61,
+        "online_coverage": 0.9325,
+        "online_width_pp": 13.283,
+        "source_record_verification": "AGGREGATES_ONLY_IN_LOCAL_PACKAGE"
+      }
+    ],
+    "nasa_lab_threshold_80pct_h10": {
+      "validation_selected": {
+        "window_true_positives": 29,
+        "window_positives": 40,
+        "premature_window_alerts": 5
+      },
+      "mean_drift": {
+        "window_true_positives": 31,
+        "window_positives": 40,
+        "premature_window_alerts": 7
+      },
+      "persistence": {
+        "window_true_positives": 0,
+        "window_positives": 40,
+        "premature_window_alerts": 0
+      }
+    }
+  },
+  "asset_registry": [
+    {
+      "asset_id": "BMW_I3_EIGHT_DRIVING_TRIPS",
+      "context": "field_ev_trip",
+      "allowed_capabilities": [
+        "operating_pattern_review"
+      ],
+      "ground_truth_status": "NO_CONFIRMED_FAULT_LABELS",
+      "source_url": "https://github.com/HardikJain98/Temperature-Prediction-in-EVs/tree/master/dataset",
+      "limitation": "Eight trips of one vehicle model; quantized 10-second aggregates; cannot diagnose faults."
+    },
+    {
+      "asset_id": "TESLA_MODEL3_SHORT_TRIP",
+      "context": "field_ev_trip",
+      "allowed_capabilities": [
+        "operating_pattern_review"
+      ],
+      "ground_truth_status": "NO_CONFIRMED_FAULT_LABELS",
+      "source_url": "https://github.com/SUNY-MEC-MEIC-Lab/EV-PINO",
+      "limitation": "Short single trip, driving power only; no BMS state or confirmed failures."
+    },
+    {
+      "asset_id": "BOLT_STATIONARY_PACK",
+      "context": "stationary_pack",
+      "allowed_capabilities": [
+        "operating_pattern_review"
+      ],
+      "ground_truth_status": "NO_CONFIRMED_FAULT_LABELS",
+      "source_url": "https://github.com/finepos/bolt-bicm-empirical-data",
+      "limitation": "Standalone pack, not in an operating automobile; excludes vehicle repair."
+    },
+    {
+      "asset_id": "NASA_CAPACITY_AGING",
+      "context": "laboratory_cell",
+      "allowed_capabilities": [
+        "capacity_forecast",
+        "lab_threshold_research"
+      ],
+      "ground_truth_status": "MEASURED_LAB_CAPACITY_ONLY",
+      "source_url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+      "limitation": "Small cells; observed discharge-cycle capacity, not car failure data."
+    },
+    {
+      "asset_id": "CALCE_EXTERNAL_CS2",
+      "context": "laboratory_cell",
+      "allowed_capabilities": [
+        "capacity_forecast"
+      ],
+      "ground_truth_status": "MEASURED_LAB_CAPACITY_ONLY",
+      "source_url": "https://github.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/blob/main/CALCE_CS2_cycle_level_dataset.csv",
+      "limitation": "Six lab cells in author-extracted CSV; available aggregate results, not original XLSX."
+    }
+  ],
+  "release_gates": {
+    "field_operational_screening": "RESEARCH_ONLY",
+    "lab_capacity_forecast": "RESEARCH_ONLY",
+    "lab_first_threshold_crossing": "RESEARCH_ONLY",
+    "road_ev_soh_inference": "BLOCKED_NO_MATCHED_LONGITUDINAL_PACK_LABELS",
+    "vehicle_failure_probability": "BLOCKED_NO_VALIDATED_FAILURE_LABELS",
+    "repair_replacement_decision": "BLOCKED_NO_OEM_POLICY_OR_FAULT_GROUND_TRUTH"
+  },
+  "warnings": [
+    "BMW power derived from quantized voltage/current means, not the original raw-power integration.",
+    "BMW trip holdouts all involve one vehicle model; no independent-fleet validation.",
+    "NASA/CALCE metrics report many correlated forecast origins, not independent battery failures.",
+    "CALCE locally stored record-level source data absent; audit checks published aggregates, not original XLSX.",
+    "NASA laboratory first-passage threshold is illustrative 80%, not vehicle OEM repair criterion.",
+    "No diagnosis, RUL-to-component-failure estimates, or false-fault-alarm specificity can be claimed."
+  ],
+  "file_sha256": {
+    "results/iteration13/REAL_BMW_I3_EIGHT_TRIPS/heldout_monitoring.csv": "d400ba6f59437886ad94b4c3a9131ea2c1bf212cbaf3a5abfe547b9d72f8db3a",
+    "results/iteration13/REAL_BMW_I3_EIGHT_TRIPS/leave_one_trip_out_metrics.csv": "6289d7b7e3634e2a7231e5c7410af2bdaebe0f4a747fdb1859a19d105bccc642",
+    "results/iteration15/REAL_NASA_UNSEEN_CELL/heldout_cell_predictions.csv": "81b59584c16b37a68738fe13ebe4e084d222118f3872ab4bdfecdbf09c2a050a",
+    "results/iteration15/REAL_NASA_UNSEEN_CELL/summary_by_horizon.csv": "5e9bb0b71c8889a54d2440a39108549c54b9dd8f660d49160eee4dacf0bc0bcf",
+    "results/iteration17/EXTERNAL_CALCE_CROSS_LAB/externally_verified_per_cell.csv": "96537b9d726a9ca02165d9db6bf31a52d94c1957ff437a09e6f191335be09bfc",
+    "results/iteration17/EXTERNAL_CALCE_CROSS_LAB/externally_verified_pooled.csv": "93d412518d05192ae59acc053b00447caa1d22a583fa665e51f1bcfca84b585d",
+    "results/iteration18/NASA_EARLY_WARNING/eligible_outcomes.csv": "a9411bc5724066a3e3ce774ae7bb1a1ec75862156f2e84461fee37f30d91ade6",
+    "results/iteration18/NASA_EARLY_WARNING/threshold_comparison.csv": "a20fe560903d361ddb05ed22b53791283894ae882a828335d12094552ff1c151"
+  }
+}

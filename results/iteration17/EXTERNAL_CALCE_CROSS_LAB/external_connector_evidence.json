@@ -1,0 +1,28 @@
+{
+  "source_repository": "RanitDas21/CALCE_CS2_Battery_SOH_ML",
+  "source_url": "https://github.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/blob/main/CALCE_CS2_cycle_level_dataset.csv",
+  "source_git_blob_sha": "9941f8f388c16e2f67f8c7f0cb9f08ad04ac0dae",
+  "read_method": "Verified through GitHub connector from complete UTF-8 972865-character CSV",
+  "rows": 5662,
+  "laboratory_cells": ["CS2-33", "CS2-34", "CS2-35", "CS2-36", "CS2-37", "CS2-38"],
+  "rows_by_cell": {"CS2-33":866,"CS2-34":775,"CS2-35":932,"CS2-36":973,"CS2-37":1038,"CS2-38":1078},
+  "source_calibration": {
+    "training_and_model_selection": ["B0005", "B0006", "B0007"],
+    "interval_calibration": "B0018",
+    "source_only_selected_model_each_horizon": "drift_from_origin",
+    "radii_soh_percentage_points": {"1":1.2581309946411379,"5":3.1764452058783865,"10":4.305051930934345},
+    "persistence_radii_soh_percentage_points": {"1":1.4420985388179597,"5":3.53745677235372,"10":4.793410260349695}
+  },
+  "external_evaluation": {
+    "horizon_interpretation": "subsequent measured discharge records, not exact elapsed cycle-number gap",
+    "soh_anchor": "first observed discharge_capacity_Ah, not the third-party SOH field",
+    "capacity_measurement": "discharge_capacity_Ah from author-derived CALCE CS2 table; not raw CALCE XLSX",
+    "prequential_min_matured_feedback": 20,
+    "prequential_history_window": 30,
+    "alpha": 0.1,
+    "manual_spike_cleaning": false,
+    "source_training_used_CALCE_labels": false,
+    "machine_note": "Original CALCE file not bundled due to source data rights and working runtime download restriction. Full replay can be reproduced via --download. Numerical tables were evaluated from all complete source CSV rows through the connected GitHub read, not from synthetic fixtures."
+  },
+  "limitations": "No formal time-series coverage guarantee, related lab cells, source extracted by third party, no EV fault labels. Some very low-capacity EOL/spike rows retained. External assessment not an automotive maintenance validation."
+}

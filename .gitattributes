@@ -1,0 +1,24 @@
+# HealthCar source and binary policy for reproducible release on Windows/Linux.
+# Avoid CRLF conversion in archived source and binary/quantized data.
+* text=auto
+*.py text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ipynb text eol=lf
+# Markdown two-space line breaks are intentional.
+*.md text eol=lf whitespace=-blank-at-eol
+*.txt text eol=lf
+# Keep this inherited dataset byte-for-byte (source already contains CRLF).
+data/processed/nasa_capacity.csv -text whitespace=cr-at-eol
+# Binary files and quantized pack36 data must never be newline-converted.
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.pack36 binary

@@ -1,0 +1,36 @@
+{
+  "experiment": "Iteration 18 / pre-existing frozen NASA leave-one-cell-out forecasts",
+  "data_context": "NASA PCoE secondary-extraction laboratory discharge-capacity measurements; not EV failure labels",
+  "events": "first observed laboratory cell SOH <= illustrative threshold",
+  "thresholds_pct": [
+    80.0,
+    75.0
+  ],
+  "horizons_recorded_discharge_cycles": [
+    1,
+    5,
+    10
+  ],
+  "capacity_sha256": "7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92",
+  "frozen_predictions_sha256": "81b59584c16b37a68738fe13ebe4e084d222118f3872ab4bdfecdbf09c2a050a",
+  "cells": [
+    "B0005",
+    "B0006",
+    "B0007",
+    "B0018"
+  ],
+  "unique_real_events_at_80pct": 4,
+  "unique_real_events_at_75pct": 4,
+  "calibration_and_model_selection": "Unchanged earlier leave-one-battery-out (Iteration 15); no retraining on heldout",
+  "evaluation_label_definition": "breach already observed anywhere from origin+1 through origin+h; first-passage only",
+  "selection_note": "Illustrative 80% primary and 75% sensitivity, not OEM diagnostic thresholds",
+  "limitations": [
+    "Only four independent laboratory cells; time-window samples are correlated",
+    "Not a vehicle failure or maintenance-label dataset",
+    "Measured discharge capacity must be available at each forecast origin",
+    "Crossing can be transient/noisy; no confirmed safety failure",
+    "Early alert outside the chosen window is not necessarily a false battery fault",
+    "Intervals are heuristic empirical bands without coverage guarantees",
+    "No right-censored negatives scored beyond last measured horizon"
+  ]
+}

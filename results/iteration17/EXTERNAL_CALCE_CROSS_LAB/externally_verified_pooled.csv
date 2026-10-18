@@ -1,0 +1,4 @@
+horizon,n,source_mae_pp,online_mae_pp,persistence_mae_pp,source_coverage,online_coverage,persistence_coverage,source_width_pp,online_width_pp
+1,5626,1.1748,1.1668,1.1797,0.9108,0.9314,0.9195,2.5163,8.1623
+5,5602,1.6552,1.6667,1.6821,0.9190,0.9334,0.9234,6.3529,11.6811
+10,5572,1.9755,2.0031,2.0692,0.9180,0.9325,0.9210,8.6101,13.2832
