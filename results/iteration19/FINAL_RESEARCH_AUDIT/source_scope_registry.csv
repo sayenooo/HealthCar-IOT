@@ -1,0 +1,6 @@
+asset_id,context,allowed_capabilities,ground_truth_status,source_url,limitation
+BMW_I3_EIGHT_DRIVING_TRIPS,field_ev_trip,['operating_pattern_review'],NO_CONFIRMED_FAULT_LABELS,https://github.com/HardikJain98/Temperature-Prediction-in-EVs/tree/master/dataset,Eight trips of one vehicle model; quantized 10-second aggregates; cannot diagnose faults.
+TESLA_MODEL3_SHORT_TRIP,field_ev_trip,['operating_pattern_review'],NO_CONFIRMED_FAULT_LABELS,https://github.com/SUNY-MEC-MEIC-Lab/EV-PINO,"Short single trip, driving power only; no BMS state or confirmed failures."
+BOLT_STATIONARY_PACK,stationary_pack,['operating_pattern_review'],NO_CONFIRMED_FAULT_LABELS,https://github.com/finepos/bolt-bicm-empirical-data,"Standalone pack, not in an operating automobile; excludes vehicle repair."
+NASA_CAPACITY_AGING,laboratory_cell,"['capacity_forecast', 'lab_threshold_research']",MEASURED_LAB_CAPACITY_ONLY,https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/,"Small cells; observed discharge-cycle capacity, not car failure data."
+CALCE_EXTERNAL_CS2,laboratory_cell,['capacity_forecast'],MEASURED_LAB_CAPACITY_ONLY,https://github.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/blob/main/CALCE_CS2_cycle_level_dataset.csv,"Six lab cells in author-extracted CSV; available aggregate results, not original XLSX."

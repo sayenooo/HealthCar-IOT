@@ -1,0 +1,76 @@
+{
+  "claim_scope": "unlabeled real EV operational anomaly screening, NOT true fault detection",
+  "data_source": "https://github.com/HardikJain98/Temperature-Prediction-in-EVs/tree/master/dataset",
+  "raw_rows_total": 55843,
+  "num_trips": 8,
+  "derived_10s_windows": 563,
+  "sampling_note": "4 direct 10-second rounded window averages; 4 approximated by averaging archived 5-second rounded window means. Not original 10 Hz telemetry.",
+  "sources": {
+    "TripA01": {
+      "source_rows": 10090,
+      "n_windows": 101,
+      "fnv32": 3106026527,
+      "blob_sha": "f03f283b51ab4bbdf6980f2d27eebd8251b0ed54"
+    },
+    "TripA13": {
+      "source_rows": 7160,
+      "n_windows": 72,
+      "fnv32": 237649107,
+      "blob_sha": "eb529c1a99f511620c73a59ba91118233bfba7c6"
+    },
+    "TripA18": {
+      "source_rows": 8808,
+      "n_windows": 89,
+      "fnv32": 3951843098,
+      "blob_sha": "4c2d8dd2307bdab591cf14126aa1ff29d1e388d6"
+    },
+    "TripA24": {
+      "source_rows": 5322,
+      "n_windows": 54,
+      "fnv32": 161994098,
+      "blob_sha": "fe44129362d10c170a2d8a866263eb77afc0e963"
+    },
+    "TripA03": {
+      "source_rows": 6706,
+      "n_windows": 135,
+      "fnv32": 3674602244,
+      "sha": "f437ea8302876b75bedabd867892f15a5d779a24"
+    },
+    "TripA04": {
+      "source_rows": 4124,
+      "n_windows": 83,
+      "fnv32": 1218005996,
+      "sha": "9792bf140ab772686d9e156b3d975ee3b754c623"
+    },
+    "TripA14": {
+      "source_rows": 6946,
+      "n_windows": 139,
+      "fnv32": 3164740235,
+      "sha": "490a642805d4705401c302ce4b74dc072feae00e"
+    },
+    "TripA17": {
+      "source_rows": 6687,
+      "n_windows": 134,
+      "fnv32": 2536431924,
+      "sha": "87940268b5d8827ca9020e1210e569ea81c7f9b2"
+    }
+  },
+  "protocol": "Leave-one-complete-trip-out; other trips first 70% training, later 30% calibration; no held-out trip access for model selection, scaling, IF fitting or thresholds.",
+  "model_selection": "min calibration MAE of Ridge/RandomForest, without held-out test influence",
+  "alert_calibration": "97.5% residual and novelty quantiles of OTHER trips calibration; per speed regime only if >=12 calibration observations, otherwise global.",
+  "regimes": "stationary speed<2; urban speed<60; fast speed>=60 km/h; fixed before evaluation",
+  "inference_policy": "fixed 9 / trailing 12 high flags marks model shift; fixed 6-window notification cooldown; no clinical/safety meaning.",
+  "pooled_test_mae_kw": 2.5518654836336827,
+  "pooled_baseline_mae_kw": 8.086666416518648,
+  "global_flag_count": 39,
+  "regime_flag_count": 55,
+  "notification_count": 24,
+  "shift_window_count": 0,
+  "limits": [
+    "No fault labels; precision, recall, FPR of true failures unknowable",
+    "Only one BMW i3, eight trips (not independent vehicles)",
+    "Small sample after 10-second aggregation",
+    "Monitoring targets instantaneous load behavior, not future failure probability",
+    "Original raw CSV not bundled; source links, SHA and verification script included"
+  ]
+}

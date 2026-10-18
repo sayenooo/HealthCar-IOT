@@ -1,0 +1,402 @@
+{
+  "project": "HealthCar | Iteration 15: unseen laboratory cell generalization",
+  "data_source": "NASA PCoE secondary capacity extraction, lab 18650 not in-vehicle EV",
+  "source_file": "/mnt/data/HealthCar_BDAPP/data/processed/nasa_capacity.csv",
+  "n_raw_capacity_records": 636,
+  "cells": [
+    "B0005",
+    "B0006",
+    "B0007",
+    "B0018"
+  ],
+  "test_design": "whole battery held out; among remaining 3 use two for time-split tuning and fitting, third for calibration",
+  "prediction_type": "rolling origin: capacity from unknown test cell at cycle t is observed; predict at t+h",
+  "fit_features": [
+    "soh_now",
+    "soh_lag_1",
+    "soh_lag_3",
+    "change_1",
+    "trailing_slope_5",
+    "trailing_std_5",
+    "cycle_idx"
+  ],
+  "nominal_interval_coverage": 0.9,
+  "valid_coverage_guarantee": "none; time correlation and across-cell distribution shift break exchangeability",
+  "fault_labels": false,
+  "ev_pack_maintenance_prediction": false,
+  "outer_roles": [
+    {
+      "horizon": 1,
+      "heldout_cell": "B0005",
+      "fit_ids": [
+        "B0007",
+        "B0018"
+      ],
+      "calibration_cell": "B0006",
+      "fit_target_cycle_last_by_cell": {
+        "B0007": 168,
+        "B0018": 132
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0007": 127,
+        "B0018": 100
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0007": 126,
+        "B0018": 99
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0007",
+        "B0018"
+      ],
+      "model_retrained_on": [
+        "B0007",
+        "B0018"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 1,
+      "heldout_cell": "B0006",
+      "fit_ids": [
+        "B0005",
+        "B0018"
+      ],
+      "calibration_cell": "B0007",
+      "fit_target_cycle_last_by_cell": {
+        "B0005": 168,
+        "B0018": 132
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0005": 127,
+        "B0018": 100
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0005": 126,
+        "B0018": 99
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0005",
+        "B0018"
+      ],
+      "model_retrained_on": [
+        "B0005",
+        "B0018"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 1,
+      "heldout_cell": "B0007",
+      "fit_ids": [
+        "B0005",
+        "B0006"
+      ],
+      "calibration_cell": "B0018",
+      "fit_target_cycle_last_by_cell": {
+        "B0005": 168,
+        "B0006": 168
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0005": 127,
+        "B0006": 127
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0005": 126,
+        "B0006": 126
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0005",
+        "B0006"
+      ],
+      "model_retrained_on": [
+        "B0005",
+        "B0006"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 1,
+      "heldout_cell": "B0018",
+      "fit_ids": [
+        "B0006",
+        "B0007"
+      ],
+      "calibration_cell": "B0005",
+      "fit_target_cycle_last_by_cell": {
+        "B0006": 168,
+        "B0007": 168
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0006": 127,
+        "B0007": 127
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0006": 126,
+        "B0007": 126
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0006",
+        "B0007"
+      ],
+      "model_retrained_on": [
+        "B0006",
+        "B0007"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 5,
+      "heldout_cell": "B0005",
+      "fit_ids": [
+        "B0007",
+        "B0018"
+      ],
+      "calibration_cell": "B0006",
+      "fit_target_cycle_last_by_cell": {
+        "B0007": 168,
+        "B0018": 132
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0007": 127,
+        "B0018": 100
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0007": 126,
+        "B0018": 99
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0007",
+        "B0018"
+      ],
+      "model_retrained_on": [
+        "B0007",
+        "B0018"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 5,
+      "heldout_cell": "B0006",
+      "fit_ids": [
+        "B0005",
+        "B0018"
+      ],
+      "calibration_cell": "B0007",
+      "fit_target_cycle_last_by_cell": {
+        "B0005": 168,
+        "B0018": 132
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0005": 127,
+        "B0018": 100
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0005": 126,
+        "B0018": 99
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0005",
+        "B0018"
+      ],
+      "model_retrained_on": [
+        "B0005",
+        "B0018"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 5,
+      "heldout_cell": "B0007",
+      "fit_ids": [
+        "B0005",
+        "B0006"
+      ],
+      "calibration_cell": "B0018",
+      "fit_target_cycle_last_by_cell": {
+        "B0005": 168,
+        "B0006": 168
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0005": 127,
+        "B0006": 127
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0005": 126,
+        "B0006": 126
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0005",
+        "B0006"
+      ],
+      "model_retrained_on": [
+        "B0005",
+        "B0006"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 5,
+      "heldout_cell": "B0018",
+      "fit_ids": [
+        "B0006",
+        "B0007"
+      ],
+      "calibration_cell": "B0005",
+      "fit_target_cycle_last_by_cell": {
+        "B0006": 168,
+        "B0007": 168
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0006": 127,
+        "B0007": 127
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0006": 126,
+        "B0007": 126
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0006",
+        "B0007"
+      ],
+      "model_retrained_on": [
+        "B0006",
+        "B0007"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 10,
+      "heldout_cell": "B0005",
+      "fit_ids": [
+        "B0007",
+        "B0018"
+      ],
+      "calibration_cell": "B0006",
+      "fit_target_cycle_last_by_cell": {
+        "B0007": 168,
+        "B0018": 132
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0007": 127,
+        "B0018": 100
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0007": 126,
+        "B0018": 99
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0007",
+        "B0018"
+      ],
+      "model_retrained_on": [
+        "B0007",
+        "B0018"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 10,
+      "heldout_cell": "B0006",
+      "fit_ids": [
+        "B0005",
+        "B0018"
+      ],
+      "calibration_cell": "B0007",
+      "fit_target_cycle_last_by_cell": {
+        "B0005": 168,
+        "B0018": 132
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0005": 127,
+        "B0018": 100
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0005": 126,
+        "B0018": 99
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0005",
+        "B0018"
+      ],
+      "model_retrained_on": [
+        "B0005",
+        "B0018"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 10,
+      "heldout_cell": "B0007",
+      "fit_ids": [
+        "B0005",
+        "B0006"
+      ],
+      "calibration_cell": "B0018",
+      "fit_target_cycle_last_by_cell": {
+        "B0005": 168,
+        "B0006": 168
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0005": 127,
+        "B0006": 127
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0005": 126,
+        "B0006": 126
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0005",
+        "B0006"
+      ],
+      "model_retrained_on": [
+        "B0005",
+        "B0006"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    },
+    {
+      "horizon": 10,
+      "heldout_cell": "B0018",
+      "fit_ids": [
+        "B0006",
+        "B0007"
+      ],
+      "calibration_cell": "B0005",
+      "fit_target_cycle_last_by_cell": {
+        "B0006": 168,
+        "B0007": 168
+      },
+      "tune_target_cycle_first_by_cell": {
+        "B0006": 127,
+        "B0007": 127
+      },
+      "train_target_cycle_last_by_cell": {
+        "B0006": 126,
+        "B0007": 126
+      },
+      "source_disjoint": true,
+      "model_selected_on": [
+        "B0006",
+        "B0007"
+      ],
+      "model_retrained_on": [
+        "B0006",
+        "B0007"
+      ],
+      "test_targets_used_in_fit_tune_calibration": false
+    }
+  ],
+  "caution": "Only 4 cells. Same laboratory family. No validated fault prediction; do not interpret as real EV maintenance intervention."
+}
