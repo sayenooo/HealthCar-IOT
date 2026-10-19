@@ -1,0 +1,20 @@
+{
+  "status": "MOTOR_BEARING_RESEARCH_EXPERIMENTS_EXECUTED",
+  "C1": "COMPLETE_FIXED_TWO_TASKS",
+  "C2": "COMPLETE_SELECTED_COHORT_INGESTION_WITH_QC",
+  "C3": "EXECUTED_HELDOUT_BEARING_STATE_CLASSIFICATION",
+  "C4": "EXECUTED_300S_INDICATOR_FORECAST_NEGATIVE_ML_COMPARISON",
+  "C5": "RESEARCH_REPLAY_AND_SHARED_CONTRACT_CHECKED",
+  "C6": "REPORT_AND_REPRODUCIBLE_PACKAGE_COMPLETE",
+  "deployment_status": "NOT_VALIDATED_FOR_EV_TRACTION_MOTOR",
+  "inference_scope": "Paderborn external laboratory bearing state; separate PRONOSTIA future vibration indicator",
+  "remaining": [
+    "new independent evidence for EV-domain transfer",
+    "improve model selection with source-only development and a new untouched test",
+    "prospective alert evaluation",
+    "RUL requires separate endpoint protocol"
+  ],
+  "useful_improvement_B_criterion_met": false,
+  "A_note": "vibration evidence stronger than current-only or simple fusion; tiny independent-bearing sample and unstable fold results",
+  "B_note": "do not promote the ML selection procedure: tuned simple baselines had lower mean heldout error; nominal 90% intervals undercovered"
+}

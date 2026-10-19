@@ -1,0 +1,10 @@
+fold,branch,selected_model,best_baseline,best_ml
+1,currents,logistic,logistic,svm
+1,vibration,logistic,logistic,svm
+1,fusion,logistic,logistic,svm
+2,currents,logistic,logistic,svm
+2,vibration,random_forest,majority,random_forest
+2,fusion,majority,majority,svm
+3,currents,logistic,logistic,random_forest
+3,vibration,logistic,logistic,svm
+3,fusion,logistic,logistic,svm

@@ -1,0 +1,214 @@
+[
+  {
+    "source_id": "PADERBORN_K001",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K001.rar",
+    "source_type": "primary_university_archive",
+    "retrieved_range": "bytes 0-8388607/173881721",
+    "prefix_sha256": "12098269ce7e22020902d683563bafa561d2d4a0ffaa5d7f630a56106803dfb2",
+    "archive_member": "K001/N15_M07_F04_K001_4.mat",
+    "member_sha256": "c83b69d9d725bb53ff59eff2f43c7a29316a01f6f449db29036c0a4edc0054c3",
+    "member_bytes": 8718232,
+    "local_path": "data/samples/N15_M07_F04_K001_4.mat",
+    "entire_archive_downloaded": false,
+    "state": "healthy",
+    "label_source": "Lessmeier et al. 2016 Tables 5 and 7",
+    "nominal_condition_from_filename": "1500 rpm; 0.7 Nm; 400 N",
+    "raw_units_complete": false
+  },
+  {
+    "source_id": "PADERBORN_KA04",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KA04.rar",
+    "source_type": "primary_university_archive",
+    "retrieved_range": "bytes 0-8388607/180920703",
+    "prefix_sha256": "d7a2192990fba6c8fae2b178e8a3a2424b804a845d527d032b43284beb18851c",
+    "archive_member": "KA04/N15_M07_F04_KA04_16.mat",
+    "member_sha256": "d4cb61a4724063a999c1c57c8c884419e4ae2ef4c07c6fd78f463504ca31dc95",
+    "member_bytes": 8717704,
+    "local_path": "data/samples/N15_M07_F04_KA04_16.mat",
+    "entire_archive_downloaded": false,
+    "state": "outer_ring_fatigue_pitting_after_accelerated_lifetime_test",
+    "label_source": "Lessmeier et al. 2016 Tables 5 and 7",
+    "nominal_condition_from_filename": "1500 rpm; 0.7 Nm; 400 N",
+    "raw_units_complete": false
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing1_1_acc_00001.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing1_1/acc_00001.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "6d888eb699374c84cdc81e6d6ec3ef6b891acca1",
+    "mirror_bearing_tree_sha": "fbbd857220f76b82567fe24b22b93b97db97dfef",
+    "sha256": "c90d6bba4aea17ce228387e844b09d660e3a3dd16827c966a365d65e16c84c3f",
+    "bytes": 78393,
+    "local_path": "data/samples/Bearing1_1/acc_00001.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing1_1_acc_01402.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing1_1/acc_01402.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "47fea3dddb5707499d60fc668e26a0dc4e2dceed",
+    "mirror_bearing_tree_sha": "fbbd857220f76b82567fe24b22b93b97db97dfef",
+    "sha256": "41325c4abbdfb51b2c4d47719cb963b334d52acf4726909943705451dd50decf",
+    "bytes": 78207,
+    "local_path": "data/samples/Bearing1_1/acc_01402.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing1_1_acc_02803.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing1_1/acc_02803.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "93a578e8072f541ad06f5509b335b13e19552b78",
+    "mirror_bearing_tree_sha": "fbbd857220f76b82567fe24b22b93b97db97dfef",
+    "sha256": "4fcee211a634545d260cd45d80624235ba893df8f8acade9f65b834712e189f7",
+    "bytes": 81415,
+    "local_path": "data/samples/Bearing1_1/acc_02803.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing1_2_acc_00001.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing1_2/acc_00001.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "49557247d67794d57273763817b4dbb14ce308b1",
+    "mirror_bearing_tree_sha": "bd51ecefd3a74510e6c3b5cec6273e9ff4a8d6c7",
+    "sha256": "cbc125f25f0c6c1db6b2554a0ceb04f745b3cee83974373750d7fce1b6139bb7",
+    "bytes": 78405,
+    "local_path": "data/samples/Bearing1_2/acc_00001.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing1_2_acc_00436.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing1_2/acc_00436.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "00d943950a796a3966646abd7dd4951cb67c6504",
+    "mirror_bearing_tree_sha": "bd51ecefd3a74510e6c3b5cec6273e9ff4a8d6c7",
+    "sha256": "eb4247f29d3ed8a1cda93f3b7a375dc1f66df56a12f0d82c66884694fa5b7385",
+    "bytes": 81033,
+    "local_path": "data/samples/Bearing1_2/acc_00436.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing1_2_acc_00871.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing1_2/acc_00871.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "cd5708324ad5837e5f89d73a73a6fabb170bd678",
+    "mirror_bearing_tree_sha": "bd51ecefd3a74510e6c3b5cec6273e9ff4a8d6c7",
+    "sha256": "3990fb15534a741c68da950e3a39e17f8d9858db7a041429d494c71447ddf663",
+    "bytes": 81106,
+    "local_path": "data/samples/Bearing1_2/acc_00871.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing2_1_acc_00001.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing2_1/acc_00001.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "79f8b6f822bf1e1be82366242523b931aae561dc",
+    "mirror_bearing_tree_sha": "4733390ff54bf6c91d7b22fb0c84466a3dabf2e5",
+    "sha256": "ad427fb4bdf065a53cf21687148de37adb6ed4afe58bf0d7382f392e886bab8e",
+    "bytes": 81061,
+    "local_path": "data/samples/Bearing2_1/acc_00001.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing2_1_acc_00456.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing2_1/acc_00456.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "3c9b313039508c38182a1118343bb711cb1fe31f",
+    "mirror_bearing_tree_sha": "4733390ff54bf6c91d7b22fb0c84466a3dabf2e5",
+    "sha256": "1ac3e312a51ebec3c4ee44d4fd3f5155d524a64a7e1cb5eaf27a49db4cd5c1c7",
+    "bytes": 78527,
+    "local_path": "data/samples/Bearing2_1/acc_00456.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing2_1_acc_00911.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing2_1/acc_00911.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "e5fa5c298dd9fd5f16ae497c80b105a6f1360348",
+    "mirror_bearing_tree_sha": "4733390ff54bf6c91d7b22fb0c84466a3dabf2e5",
+    "sha256": "f4982d1668a00960857809be1660fabf99c7695d105b6053aa3aaa8ce91e9d8d",
+    "bytes": 83529,
+    "local_path": "data/samples/Bearing2_1/acc_00911.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing2_2_acc_00001.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing2_2/acc_00001.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "00263f11937cc1010be8e809bda2b5aad24ead6e",
+    "mirror_bearing_tree_sha": "dd5ac146098a9c08897b047119851c74635084d1",
+    "sha256": "ec3fea71c60280d80431db9afd853f3028ced0c57246234b0c3a554c6b218433",
+    "bytes": 80950,
+    "local_path": "data/samples/Bearing2_2/acc_00001.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing2_2_acc_00399.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing2_2/acc_00399.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "11958c8c08c7119169ae172efc17cfa2a35c0aa8",
+    "mirror_bearing_tree_sha": "dd5ac146098a9c08897b047119851c74635084d1",
+    "sha256": "0fedb01a710d8754563d8691ebf304bd2b072cfebae1369b34d24e52d749deb4",
+    "bytes": 81062,
+    "local_path": "data/samples/Bearing2_2/acc_00399.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing2_2_acc_00797.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing2_2/acc_00797.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "8f715d195cc6f173668c09efd1f2bcaf4f6e5a6a",
+    "mirror_bearing_tree_sha": "dd5ac146098a9c08897b047119851c74635084d1",
+    "sha256": "b90cff9d6c99c9086bfd07521132884c2083f64709b6b7aa61d7a412315d2344",
+    "bytes": 80884,
+    "local_path": "data/samples/Bearing2_2/acc_00797.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing3_1_acc_00001.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing3_1/acc_00001.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "9cf070c0f345ae8c2c9f688ebb291466ac043d44",
+    "mirror_bearing_tree_sha": "cccf10b5fbb7c6d6b0bbf12e72140b0f8cda982b",
+    "sha256": "f9248cab9b7a4e1db71b5b420ea421ac4a2e94d06d6815ff6611d78672276274",
+    "bytes": 80990,
+    "local_path": "data/samples/Bearing3_1/acc_00001.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing3_1_acc_00258.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing3_1/acc_00258.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "6d67608b20a9767db66fd313c3967ef889bfb84b",
+    "mirror_bearing_tree_sha": "cccf10b5fbb7c6d6b0bbf12e72140b0f8cda982b",
+    "sha256": "d8b0a53ae05c23168ee4cc7f8a8a839371b1e9a05aaecc336fe912aec50bfc32",
+    "bytes": 81073,
+    "local_path": "data/samples/Bearing3_1/acc_00258.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing3_1_acc_00515.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing3_1/acc_00515.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "b6263072a19b0b3ac4402922cf288fc3ca3f2adb",
+    "mirror_bearing_tree_sha": "cccf10b5fbb7c6d6b0bbf12e72140b0f8cda982b",
+    "sha256": "035c310e921082911bb5714981c0701b88c7a1337e46c72f5396e0fb8e2fe011",
+    "bytes": 83622,
+    "local_path": "data/samples/Bearing3_1/acc_00515.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing3_2_acc_00001.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing3_2/acc_00001.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "188d2a10777381f6cec345e224ca5d84a849457a",
+    "mirror_bearing_tree_sha": "2618db4e33651cab4818bf07b5c083b7d5fa65a9",
+    "sha256": "3a7a087fbd2fde0b9a3ab82c24e3e75c75418761735bbfc8318760de2cb609a5",
+    "bytes": 71010,
+    "local_path": "data/samples/Bearing3_2/acc_00001.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing3_2_acc_00819.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing3_2/acc_00819.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "88fd9a968479072a141b9a43a15b633f3af219da",
+    "mirror_bearing_tree_sha": "2618db4e33651cab4818bf07b5c083b7d5fa65a9",
+    "sha256": "64ef69108070b8424f4565a59f6104e2101453684bab49ee8fc1e578d9063b97",
+    "bytes": 70880,
+    "local_path": "data/samples/Bearing3_2/acc_00819.csv"
+  },
+  {
+    "source_id": "PRONOSTIA_Bearing3_2_acc_01637.csv",
+    "source_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/Learning_set/Bearing3_2/acc_01637.csv",
+    "source_type": "public_mirror_of_FEMTO_ST_measurements",
+    "git_blob_sha": "38677573802afa13cf994b1c97c47cf792928d98",
+    "mirror_bearing_tree_sha": "2618db4e33651cab4818bf07b5c083b7d5fa65a9",
+    "sha256": "108cd01d78bc43744cf9506baf7e88641e5750d7bc4e73439f629e4d2d50b3b7",
+    "bytes": 71079,
+    "local_path": "data/samples/Bearing3_2/acc_01637.csv"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/wkzs111/phm-ieee-2012-data-challenge-dataset.git",
+  "commit": "577c77f1d8d284e2eadc8e17fe49d58907d7ad01",
+  "sparse_path": "Learning_set",
+  "source_blob_verification": "all 7534 vibration source files compared against the archived directory trees"
+}

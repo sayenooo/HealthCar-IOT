@@ -1,0 +1,6 @@
+{
+  "protocol_is_immutable": true,
+  "task_cards_sha256": "865c66b13b2d28fc0adf97e26d766a504bbc00b3ccc459124debe206456e79b0",
+  "MOTOR_A": "EXECUTED_RESEARCH_ONLY",
+  "MOTOR_B": "EXECUTED_RESEARCH_ONLY_ML_DID_NOT_BEAT_BASELINE"
+}

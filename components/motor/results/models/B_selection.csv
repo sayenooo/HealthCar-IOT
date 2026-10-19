@@ -1,0 +1,7 @@
+fold,test_bearing,selected_model,best_baseline,best_ml,radius_log
+1,Bearing1_1,persistence,persistence,ridge,0.05473802082342982
+2,Bearing1_2,ridge,persistence,ridge,0.0586234663871143
+3,Bearing2_1,persistence,persistence,random_forest,0.05473802082342982
+4,Bearing2_2,random_forest,persistence,random_forest,0.06658996380161708
+5,Bearing3_1,persistence,persistence,ridge,0.06974329374974486
+6,Bearing3_2,random_forest,persistence,random_forest,0.15974902172973882

@@ -1,8 +1,8 @@
 component,module,status,evidence_or_plan,missing_evidence
 battery,monitoring,executed_research,"BMW i3 road pack voltage; 8 trip holdouts, selected model 1.420 V; no verified faults",independent EV identity; true fault outcomes; field BMS signals
 battery,predictive_maintenance,executed_research,NASA lab cell SOH +1/+5/+10; CALCE external intervals,true longitudinal EV pack SOH / service outcomes
-motor,monitoring,planned,motor subplan; Paderborn bearing candidate,verified EV-motor dataset / independent bearing IDs
-motor,predictive_maintenance,planned,degradation/RUL subplan,longitudinal degradation on known motor / bearing
+motor,monitoring,executed_research,"Paderborn laboratory bearing state; 12 bearings / 952 examples; held-out bearing-balanced macro F1 vibration 0.748, currents 0.631, fusion 0.619","not verified on EV traction motor; prospective alerts; domain transfer"
+motor,predictive_maintenance,executed_research,"PRONOSTIA lab bearings; 6 independent bearings; +300s future vibration indicator selected MAE 0.04732 vs better baseline 0.04069, empirical interval coverage 81.8%","model does not beat baseline; not RUL/failure risk; EV-domain validation and calibration pending"
 inverter,monitoring,planned,inverter electrical/thermal subplan,actual EV inverter data; validated contexts
 inverter,predictive_maintenance,planned,NASA IGBT aging candidate,degradation history of physical units; EV inverter applicability
 thermal,monitoring,planned,thermal subplan,synchronized vehicle thermal/cooling logs

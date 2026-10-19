@@ -1,0 +1,267 @@
+[
+  {
+    "id": "MOTOR-A",
+    "status": "PROTOCOL_FIXED_NOT_TRAINED",
+    "research_question": "Can motor phase-current and vibration features distinguish healthy and physically damaged drive-system bearings under changed operating conditions?",
+    "physical_scope": "Paderborn external bearing test module in a PMSM-driven electromechanical drivetrain; not an EV traction-motor deployment",
+    "target": "binary current state: healthy vs documented natural damage",
+    "secondary_target": "outer/inner ring state only after sufficient group coverage",
+    "planned_bearings": [
+      "K001",
+      "K002",
+      "K003",
+      "K004",
+      "K005",
+      "K006",
+      "KA04",
+      "KA15",
+      "KA16",
+      "KI04",
+      "KI14",
+      "KI16"
+    ],
+    "excluded_primary_cohort": "12 artificially seeded bearing states; reserved as a separate sensitivity study",
+    "observation": "one original four-second recording; optional subwindows stay in the same recording and bearing partition",
+    "input_branches": [
+      "phase_current_1 + phase_current_2",
+      "vibration_1",
+      "currents + vibration ablation"
+    ],
+    "context": "nominal rpm/load/force from filename; raw torque scaling unresolved",
+    "feature_convention": "first 256000 finite points at nominal 64000 Hz per high-rate signal; center within completed record; RMS, kurtosis, crest factor, relative spectral band power; no cross-rate row joins",
+    "baselines": [
+      "majority class",
+      "RMS threshold chosen on tuning",
+      "standardized logistic regression"
+    ],
+    "models": [
+      "RBF SVM",
+      "Random Forest"
+    ],
+    "split": [
+      {
+        "test": [
+          "K001",
+          "K002",
+          "KA04",
+          "KA15"
+        ],
+        "tuning": [
+          "K003",
+          "KI04"
+        ],
+        "calibration": [
+          "K004",
+          "KI14"
+        ],
+        "fit": [
+          "K005",
+          "K006",
+          "KA16",
+          "KI16"
+        ]
+      },
+      {
+        "test": [
+          "K003",
+          "K004",
+          "KA16",
+          "KI04"
+        ],
+        "tuning": [
+          "K005",
+          "KI14"
+        ],
+        "calibration": [
+          "K006",
+          "KI16"
+        ],
+        "fit": [
+          "K001",
+          "K002",
+          "KA04",
+          "KA15"
+        ]
+      },
+      {
+        "test": [
+          "K005",
+          "K006",
+          "KI14",
+          "KI16"
+        ],
+        "tuning": [
+          "K001",
+          "KA04"
+        ],
+        "calibration": [
+          "K002",
+          "KA15"
+        ],
+        "fit": [
+          "K003",
+          "K004",
+          "KA16",
+          "KI04"
+        ]
+      }
+    ],
+    "threshold_selection": "independent calibration bearing groups; persistence of 2 of 3 consecutive recordings is a proposed review policy, to be tested only where order is documented",
+    "metrics": [
+      "bearing-balanced macro F1",
+      "damaged-class recall",
+      "confusion matrix",
+      "per-regime errors",
+      "current-only vs vibration-only ablation",
+      "record-level and episode alert workload"
+    ],
+    "acceptance": "before test: fix minimum useful macro-F1 difference (proposed +0.05 absolute) versus best tuning baseline; report baseline if ML fails; no deployment claim from tiny test groups",
+    "current_data_gap": "Only K001 and KA04 sample records are locally audited; remaining planned bearings/conditions must be acquired before fitting",
+    "allowed_conclusion": "classification/screening of documented laboratory bearing states; no RUL or future fault claim"
+  },
+  {
+    "id": "MOTOR-B",
+    "status": "PROTOCOL_FIXED_NOT_TRAINED",
+    "research_question": "Can past observed vibration features predict the future measured vibration indicator of an independent bearing?",
+    "physical_scope": "PRONOSTIA accelerated bearing test rig; not road EV data",
+    "primary_target": "log1p(centered horizontal vibration RMS at t+300 seconds)",
+    "secondary_target": "time to the documented test endpoint, only after complete endpoints and censoring are audited",
+    "observation": "completed 0.1-second vibration record, nominally every 10 seconds at 25600 Hz",
+    "planned_bearings": [
+      "Bearing1_1",
+      "Bearing1_2",
+      "Bearing2_1",
+      "Bearing2_2",
+      "Bearing3_1",
+      "Bearing3_2"
+    ],
+    "input_features": [
+      "current and lagged horizontal/vertical RMS",
+      "kurtosis and crest factor",
+      "past-only slopes/variation",
+      "known rpm and radial load"
+    ],
+    "excluded_features": [
+      "future-normalized age or full lifetime",
+      "time to final sample as an input",
+      "future-smoothed indicator",
+      "test endpoint during inference"
+    ],
+    "baselines": [
+      "indicator persistence",
+      "local past-only linear trend"
+    ],
+    "models": [
+      "Ridge regression",
+      "Random Forest regression"
+    ],
+    "split": [
+      {
+        "test": [
+          "Bearing1_1"
+        ],
+        "fit": [
+          "Bearing1_2",
+          "Bearing2_1",
+          "Bearing3_1"
+        ],
+        "tuning": [
+          "Bearing2_2"
+        ],
+        "calibration": [
+          "Bearing3_2"
+        ]
+      },
+      {
+        "test": [
+          "Bearing1_2"
+        ],
+        "fit": [
+          "Bearing1_1",
+          "Bearing2_1",
+          "Bearing3_1"
+        ],
+        "tuning": [
+          "Bearing2_2"
+        ],
+        "calibration": [
+          "Bearing3_2"
+        ]
+      },
+      {
+        "test": [
+          "Bearing2_1"
+        ],
+        "fit": [
+          "Bearing2_2",
+          "Bearing1_1",
+          "Bearing3_1"
+        ],
+        "tuning": [
+          "Bearing1_2"
+        ],
+        "calibration": [
+          "Bearing3_2"
+        ]
+      },
+      {
+        "test": [
+          "Bearing2_2"
+        ],
+        "fit": [
+          "Bearing2_1",
+          "Bearing1_1",
+          "Bearing3_1"
+        ],
+        "tuning": [
+          "Bearing1_2"
+        ],
+        "calibration": [
+          "Bearing3_2"
+        ]
+      },
+      {
+        "test": [
+          "Bearing3_1"
+        ],
+        "fit": [
+          "Bearing3_2",
+          "Bearing1_1",
+          "Bearing2_1"
+        ],
+        "tuning": [
+          "Bearing1_2"
+        ],
+        "calibration": [
+          "Bearing2_2"
+        ]
+      },
+      {
+        "test": [
+          "Bearing3_2"
+        ],
+        "fit": [
+          "Bearing3_1",
+          "Bearing1_1",
+          "Bearing2_1"
+        ],
+        "tuning": [
+          "Bearing1_2"
+        ],
+        "calibration": [
+          "Bearing2_2"
+        ]
+      }
+    ],
+    "temporal_rule": "construct targets using verified timestamps, not file order alone; future target must remain within observed history; no fabricated negatives after truncation",
+    "metrics": [
+      "MAE/RMSE in indicator units and log units by bearing",
+      "error by operating condition",
+      "empirical interval coverage and width",
+      "baseline comparison"
+    ],
+    "acceptance": "fix configuration before opening heldout outcomes; proposed useful improvement >=5% MAE against the best tuning baseline; honest negative results accepted as research output",
+    "current_data_gap": "7534 vibration files inventoried; only 18 snapshots downloaded; complete trajectories required before forecast training",
+    "allowed_conclusion": "future laboratory vibration-indicator prediction; RUL only after separate endpoint protocol; no EV failure probability"
+  }
+]

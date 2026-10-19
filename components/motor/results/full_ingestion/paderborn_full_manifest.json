@@ -1,0 +1,3879 @@
+[
+  {
+    "bearing_id": "K001",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K001.rar",
+    "total_bytes": 173881721,
+    "sha256": "0f119ebdb28fb2f4d9fac1beb1319429f63f7ae1256c23c872f280f3560918e5",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "K004",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K004.rar",
+    "total_bytes": 163337851,
+    "sha256": "97242542046cf3ce286c13e12d8df11f618a53365efe592750e2047256345333",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "K003",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K003.rar",
+    "total_bytes": 173194389,
+    "sha256": "d7d1edf6047fac088efe118198abd0856c5280dd8653496fbac9a5d877180f1e",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "K005",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K005.rar",
+    "total_bytes": 167366765,
+    "sha256": "2faf0ee4ee66055bcc066e5b6d9ed9fc44638b2c1ea397a279261103aa83caaa",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "K006",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K006.rar",
+    "total_bytes": 175997605,
+    "sha256": "250b8e0ef18082163ae4003cd7f50e6daa3061b3a095e226378910da55b78b94",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "KA04",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KA04.rar",
+    "total_bytes": 180920703,
+    "sha256": "6fc317157e2cd4cb55bc54d6fac1b1753f8ab31abcccd1ac68cbfb78e5e8299d",
+    "download_complete": true,
+    "source_records": 80,
+    "records": 79,
+    "excluded": [
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_17.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      }
+    ],
+    "all_members": [
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_16.mat",
+        "member_sha256": "d4cb61a4724063a999c1c57c8c884419e4ae2ef4c07c6fd78f463504ca31dc95",
+        "samples": {
+          "phase_current_1": 256084,
+          "phase_current_2": 256084,
+          "vibration_1": 256084
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_19.mat",
+        "member_sha256": "3988949615063e8668c7507fd4fa76e4172a0d341101b004f0986b84922e2621",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_10.mat",
+        "member_sha256": "f08980bb636df4a470bd426e49ed7fb79520cd20621afdb54713485df8088699",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_13.mat",
+        "member_sha256": "c1e12cfd000f0ef970ca0b1b7696d54f222872c6123695c0359a5a24c35da18f",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_13.mat",
+        "member_sha256": "f336cd0771afea10f7dabd2e811346b37884b8f3e9e3007670238d2b11fd9e0a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_9.mat",
+        "member_sha256": "13eee14a0a063e74575294e13906bce1eac415d250430285bc54eb413b72bb37",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_1.mat",
+        "member_sha256": "46f3a5e8984ed72eca6b0824764c8c608132918ba6185002a59433c35904ae3e",
+        "samples": {
+          "phase_current_1": 256475,
+          "phase_current_2": 256475,
+          "vibration_1": 256475
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_19.mat",
+        "member_sha256": "b31bbd4691088049edbffe2d81996e3aa8b9802eb7b9c38ff6ea0bd47b736644",
+        "samples": {
+          "phase_current_1": 256089,
+          "phase_current_2": 256089,
+          "vibration_1": 256089
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_19.mat",
+        "member_sha256": "86ab63fbb76616284b21737fcacc90c4bd52dfed6a49afb93dc6599fe09662b4",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_6.mat",
+        "member_sha256": "ce84c766f9441a1fe31c3029ef9108e86993adda5b80237380c0723f372e0c51",
+        "samples": {
+          "phase_current_1": 256081,
+          "phase_current_2": 256081,
+          "vibration_1": 256081
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_10.mat",
+        "member_sha256": "a84964dcf0376736927ce4a18a7d6e6467e8a46b2a666cca65ceab8b2b0b3162",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_3.mat",
+        "member_sha256": "2e543cbd0d246ac0eff03b95f4d9e0e94a72c39000d70c93d6608239ab03d259",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_12.mat",
+        "member_sha256": "324360947f65b9902bbd28e069d7bb51eacc28d49a40d079ffcf7b229523963f",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_8.mat",
+        "member_sha256": "173c107adbbf8f027c1d56f8de65ee1843f3a100b92e05877c5ad552a1e7f5fc",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_8.mat",
+        "member_sha256": "356bb61c4daa97abff5fe9cde729a001c954bfba29191c2b1e3de9ad092c5e72",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_15.mat",
+        "member_sha256": "03aa48fbcd0c960a4e2085de9617e14ceefa68c8839f0236f4bbfb5605d73b62",
+        "samples": {
+          "phase_current_1": 256081,
+          "phase_current_2": 256081,
+          "vibration_1": 256081
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_15.mat",
+        "member_sha256": "ad870b80541698fb2d449cc2ced9c43567160501f4736efb10f577099fb94716",
+        "samples": {
+          "phase_current_1": 256093,
+          "phase_current_2": 256093,
+          "vibration_1": 256093
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_14.mat",
+        "member_sha256": "b0d59a3fa20ae02c3b5a4694b5e1696d6e1514fc124d8914a1a707f3584c90ce",
+        "samples": {
+          "phase_current_1": 256097,
+          "phase_current_2": 256097,
+          "vibration_1": 256097
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_17.mat",
+        "member_sha256": "0fb3908754217456b9fd1eb4cf0487fc5311d3a7715efeb85804fd802aeb1dbd",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_9.mat",
+        "member_sha256": "ee8f829093443313da6387955d6a8f70588c8fef2862b336e792876e1a32a837",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_19.mat",
+        "member_sha256": "c778511d6717f6afec1fbeac0d735380cae7c3752e5d7332fe864acbc1f20d82",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_17.mat",
+        "member_sha256": "f309c8f26012c0cc088d8858b3b328d473cca93eb83d7d3c4b5ca046cf100cd5",
+        "samples": {
+          "phase_current_1": 256082,
+          "phase_current_2": 256082,
+          "vibration_1": 256082
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_11.mat",
+        "member_sha256": "9e4a783f8ff132b0f7e844e6f3f4f88175e2f8416a45ab657c3a085d9d7855d4",
+        "samples": {
+          "phase_current_1": 256078,
+          "phase_current_2": 256078,
+          "vibration_1": 256078
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_2.mat",
+        "member_sha256": "4e66934fe250625318364b3973468faedd555b66156f8d9212f5f14a2fd1f4a5",
+        "samples": {
+          "phase_current_1": 256078,
+          "phase_current_2": 256078,
+          "vibration_1": 256078
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_18.mat",
+        "member_sha256": "c53bbbc671a0cac0a09447f98d0c53652554a2476e29bf2a8735bd4c6c1e2788",
+        "samples": {
+          "phase_current_1": 256772,
+          "phase_current_2": 256772,
+          "vibration_1": 256772
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_11.mat",
+        "member_sha256": "02eae278f8fdfb86b6c219237b704e67f9c6be625c3eb8ff96ef8d0b4ba8a984",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_8.mat",
+        "member_sha256": "ae13d0c51a5414e42f6d7a01b07f565da3b5328c86d9503ab6e389d55d0ca8ed",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_14.mat",
+        "member_sha256": "e2979b222adf2d925aafa8b2371c4e7147ad6511d24a1cf353e75263cf322e7d",
+        "samples": {
+          "phase_current_1": 256097,
+          "phase_current_2": 256097,
+          "vibration_1": 256097
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_5.mat",
+        "member_sha256": "c6dc56d18a2704193756e502b656ca21781b6ec983e4b36c5a2ef7c939d1cbfa",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_18.mat",
+        "member_sha256": "f0549d46373f8fbfef0b51d7f637d75e6cd552af6bb75e29e04f8bdb8631627e",
+        "samples": {
+          "phase_current_1": 256088,
+          "phase_current_2": 256088,
+          "vibration_1": 256088
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_4.mat",
+        "member_sha256": "09426652f1cd315bc515fe78efda2b990c8c6b89bcf1e77db721bbfe638e5638",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_9.mat",
+        "member_sha256": "3d9f13abd9be412f4775b50fb481cb6cbff0d70ba284b8d52cfe292883530b98",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_4.mat",
+        "member_sha256": "fbf129ea0e125092f5e82c853840e63876f2e0a4368f5088267c4efbceba458b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_1.mat",
+        "member_sha256": "060dc5acbcab35a2aaad7d19be4b771e993a29f5b927d66bec96d23a972fd040",
+        "samples": {
+          "phase_current_1": 256332,
+          "phase_current_2": 256332,
+          "vibration_1": 256332
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_13.mat",
+        "member_sha256": "35e9b19959533f7a326992374f6cd4d36aa8a0f4e053bf6506e4c7683038f890",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_12.mat",
+        "member_sha256": "367cd0470bdf06b252ef942940c9351b290d07352ed4b91fd464cc0f75549671",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_12.mat",
+        "member_sha256": "2512f2cf96e8aab98b5fde428d99b26a991bba7c2110ff7b745b7be7cc02c099",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_16.mat",
+        "member_sha256": "a124e25e24de9596f10688776e4acece47c6b40ef3305fc5da673bfe6755b10d",
+        "samples": {
+          "phase_current_1": 256086,
+          "phase_current_2": 256086,
+          "vibration_1": 256086
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_20.mat",
+        "member_sha256": "03f54970468b72ff072b363993f3692f88b83c1b9ad18b6f7c2e08c48b9e1b94",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_4.mat",
+        "member_sha256": "700369d50867284ed9969d730354d4fe9e60b29d7e90e568359fcbee26615e07",
+        "samples": {
+          "phase_current_1": 256088,
+          "phase_current_2": 256088,
+          "vibration_1": 256088
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_1.mat",
+        "member_sha256": "7db59955c834c4f74e8360bc873a4adc27beb569cf4406ba857777b1f986f138",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_10.mat",
+        "member_sha256": "289744a10c76513aeaaf1ae7eb5156cfc6ae935e7cadc955f7a07ca6ef279f13",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_9.mat",
+        "member_sha256": "47079f51fbc2a1a01dc0b12e33e032594df115c969838551cd146ed5348e2e0c",
+        "samples": {
+          "phase_current_1": 256084,
+          "phase_current_2": 256084,
+          "vibration_1": 256084
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_11.mat",
+        "member_sha256": "c16892474b90571a6db21ba7084cef57105e26b285767d3d47b69954734b7f38",
+        "samples": {
+          "phase_current_1": 256524,
+          "phase_current_2": 256524,
+          "vibration_1": 256524
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_5.mat",
+        "member_sha256": "e2b542b321ecfb15233795903eae2b45bc2d72c42d7cb5066952213e77f87ac9",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_13.mat",
+        "member_sha256": "5dd156e8b8ae2573588b3d8777d34ebec8076d33cdf95df1fb2f53eba9ce76e3",
+        "samples": {
+          "phase_current_1": 256094,
+          "phase_current_2": 256094,
+          "vibration_1": 256094
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_15.mat",
+        "member_sha256": "5fbcbc4878ef241194fc2e0a1272b8e4de90d4250626e7e586e6ea137fe473d0",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_8.mat",
+        "member_sha256": "5586b2998e1b38c02d6f1b7a87b8687d724d63d14a97104f794a1007e7d4c71a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_16.mat",
+        "member_sha256": "b464305d2add5c9dfcf888273148106cfa812dfbbb1955d5d22ebb2044e399b7",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_15.mat",
+        "member_sha256": "394c9bcd9d09d20ae6366a60d1c6d8bdb3878809f0e412c57c13b5f557c5fb58",
+        "samples": {
+          "phase_current_1": 256096,
+          "phase_current_2": 256096,
+          "vibration_1": 256096
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_5.mat",
+        "member_sha256": "7d3cc4032c59523404faf152596cd6b9c6f97b93b88938f49f617ab4b5b9abc6",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_14.mat",
+        "member_sha256": "a7a7f73d6d9c311a061ed52ec33408a52510292452b17ee9659db05170f979be",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_6.mat",
+        "member_sha256": "3dc2c37b145360898d8a6a2541bb80ca116fffb9e531e5601c9264479cbe4e4f",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_3.mat",
+        "member_sha256": "6ae0d36410a6dd32ac307ab8ffae4d81b867b433b01ab24dcc1a12172dff2f31",
+        "samples": {
+          "phase_current_1": 257144,
+          "phase_current_2": 257144,
+          "vibration_1": 257144
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_14.mat",
+        "member_sha256": "171d71eb1ddf28bb06e74e00175ae0f866201a171bbd64acbf3cb7a8f8a6297b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_6.mat",
+        "member_sha256": "089cb63671075e9fe7fa0e8d8f0fa61aef22a6f90301825672e5eacc62107467",
+        "samples": {
+          "phase_current_1": 256089,
+          "phase_current_2": 256089,
+          "vibration_1": 256089
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_18.mat",
+        "member_sha256": "11a64b6e71c570bcae6e104efd9e693c5e452c0c1a56f861ef277045042618d3",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_2.mat",
+        "member_sha256": "e9186aefeb54f3ed36e59160b0cd5f38d63c6516ebd412948e92b924a0fcdc52",
+        "samples": {
+          "phase_current_1": 256123,
+          "phase_current_2": 256123,
+          "vibration_1": 256123
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_16.mat",
+        "member_sha256": "b886539a9c81963cf2e10bf854f5d5724dad9942bbafa28d25d9f062ac880300",
+        "samples": {
+          "phase_current_1": 262735,
+          "phase_current_2": 262735,
+          "vibration_1": 262735
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_5.mat",
+        "member_sha256": "8bd04b23789c5f09a360c144784223f857c462ac7df113450061ecef66ebd9db",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_20.mat",
+        "member_sha256": "b86f3dd73ab96aea6b3015cdc80a9349c621369277bf240a04ef6ccdcc39001e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_17.mat",
+        "member_sha256": "d18f7b37dc3fa95160fe53874df9d78b3f66f5c78d7e9ed868da62f63634409a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_7.mat",
+        "member_sha256": "fd69ac9778ede7a592280b74addc0daf3d4389e9cf70b6d5234bc1000d46ffb8",
+        "samples": {
+          "phase_current_1": 256949,
+          "phase_current_2": 256949,
+          "vibration_1": 256949
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_4.mat",
+        "member_sha256": "51aeb6a22b9d40bf7ef5e42e71fd6b4034374cf51f0b782ecb440dbfbbca81db",
+        "samples": {
+          "phase_current_1": 256083,
+          "phase_current_2": 256083,
+          "vibration_1": 256083
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_18.mat",
+        "member_sha256": "f07e5a1c5a5b3f94fa3ba0c390a63db889fe0e60213f353b1a40a309bb4bc78d",
+        "samples": {
+          "phase_current_1": 256082,
+          "phase_current_2": 256082,
+          "vibration_1": 256082
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_17.mat",
+        "member_sha256": "0ba9e3295602442fbf6d94e167e147c5a14ff701a942178ba9753d952198dbd9",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_3.mat",
+        "member_sha256": "fe7426500684250bf32bce968b79d0e254bf3b56792745790386e7f3ccef04e6",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_10.mat",
+        "member_sha256": "1588ff7ef3c852798ec068f8e652d837bb09affdf1940002e544cccbdffd1cb6",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_20.mat",
+        "member_sha256": "02580c6ee2926b63fa8fcc89546d5609be62f6599e8f2c3ab67ad84b8133d13e",
+        "samples": {
+          "phase_current_1": 256081,
+          "phase_current_2": 256081,
+          "vibration_1": 256081
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F04_KA04_7.mat",
+        "member_sha256": "f2ce40b216023b2ab67fd1e07846df11ee815864b73a8cae1cd5181e97429e78",
+        "samples": {
+          "phase_current_1": 256086,
+          "phase_current_2": 256086,
+          "vibration_1": 256086
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_3.mat",
+        "member_sha256": "35c5de1a76b9016de9efda509006d91d9446e25765f6478a4d46914b4c8f4d98",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA04/N09_M07_F10_KA04_20.mat",
+        "member_sha256": "71345d884bf2b18fd80eaf4db706130af876c4160fe2cee7665edb9b9ea1eb76",
+        "samples": {
+          "phase_current_1": 256079,
+          "phase_current_2": 256079,
+          "vibration_1": 256079
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_7.mat",
+        "member_sha256": "6b44db883db5d95330f84edf66fbda8118e4a69080b7efd3d35bd95912e6e8e1",
+        "samples": {
+          "phase_current_1": 256125,
+          "phase_current_2": 256125,
+          "vibration_1": 256125
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_2.mat",
+        "member_sha256": "22210c904d75338060e03859cab6c6c55c1f509ff250e266f178eb198b210017",
+        "samples": {
+          "phase_current_1": 262062,
+          "phase_current_2": 262062,
+          "vibration_1": 262062
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_12.mat",
+        "member_sha256": "cd212392a951ad3967ac1a608b5da2dd917876e77288588026123a3715130771",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_1.mat",
+        "member_sha256": "c1caff884401a8476d3e8f42fb6efcd57c721888706af26cfeaeb2c3e99b35a5",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_7.mat",
+        "member_sha256": "74162e7f1fc9def576f6be6e6ace82c1a9de2d84ba2bf810cdfaeba50c0d2f95",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_6.mat",
+        "member_sha256": "50437d1d4d20b95019dffbe8cbfd9e2e0299a09811fdab1820c515d52439ffd5",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA04/N15_M01_F10_KA04_2.mat",
+        "member_sha256": "c0d941668d8f08ab37c3d2c248a43abbed2faea28b7823e1a3efeec29eb139dc",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA04/N15_M07_F10_KA04_11.mat",
+        "member_sha256": "8430bfaaffb028e247b30c1f03cef3e7433ea72aeb4bf04196ebdbfee20d5f21",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      }
+    ],
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; shorter records excluded, never padded; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "KI04",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KI04.rar",
+    "total_bytes": 172644279,
+    "sha256": "8fde861a9ceac4b41fe8a030b4c5bbb4b9b9af0590d9338a8de0150b4661be77",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "KI14",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KI14.rar",
+    "total_bytes": 163581312,
+    "sha256": "16911b5f8c723b568b6aa69397b00796fea41e43bf627a1a0158a7294f2b7a60",
+    "download_complete": true,
+    "records": 80,
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "KA16",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KA16.rar",
+    "total_bytes": 167165704,
+    "sha256": "3e300d2e3402b47a18ce9c75694d3146f6e4b5f86bcd1d159f4938221fb261b6",
+    "download_complete": true,
+    "source_records": 80,
+    "records": 79,
+    "excluded": [
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_16.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      }
+    ],
+    "all_members": [
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_8.mat",
+        "member_sha256": "dcac9648dda47ff44bc3f1ff2e43ec9609eb366e3b25641449952cfe3a1f5a93",
+        "samples": {
+          "phase_current_1": 256085,
+          "phase_current_2": 256085,
+          "vibration_1": 256085
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_16.mat",
+        "member_sha256": "9f77f4153ef57fa2695fb830ab87c5777b0101b3810e674d3c8c57bb9d343490",
+        "samples": {
+          "phase_current_1": 256095,
+          "phase_current_2": 256095,
+          "vibration_1": 256095
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_9.mat",
+        "member_sha256": "f9e45e7ab7eb0a0f793d0c4ed8041c1a88725765cbe7b289100a7adc2b58139e",
+        "samples": {
+          "phase_current_1": 261421,
+          "phase_current_2": 261421,
+          "vibration_1": 261421
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_14.mat",
+        "member_sha256": "2d85c68de0de29784983433d4c003ea0fe785e070eaeb01415ad102a4378eeef",
+        "samples": {
+          "phase_current_1": 256006,
+          "phase_current_2": 256006,
+          "vibration_1": 256006
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_1.mat",
+        "member_sha256": "3a44623b178f946ecb3fb6e1c64662afbac46c35b5f65a43b3c3c9cb68da2023",
+        "samples": {
+          "phase_current_1": 256087,
+          "phase_current_2": 256087,
+          "vibration_1": 256087
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_5.mat",
+        "member_sha256": "e77dbeea67ce65b868df7c4d61e771f3488f182fb90a3f4037c68d3294b41481",
+        "samples": {
+          "phase_current_1": 256085,
+          "phase_current_2": 256085,
+          "vibration_1": 256085
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_12.mat",
+        "member_sha256": "be2381b154fdeb8bac0a17c54bd5139eeac81ce72703a9ab679cdb063e21fb99",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_1.mat",
+        "member_sha256": "ebd96f9523cdc32abfb15d77a013c3a840e6fc1748c762be093f6f9faae871d3",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_11.mat",
+        "member_sha256": "ec95797ed2a06fec7b297f810194328814d64871482dca7d9569a8ceb4a1cb08",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_20.mat",
+        "member_sha256": "889725a2d1c3b843958e2d8074e7f44b6c5bca71255e0f4e8455687d1defc9f2",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_2.mat",
+        "member_sha256": "66e5fe3aa6b44b42542b39d41a456e25c0de8e803852513046c4ff55bc5080b0",
+        "samples": {
+          "phase_current_1": 256088,
+          "phase_current_2": 256088,
+          "vibration_1": 256088
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_12.mat",
+        "member_sha256": "32b1312e634eaff0930be2bca83e4500fbde9ebe9fabdee889076e537f1006d6",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_4.mat",
+        "member_sha256": "8c5fce4c6a149158672338cd97c7d644a65cacd2ede5a888eb1bcf63709167eb",
+        "samples": {
+          "phase_current_1": 256469,
+          "phase_current_2": 256469,
+          "vibration_1": 256469
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_1.mat",
+        "member_sha256": "b4bc9a6701abd874d904217bf56ac388c6a9767536a8bb36f5962898a81d2b6e",
+        "samples": {
+          "phase_current_1": 256086,
+          "phase_current_2": 256086,
+          "vibration_1": 256086
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_17.mat",
+        "member_sha256": "05069e90008db3364d280f4d92c44841df4d1232af69d5d6f21092f35b5739f8",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_20.mat",
+        "member_sha256": "b60fbcd1e8ed7695beb1feca651ccc6c557cfe57f806196c4acf7069499866e3",
+        "samples": {
+          "phase_current_1": 256008,
+          "phase_current_2": 256008,
+          "vibration_1": 256008
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_9.mat",
+        "member_sha256": "657a54ea467e7589c10576cc2db3549c99a90ab9c517a140bbb2349b8e9cdb19",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_15.mat",
+        "member_sha256": "551301f021014df5f771d39ea25545646c73a610e0d42d2eb4a86c2b41680120",
+        "samples": {
+          "phase_current_1": 256083,
+          "phase_current_2": 256083,
+          "vibration_1": 256083
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_13.mat",
+        "member_sha256": "c7b0baeb579d8665dcab5d87d30815759f51a5a5c33c3d4a3c6a63c8fd961a9c",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_16.mat",
+        "member_sha256": "a90c744d8ec6faf7b6b438201c4edf53ee638bd1d196b23ab429e1ece58854f0",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_10.mat",
+        "member_sha256": "9e119345dfd1b61098cbf60626e38cf25ae0776c255c5162c333ef786f549eca",
+        "samples": {
+          "phase_current_1": 257267,
+          "phase_current_2": 257267,
+          "vibration_1": 257267
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_3.mat",
+        "member_sha256": "d7fa06f8236903c90951e952dd5145b43f487b9ebdb6ca74a4d29a10d6709b9f",
+        "samples": {
+          "phase_current_1": 256095,
+          "phase_current_2": 256095,
+          "vibration_1": 256095
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_17.mat",
+        "member_sha256": "542174220c478a3873c7306dfd0847c2b43a64b8aa27e12970fc4315919192b5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_10.mat",
+        "member_sha256": "abe1fa1ed37b76a16d6c1146eef480e0e4b6ed7b1daa1692dfe44a97167a5ca1",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_10.mat",
+        "member_sha256": "ad7b43e4e2f55e4f6e4640ef6f0fc5e178b3e543a910d3e882a26859a298dc9d",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_15.mat",
+        "member_sha256": "45be6f8580ea6da04f7d70247382deffd9b3d1832465a5c82ec0d413da928cfc",
+        "samples": {
+          "phase_current_1": 257573,
+          "phase_current_2": 257573,
+          "vibration_1": 257573
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_18.mat",
+        "member_sha256": "7b0a7340bb9726fd291441bad8a07a472808f8f86262b9fdd5882b1b039cef59",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_2.mat",
+        "member_sha256": "b66c047286be8667eecb62df0bc25e17fe3f2c0e4f4fa55fe14d32f619a70370",
+        "samples": {
+          "phase_current_1": 256091,
+          "phase_current_2": 256091,
+          "vibration_1": 256091
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_16.mat",
+        "member_sha256": "794784ae12f38bbf69209fe58022df1b4fbdd914f51e27e920aa6aa3169cf0f5",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_13.mat",
+        "member_sha256": "8781450fbf8efe46df08e7a0ac8577a1c10138a15d6555b098bb00518b876ee5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_19.mat",
+        "member_sha256": "548cf6ea948f355885e3f60607dfa2be05bbfd8df37af9151fd692847809ce71",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_20.mat",
+        "member_sha256": "04e4e282a28c8276b3f72fbbf2a815f3c7f52785e064b924ffbc621f61a079ba",
+        "samples": {
+          "phase_current_1": 256088,
+          "phase_current_2": 256088,
+          "vibration_1": 256088
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_3.mat",
+        "member_sha256": "0a6844629372e2b7754353179664d8ad55a90bb439be03d81460142ec34505c0",
+        "samples": {
+          "phase_current_1": 256088,
+          "phase_current_2": 256088,
+          "vibration_1": 256088
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_5.mat",
+        "member_sha256": "312c40cd7f9bf968077506db7aaa90325c9c8e48de25ac22eb2ffa6139201fc8",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_14.mat",
+        "member_sha256": "3b809845c25e66f12fe22349674b8c42e6d1585b4b4bc43734c2cce9c96bffb2",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_18.mat",
+        "member_sha256": "0d0007b6f006f6a1d3e8bc946a87d350061d18b0264a0347d513d9047a789de5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_9.mat",
+        "member_sha256": "63961ab872975dc72f6bf835cc18f9baab14916525a3094246b7c2ff821601db",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_7.mat",
+        "member_sha256": "57f5d2fef3c33f782076ef3d286303ee4e35054f1026579eb2798a4efde6e77b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_18.mat",
+        "member_sha256": "5ca8e6251f6cac338316436c70021ba1592348a4123e9831e2c3f7616beb39ea",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_7.mat",
+        "member_sha256": "512cdf93933f4fdde63a4438f8e0d49b47562e09384d2845113e27c4789a2552",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_14.mat",
+        "member_sha256": "d6b9a935a8ea194f3eef6101c5f05ed343115032a6e5c9978a39ba422d41be7f",
+        "samples": {
+          "phase_current_1": 256088,
+          "phase_current_2": 256088,
+          "vibration_1": 256088
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_13.mat",
+        "member_sha256": "b4c1b010a6ce7472a98ecd9a7c44950425fc4d65b7501644c7f4cc5d2c100dd5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_19.mat",
+        "member_sha256": "1538297b8a0ae1d15fff6193638fe5a4c4d83a66dd65100b3df02773d0eea42b",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_11.mat",
+        "member_sha256": "c5d5d887f2ed3b6d0ce8e27c685b0c06f10b43d467140bd77714d0d44cd9bf1e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_19.mat",
+        "member_sha256": "426ae537d2db7f7d2cd29bc351e14eda478e5e3fb8d012fa34ac0df23d302b3f",
+        "samples": {
+          "phase_current_1": 256006,
+          "phase_current_2": 256006,
+          "vibration_1": 256006
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_19.mat",
+        "member_sha256": "4049a97e42248d8bd31259352a24f0d3b7b7135580011d6a4abddc96658b990b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_4.mat",
+        "member_sha256": "2abe513439fb5e6830a7032baaf25c474f53efcf6b47b0eb4340d9b65feab1b1",
+        "samples": {
+          "phase_current_1": 256077,
+          "phase_current_2": 256077,
+          "vibration_1": 256077
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_15.mat",
+        "member_sha256": "b3d14b1df7063059cae181a4534a915d3d28044e425298c62adf73b722a1c3a3",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_6.mat",
+        "member_sha256": "57a88d70af8bc4004fe99c7bbabb4510b3c21b2287c3dff87441a664d588b4d4",
+        "samples": {
+          "phase_current_1": 256084,
+          "phase_current_2": 256084,
+          "vibration_1": 256084
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_14.mat",
+        "member_sha256": "e3b96477119b598efb74fca07cb5cfd8f9cc3844e967317325649742aa7d6d97",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_9.mat",
+        "member_sha256": "90dc93b249b7be5962792923feed99057e4c28bd2036b1bf3231b91415602c53",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_16.mat",
+        "member_sha256": "7e5f25c7da61bc0cb90a6b674258c1ce5b2992480e8a86a3aa53f95d35cf3e61",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_17.mat",
+        "member_sha256": "592f0ce13c84d1baa0ce02bb82767e1640247e5084110cc997fd2a2c734d597d",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_3.mat",
+        "member_sha256": "ba908328d992898fad0623b79ad56157942b13177a3e756158a9ed68d475115e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_8.mat",
+        "member_sha256": "50739b8ae93961932274af0dfc4f5a543470777902cc6a817faab76d0aa02696",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_7.mat",
+        "member_sha256": "fb694768689d3a0cd075ec4c395ab7140c2dc1ce8dce0ea49b8fc432adc64083",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_11.mat",
+        "member_sha256": "d1f9b8ad518eae89ed3fd471390a206db8bbbca228c46e1e65abcbfda594c989",
+        "samples": {
+          "phase_current_1": 256090,
+          "phase_current_2": 256090,
+          "vibration_1": 256090
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_10.mat",
+        "member_sha256": "351f2563b8e9e38d6f5bc91410d54ccc7f5699bf54c2cbb54316f6f7bb689ecb",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_4.mat",
+        "member_sha256": "9f45ec16a171bca4aa73af3cc4b8337d3f36eca8d789ce3b8de3d6a70527ec6e",
+        "samples": {
+          "phase_current_1": 256087,
+          "phase_current_2": 256087,
+          "vibration_1": 256087
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_6.mat",
+        "member_sha256": "e84dbd62ef7f98ddacc124f7bd6f187f775d4b36bc1122713909c59d52af82a7",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_8.mat",
+        "member_sha256": "477056cb5b31223063dd7d8d2ab549a6fc6fb88f8df926b5493e53a92a4f8f14",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_15.mat",
+        "member_sha256": "819c7f5353f2f3649688ee175f79137257cde1c35bf9e0ee7d38a487ee143c3c",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_5.mat",
+        "member_sha256": "512e7075b0850e164cef5a674e2459e9e6a07c107478e6fc9f7e7161cdfb6983",
+        "samples": {
+          "phase_current_1": 267664,
+          "phase_current_2": 267664,
+          "vibration_1": 267664
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_2.mat",
+        "member_sha256": "f1bb9442ea1c72ae3da8bebbe2293305df58e4ecf26312958b29bdae7ade9675",
+        "samples": {
+          "phase_current_1": 256087,
+          "phase_current_2": 256087,
+          "vibration_1": 256087
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_5.mat",
+        "member_sha256": "c23d1792a2180f1f34cd28ac782114e70b3de40bbe54508ca426307164ebaf4b",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_12.mat",
+        "member_sha256": "a17fd452bb108348a1c6f6d264e7ef060ea5bf9414507f5c573ba087cb740455",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_1.mat",
+        "member_sha256": "152a6de0d94e766f0cb0030718c26d6c4d32314e9b15a94654e2dbe7330c9cc8",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_20.mat",
+        "member_sha256": "d2d945c2a1321dfa941823feba33552120beed05395b203d90c5512314ccf779",
+        "samples": {
+          "phase_current_1": 256802,
+          "phase_current_2": 256802,
+          "vibration_1": 256802
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_17.mat",
+        "member_sha256": "07490dfce619ea2b1e6f4365acaf480bfd4b489f826a2e2360e28dad478fa356",
+        "samples": {
+          "phase_current_1": 256091,
+          "phase_current_2": 256091,
+          "vibration_1": 256091
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_8.mat",
+        "member_sha256": "aecd515b5304195678109f54af59c953a19dfe0b7c90bd98d535d3c5bbb70700",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_11.mat",
+        "member_sha256": "804ee8f88daddaaa69cf40dbf0cf846c58a5916c85872a79349f361f2540777e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_6.mat",
+        "member_sha256": "5330693aaff9c354a194a9a2dad15033053bdc496de027c3c9cca0ba68fdcacf",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_4.mat",
+        "member_sha256": "3031a3be62eb89273b92edb4167199d0510a3c8f7ae18336ac65a26faa5bff9b",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_13.mat",
+        "member_sha256": "bfa8429dca4ecf45bb9fad7832de2bbaca1e6352c66a556a12bb1dfd400071ab",
+        "samples": {
+          "phase_current_1": 256089,
+          "phase_current_2": 256089,
+          "vibration_1": 256089
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_18.mat",
+        "member_sha256": "bde0e7d8ab294466b9992d79042a88df4a90a2f115ccde427f7261cb273c551b",
+        "samples": {
+          "phase_current_1": 256084,
+          "phase_current_2": 256084,
+          "vibration_1": 256084
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_7.mat",
+        "member_sha256": "a1b5af945815bb752b30931255a339cddd8e5aebde41797c843a8e33b4c3f4b1",
+        "samples": {
+          "phase_current_1": 256087,
+          "phase_current_2": 256087,
+          "vibration_1": 256087
+        }
+      },
+      {
+        "source_member": "KA16/N15_M01_F10_KA16_12.mat",
+        "member_sha256": "ac1135dfdb6fd77c0bca3b05a1de2c3121f32e0348fd25350af5aa2e410713f0",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F04_KA16_2.mat",
+        "member_sha256": "f66f3cd8066c4934fe7dcf4620f0f0c0fa86dc3659900fdaedd84ebd3293f1cc",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N09_M07_F10_KA16_3.mat",
+        "member_sha256": "6da5f1836fae92b912f39c9497b796ae4dd03c5863396df9d9c1528539c0beab",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA16/N15_M07_F10_KA16_6.mat",
+        "member_sha256": "3f135a0f7f5bc74b089a005e1dd3c25a87badbdda0e6820cacd69f0dfd585444",
+        "samples": {
+          "phase_current_1": 260051,
+          "phase_current_2": 260051,
+          "vibration_1": 260051
+        }
+      }
+    ],
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; shorter records excluded, never padded; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "KA15",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KA15.rar",
+    "total_bytes": 164268273,
+    "sha256": "2914d003a7a7a23425a825f03f09b2dede8e0f53c266e0b3ad90aa6b98958b7b",
+    "download_complete": true,
+    "source_records": 80,
+    "records": 77,
+    "excluded": [
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_16.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255996,
+          "phase_current_2": 255996,
+          "vibration_1": 255996
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_8.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_13.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255997,
+          "phase_current_2": 255997,
+          "vibration_1": 255997
+        }
+      }
+    ],
+    "all_members": [
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_7.mat",
+        "member_sha256": "e114d2c6f31ef84548e8492cff81dda4ce0c62ffcd228faeb6ab478745cb9b6d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_19.mat",
+        "member_sha256": "6afdf18c1e73e25051dd06c5a402e9d92d3234fdc96637c773ceab46b8d438ce",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_9.mat",
+        "member_sha256": "dc2f1f47245b6f5c87607c9415b4d1b0d8c60568797b980d476a70140488e2f0",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_19.mat",
+        "member_sha256": "1b0946dd6cb0e679b9ff0f0cd7c14bb852fac8bb17ff929f4f50ba149333e9ca",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_18.mat",
+        "member_sha256": "00fd0f58bc1583b84310ddbac3b56f3ea1feed314bcd255cb1fa849e57c94d10",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_6.mat",
+        "member_sha256": "65c56accbcdad094ddfc2ebabae5aa0d762d7cf0f4a490319c069d2fa2ba6786",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_2.mat",
+        "member_sha256": "088552bc2d26987e20ea30f693fe7ac9ecfd71df23998ee0bdec3716fcbd649d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_1.mat",
+        "member_sha256": "62f2314fe5a0df95834213bffeaeaf77ed983c7b99e6dc3704c531b0f5b347de",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_11.mat",
+        "member_sha256": "fe224a5253bbc586973a3548877fb31c8a402a85c2d6c9b3e30bff92c5aa2cdf",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_5.mat",
+        "member_sha256": "bf3897b011f808196b2b4c00c7ea5e55c3f2d24ce9afc2d12b1d616882e95d4d",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_14.mat",
+        "member_sha256": "b66b67efdbaf6003cd35fd4df92da351169004e2f97c84c449fb0935c916fe16",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_3.mat",
+        "member_sha256": "33fa5141f10f736e4b62f57fcf9a3744a5442b8a212141d1d300d015c0a8f2fe",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_16.mat",
+        "member_sha256": "d6a9615ec98a6b90b2ae4282d101aedeac64cc4159d67eacac0236a77a529e21",
+        "samples": {
+          "phase_current_1": 255996,
+          "phase_current_2": 255996,
+          "vibration_1": 255996
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_13.mat",
+        "member_sha256": "12884153a77537b29575422c79c1680ebba52dbac7e5eb38d488a7bd8af69245",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_4.mat",
+        "member_sha256": "7d18ffe0e3a500dc5d572558660be408ec564473d7ec3f19538cabf7bf960580",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_5.mat",
+        "member_sha256": "fe3e06beebc6a1b5374909ca394664f75c199d4abf39a974fc2414e4f821df0a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_14.mat",
+        "member_sha256": "efbd7d1490bc63ec7102e74995d2b4cad60e3b6a57d3bbea367ad5fbedf7a291",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_12.mat",
+        "member_sha256": "e65333281b163e5590271d9d296584280f49f84e95c3e1b333136e056110cc41",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_10.mat",
+        "member_sha256": "b72e5d155c9e3a192fae9378e9fb97062cc47604f260ecd9907b0e98710d9460",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_12.mat",
+        "member_sha256": "b5d2f7c2ec980d473b8134f9c01721040d42360b0601ee1dd9b4a5e91265652e",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_16.mat",
+        "member_sha256": "29e24848ac9e42d34c4846aa0837c080f3acb759d8c2a875caf776b4da0dc72e",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_11.mat",
+        "member_sha256": "4611f14503834ff5bbba31bb222ea2b09941b30364688ab83b518a82b8b4e590",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_5.mat",
+        "member_sha256": "252dc596b3d3ee0331f63530e9070a807065b5f85af933eb531330c1118d2c01",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_18.mat",
+        "member_sha256": "30f3ad282403724dc075ea3daee78ed84a8f0d6ea34daaa7c3df798fe3a7f747",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_15.mat",
+        "member_sha256": "5c8139b3216e92fa68283d555a222ba596cf79c8a1246684fb9939133fe15c62",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_17.mat",
+        "member_sha256": "29ca4be958b4f2bbb35927d95c12d86c86f4b28fd6752acccfce3174bca31c0c",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_6.mat",
+        "member_sha256": "3b81f010cd8edf599539beebdd826a142b8a892860b2670d65e0a7cc3c825f4d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_4.mat",
+        "member_sha256": "47ccfb5e5844f44877d9fa179fcf0b4666efd6470186fad33ff2662021b5b4a5",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_20.mat",
+        "member_sha256": "43c35807167c5e5a0ccf67ea9b4d08edb3a8b11fd2dd415338a274446a1aed0c",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_15.mat",
+        "member_sha256": "474c2bec2cbab1f7375107ecc41ad46166bb30220efbdee91b1f75d6abbc203c",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_17.mat",
+        "member_sha256": "fd436bfd5ba2c0c2c0c3573567eff2ea59515733d5076afea618ab3f0d83904e",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_3.mat",
+        "member_sha256": "6fd1435f1107f771a683790d2ce4e8e5ddd16bdd5130b7e765161225037ce576",
+        "samples": {
+          "phase_current_1": 256005,
+          "phase_current_2": 256005,
+          "vibration_1": 256005
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_13.mat",
+        "member_sha256": "646ac8cfd86c6217ed4a14a3f34f8ce242b79829f6c3c9c718e0205cc0459ed9",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_1.mat",
+        "member_sha256": "b28afd3a754c498ec547868689e676ff32765a1d25a99a6ba6bbca5ab234921d",
+        "samples": {
+          "phase_current_1": 256005,
+          "phase_current_2": 256005,
+          "vibration_1": 256005
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_8.mat",
+        "member_sha256": "d3acc896d6ac51ee53314b478dbe0e7659ea2584f5b8cb3d4e224f0c6cb27a33",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_15.mat",
+        "member_sha256": "05ac8b61fbd4db4813f9629f1911b6fb44dae1b9552f8368408eb6d405966888",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_10.mat",
+        "member_sha256": "05c1667f823155490ab0c05e2e594b729126d40153c3e95aad92b2169ab844b2",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_15.mat",
+        "member_sha256": "20f099cd319e4b94f5eb0d8ab7bc96756fa1898eac8c58b8b1dcb2ed84155653",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_4.mat",
+        "member_sha256": "9374650be2a3aa32c6de30d29d8b3c0cdb1ed263f25ac14822714c39f14a0562",
+        "samples": {
+          "phase_current_1": 256080,
+          "phase_current_2": 256080,
+          "vibration_1": 256080
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_10.mat",
+        "member_sha256": "ac6ac1ba941b445d6e8aef54da340172d60c2067abfd8c8625aa129005811dfd",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_13.mat",
+        "member_sha256": "17df9fd8a0b89143d8b81799af33e6c9b34cb2f5758c0d8c5c5dc1a5e7395074",
+        "samples": {
+          "phase_current_1": 255997,
+          "phase_current_2": 255997,
+          "vibration_1": 255997
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_8.mat",
+        "member_sha256": "6a557c0f57b4150fb1893062ce574243baf80bf109c8dfa3497b4991d638bcbf",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_18.mat",
+        "member_sha256": "7ede1f4b6084bf51e8c8fe4046efd2c61b36b8eb6dd07dd7e4142d0d5fc8af11",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_14.mat",
+        "member_sha256": "1de80dcf52d9339019901eeacc38433e7f872469dbc24da07b7979759108dbd2",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_1.mat",
+        "member_sha256": "fe68d586af365f9d1b296a6cedee6875a2e382c10cc8cb86e95373f2bf7b2d7e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_19.mat",
+        "member_sha256": "45d07f5cf829883c1473d988b268b24edd2512a6519b40930f2f21e8cb39ec00",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_13.mat",
+        "member_sha256": "6c5bd328a1550c0242dad5542dafe9f1673859782dd70fb3c059859697199f05",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_10.mat",
+        "member_sha256": "2cbfcbf0bc67d58de2bef607daf801da6025fdd9359632b09321b116fd0a480b",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_7.mat",
+        "member_sha256": "8c9deb174db3656ae9300c30be925b7e12906371989b4a737e38141785f69a4d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_11.mat",
+        "member_sha256": "e482eee93c8af9a3d609732d39bcdfbd648d23765a138bb695ec66f2c76a84c6",
+        "samples": {
+          "phase_current_1": 256438,
+          "phase_current_2": 256438,
+          "vibration_1": 256438
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_2.mat",
+        "member_sha256": "c6a45ba802b9168f59d23b8e83df82b83ad8c9ef6176c53ec3e4aa0a55e76def",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_2.mat",
+        "member_sha256": "8217c51feabac9bfe99ff476f6b507c8c505e44a9c72f95c537a341622b21630",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_20.mat",
+        "member_sha256": "e0d9af114c167bd8d81d81194f5cb8bbf0e0342e06524d4c2f5c31bdea4e6c29",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_8.mat",
+        "member_sha256": "50e52dede6e1bafa184c63fc08f746649701dcbca26aba05f082219594190f63",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_18.mat",
+        "member_sha256": "ba1707968885cdeb19d73d8e099d6ce31c96aa53a39b3c42830cf1b8fcfa6142",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_20.mat",
+        "member_sha256": "9cf1a59759e4737286a73e1355b5f32df2e58f9da4da00569fbfdf7359199dab",
+        "samples": {
+          "phase_current_1": 257317,
+          "phase_current_2": 257317,
+          "vibration_1": 257317
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_9.mat",
+        "member_sha256": "9cf555b72184885acfaca5791fdc1fc0eed488b62fb980d49eccda758832e660",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_19.mat",
+        "member_sha256": "b0f3faf9c8a725c4f0c5f7ab510bafbf64042a76b4005272a9eaa27782327775",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_1.mat",
+        "member_sha256": "48263d4e1244455b21cbbe8a4bba8fc0dbbe1c379d984ffd5d463339d676af6a",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_4.mat",
+        "member_sha256": "53e7f1f9a288036f29ac2c77ce0bb0372421cd9f48103ad7d82d751c2dc30c4d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_6.mat",
+        "member_sha256": "6f8479fdc905007b9bd74d43ecff5d636b0bb1da47d6b125a3939599d59de067",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_11.mat",
+        "member_sha256": "e53cb5e1bb1b06ea176afd2480c913c34257c90f7e7e91dea5341c2590939374",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_12.mat",
+        "member_sha256": "480db0283f18a11d7a3b2e0f01e00c22af6a6116ccf9a02e09d36ef73b70d71d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_17.mat",
+        "member_sha256": "64b111333591212bf6b3bc83ceb709da01332899ef328090d1fc6fa095bebc96",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_5.mat",
+        "member_sha256": "8e54f2e87222172d54ae5d112d364309da0973e6191c4fc1e1b669c6fc9fe700",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_3.mat",
+        "member_sha256": "1bd971b25e00271fe10af1c64b990454f0c6b3fd63e97407b431abf239732799",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_8.mat",
+        "member_sha256": "31237e9913a0e71c2b7c98594a3a810aed8551cba8efe792c69e05eebfa9cb54",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_9.mat",
+        "member_sha256": "25d500bd29fdc84a98326c017d9a7b68d1b8dab214a6d415e4bbc08444b2d5c1",
+        "samples": {
+          "phase_current_1": 256086,
+          "phase_current_2": 256086,
+          "vibration_1": 256086
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_9.mat",
+        "member_sha256": "b613a04d0c753e76d6334f667a40e47150a79e215633ae36264800eac78e7558",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_3.mat",
+        "member_sha256": "bc9090ccef9fcb4c45bd49584f63cbc47a59be589ce26d8de038ff7d64e721f4",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_7.mat",
+        "member_sha256": "6901dba830100187db48e636483732e809e950712959bd69711a060eae89f650",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_17.mat",
+        "member_sha256": "064f89195251788c3ac9638996bd22707a2ab7e1b1cc2297c3628bd82f5d4a65",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_2.mat",
+        "member_sha256": "ec05b999b1c299db1f576f0a47d7507d98b77bb5466c7908df5b4566bcadd3f8",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F04_KA15_6.mat",
+        "member_sha256": "59bcad225a5d00ce95713258d4f9ac9f703cb4d4d3543f3f0af51072cbe85c8f",
+        "samples": {
+          "phase_current_1": 278139,
+          "phase_current_2": 278139,
+          "vibration_1": 278139
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_14.mat",
+        "member_sha256": "365dd44b083788df00fa5939ca8ba4785689863286e0a03bec77aa3f610bb7ad",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_16.mat",
+        "member_sha256": "66816c16d127efba6bb4fd57b2ae0eb66d9e8be932dcbafe2b1a29f44ed95bf2",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_7.mat",
+        "member_sha256": "44da51bf709b203b84f99b13a1f7c714b88cc91835c199cfeb9047ec60347395",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N15_M01_F10_KA15_12.mat",
+        "member_sha256": "8ca258c80b402c43f095cf086f8169e2d3fe609bf45ea6e92e908ee80999fd7e",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KA15/N15_M07_F10_KA15_20.mat",
+        "member_sha256": "4658ae86dd7d51098e05ca027fe61dcef9bd0052099a9f61cc84b2223e971d1f",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KA15/N09_M07_F10_KA15_16.mat",
+        "member_sha256": "999274f096043f7fce4263223eb6436268844ebccd78710b993c6d81589957bb",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      }
+    ],
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; shorter records excluded, never padded; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "K002",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/K002.rar",
+    "total_bytes": 161981588,
+    "sha256": "1040da8b74d169c4e8c8545afa335d7a3a320bcaf36a471250c3e434bc4caffd",
+    "download_complete": true,
+    "source_records": 80,
+    "records": 78,
+    "excluded": [
+      {
+        "source_member": "K002/N15_M07_F04_K002_16.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255996,
+          "phase_current_2": 255996,
+          "vibration_1": 255996
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_6.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      }
+    ],
+    "all_members": [
+      {
+        "source_member": "K002/N15_M07_F04_K002_9.mat",
+        "member_sha256": "92bafc9bc0919acf55a6bd6ec0fa7144da283d1d1b03e1a159752e385051c501",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_9.mat",
+        "member_sha256": "a7f1558252c9ddaebde1b2c081c73f4dfe3fa49b811139e5333b83a079dfb939",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_14.mat",
+        "member_sha256": "367c815af3a969993dfcbbac311fdbab591aa137ebfb52d7f2c6ab7443d54b60",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_16.mat",
+        "member_sha256": "d9e01579f92cf4775bd4a862a970a3c435264e036b92d37c8e5d8d147c5828ff",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_20.mat",
+        "member_sha256": "825872ede088c122ac92c13177d48374dd7a26f6b39d382e6b728e42a1c0e21a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_6.mat",
+        "member_sha256": "1fba8772c35a262b71ce3defc3df5dbfd7007260ba6bd6433849b993fe6fe228",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_8.mat",
+        "member_sha256": "204b2c8d34a0b5e504ff4eafcf0220368d8bacf705f9cebfe1d86879ca166272",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_9.mat",
+        "member_sha256": "75f7ca637ee7156418ba4fcc502f9769464443aa303138946726a4aebd650498",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_5.mat",
+        "member_sha256": "5b37f8c17e8c96ffc0a1f7e9b23557fd5e9c8f54867d3cb30c3a8cf743989ec3",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_19.mat",
+        "member_sha256": "edb7a8d10a77aba4dbf4b681d75230976a34a96d4b9ebbb9b804f1e0e91b2e44",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_3.mat",
+        "member_sha256": "9a1e624892876e4b3499b3b41d3e95d68b8fc6ca0ef1ec155a0362e3f47b70f9",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_12.mat",
+        "member_sha256": "8a062a63824ac5b01277792a2f6e49a7e83587f658629835e0c9a6f8b975d90a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_16.mat",
+        "member_sha256": "7d1ea0e42d1d0bdc8bcfb417125cc921aeddc993c3eefb14bf0358bdc3356790",
+        "samples": {
+          "phase_current_1": 255996,
+          "phase_current_2": 255996,
+          "vibration_1": 255996
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_18.mat",
+        "member_sha256": "b005846bad34ed01746e0035fce135211ad1f1f122b433f8691c6aa76a0c834f",
+        "samples": {
+          "phase_current_1": 256387,
+          "phase_current_2": 256387,
+          "vibration_1": 256387
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_17.mat",
+        "member_sha256": "0f83a9a63d9b8ba7ed0d3b5a91032db77f6070cedd09b773742610d4ebdab078",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_13.mat",
+        "member_sha256": "de798528dcac1f41bfa15d770ed0c53dbac4afc6bef1cde7d1ae193daae29b6a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_1.mat",
+        "member_sha256": "e2955b32c984c2e2557248ef2c7fbe213c180ade11dcfab8e4456712f785aabb",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_16.mat",
+        "member_sha256": "735bfb60d8ed37548479133a843be76056076f794c43a1c624c75742066945fd",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_19.mat",
+        "member_sha256": "54183e5257bd1aaaa4235d44207e655750ec9685c6ad1e78188862d04e2cb11b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_13.mat",
+        "member_sha256": "bde79f400019169737a99c629631b7c47c9c280d56a0874109a8184c60502a26",
+        "samples": {
+          "phase_current_1": 256008,
+          "phase_current_2": 256008,
+          "vibration_1": 256008
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_19.mat",
+        "member_sha256": "72a229cf7eb29053baf0a9ee5e396355e8610abaca94a683e62f5ff352d9e8fa",
+        "samples": {
+          "phase_current_1": 256006,
+          "phase_current_2": 256006,
+          "vibration_1": 256006
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_12.mat",
+        "member_sha256": "94b2dd38daa5533bbb58813b31fb149eaf4f4fa9ab1536947a7d7a98e89a7114",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_12.mat",
+        "member_sha256": "4706779bc3351175185477fd7e727ff54668e4def84bdf2072d2af7950d30efd",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_15.mat",
+        "member_sha256": "65c57783c3c7456725145b5c1f47663daa7503a127c5d496cd8f6d00e8d85069",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_2.mat",
+        "member_sha256": "e903a254d45bea6b040952ad3e5c3e86a0d5c96d0a50cf31a220627f6a9f746c",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_1.mat",
+        "member_sha256": "f2797493d7bfcabd4f78a9137e7f97e08dfd1ef6aec72e482b007c69e900d2f4",
+        "samples": {
+          "phase_current_1": 261265,
+          "phase_current_2": 261265,
+          "vibration_1": 261265
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_10.mat",
+        "member_sha256": "b22f239b3ef2ebba3fb86eea63e72d1a20210218939b105ee288e7f02365a946",
+        "samples": {
+          "phase_current_1": 256279,
+          "phase_current_2": 256279,
+          "vibration_1": 256279
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_4.mat",
+        "member_sha256": "bb0febed0fbd195312bc85c196d6dc087034bbe9fef175ce9eed9f7900e45edd",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_10.mat",
+        "member_sha256": "8823558b15b8650446c5fd2467d9bc910eaa52feda0152b6d6a65bb805645a03",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_18.mat",
+        "member_sha256": "1baea7682bfd5fc75098a7e896b910e7d054081ac17a3e089324c2602de68cb9",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_16.mat",
+        "member_sha256": "82cc03c73f56b86c9a096a691db7eaaa3904cfc748bd5d24278f9b19f0a87b6e",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_2.mat",
+        "member_sha256": "51867f87e33af5c78d9f3321d413153490887aeb7a7edf23b18a614b1315bebb",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_17.mat",
+        "member_sha256": "00cb386c36975746ee7a0c0989a64fbb1f5f3b0dcd43fa7632ba6da227e18788",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_5.mat",
+        "member_sha256": "93c0fb87e08a017e8e864a27ad066a2d5a58efa3f0aa5ca80703dbf8f6170c6d",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_12.mat",
+        "member_sha256": "bb4e29bfc1b3de4aad47a531acb640c2855c7f68ea10859134f48b8fa7ec1276",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_19.mat",
+        "member_sha256": "dc9b3b60982d702610bd31e79173b29b779ea8c868c57fdad2b8b7e65929181a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_6.mat",
+        "member_sha256": "741ce6600425afef4e14c6540364eaceeab8cb5c8187746c52b07a24dee8cb55",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_8.mat",
+        "member_sha256": "5f4ab77e09448ed9dae1396d9010f25c5e787556046932d53eaf75dd6c4919bb",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_1.mat",
+        "member_sha256": "b5707fd0384a6ca21c5bfb370f23345daa0678be2cb345279eccd2761b2aeace",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_14.mat",
+        "member_sha256": "fc6177819effcb0c8d1122af9a797e0db4086684aa5f8ef9af97291b031bad63",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_14.mat",
+        "member_sha256": "aa31b37abf61d0f0c51a2a138bec4de2dc579f531e22c079d7adf1b64469c934",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_20.mat",
+        "member_sha256": "cd2fc8d8535069e8961de44f92573f3768f1adf0dc0b88e4fae8e5c0cb56bf7e",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_13.mat",
+        "member_sha256": "3718addebdb8baf62af95f36083657d251625fb86884137cbd817e9d85bafaad",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_11.mat",
+        "member_sha256": "21141b1a2626f339d3c539e228c97c2dd4369cfe735b912ecc5ba5af55c77a53",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_4.mat",
+        "member_sha256": "e66091caf2624fc91995d679e717d6dea2332e63b544fc58e4ed2643fb870f43",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_17.mat",
+        "member_sha256": "31fb3bce4383397cff771b2189bfc92c208f49355ea1e0fa2ee73bdda25466b8",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_20.mat",
+        "member_sha256": "6035dd3f466b8564d92e526213cdaa14048e70b4cb43740ada56dc94ed2686ee",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_9.mat",
+        "member_sha256": "06c33c0303678aebbefe2ed0a82be33b32521e9fe8edc85021cffe53a0043c54",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_15.mat",
+        "member_sha256": "fe99f36098bd00c43dbfb68e4cff99251ff8a52bf4b6928bb678847f585c1a58",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_8.mat",
+        "member_sha256": "e4f2e073385948d446531619e5b8671c189d45dae9e6179973d8f1e40a084d4c",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_2.mat",
+        "member_sha256": "c1f4ea201d157be12c0f7f4587281804e0f7af5c9a3ce6b75b6a34f90fbdf62d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_10.mat",
+        "member_sha256": "8261a59538d8aa5105e743769c0c926ea5f574fd97f7da6f522b270bb90861c4",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_14.mat",
+        "member_sha256": "f11581530e0a91fa44d231f19ad3e51e28de59c8817d2eb0e61659c2182b7909",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_3.mat",
+        "member_sha256": "b6d19c399d78bf5d923aebc3fe5e0d6162fb85c3c7e47ad55157b6efd31ba9ac",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_15.mat",
+        "member_sha256": "e248af36ef9fa78ec767e7e2fdd2f4a9d2bb8516ed1197d090004388822b1782",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_11.mat",
+        "member_sha256": "19e59633419171bb084f300b97c81fc1ae5e6e844a47ee995e7b34b081590c27",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_4.mat",
+        "member_sha256": "86001098a9725b105bf50f3d2b9727151cffc15c3383930073d98e32347f67ae",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_5.mat",
+        "member_sha256": "d78051169458f26e54da816d67540b05853ea47777c25a597558c2f6b40a85a2",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_2.mat",
+        "member_sha256": "38a19ddad1da41d320b43bf814708a750d54cfd071c45ac5498582912e4b933f",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_15.mat",
+        "member_sha256": "a98d7753415f2425b062ebe0203f3aaee504971379fff62a3ba3e280d3a5dbbb",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_1.mat",
+        "member_sha256": "c882f239602508c7c4fd56e2134207d1fbdda9bff7aa223970b19e23056558ab",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_6.mat",
+        "member_sha256": "936fddb0f3797bb0ad1c1a375131b490f0fb87386b247def82b38d4e92c5fdc5",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_7.mat",
+        "member_sha256": "1e72f1f1e590f8fac9c09532d8aa999c7a9fd2088775847ff8407c8936afd01d",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_3.mat",
+        "member_sha256": "2f854f3e6e9d0d86ce706f115ef81a452fff8dc9d22c909924b591244a4f5a66",
+        "samples": {
+          "phase_current_1": 256135,
+          "phase_current_2": 256135,
+          "vibration_1": 256135
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_18.mat",
+        "member_sha256": "c2cc174d7e75fdd7396953b2cc87d63f79215cf2003c41c14eb5d9714f9c6ad5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_20.mat",
+        "member_sha256": "3ce4c0e3b5d6eb54a9562092f362c9b1717acb5645e6f8b050ad36f8a1d08414",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_7.mat",
+        "member_sha256": "925d5c9289f9da2c9cc247064269231424fe4a571d6a09e4567af16817b988be",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_13.mat",
+        "member_sha256": "1bee0a25aabc5692c40553fac46a98febb73a975bcee3b3417ef2c63e76359d0",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_4.mat",
+        "member_sha256": "817546de0f37a106d11bfe8253434e3192c57dc51e13e206f4c84bcc69da2624",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_7.mat",
+        "member_sha256": "f8a59903cc3bde391efa3165f0a378e1e8f45ddc1636758392ebd8aa7c172fbf",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_8.mat",
+        "member_sha256": "6166049b5649bb87d164434530cac3e43f0c296efb177e7ba94b1b97a1dc99b5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_18.mat",
+        "member_sha256": "0b47f96459000ac3a8c66b3ea9de59d11ff65669854bd9f20995c82aafb7009f",
+        "samples": {
+          "phase_current_1": 278265,
+          "phase_current_2": 278265,
+          "vibration_1": 278265
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_5.mat",
+        "member_sha256": "5a54462656ed06d73f84d2c5718e239ba51839966961b6f4fa8c5e165f015a84",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_3.mat",
+        "member_sha256": "6a7d50f2b725c90e2c84ad9e8c693149eec54090395f37c0ba944e420b56b82f",
+        "samples": {
+          "phase_current_1": 256005,
+          "phase_current_2": 256005,
+          "vibration_1": 256005
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_10.mat",
+        "member_sha256": "9186f4895119701ea4d3369e719b9ba6a45b1eacc6ae8df5474f28fa8ce791f9",
+        "samples": {
+          "phase_current_1": 291847,
+          "phase_current_2": 291847,
+          "vibration_1": 291847
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_11.mat",
+        "member_sha256": "0d01fb7d2d1093961dd2f48ebc29abf00537c31eb580ccd7568d9e77d49df49b",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "K002/N09_M07_F10_K002_11.mat",
+        "member_sha256": "02a3d090cc3813e735a7fee1b943c1e46718abe2958b800bc8fd5a570ef79290",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F04_K002_6.mat",
+        "member_sha256": "97aa660088d26d6b40596a767f066e3d948ff45fea581c353e80b73540b8d682",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "K002/N15_M07_F10_K002_17.mat",
+        "member_sha256": "e6a1ecd7efc1e746c788f3e893587c2fa79a9d07c41430ac5b457046e7109784",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "K002/N15_M01_F10_K002_7.mat",
+        "member_sha256": "653388fdf2a87b25dd9fd62b278d90024ddda6c88030ced625c9d7b55774a515",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      }
+    ],
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; shorter records excluded, never padded; no interpolation; raw unit scaling not asserted"
+  },
+  {
+    "bearing_id": "KI16",
+    "source_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/KI16.rar",
+    "total_bytes": 166348305,
+    "sha256": "f7f4ce4feffc3ae799f92289cdea7708d2cf6e154ad5382f9f4c2c8bed890c44",
+    "download_complete": true,
+    "source_records": 80,
+    "records": 79,
+    "excluded": [
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_8.mat",
+        "reason": "shorter_than_frozen_256000_sample_window",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      }
+    ],
+    "all_members": [
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_19.mat",
+        "member_sha256": "e7dac7daa392a8a1c9d030b5d450dabfc763fb27e18cd0740fac0448c1f5b76a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_1.mat",
+        "member_sha256": "bef0a5ab143e37f2fff515c6a045034bf9dadca831a3a7edd5722882dc733772",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_17.mat",
+        "member_sha256": "7cc7c89e1a8ebef453cf6d19b141331a4eab298e12c01f40c1c70c94cdfbf03a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_10.mat",
+        "member_sha256": "55def20566117c09718eed0f4b9c82978c729c8b14dff2bf70807b74e8a0b49b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_5.mat",
+        "member_sha256": "1c140262f5480764cec250c8d583b0b12e704e2f03ef7d38634cd6eaf9af49ea",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_20.mat",
+        "member_sha256": "33515e8e5699a6b39ca422b9c47ee5832086d73b7147305b5dc8d42d45a5322b",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_10.mat",
+        "member_sha256": "cfcbe28aa80071062400eabccb3ffb0d947fcb07330467adffb877bc5b0410ce",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_13.mat",
+        "member_sha256": "cffad3d2cf794fe7855faa98d5c204f42ed8d9018d504dcf4b61020c55ac8b34",
+        "samples": {
+          "phase_current_1": 256112,
+          "phase_current_2": 256112,
+          "vibration_1": 256112
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_6.mat",
+        "member_sha256": "651c96b2f321fc2ed5ee9eecdc9c56d111012f32a2248b262c322b438d3d8dc4",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_15.mat",
+        "member_sha256": "c6c995f04b5991eaae2c26c14d0aa822bbb321c1ad2fbec4b978ac07d549349b",
+        "samples": {
+          "phase_current_1": 256005,
+          "phase_current_2": 256005,
+          "vibration_1": 256005
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_18.mat",
+        "member_sha256": "ac76cd54d1dc37639b8ddf6b8314ebcb3c065aa49ce6b9d12ee8d73dd549d8a1",
+        "samples": {
+          "phase_current_1": 260359,
+          "phase_current_2": 260359,
+          "vibration_1": 260359
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_2.mat",
+        "member_sha256": "781bf1546b658d54603f27db8f0fb783b1e8da4626eaeb9c7585a1e4a1cdad01",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_12.mat",
+        "member_sha256": "cf690173b2a0eb4a2fd6f51f2066a93adf2b249df441c058217650f97be5f86e",
+        "samples": {
+          "phase_current_1": 256819,
+          "phase_current_2": 256819,
+          "vibration_1": 256819
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_14.mat",
+        "member_sha256": "a19d28b37288d4fd193853a64af6bce0cb6da138ddb26a96707598ae3f6c0c2a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_20.mat",
+        "member_sha256": "c1aed15fed4b682dbf69c06cdb5d12ce4bb13236db14d97f8796c797200f8e94",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_9.mat",
+        "member_sha256": "7d9a401599745b999237d82477053d7f373413d2bd8567c57fe297d3b64dcb93",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_19.mat",
+        "member_sha256": "817d8f2a8e3d54b58806f24fd792359304e3dccdb804271229f49fc734a448ce",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_8.mat",
+        "member_sha256": "fe3ebdf82b46c62809e120dc1974cede7c5cbfa8b8d98c171341b8502e6e467f",
+        "samples": {
+          "phase_current_1": 255999,
+          "phase_current_2": 255999,
+          "vibration_1": 255999
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_19.mat",
+        "member_sha256": "74fde6ed3bef70193d1c83cf4eda4c332feeebc55cefa22d8b84f1a4d06a2887",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_3.mat",
+        "member_sha256": "0eb978d667f7f1da7c72c833540d77bbaf5b4ecedd73b975f5d5989eee42acb0",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_3.mat",
+        "member_sha256": "5d30914fcc08bd43def2b700d59cc9a60651ee3207501192c677d47edbab3a48",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_6.mat",
+        "member_sha256": "fe14f053bbc8a526f153f27f75e5a61e1f55f238f8b8ec925f9d09c0155f62da",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_12.mat",
+        "member_sha256": "445cbd132f051423cb06c047ec903aea7a98b356aadf5f3eb8b062e02d96bef1",
+        "samples": {
+          "phase_current_1": 256004,
+          "phase_current_2": 256004,
+          "vibration_1": 256004
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_15.mat",
+        "member_sha256": "3ab717e9bd820c1d1bbb862d0e1c37e66efbac624c9549f895d06ec21fdd00af",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_6.mat",
+        "member_sha256": "d5b4eb8191a143b328b83b433c093d5154b31d6866975c39f972834e481411e0",
+        "samples": {
+          "phase_current_1": 256092,
+          "phase_current_2": 256092,
+          "vibration_1": 256092
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_17.mat",
+        "member_sha256": "e7aa8ff7fb69afae8dff60c7594442d2deac66290065b4f0e9a005c21938a8e4",
+        "samples": {
+          "phase_current_1": 257383,
+          "phase_current_2": 257383,
+          "vibration_1": 257383
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_8.mat",
+        "member_sha256": "d0876df5df6a2dd6f86c0b9c3d626af870301d7385e8370e28860b26cd9900b6",
+        "samples": {
+          "phase_current_1": 257473,
+          "phase_current_2": 257473,
+          "vibration_1": 257473
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_10.mat",
+        "member_sha256": "8f2d7c6772e4b9f8fb0b5a23069ca78b68f6ae8ce1aca423e6e0dbc34ee954ad",
+        "samples": {
+          "phase_current_1": 256087,
+          "phase_current_2": 256087,
+          "vibration_1": 256087
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_1.mat",
+        "member_sha256": "a73d2cd371a689c46a3cc95af9d8851f39f662b00a2eb826002c1bbdc901d220",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_16.mat",
+        "member_sha256": "a315969f12fdae684db50f44d26dd4fd99cece351e7c14897d9ed7825fb129cf",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_13.mat",
+        "member_sha256": "f3a73844401f17b8dab9bd1983a93721ffad9daf71758800243067daaf58dd43",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_1.mat",
+        "member_sha256": "e1b35eb649b01bea2ecc8dd9edacad48a653ab220e4815f50fbb3f2cdcdf0613",
+        "samples": {
+          "phase_current_1": 289013,
+          "phase_current_2": 289013,
+          "vibration_1": 289013
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_14.mat",
+        "member_sha256": "47653202c0c45a1b309bab2107f8f4201c8ad0f1492a82bab4b28e76b6ec63b1",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_8.mat",
+        "member_sha256": "7bd1d79a9d485cf6b1c1393bbd89f67dcb5b3b7f3995fc6524d465b08b691bd6",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_20.mat",
+        "member_sha256": "a8eb904d00e47507ec66c7b6dd58d00a620362eea27beef6edbf069791fc2e03",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_15.mat",
+        "member_sha256": "af9306572180406ea634597518b0ba036253c39f940065491f9cbe8d5224325b",
+        "samples": {
+          "phase_current_1": 256091,
+          "phase_current_2": 256091,
+          "vibration_1": 256091
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_12.mat",
+        "member_sha256": "c7e711aa441772e6c5edb8ea20f3654828e1269ea919ed8dd5f1161306af1082",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_11.mat",
+        "member_sha256": "17566c024d625e4eb7ff8483c6143606cabb40cc770201fd4b0ee6c249b1509d",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_3.mat",
+        "member_sha256": "feac7e5829df291d2f171cefb5108173e40c029618769229de761ca6bd824f51",
+        "samples": {
+          "phase_current_1": 278077,
+          "phase_current_2": 278077,
+          "vibration_1": 278077
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_5.mat",
+        "member_sha256": "3ee8e72fb003582a38d6c23669d6488f61c843432ea89566a62a20485fc16f32",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_19.mat",
+        "member_sha256": "a29471f5689a01f0370125045801cf72888f7d846ed55f33453d43a2f6d10077",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_17.mat",
+        "member_sha256": "ee3a8183db6a8848d44533e22aa5008717c33597afc4483eb0bcd70309b0396b",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_8.mat",
+        "member_sha256": "3e0a3f558fa65d5715dffe89645c29518f6895cd12ba6b1c2a260337fb0da713",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_11.mat",
+        "member_sha256": "29aedd7d702854f7d24f475e50c68c3ac3dca3655ac394fdbb28625dabfd0d6d",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_4.mat",
+        "member_sha256": "377dc5a0b9697fc43a1fb8e09014eb6b22931c2c130f1c0b653e6923f28160c5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_13.mat",
+        "member_sha256": "7e0ede0cb7d3e7af11da607eb7097a8bc7c363c1751aeab77336d1ad34d86109",
+        "samples": {
+          "phase_current_1": 256085,
+          "phase_current_2": 256085,
+          "vibration_1": 256085
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_16.mat",
+        "member_sha256": "5f9bb98b0656c142e09b331aaeb4fc7928256791124f8864fe727bec5c254fec",
+        "samples": {
+          "phase_current_1": 287568,
+          "phase_current_2": 287568,
+          "vibration_1": 287568
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_20.mat",
+        "member_sha256": "4b526117dad55f2e8eaa3db636b541b8939a9863cbaec129d5c08c4cf7dd788e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_7.mat",
+        "member_sha256": "2faddbdd7fc1a7f711bd532959f8b62ea3cd37f0a2b932bf9481ee775a6c1c89",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_14.mat",
+        "member_sha256": "e9952c9c21a877eeeac5bd34f1dc6279277cc006b8f2f7028bf6ca3b25fb0805",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_9.mat",
+        "member_sha256": "16682e6e823a05c01140528aa1b0aba28560499773cb15ece31c95819ee05775",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_7.mat",
+        "member_sha256": "6e956c58c169611807be16291b03485533ea9f384e103dd0db7b004fb6d60277",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_13.mat",
+        "member_sha256": "e492fe561369fcfd1e0747123c823800a0fad9a3f49b2332805a02906dfd5246",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_11.mat",
+        "member_sha256": "7c166e00b2d1c1bcabd8040307e996e7b84822cc4c357f1672976535f8f9dab7",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_1.mat",
+        "member_sha256": "83161e06e0b0dd4d5b2207f9a8b421094e5db83b3bc914fe0e39d2d3c7b28ebb",
+        "samples": {
+          "phase_current_1": 278039,
+          "phase_current_2": 278039,
+          "vibration_1": 278039
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_2.mat",
+        "member_sha256": "d361f1f6e02eb160b9b81ba73a661207d87c3467807620c39d6e4c9a14be8f51",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_12.mat",
+        "member_sha256": "0c59a3cf33dcf67437b111b579c57f0e453aadff6621015bd6998ec4f5015111",
+        "samples": {
+          "phase_current_1": 256003,
+          "phase_current_2": 256003,
+          "vibration_1": 256003
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_16.mat",
+        "member_sha256": "43f0261972687a16eb04bd79fa84816ace747e58199defd0d68150583f62dcf1",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_6.mat",
+        "member_sha256": "495d637aefac0d84d1b78184d979519fe446e54f587a3554b2f06bb96211987a",
+        "samples": {
+          "phase_current_1": 256084,
+          "phase_current_2": 256084,
+          "vibration_1": 256084
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_3.mat",
+        "member_sha256": "a35e2e1fa0aabbc046b5d2e92072955c7d821843a125a441c189f3b0545e635e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_5.mat",
+        "member_sha256": "303503a8d14cc268e43dde5f596e79d7a347e89ec28d58f67fd7c66c2aa176ad",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_2.mat",
+        "member_sha256": "a1efc7a574b9db7c44933f2b67bde4712e3fa5675095d0aabc3062cd8993cc20",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_4.mat",
+        "member_sha256": "6ba4fdfd98c1f49f52a3542529cd8643c00c8e626eff21cf255ea936ddffa8cd",
+        "samples": {
+          "phase_current_1": 260059,
+          "phase_current_2": 260059,
+          "vibration_1": 260059
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_14.mat",
+        "member_sha256": "79e075c616c6ff8ca7021fa76090eb1a39b988a9e6b3508effe69d13a6a0bca5",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_7.mat",
+        "member_sha256": "a5c747530a3ad6fd0d9eb476a620323f60dbde6587754aca3e6365e1670d7680",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_10.mat",
+        "member_sha256": "ad3666b4d1a6a4805877f136cc1540d3852bec151ad2395b95c0516d276c73bb",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_2.mat",
+        "member_sha256": "dbd92012f1bbe9ed8e3883e11a595116388b426986ede7b3998234019acb4b61",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_5.mat",
+        "member_sha256": "deeba679f3a84424f493b45dcd6e2c009e1dca7c555a97f3a3696f97d85e9d4e",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F04_KI16_7.mat",
+        "member_sha256": "7093719b25b7e04a9de0f7fe647f249bf8b4a372546a947ced6886a606fb9d2f",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_18.mat",
+        "member_sha256": "4127fa75b520a6d717f7fd5ed855e085a29e0eb899010917c74e7bf683d31f99",
+        "samples": {
+          "phase_current_1": 256005,
+          "phase_current_2": 256005,
+          "vibration_1": 256005
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_16.mat",
+        "member_sha256": "eb2349c325bdd98cec9f3870573a372183289690484e2706bdf7aaa629ca1340",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_18.mat",
+        "member_sha256": "e9ffa1e47d93f6faa2b03b1c6f355c74742ef70e60cb1627bbc18c08daebb901",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_4.mat",
+        "member_sha256": "ba4e9c1bdac29378cba7401cf17d1e7324bd1c5dd1810e4e63ec6ee2fcc65193",
+        "samples": {
+          "phase_current_1": 299038,
+          "phase_current_2": 299038,
+          "vibration_1": 299038
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_9.mat",
+        "member_sha256": "221225505e2858d2981d42f625dd84295da30838e2fa54d96a11e6fc3c94cdb8",
+        "samples": {
+          "phase_current_1": 274134,
+          "phase_current_2": 274134,
+          "vibration_1": 274134
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_15.mat",
+        "member_sha256": "723a396dc26eb82caa43d60f7022c220669f3976deeb6670e529c0ffcf404ab5",
+        "samples": {
+          "phase_current_1": 256002,
+          "phase_current_2": 256002,
+          "vibration_1": 256002
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_11.mat",
+        "member_sha256": "be820ec6c2cb270a4355ec0632606694d2ce4e063e478b49ed21ea048832157f",
+        "samples": {
+          "phase_current_1": 256000,
+          "phase_current_2": 256000,
+          "vibration_1": 256000
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_17.mat",
+        "member_sha256": "76c22d1ef20d7e0b416d31ff384b1575a4a1ac35e0f049cd9b5436b4730a78ca",
+        "samples": {
+          "phase_current_1": 256306,
+          "phase_current_2": 256306,
+          "vibration_1": 256306
+        }
+      },
+      {
+        "source_member": "KI16/N15_M01_F10_KI16_18.mat",
+        "member_sha256": "14b64fdde62d6b054f806194997cf3d423f09d8a0c7231ff05ef7dd14b81ae2a",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N15_M07_F10_KI16_4.mat",
+        "member_sha256": "4b4bd5f09559a59266a63ac19fdb4d2179ab97c42b03a6c5cb62e5ee5f3a4e65",
+        "samples": {
+          "phase_current_1": 256001,
+          "phase_current_2": 256001,
+          "vibration_1": 256001
+        }
+      },
+      {
+        "source_member": "KI16/N09_M07_F10_KI16_9.mat",
+        "member_sha256": "237d6f4d1b79c2a6a52a5453b2ac89f5a174657c62d05d554164edf9fbf10b45",
+        "samples": {
+          "phase_current_1": 256091,
+          "phase_current_2": 256091,
+          "vibration_1": 256091
+        }
+      }
+    ],
+    "conditions": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "feature_convention": "first 256000 points; fs=64000 nominal; shorter records excluded, never padded; no interpolation; raw unit scaling not asserted"
+  }
+]

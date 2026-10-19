@@ -1,0 +1,16 @@
+# Machine-generated outputs may be regenerated from the published feature tables.
+__pycache__/
+*.pyc
+*.joblib
+*.log
+*.rar
+*.mat
+*.zip
+results/models/*.png
+results/models/A_heldout_replay.csv
+results/models/B_causal_samples.csv
+results/models/B_heldout_forecasts.csv
+results/models/motor_events.jsonl
+results/full_ingestion/paderborn_features.csv
+results/full_ingestion/pronostia_features.csv
+# Curated .csv.gz are intentionally tracked and hash checked.

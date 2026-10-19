@@ -1,0 +1,72 @@
+[
+  {
+    "source_id": "PADERBORN",
+    "role": "A condition monitoring",
+    "source": "https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter",
+    "license": "CC BY-NC 4.0; cite Lessmeier et al. 2016 and Paderborn KAt-DataCenter",
+    "primary_sample_files": 2,
+    "physical_ids": [
+      "K001",
+      "KA04"
+    ],
+    "measured_channels": [
+      "force",
+      "phase_current_1",
+      "phase_current_2",
+      "speed",
+      "temp_2_bearing_module",
+      "torque",
+      "vibration_1"
+    ],
+    "unit_fields": "empty in both audited MAT samples",
+    "nominal_high_rate_hz": 64000,
+    "observed_high_rates_hz": [
+      64024.57199863385,
+      64020.7705375666
+    ],
+    "metadata": "nominal operating condition parsed from recording filename",
+    "future_degradation_labels": "not established by repeated condition snapshots",
+    "fit_ready": false
+  },
+  {
+    "source_id": "PRONOSTIA",
+    "role": "B longitudinal prediction",
+    "creator": "FEMTO-ST; IEEE PHM 2012 challenge",
+    "original_document_url": "https://raw.githubusercontent.com/wkzs111/phm-ieee-2012-data-challenge-dataset/master/IEEEPHM2012-Challenge-Details.pdf",
+    "mirror": "https://github.com/wkzs111/phm-ieee-2012-data-challenge-dataset",
+    "access_and_license": "original challenge guide describes public release with attribution; explicit redistribution license not located in guide; source attribution retained",
+    "independent_learning_bearings": 6,
+    "operating_conditions": [
+      {
+        "rpm": 1800,
+        "force_n": 4000
+      },
+      {
+        "rpm": 1650,
+        "force_n": 4200
+      },
+      {
+        "rpm": 1500,
+        "force_n": 5000
+      }
+    ],
+    "listed_vibration_files": 7534,
+    "downloaded_vibration_files": 18,
+    "rows": 46080,
+    "csv_schema": [
+      "hour",
+      "minute",
+      "second",
+      "microsecond",
+      "horizontal_acceleration",
+      "vertical_acceleration"
+    ],
+    "nominal_sampling_hz": 25600,
+    "samples_per_record": 2560,
+    "record_spacing_seconds": 10,
+    "sampled_timestamp_cadence_verified": true,
+    "temperature": "not used; original guide has contradictory sampling descriptions",
+    "endpoint": "challenge stop criterion: vibration amplitude exceeding 20g; endpoint mapping still needs complete-history audit",
+    "fit_ready": false
+  }
+]

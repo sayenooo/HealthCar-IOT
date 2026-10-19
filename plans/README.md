@@ -13,3 +13,7 @@ The [Master Project Plan](00_master_plan.pdf) defines the **global** research qu
 **Global structure:** `Master Plan → 5 component subplans → 10 A/B task cards → experiments → shared result schema → sequential CSV replay → future EV-connected validation`.
 
 The first component research results do not imply the full system works. Full live EV integration is future work. For each new component, add a versioned package under `components/<component>/` with a reproducible entry point, protocols, evidence, limitations, and a separate completed status.
+
+## Current milestone (19 October 2026)
+
+**Battery and Motor have completed their initial, evidence-bounded research milestones** (selected A/B subproblems and C1–C6); neither has been validated as a complete EV component, and the remaining three components are planned. See [Capability Registry](capability_registry.csv) and [Research Milestones](../docs/COMPONENT_MILESTONES.md). The Motor study is [here](../components/motor/README.md).

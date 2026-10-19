@@ -1,0 +1,53 @@
+{
+  "A_selected_pooled_by_branch": [
+    {
+      "branch": "currents",
+      "condition": "ALL",
+      "n": 952,
+      "macro_f1": 0.6309721692982311,
+      "damage_recall": 0.7785601265822768,
+      "notifications": 141
+    },
+    {
+      "branch": "fusion",
+      "condition": "ALL",
+      "n": 952,
+      "macro_f1": 0.6190383788164904,
+      "damage_recall": 0.5165854978354948,
+      "notifications": 80
+    },
+    {
+      "branch": "vibration",
+      "condition": "ALL",
+      "n": 952,
+      "macro_f1": 0.7478788592506588,
+      "damage_recall": 0.7937499999999981,
+      "notifications": 102
+    }
+  ],
+  "A_mean_fold_f1": [
+    {
+      "branch": "currents",
+      "selected": 0.6095085524750904,
+      "tuning_selected_baseline": 0.6095085524750904,
+      "tuning_selected_ml": 0.5408535696998799
+    },
+    {
+      "branch": "fusion",
+      "selected": 0.5504069876028185,
+      "tuning_selected_baseline": 0.5504069876028185,
+      "tuning_selected_ml": 0.6161259022806433
+    },
+    {
+      "branch": "vibration",
+      "selected": 0.7333845173947134,
+      "tuning_selected_baseline": 0.5523998173525285,
+      "tuning_selected_ml": 0.6300460375014375
+    }
+  ],
+  "B_mean_bearing_selected_mae_log": 0.047324604042945695,
+  "B_mean_bearing_baseline_mae_log": 0.04068954686242717,
+  "B_mean_bearing_ml_mae_log": 0.04830877811493383,
+  "B_relative_selected_change_vs_baseline": 0.1630653986625088,
+  "B_mean_bearing_interval_coverage": 0.8182272414138659
+}

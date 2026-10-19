@@ -1,0 +1,3 @@
+bearing_id,source_file,record_index,clock_seconds,reason
+Bearing1_1,acc_02121.csv,2121,34726.86566,timestamp_disagrees_with_documented_cadence_and_neighbors
+Bearing1_1,acc_02122.csv,2122,34726.86566,timestamp_disagrees_with_documented_cadence_and_neighbors

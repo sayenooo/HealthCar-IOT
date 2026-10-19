@@ -1,0 +1,58 @@
+[
+  {
+    "bearing_id": "Bearing1_1",
+    "records": 2803,
+    "all_git_blobs_verified": true,
+    "tree_file": "sources/Bearing1_1_tree.json"
+  },
+  {
+    "bearing_id": "Bearing1_2",
+    "records": 871,
+    "all_git_blobs_verified": true,
+    "tree_file": "sources/Bearing1_2_tree.json"
+  },
+  {
+    "bearing_id": "Bearing2_1",
+    "records": 911,
+    "all_git_blobs_verified": true,
+    "tree_file": "sources/Bearing2_1_tree.json"
+  },
+  {
+    "bearing_id": "Bearing2_2",
+    "records": 797,
+    "all_git_blobs_verified": true,
+    "tree_file": "sources/Bearing2_2_tree.json"
+  },
+  {
+    "bearing_id": "Bearing3_1",
+    "records": 515,
+    "all_git_blobs_verified": true,
+    "tree_file": "sources/Bearing3_1_tree.json"
+  },
+  {
+    "bearing_id": "Bearing3_2",
+    "records": 1637,
+    "all_git_blobs_verified": true,
+    "tree_file": "sources/Bearing3_2_tree.json"
+  },
+  {
+    "total_source_records": 7534,
+    "usable_time_records": 7532,
+    "quarantined": [
+      {
+        "bearing_id": "Bearing1_1",
+        "source_file": "acc_02121.csv",
+        "record_index": 2121,
+        "clock_seconds": 34726.86566,
+        "reason": "timestamp_disagrees_with_documented_cadence_and_neighbors"
+      },
+      {
+        "bearing_id": "Bearing1_1",
+        "source_file": "acc_02122.csv",
+        "record_index": 2122,
+        "clock_seconds": 34726.86566,
+        "reason": "timestamp_disagrees_with_documented_cadence_and_neighbors"
+      }
+    ]
+  }
+]
