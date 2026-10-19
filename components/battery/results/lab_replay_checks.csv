@@ -1,0 +1,7 @@
+check,asset,passed
+lab_prefix_features_match_offline,B0005,True
+lab_prefix_features_match_offline,B0006,True
+lab_prefix_features_match_offline,B0007,True
+lab_prefix_features_match_offline,B0018,True
+lab_heldout_predictions_equal_prefix_replay,all,True
+laboratory_and_road_assets_stay_separate,all,True

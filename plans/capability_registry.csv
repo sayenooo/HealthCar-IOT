@@ -1,0 +1,11 @@
+component,module,status,evidence_or_plan,missing_evidence
+battery,monitoring,executed_research,"BMW i3 road pack voltage; 8 trip holdouts, selected model 1.420 V; no verified faults",independent EV identity; true fault outcomes; field BMS signals
+battery,predictive_maintenance,executed_research,NASA lab cell SOH +1/+5/+10; CALCE external intervals,true longitudinal EV pack SOH / service outcomes
+motor,monitoring,planned,motor subplan; Paderborn bearing candidate,verified EV-motor dataset / independent bearing IDs
+motor,predictive_maintenance,planned,degradation/RUL subplan,longitudinal degradation on known motor / bearing
+inverter,monitoring,planned,inverter electrical/thermal subplan,actual EV inverter data; validated contexts
+inverter,predictive_maintenance,planned,NASA IGBT aging candidate,degradation history of physical units; EV inverter applicability
+thermal,monitoring,planned,thermal subplan,synchronized vehicle thermal/cooling logs
+thermal,predictive_maintenance,planned,temperature horizons or justified failure events,future temperature targets and/or confirmed defects
+charging,monitoring,planned,charging behavior / interruption detection,session-ID and station-ID data; interruption causes
+charging,predictive_maintenance,planned,future interruption / degradation plan,time-ordered labels / service histories; EV vs EVSE separation

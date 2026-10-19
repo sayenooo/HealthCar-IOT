@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/
+results/models/
+results/healthcar_battery_events.jsonl
+results/battery_monitoring_replay.csv
+results/laboratory_capacity_replay.csv
+results/calce_external/calce_prequential_replay.csv
+results/calce_external/calce_issued_forecasts.csv
+results/nasa_thresholds/eligible_outcomes.csv
+results/nasa_thresholds/issued_alerts.csv
+results/nasa_unseen_cells/heldout_cell_predictions.csv
+results/monitoring_voltage.png
+data/raw/

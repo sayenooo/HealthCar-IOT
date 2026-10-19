@@ -1,0 +1,9 @@
+heldout_cell,threshold_pct,first_breach_cycle,last_observed_cycle,ever_observed
+B0005,75.0,126,168,True
+B0005,80.0,101,168,True
+B0006,75.0,70,168,True
+B0006,80.0,61,168,True
+B0007,75.0,160,168,True
+B0007,80.0,124,168,True
+B0018,75.0,99,132,True
+B0018,80.0,75,132,True

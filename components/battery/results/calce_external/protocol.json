@@ -1,0 +1,162 @@
+{
+  "rows": 5662,
+  "cell_ids": [
+    "CS2-33",
+    "CS2-34",
+    "CS2-35",
+    "CS2-36",
+    "CS2-37",
+    "CS2-38"
+  ],
+  "rows_by_cell": {
+    "CS2-33": 866,
+    "CS2-34": 775,
+    "CS2-35": 932,
+    "CS2-36": 973,
+    "CS2-37": 1038,
+    "CS2-38": 1078
+  },
+  "original_cycle_id_gaps": {
+    "CS2-33": 2,
+    "CS2-34": 6,
+    "CS2-35": 4,
+    "CS2-36": 3,
+    "CS2-37": 5,
+    "CS2-38": 4
+  },
+  "horizon_unit": "next recorded discharge measurements (not elapsed time)",
+  "capacity_column": "discharge_capacity_Ah (not future-cleaned capacity)",
+  "source": "Third-party derived CALCE CS2 laboratory discharge-capacity table; not raw XLSX and not in-vehicle EV faults",
+  "source_url": "https://raw.githubusercontent.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/main/CALCE_CS2_cycle_level_dataset.csv",
+  "upstream_git_blob_sha": "9941f8f388c16e2f67f8c7f0cb9f08ad04ac0dae",
+  "source_training_domain": "NASA PCoE, 4 distinct cells (3 tune/fit + B0018 calibrate)",
+  "test_domain": "CALCE CS2 6 different laboratory cells, not used for selecting models/parameters",
+  "source_params": {
+    "1": {
+      "selected_model": "drift_from_origin",
+      "source_radius_pp": 1.2581309946411379,
+      "persistence_radius_pp": 1.4420985388179597,
+      "fit_cells": [
+        "B0005",
+        "B0006",
+        "B0007"
+      ],
+      "calibration_cell": "B0018",
+      "tuning": [
+        {
+          "model": "persistence",
+          "tune_mean_cell_mae_pp": 0.36493541618786063,
+          "tune_pooled_mae_pp": 0.36493541618786074,
+          "tuning_samples": 126
+        },
+        {
+          "model": "drift_from_origin",
+          "tune_mean_cell_mae_pp": 0.30909122538797207,
+          "tune_pooled_mae_pp": 0.3090912253879721,
+          "tuning_samples": 126
+        },
+        {
+          "model": "ridge",
+          "tune_mean_cell_mae_pp": 0.43606730371713837,
+          "tune_pooled_mae_pp": 0.4360673037171383,
+          "tuning_samples": 126
+        },
+        {
+          "model": "random_forest",
+          "tune_mean_cell_mae_pp": 2.1740766778638165,
+          "tune_pooled_mae_pp": 2.1740766778638165,
+          "tuning_samples": 126
+        }
+      ],
+      "source_calibration_n": 126
+    },
+    "5": {
+      "selected_model": "drift_from_origin",
+      "source_radius_pp": 3.1764452058783865,
+      "persistence_radius_pp": 3.53745677235372,
+      "fit_cells": [
+        "B0005",
+        "B0006",
+        "B0007"
+      ],
+      "calibration_cell": "B0018",
+      "tuning": [
+        {
+          "model": "persistence",
+          "tune_mean_cell_mae_pp": 1.0472654375006563,
+          "tune_pooled_mae_pp": 1.0472654375006563,
+          "tuning_samples": 126
+        },
+        {
+          "model": "drift_from_origin",
+          "tune_mean_cell_mae_pp": 0.6032575969545528,
+          "tune_pooled_mae_pp": 0.6032575969545527,
+          "tuning_samples": 126
+        },
+        {
+          "model": "ridge",
+          "tune_mean_cell_mae_pp": 0.7494505827195255,
+          "tune_pooled_mae_pp": 0.7494505827195256,
+          "tuning_samples": 126
+        },
+        {
+          "model": "random_forest",
+          "tune_mean_cell_mae_pp": 2.387195183989002,
+          "tune_pooled_mae_pp": 2.387195183989002,
+          "tuning_samples": 126
+        }
+      ],
+      "source_calibration_n": 122
+    },
+    "10": {
+      "selected_model": "drift_from_origin",
+      "source_radius_pp": 4.305051930934345,
+      "persistence_radius_pp": 4.793410260349695,
+      "fit_cells": [
+        "B0005",
+        "B0006",
+        "B0007"
+      ],
+      "calibration_cell": "B0018",
+      "tuning": [
+        {
+          "model": "persistence",
+          "tune_mean_cell_mae_pp": 1.6933566884144595,
+          "tune_pooled_mae_pp": 1.6933566884144597,
+          "tuning_samples": 126
+        },
+        {
+          "model": "drift_from_origin",
+          "tune_mean_cell_mae_pp": 0.8718102640130526,
+          "tune_pooled_mae_pp": 0.8718102640130526,
+          "tuning_samples": 126
+        },
+        {
+          "model": "ridge",
+          "tune_mean_cell_mae_pp": 0.9897693094940022,
+          "tune_pooled_mae_pp": 0.9897693094940024,
+          "tuning_samples": 126
+        },
+        {
+          "model": "random_forest",
+          "tune_mean_cell_mae_pp": 2.4711257219589453,
+          "tune_pooled_mae_pp": 2.471125721958945,
+          "tuning_samples": 126
+        }
+      ],
+      "source_calibration_n": 117
+    }
+  },
+  "selection_protocol": "Source-only candidate selection and source-only empirical calibration",
+  "evaluation_protocol": "rolling-origin external CALCE, matured feedback only",
+  "history_window": 30,
+  "min_history": 20,
+  "research_caveats": [
+    "Third-party derived CALCE CSV: primary XLSX not audited here",
+    "Only 6 related cells, so apparent coverage may not extrapolate",
+    "Raw capacity spikes and near-depleted EOL records retained; can inflate interval width",
+    "Interval widening is not a free improvement; report width with coverage",
+    "CALCE datasets differ in test conditions from NASA",
+    "No verified EV fault labels, no guaranteed prediction intervals"
+  ]
+}

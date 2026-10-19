@@ -1,0 +1,60 @@
+[
+  {
+    "id": "BAT-A",
+    "question": "Can contemporaneous current, SOC, temperature and driving context explain completed-window pack voltage, allowing residual review?",
+    "target": "mean_voltage_V_in_completed_10s_window",
+    "features": [
+      "current_A",
+      "SOC_pct",
+      "battery_temperature_C",
+      "ambient_temperature_C",
+      "speed_kmh",
+      "acceleration_mps2"
+    ],
+    "physical_unit": "source-scoped road EV, whole trips held out",
+    "horizon": 0,
+    "baseline": [
+      "training median",
+      "previous window voltage",
+      "electrical Ridge(current,SOC)"
+    ],
+    "selection": "five fit trips, one tuning trip, one calibration trip, one test trip; rotate test",
+    "metrics": [
+      "MAE_V",
+      "RMSE_V",
+      "regime errors",
+      "empirical coverage and width",
+      "notifications per scored hour"
+    ],
+    "output": "statistical deviation / review, no diagnosed fault"
+  },
+  {
+    "id": "BAT-B",
+    "question": "Can past measured laboratory capacity predict relative SOH at subsequent recorded cycles?",
+    "target": "100*C(t+h)/C(first observed)",
+    "features": [
+      "current measured capacity-derived SOH",
+      "past capacity-derived lags and changes",
+      "trailing slope and variation",
+      "recorded cycle index"
+    ],
+    "physical_unit": "laboratory cell; test cell separate from fit and calibration",
+    "horizons": [
+      1,
+      5,
+      10
+    ],
+    "baselines": [
+      "persistence",
+      "mean drift"
+    ],
+    "external_source": "CALCE CS2 independent laboratory cells",
+    "metrics": [
+      "MAE_SOH_pp",
+      "RMSE_SOH_pp",
+      "interval coverage and width",
+      "lab threshold warning lead time"
+    ],
+    "output": "lab capacity trajectory; no road vehicle SOH inference"
+  }
+]

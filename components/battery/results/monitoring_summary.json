@@ -1,0 +1,18 @@
+{
+  "trips": 8,
+  "scored_windows": 547,
+  "mae_v": 1.4195573638895616,
+  "median_mae_v": 4.448132211151739,
+  "persistence_mae_v": 1.999273274588663,
+  "electrical_ridge_mae_v": 1.1426990397025711,
+  "review_windows": 36,
+  "review_episodes": 23,
+  "notifications": 6,
+  "scored_hours": 1.5194444444444444,
+  "empirical_interval_coverage": 0.9341864716636198,
+  "mean_interval_width_v": 5.792430248440902,
+  "checks_passed": 32,
+  "checks_total": 32,
+  "inference_p95_ms": 7.5720461001310415,
+  "notifications_per_scored_hour": 3.9488117001828154
+}

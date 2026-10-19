@@ -1,87 +1,68 @@
-# HealthCar — EV Health Monitoring & Predictive Maintenance Research
+# HealthCar — Comprehensive EV Health Monitoring and Predictive Maintenance System
 
-> **BDAPP / machine learning research project · research-only prototype**  
-> **Not a validated vehicle fault classifier, repair recommender, or onboard safety system.**
+**BDAPP · modular ML research · October 2026**  
+**Goal:** Develop a reproducible machine-learning system that processes available electric-vehicle measurements, monitors the current condition of critical components, flags unusual behavior, and — where longitudinal evidence supports it — predicts measurable degradation or well-defined future events. Results are communicated as evidence-based owner guidance; all maintenance decisions remain with the driver.
 
-## Research goal
+## Permanent system architecture
 
-Evaluate whether machine learning can (A) identify *unusual operational signals* from measured electric-vehicle telemetry and (B) forecast *laboratory battery capacity degradation* while honestly quantifying generalization, uncertainty, and early-warning limitations.
+**Two top-level modules for every major component:**
 
-These are **two independent research branches**; NASA/CALCE cell observations do not belong to the BMW i3 road vehicle.
+- **A · Health Monitoring:** observe current signals in their operating context, estimate expected behavior, and flag anomalies for review (not automatically confirmed faults).
+- **B · Predictive Maintenance:** forecast well-defined future targets, such as measurable degradation or validated events, and report uncertainty and applicability.
 
-## Evidence-based results
-
-| Experiment | Evaluation | Result | Correct interpretation |
+| Component | A · Monitoring | B · Predictive Maintenance | Research status |
 |---|---|---|---|
-| Operational monitoring: BMW i3 | 8 complete held-out trips; 563 derived 10-second windows | Power MAE **2.552 kW** vs train-median baseline **8.087 kW** | Estimate expected *current* operating power, not future faults |
-| Operational review policy | Same 8 BMW trips | 39 global-threshold vs 55 speed-conditioned research flags; 24 notices | Alert burden, **not** confirmed fault precision / false-fault-alarm rate |
-| Battery SOH: NASA | 4 held-out lab cells; 1 / 5 / 10 future cycles | Selected MAE **0.469 / 1.259 / 1.646 SOH pp** | Laboratory cycle-capacity forecasting, **not** vehicle pack SOH |
-| External intervals: CALCE | 6 different lab cells; 5,662 derived cycle records | NASA-fixed coverage **91.1 / 91.9 / 91.8%** | Retrospective empirical coverage from *secondary extracted* CALCE records |
-| CALCE online adaptation | Same 6 lab cells | Coverage **93.1 / 93.3 / 93.2%**, but intervals wider | Broader bands do not necessarily justify online adaptation |
-| Lab threshold warning: NASA | 4 independent 80%-SOH crossings | 10-cycle mean-drift: **31/40** overlapping positive forecast origins | Research lab threshold, **not** 31 independent failures or an OEM repair threshold |
+| Battery | Pack-voltage deviations under road operating conditions | Laboratory capacity / SOH forecasts at +1/+5/+10 cycles | **First component research package complete within its stated scope; no full-vehicle diagnosis** |
+| Electric motor | Current, vibration and temperature behavior | Degradation or defined failure events | Planned; dataset audit pending |
+| Inverter | Electrical and thermal operating behavior | Power-electronic aging / defined events | Planned; dataset audit pending |
+| Thermal management | Temperature and cooling response | Future temperatures, justified threshold events and eventually defects | Planned; dataset audit pending |
+| Charging system | Charging-session profile and interruptions | Future interruption or deterioration of a specified subsystem | Planned; dataset audit pending |
 
-Data, output definitions, and caveats: [`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md) and [`docs/RESEARCH_LIMITATIONS.md`](docs/RESEARCH_LIMITATIONS.md). Audited evidence: [`results/iteration19/FINAL_RESEARCH_AUDIT/evidence_audit.json`](results/iteration19/FINAL_RESEARCH_AUDIT/evidence_audit.json).
+### Plans and iteration workflow
 
-## Quick start (Windows / Linux / macOS)
+- [**Master Project Plan — v2.0 (RU)**](plans/00_master_plan.pdf): system goal, G1–G6 milestones, common interfaces, research validation, integration.
+- [**Component plans (RU)**](plans/README.md): Battery, Motor, Inverter, Thermal Management, Charging.
+- [**Battery research component**](components/battery/README.md): completed selected A/B experiments and replay, with scope limits.
+- [**Capability tracking**](plans/capability_registry.csv): statuses and missing evidence for each module/component pair.
 
-Recommended: Python 3.11+.
+**Development cycle:** master plan → component subplan → task card → data audit → baseline and ML experiment → held-out evaluation → unified result contract → system integration. No new model is declared validated without suitable held-out evidence.
 
-```powershell
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
+## Current preliminary evidence
+
+The battery research package contains **two independent research tracks**:
+
+1. **Battery Monitoring (BMW i3 road data):** mean pack-voltage estimation and statistical review flags on 8 trips / 547 scored 10-second windows. Selected-by-validation MAE 1.420 V; the *electrical Ridge baseline* performed better on the held-out combined result (1.143 V). Neither figure measures fault-detection accuracy.
+2. **Battery Predictive Maintenance (NASA / CALCE laboratory data):** +1/+5/+10-cycle laboratory SOH forecasts, external laboratory interval tests and replay. Laboratory cells are **not** linked to the BMW vehicle and do not establish SOH of that EV pack.
+
+Historical [operating-power BMW research](docs/DATA_PROVENANCE.md) from the earlier iteration remains available in the existing `src`, `scripts` and `results` directories. It represents another operating behavior subproblem, not a component-level proof of failure prediction.
+
+**Explicitly not claimed:** diagnosed EV component failures, validated fleet-level generalization, calibrated probabilities of road vehicle failure, OEM maintenance thresholds, a unified battery SOH of the BMW, or live connected car inference.
+
+## Reproducing existing and component-level experiments
+
+Previous core repository audit:
+
+```bash
 python -m pip install -r requirements.txt
 python scripts/run_iteration19_release_audit.py
 python -m pytest -q
 ```
 
-The audit **recomputes metrics from stored, frozen prediction CSV files** and rejects incompatible cross-asset claims. It does not reconstruct unavailable primary source CSV/XLSX or prove clinical/vehicle fault accuracy.
+Battery component research (separate environment recommended to preserve historical version pins):
 
-## Reproduce focused experiments
-
-```powershell
-python scripts/run_iteration13_cross_trip.py
-python scripts/run_iteration15_cross_cell.py
-python scripts/run_iteration18_eol.py
-# Requires internet to download the third-party CALCE derived CSV and verify its Git blob SHA:
-python scripts/run_iteration17_external_calce.py --download
-python scripts/run_iteration19_release_audit.py
+```bash
+cd components/battery
+python -m pip install -r requirements.txt
+python scripts/fetch_sources.py  # fetch externally hosted primary BMW and derived CALCE CSV files, verify fixed Git blob IDs
+python scripts/run_battery.py
 ```
 
-**Important:** rerunning an experiment may regenerate outputs, so run the audit first against this frozen release. CALCE's row-level CSV is intentionally not bundled; the current release includes its verified published aggregate outcomes. Original 10-Hz BMW CSV and original NASA MAT files are also **not included**. The retained, quantized BMW trip aggregates reflect source observations, with the mixed historical aggregation procedures described in the provenance notes.
+The repository stores **source code, small derived inputs, protocols and selected evidence**. Large generated traces, model binaries, and externally licensed raw road CSVs are intentionally not duplicated in Git. `components/battery/scripts/run_battery.py` reproduces generated result files after the verified inputs are available. `components/battery/README_EVIDENCE.md` explains retained and regenerated artifacts.
 
-## Repository guide
+## Scientific and data provenance
 
-```text
-src/healthcar/       Research modules, inference and evidence claim gates
-scripts/             Key reproducible experiment entry points
-notebooks/           Five selected executed research notebooks
-results/iteration13  Road EV held-out evaluation
-results/iteration15  NASA unseen-cell SOH forecasts
-results/iteration17  CALCE external interval comparison
-results/iteration18  Laboratory threshold warning
-results/iteration19  Frozen evidence audit / release-gate summaries
-data/                NASA extracted capacity and BMW quantized derived windows
-tests/               91 focused scientific / regression tests
-docs/                Final research paper, slide deck, reproducibility and Q&A
-```
+- BMW i3 road operating and voltage data: [third-party source mirror](https://github.com/HardikJain98/Temperature-Prediction-in-EVs) (the number of independent EV vehicles is unverified).
+- NASA PCoE Battery dataset: [NASA repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), with published secondary capacity extraction in existing research.
+- CALCE: [University of Maryland CALCE](https://calce.umd.edu/data); the current laboratory evaluation uses a separately published *derived* cycle table.
 
-## Claims we do NOT make
-
-- No verified fault labels, diagnosed fault severity, false-fault-alarm rate or calibrated failure probabilities.
-- No unified SOH score or RUL for the road BMW: laboratory and road assets are unrelated.
-- No repair or replacement decisions, OEM thresholds or safety certification.
-- No validated cross-vehicle fleet generalization; BMW comprises multiple trips, not independent vehicle identities.
-- No 90% interval coverage *guarantee* under serial dependence and dataset shift.
-
-## Primary data sources and attribution
-
-- [Battery and Heating Data in Real Driving Cycles / BMW i3, source mirror](https://github.com/HardikJain98/Temperature-Prediction-in-EVs) — only derived aggregates are committed here.
-- [NASA Prognostics Center of Excellence — Battery Data Set](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), Saha & Goebel (2007). Retained capacity observations come from a *secondary extraction*, not an independent reprocessing of NASA MAT files.
-- [University of Maryland CALCE Battery Research Data](https://calce.umd.edu/data); this release evaluates [a third-party extracted CS2 cycle table](https://github.com/RanitDas21/CALCE_CS2_Battery_SOH_ML), not the original XLSX records.
-
-**Licensing:** this project does not assert a blanket redistribution license for third-party datasets or artifacts. Review source licenses and institutional rules before public redistribution; choose an explicit software license if publishing.
-
-## Delivery
-
-Final English research report, editable PowerPoint, presentation PDF preview and defense speaking notes are in [`docs/`](docs/). Full 19-iteration historical materials are preserved in the separate original Iteration 19 archive; this snapshot is intentionally curated for a clear GitHub portfolio.
+**Do not combine distinct physical assets as a single vehicle history.** Engineering work and model claims remain bounded by their source domains. Original source rights and licences remain with their respective owners.

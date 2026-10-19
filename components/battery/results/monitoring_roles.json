@@ -1,0 +1,170 @@
+[
+  {
+    "heldout_trip": "TripA01",
+    "fit_trips": [
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA17"
+    ],
+    "tuning_trip": "TripA18",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA17",
+      "TripA18"
+    ],
+    "selected_model": "context_ridge"
+  },
+  {
+    "heldout_trip": "TripA03",
+    "fit_trips": [
+      "TripA01",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA17"
+    ],
+    "tuning_trip": "TripA18",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA01",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA17",
+      "TripA18"
+    ],
+    "selected_model": "context_ridge"
+  },
+  {
+    "heldout_trip": "TripA04",
+    "fit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA13",
+      "TripA14",
+      "TripA17"
+    ],
+    "tuning_trip": "TripA18",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA13",
+      "TripA14",
+      "TripA17",
+      "TripA18"
+    ],
+    "selected_model": "context_ridge"
+  },
+  {
+    "heldout_trip": "TripA13",
+    "fit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA14",
+      "TripA17"
+    ],
+    "tuning_trip": "TripA18",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA14",
+      "TripA17",
+      "TripA18"
+    ],
+    "selected_model": "context_ridge"
+  },
+  {
+    "heldout_trip": "TripA14",
+    "fit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA17"
+    ],
+    "tuning_trip": "TripA18",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA17",
+      "TripA18"
+    ],
+    "selected_model": "context_ridge"
+  },
+  {
+    "heldout_trip": "TripA17",
+    "fit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14"
+    ],
+    "tuning_trip": "TripA18",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA18"
+    ],
+    "selected_model": "electrical_ridge"
+  },
+  {
+    "heldout_trip": "TripA18",
+    "fit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14"
+    ],
+    "tuning_trip": "TripA17",
+    "calibration_trip": "TripA24",
+    "refit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA17"
+    ],
+    "selected_model": "random_forest"
+  },
+  {
+    "heldout_trip": "TripA24",
+    "fit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14"
+    ],
+    "tuning_trip": "TripA17",
+    "calibration_trip": "TripA18",
+    "refit_trips": [
+      "TripA01",
+      "TripA03",
+      "TripA04",
+      "TripA13",
+      "TripA14",
+      "TripA17"
+    ],
+    "selected_model": "random_forest"
+  }
+]

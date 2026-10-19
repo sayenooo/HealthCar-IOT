@@ -1,0 +1,74 @@
+{
+  "status": "COMPLETE_RESEARCH_SCOPE",
+  "scope": "research subplan: road voltage-pattern monitoring and separate laboratory capacity forecasting with replay; no diagnosed faults or unified EV SOH",
+  "items": [
+    {
+      "id": "C1",
+      "status": "COMPLETE",
+      "result": "Two fixed tasks: completed-window pack voltage monitoring; +1/+5/+10-cycle laboratory SOH forecasting",
+      "evidence": [
+        "monitoring_protocol.json",
+        "task_cards.json"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "COMPLETE",
+      "result": "8 original BMW CSVs Git-blob verified; NASA secondary capacity audited; CALCE derived CSV Git-blob verified",
+      "evidence": [
+        "bmw_primary_data_audit.csv",
+        "dataset_passports.json",
+        "../data/source_manifest.json"
+      ]
+    },
+    {
+      "id": "C3",
+      "status": "COMPLETE",
+      "result": "Trip-disjoint model selection/calibration/test; baselines; regime errors and review burden",
+      "evidence": [
+        "monitoring_model_comparison.csv",
+        "monitoring_by_trip.csv",
+        "monitoring_by_regime.csv"
+      ]
+    },
+    {
+      "id": "C4",
+      "status": "COMPLETE",
+      "result": "NASA leave-cell-out and CALCE external experiment rerun; first-threshold study rerun",
+      "evidence": [
+        "nasa_unseen_cells/summary_by_horizon.csv",
+        "calce_external/external_pooled.csv",
+        "nasa_thresholds/threshold_comparison.csv"
+      ]
+    },
+    {
+      "id": "C5",
+      "status": "COMPLETE",
+      "result": "Causal road replay and heldout-cell prefix forecasts; common output contract; recommendations",
+      "evidence": [
+        "battery_monitoring_replay.csv",
+        "laboratory_capacity_replay.csv",
+        "healthcar_battery_events.jsonl",
+        "monitoring_checks.csv",
+        "lab_replay_checks.csv",
+        "integration_checks.csv"
+      ]
+    },
+    {
+      "id": "C6",
+      "status": "COMPLETE",
+      "result": "Completion report, source package, instructions, frozen protocol and evidence checksums",
+      "evidence": [
+        "../README_RU.md",
+        "../docs/01_HealthCar_Battery_Subplan_RU(1).pdf"
+      ]
+    }
+  ],
+  "explicitly_not_claimed": [
+    "validated EV fault diagnosis",
+    "SOH of the road BMW battery",
+    "live hardware integration",
+    "fleet generalization",
+    "OEM replacement threshold"
+  ]
+}

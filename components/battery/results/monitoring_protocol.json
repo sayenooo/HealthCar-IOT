@@ -1,0 +1,29 @@
+{
+  "target": "mean pack voltage in a completed 10-second window; concurrent monitoring, not future forecasting",
+  "features": [
+    "current_a",
+    "soc_pct",
+    "battery_temp_c",
+    "ambient_temp_c",
+    "speed_kmh",
+    "accel_mps2"
+  ],
+  "excluded_features": [
+    "current voltage target",
+    "power derived using voltage",
+    "future measurements"
+  ],
+  "selection": "5 whole fit trips -> 1 separate tuning trip; refit winner on fit+tuning; separate whole calibration trip; heldout whole test trip",
+  "candidate_order": [
+    "median",
+    "persistence",
+    "electrical_ridge",
+    "context_ridge",
+    "random_forest"
+  ],
+  "threshold": "97.5% calibration residual quantile; regime-specific only with >=12 calibration rows; otherwise global",
+  "notifications": "2 consecutive flagged completed windows; 60-second cooldown; reset on data gap or invalid row",
+  "acceptance": "complete comparison including baselines; preserve selected baseline if it wins; describe alert burden and transfer failures without retuning test",
+  "fault_labels": false,
+  "test_context": "historical previously studied trips; new voltage target, exploratory retrospective evaluation; not prospective validation"
+}

@@ -1,0 +1,4 @@
+check,passed
+common_output_schema,True
+no_unlabeled_failure_probability,True
+asset_domain_consistency,True

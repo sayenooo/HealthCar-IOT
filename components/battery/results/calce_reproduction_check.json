@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "max_absolute_differences": {
+    "source_mae_pp": 6.180133863442627e-05,
+    "source_coverage": 4.248482684754418e-05,
+    "source_width_pp": 3.801071772935316e-05
+  },
+  "tolerance": 0.0001,
+  "reason": "reference aggregate is a four-decimal export; full-precision source replay is authoritative"
+}

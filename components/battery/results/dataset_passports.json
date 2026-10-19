@@ -1,0 +1,64 @@
+[
+  {
+    "id": "BMW_PRIMARY",
+    "role": "road voltage monitoring",
+    "source": "https://github.com/HardikJain98/Temperature-Prediction-in-EVs/tree/master/dataset",
+    "primary_trip_files_verified": 8,
+    "raw_rows": 55843,
+    "complete_windows": 555,
+    "sampling_seconds": 0.1,
+    "encoding": "latin1",
+    "time": "relative trip seconds; preserved, window available at end",
+    "vehicle_count": "not established independently; no cross-vehicle claim",
+    "fault_labels": false,
+    "derived_processing": "direct unrounded 10-second means from original records; partial windows excluded; no future interpolation",
+    "units": {
+      "voltage": "V",
+      "current": "A",
+      "temperature": "C",
+      "soc": "percent",
+      "speed": "km/h"
+    },
+    "current_sign": "negative values in drive-discharge context; no charge-energy calculation used"
+  },
+  {
+    "id": "NASA_SECONDARY",
+    "role": "laboratory capacity forecast",
+    "source": "NASA PCoE via published secondary capacity extraction",
+    "extraction_url": "https://github.com/amirhossein-sadeghi2003/battery-health-forecasting-baselines",
+    "rows": 636,
+    "cells": [
+      "B0005",
+      "B0006",
+      "B0007",
+      "B0018"
+    ],
+    "missing_key_values": 0,
+    "duplicate_keys": 0,
+    "capacity_unit": "Ah",
+    "soh_denominator": "first observed capacity per cell",
+    "primary_mat_reextraction": false,
+    "sha256": "7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92",
+    "fault_labels": false
+  },
+  {
+    "id": "CALCE_SECONDARY",
+    "role": "external lab validation",
+    "source": "https://github.com/RanitDas21/CALCE_CS2_Battery_SOH_ML",
+    "rows": 5662,
+    "cells": [
+      "CS2-33",
+      "CS2-34",
+      "CS2-35",
+      "CS2-36",
+      "CS2-37",
+      "CS2-38"
+    ],
+    "git_blob_sha": "9941f8f388c16e2f67f8c7f0cb9f08ad04ac0dae",
+    "primary_xlsx_reextraction": false,
+    "capacity_column": "discharge_capacity_Ah",
+    "soh_denominator": "first observed capacity per cell; third-party SOH field not used",
+    "horizon": "subsequent recorded discharges; original cycle-number gaps retained",
+    "fault_labels": false
+  }
+]

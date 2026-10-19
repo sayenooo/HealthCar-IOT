@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "max_absolute_differences": {
+    "mean_cell_model_mae_pp": 0.0,
+    "mean_cell_persistence_mae_pp": 0.0,
+    "mean_cell_drift_mae_pp": 0.0
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "source_id": "TripA01",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA01.csv",
+    "git_blob_sha": "f03f283b51ab4bbdf6980f2d27eebd8251b0ed54",
+    "sha256": "33916177344f9e744a88ed1b8c92c7f9d099585fbdfabcce4425b41df231a3f9",
+    "expected_rows": 10090,
+    "bytes": 1048456,
+    "path": "data/raw/TripA01.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA03",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA03.csv",
+    "git_blob_sha": "f437ea8302876b75bedabd867892f15a5d779a24",
+    "sha256": "b0fbd4850c051dd943350ddfd0701c091225fd37e1f2db43faf39d266ee155ff",
+    "expected_rows": 6706,
+    "bytes": 681396,
+    "path": "data/raw/TripA03.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA04",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA04.csv",
+    "git_blob_sha": "9792bf140ab772686d9e156b3d975ee3b754c623",
+    "sha256": "e4f1f5675ee6b0959e37f25eb3a9f32241fe23af87637e9228d4e8d9c3f8ad07",
+    "expected_rows": 4124,
+    "bytes": 392444,
+    "path": "data/raw/TripA04.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA13",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA13.csv",
+    "git_blob_sha": "eb529c1a99f511620c73a59ba91118233bfba7c6",
+    "sha256": "fd1c3d62428ff3a46011c4ce7e2265b850fb067e936f543bdf0b00e60d38963d",
+    "expected_rows": 7160,
+    "bytes": 712165,
+    "path": "data/raw/TripA13.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA14",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA14.csv",
+    "git_blob_sha": "490a642805d4705401c302ce4b74dc072feae00e",
+    "sha256": "a05880f81f85c86c3d858193214318d6ccb317e5820ca63e403eb826ec6ba656",
+    "expected_rows": 6946,
+    "bytes": 661873,
+    "path": "data/raw/TripA14.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA17",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA17.csv",
+    "git_blob_sha": "87940268b5d8827ca9020e1210e569ea81c7f9b2",
+    "sha256": "7ea68ff07f434be50be6beb30862f7df549c61afe37b2f3bc7f0f9f6d18f64cf",
+    "expected_rows": 6687,
+    "bytes": 669763,
+    "path": "data/raw/TripA17.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA18",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA18.csv",
+    "git_blob_sha": "4c2d8dd2307bdab591cf14126aa1ff29d1e388d6",
+    "sha256": "8c03a3e177918af0040e8c16e76ddae4acd5c637c429cf1abb931f26010376de",
+    "expected_rows": 8808,
+    "bytes": 858354,
+    "path": "data/raw/TripA18.csv",
+    "verified": true
+  },
+  {
+    "source_id": "TripA24",
+    "url": "https://raw.githubusercontent.com/HardikJain98/Temperature-Prediction-in-EVs/master/dataset/TripA24.csv",
+    "git_blob_sha": "fe44129362d10c170a2d8a866263eb77afc0e963",
+    "sha256": "d2b0dc16ed16930e708304de286ced1a040eb360bdf9466542b5f3a4d797503f",
+    "expected_rows": 5322,
+    "bytes": 758002,
+    "path": "data/raw/TripA24.csv",
+    "verified": true
+  },
+  {
+    "source_id": "CALCE_CS2_cycle_level_dataset",
+    "url": "https://raw.githubusercontent.com/RanitDas21/CALCE_CS2_Battery_SOH_ML/main/CALCE_CS2_cycle_level_dataset.csv",
+    "git_blob_sha": "9941f8f388c16e2f67f8c7f0cb9f08ad04ac0dae",
+    "sha256": "1c3e223055a3a1b934d0c3403d7b65f257ad48d35fb9b312b8dbdd8bc2502245",
+    "expected_rows": 5662,
+    "bytes": 972865,
+    "path": "data/raw/CALCE_CS2_cycle_level_dataset.csv",
+    "verified": true
+  }
+]
