@@ -1,0 +1,5 @@
+{
+  "checks": 23,
+  "all_passed": true,
+  "scope": "Arithmetic, source-role isolation, immutable freezes, saved-model replay and reproduction of prior capacity evidence; not EV deployment validity."
+}

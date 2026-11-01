@@ -1,0 +1,8 @@
+{
+  "date_local": "2026-10-27",
+  "vehicles": 347,
+  "exact_assignments_and_decisions": true,
+  "score_tolerance": 1e-12,
+  "all_scores_match": true,
+  "independent_validation": false
+}

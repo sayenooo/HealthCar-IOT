@@ -1,0 +1,114 @@
+{
+  "status": "NESTED_DEVELOPMENT_ONLY",
+  "full_battery_ev_validation_passed": false,
+  "independent_final_test": false,
+  "production_enabled": false,
+  "final_integration_ready": false,
+  "source_evs": 347,
+  "results": [
+    {
+      "evs": 198,
+      "TN": 156,
+      "FP": 12,
+      "FN": 14,
+      "TP": 16,
+      "auc": 0.7905753968253968,
+      "AP": 0.5067971330297985,
+      "partial_auc_fpr010": 0.6973684210526315,
+      "recall": 0.5333333333333333,
+      "fpr": 0.07142857142857142,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.3432552381607341,
+        0.7165819208164629
+      ],
+      "fpr_ci95": [
+        0.03745081226085846,
+        0.12144677063287315
+      ],
+      "source": "brand1",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 32,
+      "FP": 1,
+      "FN": 8,
+      "TP": 8,
+      "auc": 0.8153409090909091,
+      "AP": 0.7163048043345814,
+      "partial_auc_fpr010": 0.714546783625731,
+      "recall": 0.5,
+      "fpr": 0.030303030303030304,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2465101114905753,
+        0.7534898885094247
+      ],
+      "fpr_ci95": [
+        0.0007669120750481087,
+        0.15759397227249683
+      ],
+      "source": "brand2",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 83,
+      "FP": 8,
+      "FN": 3,
+      "TP": 6,
+      "auc": 0.9426129426129426,
+      "AP": 0.5364534702769996,
+      "partial_auc_fpr010": 0.7487308013623803,
+      "recall": 0.6666666666666666,
+      "fpr": 0.08791208791208792,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.29929505620854036,
+        0.9251453685803082
+      ],
+      "fpr_ci95": [
+        0.03872150228570739,
+        0.16589170174739576
+      ],
+      "source": "brand3",
+      "numeric_development_gates_met": false
+    }
+  ],
+  "pooled_descriptive": {
+    "evs": 347,
+    "TN": 271,
+    "FP": 21,
+    "FN": 25,
+    "TP": 30,
+    "auc": 0.8180261519302615,
+    "AP": 0.5101776361842191,
+    "partial_auc_fpr010": 0.6732647309431736,
+    "recall": 0.5454545454545454,
+    "fpr": 0.07191780821917808,
+    "prevalence": 0.1585014409221902,
+    "recall_ci95": [
+      0.405544891157339,
+      0.6802993200048335
+    ],
+    "fpr_ci95": [
+      0.04506675036904397,
+      0.10783485270160287
+    ]
+  },
+  "all_profile_numeric_development_gates_met": false,
+  "selection": "Inner 3-fold mean standardized partial AUC at FPR .1, then recall/fpr/name; no outer selection",
+  "threshold": "Normal-only calibration finite-sample 90th order statistic, strict >; minimum 9 normal calibration vehicles",
+  "scope": "All 347 vehicles were exposed before this experiment. Neither nested splits nor conformal calibration create fresh independent evidence. Exchangeability across future fleets is unproven.",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "protocol_sha256": "220b19b0f002bfd1f6dc3cca51db4a32136e3939de998f36f6905ca418a16385",
+  "experiment": "v8_regularized_features",
+  "candidate_count": 8,
+  "prior_disclosure": "All347NC2023EVs exposed before v8; DTI never scored. No full component PASS.",
+  "feature_hypothesis": "Normal-fit-scaled upper-tail/median/IQR features plus raw spreads; supervised feature selection fitted only inside each training role; stronger shrinkage."
+}

@@ -1,0 +1,304 @@
+{
+  "status": "DEVELOPMENT_ONLY_AFTER_EXTERNAL_FAIL",
+  "independent_final_test": false,
+  "full_battery_ev_validation_passed": false,
+  "production_enabled": false,
+  "source_evs": {
+    "brand1": 198,
+    "brand2": 49,
+    "brand3": 100
+  },
+  "posthoc_domain_classifier_auc": 1.0,
+  "results": [
+    {
+      "evs": 347,
+      "TN": 250,
+      "FP": 42,
+      "FN": 12,
+      "TP": 43,
+      "auc": 0.8710460772104608,
+      "AP": 0.685654709417557,
+      "partial_auc_fpr010": 0.7508029101396081,
+      "recall": 0.7818181818181819,
+      "fpr": 0.14383561643835616,
+      "recall_ci95": [
+        0.6498978952365156,
+        0.8818642117412347
+      ],
+      "fpr_ci95": [
+        0.10567075668156074,
+        0.18941183923429708
+      ],
+      "prevalence": 0.1585014409221902,
+      "method": "pooled_profile_normalized",
+      "source": "ALL",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 198,
+      "TN": 149,
+      "FP": 19,
+      "FN": 9,
+      "TP": 21,
+      "auc": 0.8364087301587302,
+      "AP": 0.6273085149954526,
+      "partial_auc_fpr010": 0.7259816207184628,
+      "recall": 0.7,
+      "fpr": 0.1130952380952381,
+      "recall_ci95": [
+        0.5060409585374464,
+        0.8526548152452988
+      ],
+      "fpr_ci95": [
+        0.06948039620685478,
+        0.17096883797191614
+      ],
+      "prevalence": 0.15151515151515152,
+      "method": "pooled_profile_normalized",
+      "source": "brand1",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 22,
+      "FP": 11,
+      "FN": 3,
+      "TP": 13,
+      "auc": 0.8409090909090908,
+      "AP": 0.8149810428498633,
+      "partial_auc_fpr010": 0.7787081339712918,
+      "recall": 0.8125,
+      "fpr": 0.3333333333333333,
+      "recall_ci95": [
+        0.5435434537683883,
+        0.9595262660940541
+      ],
+      "fpr_ci95": [
+        0.1796051349325601,
+        0.5182674724875822
+      ],
+      "prevalence": 0.32653061224489793,
+      "method": "pooled_profile_normalized",
+      "source": "brand2",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 79,
+      "FP": 12,
+      "FN": 0,
+      "TP": 9,
+      "auc": 0.9487179487179487,
+      "AP": 0.6804716969190654,
+      "partial_auc_fpr010": 0.7609408135723925,
+      "recall": 1.0,
+      "fpr": 0.13186813186813187,
+      "recall_ci95": [
+        0.6637328831200572,
+        1.0
+      ],
+      "fpr_ci95": [
+        0.0700354883299805,
+        0.21902015961883334
+      ],
+      "prevalence": 0.09,
+      "method": "pooled_profile_normalized",
+      "source": "brand3",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 347,
+      "TN": 252,
+      "FP": 40,
+      "FN": 14,
+      "TP": 41,
+      "auc": 0.8858343711083436,
+      "AP": 0.7174299553722268,
+      "partial_auc_fpr010": 0.756439667038081,
+      "recall": 0.7454545454545455,
+      "fpr": 0.136986301369863,
+      "recall_ci95": [
+        0.6099715573430049,
+        0.8532995544970721
+      ],
+      "fpr_ci95": [
+        0.09970098799183928,
+        0.181833325935555
+      ],
+      "prevalence": 0.1585014409221902,
+      "method": "pooled_raw",
+      "source": "ALL",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 198,
+      "TN": 150,
+      "FP": 18,
+      "FN": 8,
+      "TP": 22,
+      "auc": 0.8625,
+      "AP": 0.6829106000788759,
+      "partial_auc_fpr010": 0.7426900584795322,
+      "recall": 0.7333333333333333,
+      "fpr": 0.10714285714285714,
+      "recall_ci95": [
+        0.5411063486052486,
+        0.8772051901276452
+      ],
+      "fpr_ci95": [
+        0.06474772891861227,
+        0.1640399958477997
+      ],
+      "prevalence": 0.15151515151515152,
+      "method": "pooled_raw",
+      "source": "brand1",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 24,
+      "FP": 9,
+      "FN": 3,
+      "TP": 13,
+      "auc": 0.8276515151515151,
+      "AP": 0.8163084966782846,
+      "partial_auc_fpr010": 0.7757177033492824,
+      "recall": 0.8125,
+      "fpr": 0.2727272727272727,
+      "recall_ci95": [
+        0.5435434537683883,
+        0.9595262660940541
+      ],
+      "fpr_ci95": [
+        0.13299638871081493,
+        0.45523842776078177
+      ],
+      "prevalence": 0.32653061224489793,
+      "method": "pooled_raw",
+      "source": "brand2",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 78,
+      "FP": 13,
+      "FN": 3,
+      "TP": 6,
+      "auc": 0.9474969474969475,
+      "AP": 0.669046265849335,
+      "partial_auc_fpr010": 0.7551571235781762,
+      "recall": 0.6666666666666666,
+      "fpr": 0.14285714285714285,
+      "recall_ci95": [
+        0.29929505620854036,
+        0.9251453685803082
+      ],
+      "fpr_ci95": [
+        0.07831611642302427,
+        0.23189446660499655
+      ],
+      "prevalence": 0.09,
+      "method": "pooled_raw",
+      "source": "brand3",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 347,
+      "TN": 264,
+      "FP": 28,
+      "FN": 16,
+      "TP": 39,
+      "auc": 0.8874533001245329,
+      "AP": 0.7238336320763843,
+      "partial_auc_fpr010": 0.7654846955495838,
+      "recall": 0.7090909090909091,
+      "fpr": 0.0958904109589041,
+      "recall_ci95": [
+        0.5710174174438851,
+        0.8237003426417633
+      ],
+      "fpr_ci95": [
+        0.0646676512839506,
+        0.1356026709576734
+      ],
+      "prevalence": 0.1585014409221902,
+      "method": "separate_profile_models",
+      "source": "ALL",
+      "numeric_development_gates_met": true
+    },
+    {
+      "evs": 198,
+      "TN": 156,
+      "FP": 12,
+      "FN": 10,
+      "TP": 20,
+      "auc": 0.8609126984126984,
+      "AP": 0.7122133018415413,
+      "partial_auc_fpr010": 0.7667084377610693,
+      "recall": 0.6666666666666666,
+      "fpr": 0.07142857142857142,
+      "recall_ci95": [
+        0.47187995521011944,
+        0.8271257784739607
+      ],
+      "fpr_ci95": [
+        0.03745081226085846,
+        0.12144677063287315
+      ],
+      "prevalence": 0.15151515151515152,
+      "method": "separate_profile_models",
+      "source": "brand1",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 26,
+      "FP": 7,
+      "FN": 4,
+      "TP": 12,
+      "auc": 0.8333333333333331,
+      "AP": 0.8047999517789572,
+      "partial_auc_fpr010": 0.7498006379585327,
+      "recall": 0.75,
+      "fpr": 0.21212121212121213,
+      "recall_ci95": [
+        0.4762291801038727,
+        0.9273379617471178
+      ],
+      "fpr_ci95": [
+        0.08980424454270132,
+        0.3890809196741135
+      ],
+      "prevalence": 0.32653061224489793,
+      "method": "separate_profile_models",
+      "source": "brand2",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 82,
+      "FP": 9,
+      "FN": 2,
+      "TP": 7,
+      "auc": 0.945054945054945,
+      "AP": 0.6387179487179486,
+      "partial_auc_fpr010": 0.7609408135723925,
+      "recall": 0.7777777777777778,
+      "fpr": 0.0989010989010989,
+      "recall_ci95": [
+        0.39990642628368783,
+        0.9718550265221018
+      ],
+      "fpr_ci95": [
+        0.04622985989391295,
+        0.1794585301958546
+      ],
+      "prevalence": 0.09,
+      "method": "separate_profile_models",
+      "source": "brand3",
+      "numeric_development_gates_met": true
+    }
+  ],
+  "protocol_sha256": "e20040a45788fe061496e95d9cb6bfe7f85ada646c657d832ba8ebd4906c6f65",
+  "qualification": "All347EVs are now disclosed development data. Source references use only fit normals. Source calibration groups are small, especially brand2. High domain-classifier AUC indicates separable source distributions, not a proven causal explanation of failure. Source-specific models cannot be enabled for unknown sources."
+}

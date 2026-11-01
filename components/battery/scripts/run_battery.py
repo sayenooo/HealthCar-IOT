@@ -19,7 +19,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'src'))
+# The six laboratory modules are shared with the root research pipeline.
+# Their former component copies were byte-identical at the cleanup checkpoint.
+sys.path.insert(0,str(ROOT.parents[1]/'src'))
 from healthcar.cross_cell_soh import evaluate_unseen_cells
 from healthcar.external_calce import evaluate_external,nasa_source_models
 from healthcar.forecasting import FEATURES,load_cells,make_samples

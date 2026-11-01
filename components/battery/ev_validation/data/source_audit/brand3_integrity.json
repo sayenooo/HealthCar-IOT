@@ -1,0 +1,15 @@
+{
+  "file": {
+    "id": 41519169,
+    "name": "battery_brand3.tar.gz",
+    "size": 55469605,
+    "is_link_only": false,
+    "download_url": "https://ndownloader.figshare.com/files/41519169",
+    "supplied_md5": "038e953f199bc86f356e03c88098df99",
+    "computed_md5": "038e953f199bc86f356e03c88098df99",
+    "mimetype": "application/x-gzip"
+  },
+  "md5_verified": true,
+  "sha256": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0",
+  "seconds": 17.145183998999983
+}

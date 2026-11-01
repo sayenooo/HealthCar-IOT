@@ -1,0 +1,7 @@
+{
+  "script_sha256": "f2542812d77216e446a4f98120ad2cde927e5e3bb8729b29856df97464ee6991",
+  "data_source": "NC2023 brand3, Figshare23659323 file41519169",
+  "feature_mapping": "same 108 snippet + 324 aggregate definitions as prior brand1; no target-derived normalization",
+  "roles": "stratified65% external test;35% normal-score calibration, random_state20261022; no model fitting on brand3",
+  "purpose": "source-group transfer benchmark, not unqualified physical-VIN independent validation"
+}

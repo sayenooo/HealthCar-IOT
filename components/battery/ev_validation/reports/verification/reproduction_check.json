@@ -1,0 +1,26 @@
+{
+  "all_passed": true,
+  "comparisons": [
+    {
+      "file": "20261022_ev_fault_v4_development/out_of_fold_predictions.csv",
+      "rows": 2970,
+      "passed": true
+    },
+    {
+      "file": "20261022_ev_fault_v5_calibration_development/out_of_fold_predictions.csv",
+      "rows": 2376,
+      "passed": true
+    },
+    {
+      "file": "20261022_brand3_external_transfer/test_predictions.csv",
+      "rows": 65,
+      "passed": true
+    },
+    {
+      "file": "20261022_ev_fault_v6_profile_development/out_of_fold_predictions.csv",
+      "rows": 1041,
+      "passed": true
+    }
+  ],
+  "scope": "Numerical reproduction of already-disclosed results; not a new final test."
+}

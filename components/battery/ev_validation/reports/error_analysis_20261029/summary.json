@@ -1,0 +1,26 @@
+{
+  "status": "POSTHOC_DESCRIPTIVE_ONLY",
+  "source_evs": 347,
+  "anomalous_evs": 55,
+  "common_missed_evs": 19,
+  "counts": {
+    "aggregation_tail_flag_any": {
+      "common_missed": 6,
+      "ever_detected_anomaly": 4,
+      "normal": 21
+    },
+    "sampling_peak_flag_any": {
+      "common_missed": 2,
+      "ever_detected_anomaly": 1,
+      "normal": 13
+    }
+  },
+  "full_battery_ev_validation_passed": false,
+  "DTI_scored": false,
+  "limitations": [
+    "Cohort was selected using prior development errors; associations are not causal explanations.",
+    "Normal reference includes all development normals, not an independent or deployment calibration.",
+    "No snippet-specific failure-onset annotations; retained raw excerpts cannot prove a fault cause.",
+    "Full-history maximum depends on number/duration of observations; compare with normal controls and do not train on snippet counts."
+  ]
+}

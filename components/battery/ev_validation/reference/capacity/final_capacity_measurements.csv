@@ -1,0 +1,13 @@
+vehicle,vin,model,rated_capacity_ah,source_report,test_label,odometer_miles,test_date,capacity_ah
+MercedesB-Class5630,WDDVP9AB3FJ005630,Mercedes B-Class,93.0,batteryBClass5630.pdf,Baseline,419,2015-07-18,114.3
+MercedesB-Class5630,WDDVP9AB3FJ005630,Mercedes B-Class,93.0,batteryBClass5630.pdf,ICD1,4017,2015-10-19,109.3
+MercedesB-Class5630,WDDVP9AB3FJ005630,Mercedes B-Class,93.0,batteryBClass5630.pdf,ICD2,12030,2016-09-16,105.6
+FordFocusElectric4791,1FADP3R4XDL234791,Ford Focus Electric,75.0,batteryFocus4791.pdf,Baseline,381,2014-03-14,75.0
+FordFocusElectric4791,1FADP3R4XDL234791,Ford Focus Electric,75.0,batteryFocus4791.pdf,ICD1,4280,2014-07-11,71.1
+FordFocusElectric4791,1FADP3R4XDL234791,Ford Focus Electric,75.0,batteryFocus4791.pdf,ICD2,12216,2015-05-11,67.0
+KiaSoulEV1920,KNDJX3AE7F7001920,Kia Soul EV,75.0,batterySoul1920.pdf,Baseline,407,2015-02-23,85.6
+KiaSoulEV1920,KNDJX3AE7F7001920,Kia Soul EV,75.0,batterySoul1920.pdf,ICD1,4419,2015-06-03,82.3
+KiaSoulEV1920,KNDJX3AE7F7001920,Kia Soul EV,75.0,batterySoul1920.pdf,ICD2,11963,2016-01-05,75.7
+ChevroletSpark4878,KL8CK6S05FC704878,Chevrolet Spark,52.0,batterySpark4878.pdf,Baseline,394,2015-03-11,51.0
+ChevroletSpark4878,KL8CK6S05FC704878,Chevrolet Spark,52.0,batterySpark4878.pdf,ICD1,4000,2015-08-24,49.0
+ChevroletSpark4878,KL8CK6S05FC704878,Chevrolet Spark,52.0,batterySpark4878.pdf,ICD2,12104,2016-10-03,46.6

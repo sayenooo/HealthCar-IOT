@@ -22,3 +22,9 @@ data/processed/nasa_capacity.csv -text whitespace=cr-at-eol
 *.gif binary
 *.zip binary
 *.pack36 binary
+*.gz binary
+*.npz binary
+*.npy binary
+*.pkl binary
+*.joblib binary
+*.bin binary

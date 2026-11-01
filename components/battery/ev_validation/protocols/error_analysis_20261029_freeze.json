@@ -1,0 +1,13 @@
+{
+  "frozen_at_utc": "2026-10-29T09:54:24.179937+00:00",
+  "hashes": {
+    "scripts/analyze_error_sources.py": "bc8bcd84922374041cfbd701af1d9b06babc2a5562dfc4f69ec1ba0ab3f0c151",
+    "protocols/error_analysis_20261029.json": "465f1d47a312be260a60a21b6e864e848568db4a78891366c3318403dce2b1df",
+    "reports/error_analysis_20261029/vehicle_cohorts.csv": "c692395289d5794f6179e87493bf3b50206604ef34d42ca3e756a0d104b710bc",
+    "data/source_audit/fault_metadata.json": "9290abc2164ea770ea97852ac3f48f752807c3ae147be49f6e562a14316d7f6e",
+    "data/processed/brand1_vehicle_features.csv": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "data/processed/brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+    "data/processed/brand3_vehicle_features.csv": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5"
+  },
+  "revision": "JSON metadata serialization fix only; attempt1 freeze retained separately"
+}

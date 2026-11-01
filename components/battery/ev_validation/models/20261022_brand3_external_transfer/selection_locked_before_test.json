@@ -1,0 +1,13 @@
+{
+  "model": "extra_trees",
+  "threshold": 0.5862881794650557,
+  "threshold_rule": "90th empirical linear quantile of 32 normal source-calibration EVs",
+  "training_source": "NC2023 brand1",
+  "training_evs": 198,
+  "calibration_source": "NC2023 brand3",
+  "calibration_evs": 35,
+  "source_test_metrics_seen": false,
+  "protocol_sha256": "d85bc0f6927b4dd3856e5cd42feee614418d7b0000652a4fd06ef4f51df96ad0",
+  "model_sha256": "e69e6461a2fa79319c495512897eb5d3e587d49ad3ad98e53999bd3628a5cac5",
+  "role_sha256": "41cb4d4e565db5be83ba77b19030c514ceb1fa049ddb88ceece396ad5cfc8c91"
+}

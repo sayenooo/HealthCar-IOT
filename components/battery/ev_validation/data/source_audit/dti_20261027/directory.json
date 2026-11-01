@@ -1,0 +1,2578 @@
+[
+  {
+    "name": "DTI/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 0,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/0/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 34,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/0/vin_1.pkl",
+    "compressed_size": 2010,
+    "size": 4553,
+    "offset": 70,
+    "method": 8,
+    "crc32": 3077078345
+  },
+  {
+    "name": "DTI/0/vin_2.pkl",
+    "compressed_size": 7857,
+    "size": 104013,
+    "offset": 2125,
+    "method": 8,
+    "crc32": 2451663877
+  },
+  {
+    "name": "DTI/0/vin_3.pkl",
+    "compressed_size": 48586,
+    "size": 104605,
+    "offset": 10027,
+    "method": 8,
+    "crc32": 3449363215
+  },
+  {
+    "name": "DTI/1/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 58658,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/1/vin_1.pkl",
+    "compressed_size": 1129185,
+    "size": 3098344,
+    "offset": 58694,
+    "method": 8,
+    "crc32": 3119168977
+  },
+  {
+    "name": "DTI/1/vin_2.pkl",
+    "compressed_size": 6216751,
+    "size": 77448416,
+    "offset": 1187924,
+    "method": 8,
+    "crc32": 2878694402
+  },
+  {
+    "name": "DTI/1/vin_3.pkl",
+    "compressed_size": 36034393,
+    "size": 77890976,
+    "offset": 7404720,
+    "method": 8,
+    "crc32": 1542958574
+  },
+  {
+    "name": "DTI/10/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 43439158,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/10/vin_1.pkl",
+    "compressed_size": 1375246,
+    "size": 3498688,
+    "offset": 43439195,
+    "method": 8,
+    "crc32": 1596371187
+  },
+  {
+    "name": "DTI/10/vin_2.pkl",
+    "compressed_size": 7873811,
+    "size": 87457016,
+    "offset": 44814487,
+    "method": 8,
+    "crc32": 2199031161
+  },
+  {
+    "name": "DTI/10/vin_3.pkl",
+    "compressed_size": 40775621,
+    "size": 87956768,
+    "offset": 52688344,
+    "method": 8,
+    "crc32": 2297153578
+  },
+  {
+    "name": "DTI/11/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 93464011,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/11/vin_1.pkl",
+    "compressed_size": 1131516,
+    "size": 2919424,
+    "offset": 93464048,
+    "method": 8,
+    "crc32": 3221744718
+  },
+  {
+    "name": "DTI/11/vin_2.pkl",
+    "compressed_size": 6735917,
+    "size": 72975416,
+    "offset": 94595610,
+    "method": 8,
+    "crc32": 2271402808
+  },
+  {
+    "name": "DTI/11/vin_3.pkl",
+    "compressed_size": 34253546,
+    "size": 73392416,
+    "offset": 101331573,
+    "method": 8,
+    "crc32": 2145275221
+  },
+  {
+    "name": "DTI/12/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 135585165,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/12/vin_1.pkl",
+    "compressed_size": 1215922,
+    "size": 3024872,
+    "offset": 135585202,
+    "method": 8,
+    "crc32": 104414880
+  },
+  {
+    "name": "DTI/12/vin_2.pkl",
+    "compressed_size": 7306075,
+    "size": 75611616,
+    "offset": 136801170,
+    "method": 8,
+    "crc32": 4228001523
+  },
+  {
+    "name": "DTI/12/vin_3.pkl",
+    "compressed_size": 35295058,
+    "size": 76043680,
+    "offset": 144107291,
+    "method": 8,
+    "crc32": 4155055192
+  },
+  {
+    "name": "DTI/13/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 179402395,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/13/vin_1.pkl",
+    "compressed_size": 159042,
+    "size": 405132,
+    "offset": 179402432,
+    "method": 8,
+    "crc32": 2489571718
+  },
+  {
+    "name": "DTI/13/vin_2.pkl",
+    "compressed_size": 843255,
+    "size": 10118216,
+    "offset": 179561520,
+    "method": 8,
+    "crc32": 2441361619
+  },
+  {
+    "name": "DTI/13/vin_3.pkl",
+    "compressed_size": 4919284,
+    "size": 10176032,
+    "offset": 180404821,
+    "method": 8,
+    "crc32": 889482853
+  },
+  {
+    "name": "DTI/14/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 185324151,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/14/vin_1.pkl",
+    "compressed_size": 814400,
+    "size": 2098912,
+    "offset": 185324188,
+    "method": 8,
+    "crc32": 2882433279
+  },
+  {
+    "name": "DTI/14/vin_2.pkl",
+    "compressed_size": 4570777,
+    "size": 52462616,
+    "offset": 186138634,
+    "method": 8,
+    "crc32": 897233707
+  },
+  {
+    "name": "DTI/14/vin_3.pkl",
+    "compressed_size": 24766206,
+    "size": 52762400,
+    "offset": 190709457,
+    "method": 8,
+    "crc32": 4017354460
+  },
+  {
+    "name": "DTI/15/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 215475709,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/15/vin_1.pkl",
+    "compressed_size": 1116120,
+    "size": 2873112,
+    "offset": 215475746,
+    "method": 8,
+    "crc32": 891388331
+  },
+  {
+    "name": "DTI/15/vin_2.pkl",
+    "compressed_size": 6116881,
+    "size": 71817616,
+    "offset": 216591912,
+    "method": 8,
+    "crc32": 2949296170
+  },
+  {
+    "name": "DTI/15/vin_3.pkl",
+    "compressed_size": 33715048,
+    "size": 72228000,
+    "offset": 222708839,
+    "method": 8,
+    "crc32": 289452622
+  },
+  {
+    "name": "DTI/16/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 256423933,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/16/vin_1.pkl",
+    "compressed_size": 1121866,
+    "size": 2930120,
+    "offset": 256423970,
+    "method": 8,
+    "crc32": 1160873105
+  },
+  {
+    "name": "DTI/16/vin_2.pkl",
+    "compressed_size": 5984134,
+    "size": 73242816,
+    "offset": 257545882,
+    "method": 8,
+    "crc32": 775802690
+  },
+  {
+    "name": "DTI/16/vin_3.pkl",
+    "compressed_size": 34239572,
+    "size": 73661344,
+    "offset": 263530062,
+    "method": 8,
+    "crc32": 4099807833
+  },
+  {
+    "name": "DTI/17/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 297769680,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/17/vin_1.pkl",
+    "compressed_size": 1358839,
+    "size": 3524056,
+    "offset": 297769717,
+    "method": 8,
+    "crc32": 1795306127
+  },
+  {
+    "name": "DTI/17/vin_2.pkl",
+    "compressed_size": 7238630,
+    "size": 88091216,
+    "offset": 299128602,
+    "method": 8,
+    "crc32": 609398710
+  },
+  {
+    "name": "DTI/17/vin_3.pkl",
+    "compressed_size": 41131521,
+    "size": 88594592,
+    "offset": 306367278,
+    "method": 8,
+    "crc32": 33075594
+  },
+  {
+    "name": "DTI/18/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 347498845,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/18/vin_1.pkl",
+    "compressed_size": 1124446,
+    "size": 2905424,
+    "offset": 347498882,
+    "method": 8,
+    "crc32": 1772581684
+  },
+  {
+    "name": "DTI/18/vin_2.pkl",
+    "compressed_size": 6068955,
+    "size": 72625416,
+    "offset": 348623374,
+    "method": 8,
+    "crc32": 478973582
+  },
+  {
+    "name": "DTI/18/vin_3.pkl",
+    "compressed_size": 33553718,
+    "size": 73040416,
+    "offset": 354692375,
+    "method": 8,
+    "crc32": 2785678503
+  },
+  {
+    "name": "DTI/19/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 388246139,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/19/vin_1.pkl",
+    "compressed_size": 783370,
+    "size": 2043192,
+    "offset": 388246176,
+    "method": 8,
+    "crc32": 3665839482
+  },
+  {
+    "name": "DTI/19/vin_2.pkl",
+    "compressed_size": 4238566,
+    "size": 51069616,
+    "offset": 389029592,
+    "method": 8,
+    "crc32": 343979046
+  },
+  {
+    "name": "DTI/19/vin_3.pkl",
+    "compressed_size": 23908279,
+    "size": 51361440,
+    "offset": 393268204,
+    "method": 8,
+    "crc32": 220457172
+  },
+  {
+    "name": "DTI/2/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 417176529,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/2/vin_1.pkl",
+    "compressed_size": 1110073,
+    "size": 3009752,
+    "offset": 417176565,
+    "method": 8,
+    "crc32": 348005682
+  },
+  {
+    "name": "DTI/2/vin_2.pkl",
+    "compressed_size": 6113098,
+    "size": 75233616,
+    "offset": 418286683,
+    "method": 8,
+    "crc32": 729391075
+  },
+  {
+    "name": "DTI/2/vin_3.pkl",
+    "compressed_size": 35075211,
+    "size": 75663520,
+    "offset": 424399826,
+    "method": 8,
+    "crc32": 1892929230
+  },
+  {
+    "name": "DTI/20/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 459475082,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/20/vin_1.pkl",
+    "compressed_size": 1268932,
+    "size": 3273344,
+    "offset": 459475119,
+    "method": 8,
+    "crc32": 1525171370
+  },
+  {
+    "name": "DTI/20/vin_2.pkl",
+    "compressed_size": 7032662,
+    "size": 81823416,
+    "offset": 460744097,
+    "method": 8,
+    "crc32": 1038847894
+  },
+  {
+    "name": "DTI/20/vin_3.pkl",
+    "compressed_size": 37783396,
+    "size": 82290976,
+    "offset": 467776805,
+    "method": 8,
+    "crc32": 3234900973
+  },
+  {
+    "name": "DTI/21/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 505560247,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/21/vin_1.pkl",
+    "compressed_size": 1095121,
+    "size": 2710656,
+    "offset": 505560284,
+    "method": 8,
+    "crc32": 319126493
+  },
+  {
+    "name": "DTI/21/vin_2.pkl",
+    "compressed_size": 6645215,
+    "size": 67756216,
+    "offset": 506655451,
+    "method": 8,
+    "crc32": 3866415628
+  },
+  {
+    "name": "DTI/21/vin_3.pkl",
+    "compressed_size": 31675836,
+    "size": 68143392,
+    "offset": 513300712,
+    "method": 8,
+    "crc32": 1330928858
+  },
+  {
+    "name": "DTI/22/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 544976594,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/22/vin_1.pkl",
+    "compressed_size": 561266,
+    "size": 1352712,
+    "offset": 544976631,
+    "method": 8,
+    "crc32": 564967442
+  },
+  {
+    "name": "DTI/22/vin_2.pkl",
+    "compressed_size": 3229690,
+    "size": 33807616,
+    "offset": 545537943,
+    "method": 8,
+    "crc32": 2467922432
+  },
+  {
+    "name": "DTI/22/vin_3.pkl",
+    "compressed_size": 16076611,
+    "size": 34000800,
+    "offset": 548767679,
+    "method": 8,
+    "crc32": 2384965560
+  },
+  {
+    "name": "DTI/23/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 564844336,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/23/vin_1.pkl",
+    "compressed_size": 360293,
+    "size": 997896,
+    "offset": 564844373,
+    "method": 8,
+    "crc32": 2728767747
+  },
+  {
+    "name": "DTI/23/vin_2.pkl",
+    "compressed_size": 2041470,
+    "size": 24937216,
+    "offset": 565204712,
+    "method": 8,
+    "crc32": 1116418661
+  },
+  {
+    "name": "DTI/23/vin_3.pkl",
+    "compressed_size": 11825949,
+    "size": 25079712,
+    "offset": 567246228,
+    "method": 8,
+    "crc32": 175316627
+  },
+  {
+    "name": "DTI/24/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 579072223,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/24/vin_1.pkl",
+    "compressed_size": 223970,
+    "size": 640560,
+    "offset": 579072260,
+    "method": 8,
+    "crc32": 2175270131
+  },
+  {
+    "name": "DTI/24/vin_2.pkl",
+    "compressed_size": 1236016,
+    "size": 16003816,
+    "offset": 579296276,
+    "method": 8,
+    "crc32": 2317958044
+  },
+  {
+    "name": "DTI/24/vin_3.pkl",
+    "compressed_size": 7690040,
+    "size": 16095264,
+    "offset": 580532338,
+    "method": 8,
+    "crc32": 2573422189
+  },
+  {
+    "name": "DTI/25/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 588222424,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/25/vin_1.pkl",
+    "compressed_size": 904884,
+    "size": 2597760,
+    "offset": 588222461,
+    "method": 8,
+    "crc32": 252461622
+  },
+  {
+    "name": "DTI/25/vin_2.pkl",
+    "compressed_size": 5050720,
+    "size": 64933816,
+    "offset": 589127391,
+    "method": 8,
+    "crc32": 1772438436
+  },
+  {
+    "name": "DTI/25/vin_3.pkl",
+    "compressed_size": 30543380,
+    "size": 65304864,
+    "offset": 594178157,
+    "method": 8,
+    "crc32": 1516656556
+  },
+  {
+    "name": "DTI/26/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 624721583,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/26/vin_1.pkl",
+    "compressed_size": 757322,
+    "size": 2043528,
+    "offset": 624721620,
+    "method": 8,
+    "crc32": 2979896290
+  },
+  {
+    "name": "DTI/26/vin_2.pkl",
+    "compressed_size": 4263195,
+    "size": 51078016,
+    "offset": 625478988,
+    "method": 8,
+    "crc32": 2592819062
+  },
+  {
+    "name": "DTI/26/vin_3.pkl",
+    "compressed_size": 24126851,
+    "size": 51369888,
+    "offset": 629742229,
+    "method": 8,
+    "crc32": 2912619066
+  },
+  {
+    "name": "DTI/27/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 653869126,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/27/vin_1.pkl",
+    "compressed_size": 1299995,
+    "size": 3500480,
+    "offset": 653869163,
+    "method": 8,
+    "crc32": 2873049565
+  },
+  {
+    "name": "DTI/27/vin_2.pkl",
+    "compressed_size": 7248463,
+    "size": 87501816,
+    "offset": 655169204,
+    "method": 8,
+    "crc32": 4233298290
+  },
+  {
+    "name": "DTI/27/vin_3.pkl",
+    "compressed_size": 40770220,
+    "size": 88001824,
+    "offset": 662417713,
+    "method": 8,
+    "crc32": 1470629507
+  },
+  {
+    "name": "DTI/28/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 703187979,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/28/vin_1.pkl",
+    "compressed_size": 806,
+    "size": 1527,
+    "offset": 703188016,
+    "method": 8,
+    "crc32": 1981668290
+  },
+  {
+    "name": "DTI/28/vin_2.pkl",
+    "compressed_size": 2217,
+    "size": 28404,
+    "offset": 703188868,
+    "method": 8,
+    "crc32": 2733266299
+  },
+  {
+    "name": "DTI/28/vin_3.pkl",
+    "compressed_size": 11166,
+    "size": 28564,
+    "offset": 703191131,
+    "method": 8,
+    "crc32": 3670396699
+  },
+  {
+    "name": "DTI/29/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 703202343,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/29/vin_1.pkl",
+    "compressed_size": 122762,
+    "size": 366660,
+    "offset": 703202380,
+    "method": 8,
+    "crc32": 954055762
+  },
+  {
+    "name": "DTI/29/vin_2.pkl",
+    "compressed_size": 634216,
+    "size": 9156416,
+    "offset": 703325188,
+    "method": 8,
+    "crc32": 3122202872
+  },
+  {
+    "name": "DTI/29/vin_3.pkl",
+    "compressed_size": 4417799,
+    "size": 9208736,
+    "offset": 703959450,
+    "method": 8,
+    "crc32": 1540957018
+  },
+  {
+    "name": "DTI/3/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 708377295,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/3/vin_1.pkl",
+    "compressed_size": 1272447,
+    "size": 3385512,
+    "offset": 708377331,
+    "method": 8,
+    "crc32": 220551156
+  },
+  {
+    "name": "DTI/3/vin_2.pkl",
+    "compressed_size": 7193801,
+    "size": 84627616,
+    "offset": 709649823,
+    "method": 8,
+    "crc32": 1901062121
+  },
+  {
+    "name": "DTI/3/vin_3.pkl",
+    "compressed_size": 39493074,
+    "size": 85111200,
+    "offset": 716843669,
+    "method": 8,
+    "crc32": 2897963083
+  },
+  {
+    "name": "DTI/30/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 756336788,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/30/vin_1.pkl",
+    "compressed_size": 1000522,
+    "size": 2693744,
+    "offset": 756336825,
+    "method": 8,
+    "crc32": 3159450540
+  },
+  {
+    "name": "DTI/30/vin_2.pkl",
+    "compressed_size": 5554074,
+    "size": 67333416,
+    "offset": 757337393,
+    "method": 8,
+    "crc32": 2410631006
+  },
+  {
+    "name": "DTI/30/vin_3.pkl",
+    "compressed_size": 31598127,
+    "size": 67718176,
+    "offset": 762891513,
+    "method": 8,
+    "crc32": 2311197974
+  },
+  {
+    "name": "DTI/31/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 794489686,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/31/vin_1.pkl",
+    "compressed_size": 1159107,
+    "size": 3185312,
+    "offset": 794489723,
+    "method": 8,
+    "crc32": 2040963631
+  },
+  {
+    "name": "DTI/31/vin_2.pkl",
+    "compressed_size": 6495818,
+    "size": 79622616,
+    "offset": 795648876,
+    "method": 8,
+    "crc32": 1356402719
+  },
+  {
+    "name": "DTI/31/vin_3.pkl",
+    "compressed_size": 37102840,
+    "size": 80077600,
+    "offset": 802144740,
+    "method": 8,
+    "crc32": 2927926106
+  },
+  {
+    "name": "DTI/32/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 839247626,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/32/vin_1.pkl",
+    "compressed_size": 1243036,
+    "size": 3363112,
+    "offset": 839247663,
+    "method": 8,
+    "crc32": 1551859840
+  },
+  {
+    "name": "DTI/32/vin_2.pkl",
+    "compressed_size": 6922820,
+    "size": 84067616,
+    "offset": 840490745,
+    "method": 8,
+    "crc32": 3797008113
+  },
+  {
+    "name": "DTI/32/vin_3.pkl",
+    "compressed_size": 39232605,
+    "size": 84548000,
+    "offset": 847413611,
+    "method": 8,
+    "crc32": 2334231278
+  },
+  {
+    "name": "DTI/33/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 886646262,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/33/vin_1.pkl",
+    "compressed_size": 1250651,
+    "size": 3343064,
+    "offset": 886646299,
+    "method": 8,
+    "crc32": 1169976664
+  },
+  {
+    "name": "DTI/33/vin_2.pkl",
+    "compressed_size": 7029693,
+    "size": 83566416,
+    "offset": 887896996,
+    "method": 8,
+    "crc32": 427930344
+  },
+  {
+    "name": "DTI/33/vin_3.pkl",
+    "compressed_size": 38929828,
+    "size": 84043936,
+    "offset": 894926735,
+    "method": 8,
+    "crc32": 2072896703
+  },
+  {
+    "name": "DTI/34/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 933856609,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/34/vin_1.pkl",
+    "compressed_size": 1262902,
+    "size": 3429192,
+    "offset": 933856646,
+    "method": 8,
+    "crc32": 1850954983
+  },
+  {
+    "name": "DTI/34/vin_2.pkl",
+    "compressed_size": 7094558,
+    "size": 85719616,
+    "offset": 935119594,
+    "method": 8,
+    "crc32": 2785231328
+  },
+  {
+    "name": "DTI/34/vin_3.pkl",
+    "compressed_size": 39928861,
+    "size": 86209440,
+    "offset": 942214198,
+    "method": 8,
+    "crc32": 1492045499
+  },
+  {
+    "name": "DTI/35/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 982143105,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/35/vin_1.pkl",
+    "compressed_size": 1278356,
+    "size": 3435520,
+    "offset": 982143142,
+    "method": 8,
+    "crc32": 378843361
+  },
+  {
+    "name": "DTI/35/vin_2.pkl",
+    "compressed_size": 7267819,
+    "size": 85877816,
+    "offset": 983421544,
+    "method": 8,
+    "crc32": 1982561587
+  },
+  {
+    "name": "DTI/35/vin_3.pkl",
+    "compressed_size": 39973264,
+    "size": 86368544,
+    "offset": 990689409,
+    "method": 8,
+    "crc32": 4272380397
+  },
+  {
+    "name": "DTI/36/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1030662719,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/36/vin_1.pkl",
+    "compressed_size": 1289399,
+    "size": 3505576,
+    "offset": 1030662756,
+    "method": 8,
+    "crc32": 3729665429
+  },
+  {
+    "name": "DTI/36/vin_2.pkl",
+    "compressed_size": 7544155,
+    "size": 87629216,
+    "offset": 1031952201,
+    "method": 8,
+    "crc32": 2304041851
+  },
+  {
+    "name": "DTI/36/vin_3.pkl",
+    "compressed_size": 41052799,
+    "size": 88129952,
+    "offset": 1039496402,
+    "method": 8,
+    "crc32": 185741955
+  },
+  {
+    "name": "DTI/37/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1080549247,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/37/vin_1.pkl",
+    "compressed_size": 1303170,
+    "size": 3606768,
+    "offset": 1080549284,
+    "method": 8,
+    "crc32": 3668125522
+  },
+  {
+    "name": "DTI/37/vin_2.pkl",
+    "compressed_size": 7504102,
+    "size": 90159016,
+    "offset": 1081852500,
+    "method": 8,
+    "crc32": 120787537
+  },
+  {
+    "name": "DTI/37/vin_3.pkl",
+    "compressed_size": 42153625,
+    "size": 90674208,
+    "offset": 1089356648,
+    "method": 8,
+    "crc32": 1510627779
+  },
+  {
+    "name": "DTI/38/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1131510319,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/38/vin_1.pkl",
+    "compressed_size": 1453105,
+    "size": 4001572,
+    "offset": 1131510356,
+    "method": 8,
+    "crc32": 568085634
+  },
+  {
+    "name": "DTI/38/vin_2.pkl",
+    "compressed_size": 8185597,
+    "size": 100029018,
+    "offset": 1132963507,
+    "method": 8,
+    "crc32": 1734784962
+  },
+  {
+    "name": "DTI/38/vin_3.pkl",
+    "compressed_size": 46402318,
+    "size": 100600610,
+    "offset": 1141149150,
+    "method": 8,
+    "crc32": 3602061406
+  },
+  {
+    "name": "DTI/39/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1187551514,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/39/vin_1.pkl",
+    "compressed_size": 1490056,
+    "size": 4128244,
+    "offset": 1187551551,
+    "method": 8,
+    "crc32": 3707278815
+  },
+  {
+    "name": "DTI/39/vin_2.pkl",
+    "compressed_size": 8446202,
+    "size": 103195818,
+    "offset": 1189041653,
+    "method": 8,
+    "crc32": 2559043051
+  },
+  {
+    "name": "DTI/39/vin_3.pkl",
+    "compressed_size": 47801739,
+    "size": 103785506,
+    "offset": 1197487901,
+    "method": 8,
+    "crc32": 1173380816
+  },
+  {
+    "name": "DTI/4/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1245289686,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/4/vin_1.pkl",
+    "compressed_size": 2051,
+    "size": 4329,
+    "offset": 1245289722,
+    "method": 8,
+    "crc32": 2454337182
+  },
+  {
+    "name": "DTI/4/vin_2.pkl",
+    "compressed_size": 7162,
+    "size": 98413,
+    "offset": 1245291818,
+    "method": 8,
+    "crc32": 3057990032
+  },
+  {
+    "name": "DTI/4/vin_3.pkl",
+    "compressed_size": 45938,
+    "size": 98973,
+    "offset": 1245299025,
+    "method": 8,
+    "crc32": 1930322181
+  },
+  {
+    "name": "DTI/40/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1245345008,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/40/vin_1.pkl",
+    "compressed_size": 1299582,
+    "size": 3571432,
+    "offset": 1245345045,
+    "method": 8,
+    "crc32": 945138895
+  },
+  {
+    "name": "DTI/40/vin_2.pkl",
+    "compressed_size": 7267957,
+    "size": 89275616,
+    "offset": 1246644673,
+    "method": 8,
+    "crc32": 629493847
+  },
+  {
+    "name": "DTI/40/vin_3.pkl",
+    "compressed_size": 41434813,
+    "size": 89785760,
+    "offset": 1253912676,
+    "method": 8,
+    "crc32": 2587516651
+  },
+  {
+    "name": "DTI/41/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1295347535,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/41/vin_1.pkl",
+    "compressed_size": 1276474,
+    "size": 3548752,
+    "offset": 1295347572,
+    "method": 8,
+    "crc32": 181680537
+  },
+  {
+    "name": "DTI/41/vin_2.pkl",
+    "compressed_size": 7181947,
+    "size": 88708616,
+    "offset": 1296624092,
+    "method": 8,
+    "crc32": 1042168572
+  },
+  {
+    "name": "DTI/41/vin_3.pkl",
+    "compressed_size": 41221398,
+    "size": 89215520,
+    "offset": 1303806085,
+    "method": 8,
+    "crc32": 4129500060
+  },
+  {
+    "name": "DTI/42/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1345027529,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/42/vin_1.pkl",
+    "compressed_size": 829093,
+    "size": 2257504,
+    "offset": 1345027566,
+    "method": 8,
+    "crc32": 482541340
+  },
+  {
+    "name": "DTI/42/vin_2.pkl",
+    "compressed_size": 4635539,
+    "size": 56427416,
+    "offset": 1345856705,
+    "method": 8,
+    "crc32": 2707880842
+  },
+  {
+    "name": "DTI/42/vin_3.pkl",
+    "compressed_size": 26534474,
+    "size": 56749856,
+    "offset": 1350492290,
+    "method": 8,
+    "crc32": 2163088840
+  },
+  {
+    "name": "DTI/43/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1377026810,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/43/vin_1.pkl",
+    "compressed_size": 1071506,
+    "size": 2961088,
+    "offset": 1377026847,
+    "method": 8,
+    "crc32": 4244032992
+  },
+  {
+    "name": "DTI/43/vin_2.pkl",
+    "compressed_size": 5839397,
+    "size": 74017016,
+    "offset": 1378098399,
+    "method": 8,
+    "crc32": 702963155
+  },
+  {
+    "name": "DTI/43/vin_3.pkl",
+    "compressed_size": 34447227,
+    "size": 74439968,
+    "offset": 1383937842,
+    "method": 8,
+    "crc32": 554434759
+  },
+  {
+    "name": "DTI/44/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1418385115,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/44/vin_1.pkl",
+    "compressed_size": 995803,
+    "size": 2689880,
+    "offset": 1418385152,
+    "method": 8,
+    "crc32": 676263944
+  },
+  {
+    "name": "DTI/44/vin_2.pkl",
+    "compressed_size": 5456838,
+    "size": 67236816,
+    "offset": 1419381001,
+    "method": 8,
+    "crc32": 338364211
+  },
+  {
+    "name": "DTI/44/vin_3.pkl",
+    "compressed_size": 31400062,
+    "size": 67621024,
+    "offset": 1424837885,
+    "method": 8,
+    "crc32": 2933481328
+  },
+  {
+    "name": "DTI/45/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1456237993,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/45/vin_1.pkl",
+    "compressed_size": 1202737,
+    "size": 3189960,
+    "offset": 1456238030,
+    "method": 8,
+    "crc32": 3707028529
+  },
+  {
+    "name": "DTI/45/vin_2.pkl",
+    "compressed_size": 6786462,
+    "size": 79738816,
+    "offset": 1457440813,
+    "method": 8,
+    "crc32": 1433665195
+  },
+  {
+    "name": "DTI/45/vin_3.pkl",
+    "compressed_size": 37257379,
+    "size": 80194464,
+    "offset": 1464227321,
+    "method": 8,
+    "crc32": 3064054983
+  },
+  {
+    "name": "DTI/46/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1501484746,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/46/vin_1.pkl",
+    "compressed_size": 338266,
+    "size": 938536,
+    "offset": 1501484783,
+    "method": 8,
+    "crc32": 417396454
+  },
+  {
+    "name": "DTI/46/vin_2.pkl",
+    "compressed_size": 1833772,
+    "size": 23453216,
+    "offset": 1501823095,
+    "method": 8,
+    "crc32": 1489158801
+  },
+  {
+    "name": "DTI/46/vin_3.pkl",
+    "compressed_size": 11188432,
+    "size": 23587232,
+    "offset": 1503656913,
+    "method": 8,
+    "crc32": 1810780329
+  },
+  {
+    "name": "DTI/47/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1514845391,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/47/vin_1.pkl",
+    "compressed_size": 1122014,
+    "size": 3143592,
+    "offset": 1514845428,
+    "method": 8,
+    "crc32": 3106483524
+  },
+  {
+    "name": "DTI/47/vin_2.pkl",
+    "compressed_size": 6131300,
+    "size": 78579616,
+    "offset": 1515967488,
+    "method": 8,
+    "crc32": 1200802246
+  },
+  {
+    "name": "DTI/47/vin_3.pkl",
+    "compressed_size": 36528814,
+    "size": 79028640,
+    "offset": 1522098834,
+    "method": 8,
+    "crc32": 1937391101
+  },
+  {
+    "name": "DTI/48/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1558627694,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/48/vin_1.pkl",
+    "compressed_size": 1389918,
+    "size": 3726780,
+    "offset": 1558627731,
+    "method": 8,
+    "crc32": 1503568216
+  },
+  {
+    "name": "DTI/48/vin_2.pkl",
+    "compressed_size": 7375965,
+    "size": 93159218,
+    "offset": 1560017695,
+    "method": 8,
+    "crc32": 2367310289
+  },
+  {
+    "name": "DTI/48/vin_3.pkl",
+    "compressed_size": 43263853,
+    "size": 93691554,
+    "offset": 1567393706,
+    "method": 8,
+    "crc32": 3188129178
+  },
+  {
+    "name": "DTI/49/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1610657605,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/49/vin_1.pkl",
+    "compressed_size": 1267530,
+    "size": 3463576,
+    "offset": 1610657642,
+    "method": 8,
+    "crc32": 2109199356
+  },
+  {
+    "name": "DTI/49/vin_2.pkl",
+    "compressed_size": 6760423,
+    "size": 86579216,
+    "offset": 1611925218,
+    "method": 8,
+    "crc32": 795743031
+  },
+  {
+    "name": "DTI/49/vin_3.pkl",
+    "compressed_size": 40149682,
+    "size": 87073952,
+    "offset": 1618685687,
+    "method": 8,
+    "crc32": 2021306646
+  },
+  {
+    "name": "DTI/5/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1658835415,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/5/vin_1.pkl",
+    "compressed_size": 2085,
+    "size": 3769,
+    "offset": 1658835451,
+    "method": 8,
+    "crc32": 1830801341
+  },
+  {
+    "name": "DTI/5/vin_2.pkl",
+    "compressed_size": 6868,
+    "size": 84413,
+    "offset": 1658837581,
+    "method": 8,
+    "crc32": 1888672156
+  },
+  {
+    "name": "DTI/5/vin_3.pkl",
+    "compressed_size": 39758,
+    "size": 84893,
+    "offset": 1658844494,
+    "method": 8,
+    "crc32": 3084460268
+  },
+  {
+    "name": "DTI/50/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1658884297,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/50/vin_1.pkl",
+    "compressed_size": 1100099,
+    "size": 3007624,
+    "offset": 1658884334,
+    "method": 8,
+    "crc32": 2978617759
+  },
+  {
+    "name": "DTI/50/vin_2.pkl",
+    "compressed_size": 5792059,
+    "size": 75180416,
+    "offset": 1659984479,
+    "method": 8,
+    "crc32": 3727506963
+  },
+  {
+    "name": "DTI/50/vin_3.pkl",
+    "compressed_size": 34906974,
+    "size": 75610016,
+    "offset": 1665776584,
+    "method": 8,
+    "crc32": 1348796285
+  },
+  {
+    "name": "DTI/51/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1700683604,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/51/vin_1.pkl",
+    "compressed_size": 1252749,
+    "size": 3400520,
+    "offset": 1700683641,
+    "method": 8,
+    "crc32": 94516478
+  },
+  {
+    "name": "DTI/51/vin_2.pkl",
+    "compressed_size": 6511770,
+    "size": 85002816,
+    "offset": 1701936436,
+    "method": 8,
+    "crc32": 2805519362
+  },
+  {
+    "name": "DTI/51/vin_3.pkl",
+    "compressed_size": 39292200,
+    "size": 85488544,
+    "offset": 1708448252,
+    "method": 8,
+    "crc32": 799807683
+  },
+  {
+    "name": "DTI/52/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1747740498,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/52/vin_1.pkl",
+    "compressed_size": 1354145,
+    "size": 3746268,
+    "offset": 1747740535,
+    "method": 8,
+    "crc32": 4225764483
+  },
+  {
+    "name": "DTI/52/vin_2.pkl",
+    "compressed_size": 7204399,
+    "size": 93646418,
+    "offset": 1749094726,
+    "method": 8,
+    "crc32": 1393868903
+  },
+  {
+    "name": "DTI/52/vin_3.pkl",
+    "compressed_size": 43184778,
+    "size": 94181538,
+    "offset": 1756299171,
+    "method": 8,
+    "crc32": 3661222315
+  },
+  {
+    "name": "DTI/53/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1799483995,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/53/vin_1.pkl",
+    "compressed_size": 1190061,
+    "size": 3293952,
+    "offset": 1799484032,
+    "method": 8,
+    "crc32": 1926927158
+  },
+  {
+    "name": "DTI/53/vin_2.pkl",
+    "compressed_size": 6447385,
+    "size": 82338616,
+    "offset": 1800674139,
+    "method": 8,
+    "crc32": 2162862213
+  },
+  {
+    "name": "DTI/53/vin_3.pkl",
+    "compressed_size": 38066401,
+    "size": 82809120,
+    "offset": 1807121570,
+    "method": 8,
+    "crc32": 2843920298
+  },
+  {
+    "name": "DTI/54/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1845188017,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/54/vin_1.pkl",
+    "compressed_size": 1170674,
+    "size": 3139616,
+    "offset": 1845188054,
+    "method": 8,
+    "crc32": 3888275537
+  },
+  {
+    "name": "DTI/54/vin_2.pkl",
+    "compressed_size": 6678480,
+    "size": 78480216,
+    "offset": 1846358774,
+    "method": 8,
+    "crc32": 608199949
+  },
+  {
+    "name": "DTI/54/vin_3.pkl",
+    "compressed_size": 36782364,
+    "size": 78928672,
+    "offset": 1853037300,
+    "method": 8,
+    "crc32": 340031014
+  },
+  {
+    "name": "DTI/55/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1889819710,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/55/vin_1.pkl",
+    "compressed_size": 226862,
+    "size": 572184,
+    "offset": 1889819747,
+    "method": 8,
+    "crc32": 349517213
+  },
+  {
+    "name": "DTI/55/vin_2.pkl",
+    "compressed_size": 1225885,
+    "size": 14294416,
+    "offset": 1890046655,
+    "method": 8,
+    "crc32": 580074816
+  },
+  {
+    "name": "DTI/55/vin_3.pkl",
+    "compressed_size": 6919410,
+    "size": 14376096,
+    "offset": 1891272586,
+    "method": 8,
+    "crc32": 1032652669
+  },
+  {
+    "name": "DTI/56/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1898192042,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/56/vin_1.pkl",
+    "compressed_size": 705838,
+    "size": 1813424,
+    "offset": 1898192079,
+    "method": 8,
+    "crc32": 2835723361
+  },
+  {
+    "name": "DTI/56/vin_2.pkl",
+    "compressed_size": 3912937,
+    "size": 45325416,
+    "offset": 1898897963,
+    "method": 8,
+    "crc32": 914386031
+  },
+  {
+    "name": "DTI/56/vin_3.pkl",
+    "compressed_size": 21572070,
+    "size": 45584416,
+    "offset": 1902810946,
+    "method": 8,
+    "crc32": 2495361228
+  },
+  {
+    "name": "DTI/57/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1924383062,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/57/vin_1.pkl",
+    "compressed_size": 1147798,
+    "size": 2917072,
+    "offset": 1924383099,
+    "method": 8,
+    "crc32": 513655021
+  },
+  {
+    "name": "DTI/57/vin_2.pkl",
+    "compressed_size": 6405702,
+    "size": 72916616,
+    "offset": 1925530943,
+    "method": 8,
+    "crc32": 1914440682
+  },
+  {
+    "name": "DTI/57/vin_3.pkl",
+    "compressed_size": 34298091,
+    "size": 73333280,
+    "offset": 1931936691,
+    "method": 8,
+    "crc32": 1197099787
+  },
+  {
+    "name": "DTI/58/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1966234828,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/58/vin_1.pkl",
+    "compressed_size": 773,
+    "size": 1303,
+    "offset": 1966234865,
+    "method": 8,
+    "crc32": 1773111212
+  },
+  {
+    "name": "DTI/58/vin_2.pkl",
+    "compressed_size": 2044,
+    "size": 22804,
+    "offset": 1966235684,
+    "method": 8,
+    "crc32": 918833002
+  },
+  {
+    "name": "DTI/58/vin_3.pkl",
+    "compressed_size": 8878,
+    "size": 22932,
+    "offset": 1966237774,
+    "method": 8,
+    "crc32": 3732195481
+  },
+  {
+    "name": "DTI/59/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1966246698,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/59/vin_1.pkl",
+    "compressed_size": 394,
+    "size": 631,
+    "offset": 1966246735,
+    "method": 8,
+    "crc32": 1005121117
+  },
+  {
+    "name": "DTI/59/vin_2.pkl",
+    "compressed_size": 785,
+    "size": 6004,
+    "offset": 1966247175,
+    "method": 8,
+    "crc32": 3780295637
+  },
+  {
+    "name": "DTI/59/vin_3.pkl",
+    "compressed_size": 892,
+    "size": 6036,
+    "offset": 1966248006,
+    "method": 8,
+    "crc32": 2381536990
+  },
+  {
+    "name": "DTI/6/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1966248944,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/6/vin_1.pkl",
+    "compressed_size": 9293,
+    "size": 29587,
+    "offset": 1966248980,
+    "method": 8,
+    "crc32": 3716748181
+  },
+  {
+    "name": "DTI/6/vin_2.pkl",
+    "compressed_size": 42274,
+    "size": 729816,
+    "offset": 1966258318,
+    "method": 8,
+    "crc32": 2736529817
+  },
+  {
+    "name": "DTI/6/vin_3.pkl",
+    "compressed_size": 354863,
+    "size": 733984,
+    "offset": 1966300637,
+    "method": 8,
+    "crc32": 3654648606
+  },
+  {
+    "name": "DTI/60/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1966655545,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/60/vin_1.pkl",
+    "compressed_size": 43602,
+    "size": 118692,
+    "offset": 1966655582,
+    "method": 8,
+    "crc32": 186941374
+  },
+  {
+    "name": "DTI/60/vin_2.pkl",
+    "compressed_size": 219488,
+    "size": 2957216,
+    "offset": 1966699230,
+    "method": 8,
+    "crc32": 3217015617
+  },
+  {
+    "name": "DTI/60/vin_3.pkl",
+    "compressed_size": 1447872,
+    "size": 2974112,
+    "offset": 1966918764,
+    "method": 8,
+    "crc32": 3950697089
+  },
+  {
+    "name": "DTI/61/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 1968366682,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/61/vin_1.pkl",
+    "compressed_size": 1054148,
+    "size": 2666304,
+    "offset": 1968366719,
+    "method": 8,
+    "crc32": 550335342
+  },
+  {
+    "name": "DTI/61/vin_2.pkl",
+    "compressed_size": 5830469,
+    "size": 66647416,
+    "offset": 1969420913,
+    "method": 8,
+    "crc32": 3530294137
+  },
+  {
+    "name": "DTI/61/vin_3.pkl",
+    "compressed_size": 31351404,
+    "size": 67028256,
+    "offset": 1975251428,
+    "method": 8,
+    "crc32": 276148132
+  },
+  {
+    "name": "DTI/62/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2006602878,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/62/vin_1.pkl",
+    "compressed_size": 668588,
+    "size": 1704616,
+    "offset": 2006602915,
+    "method": 8,
+    "crc32": 3074572495
+  },
+  {
+    "name": "DTI/62/vin_2.pkl",
+    "compressed_size": 3745769,
+    "size": 42605216,
+    "offset": 2007271549,
+    "method": 8,
+    "crc32": 2300541884
+  },
+  {
+    "name": "DTI/62/vin_3.pkl",
+    "compressed_size": 20144679,
+    "size": 42848672,
+    "offset": 2011017364,
+    "method": 8,
+    "crc32": 1494407517
+  },
+  {
+    "name": "DTI/63/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2031162089,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/63/vin_1.pkl",
+    "compressed_size": 610085,
+    "size": 1557392,
+    "offset": 2031162126,
+    "method": 8,
+    "crc32": 823681443
+  },
+  {
+    "name": "DTI/63/vin_2.pkl",
+    "compressed_size": 3429803,
+    "size": 38924616,
+    "offset": 2031772257,
+    "method": 8,
+    "crc32": 4235073929
+  },
+  {
+    "name": "DTI/63/vin_3.pkl",
+    "compressed_size": 18394928,
+    "size": 39147040,
+    "offset": 2035202106,
+    "method": 8,
+    "crc32": 2252472892
+  },
+  {
+    "name": "DTI/64/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2053597080,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/64/vin_1.pkl",
+    "compressed_size": 995057,
+    "size": 2611424,
+    "offset": 2053597117,
+    "method": 8,
+    "crc32": 1781293592
+  },
+  {
+    "name": "DTI/64/vin_2.pkl",
+    "compressed_size": 5775099,
+    "size": 65275416,
+    "offset": 2054592220,
+    "method": 8,
+    "crc32": 2143258449
+  },
+  {
+    "name": "DTI/64/vin_3.pkl",
+    "compressed_size": 30484400,
+    "size": 65648416,
+    "offset": 2060367365,
+    "method": 8,
+    "crc32": 1909287792
+  },
+  {
+    "name": "DTI/65/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2090851811,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/65/vin_1.pkl",
+    "compressed_size": 598664,
+    "size": 1522000,
+    "offset": 2090851848,
+    "method": 8,
+    "crc32": 4284860393
+  },
+  {
+    "name": "DTI/65/vin_2.pkl",
+    "compressed_size": 3359078,
+    "size": 38039816,
+    "offset": 2091450558,
+    "method": 8,
+    "crc32": 3769521228
+  },
+  {
+    "name": "DTI/65/vin_3.pkl",
+    "compressed_size": 18067770,
+    "size": 38257184,
+    "offset": 2094809682,
+    "method": 8,
+    "crc32": 3620664612
+  },
+  {
+    "name": "DTI/66/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2112877498,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/66/vin_1.pkl",
+    "compressed_size": 741400,
+    "size": 1912376,
+    "offset": 2112877535,
+    "method": 8,
+    "crc32": 1773704004
+  },
+  {
+    "name": "DTI/66/vin_2.pkl",
+    "compressed_size": 4172542,
+    "size": 47799216,
+    "offset": 2113618981,
+    "method": 8,
+    "crc32": 2912981519
+  },
+  {
+    "name": "DTI/66/vin_3.pkl",
+    "compressed_size": 22561801,
+    "size": 48072352,
+    "offset": 2117791569,
+    "method": 8,
+    "crc32": 1966568343
+  },
+  {
+    "name": "DTI/67/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2140353416,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/67/vin_1.pkl",
+    "compressed_size": 778624,
+    "size": 1969720,
+    "offset": 2140353453,
+    "method": 8,
+    "crc32": 2583666443
+  },
+  {
+    "name": "DTI/67/vin_2.pkl",
+    "compressed_size": 4298544,
+    "size": 49232816,
+    "offset": 2141132123,
+    "method": 8,
+    "crc32": 857042654
+  },
+  {
+    "name": "DTI/67/vin_3.pkl",
+    "compressed_size": 23201070,
+    "size": 49514144,
+    "offset": 2145430713,
+    "method": 8,
+    "crc32": 491033660
+  },
+  {
+    "name": "DTI/68/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2168631829,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/68/vin_1.pkl",
+    "compressed_size": 729780,
+    "size": 1881408,
+    "offset": 2168631866,
+    "method": 8,
+    "crc32": 1505350169
+  },
+  {
+    "name": "DTI/68/vin_2.pkl",
+    "compressed_size": 3962743,
+    "size": 47025016,
+    "offset": 2169361692,
+    "method": 8,
+    "crc32": 1120549372
+  },
+  {
+    "name": "DTI/68/vin_3.pkl",
+    "compressed_size": 22115048,
+    "size": 47293728,
+    "offset": 2173324481,
+    "method": 8,
+    "crc32": 2827441307
+  },
+  {
+    "name": "DTI/69/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2195439575,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/69/vin_1.pkl",
+    "compressed_size": 796379,
+    "size": 2026056,
+    "offset": 2195439612,
+    "method": 8,
+    "crc32": 2257383001
+  },
+  {
+    "name": "DTI/69/vin_2.pkl",
+    "compressed_size": 4263671,
+    "size": 50641216,
+    "offset": 2196236037,
+    "method": 8,
+    "crc32": 2755392475
+  },
+  {
+    "name": "DTI/69/vin_3.pkl",
+    "compressed_size": 23752528,
+    "size": 50930592,
+    "offset": 2200499754,
+    "method": 8,
+    "crc32": 2412126943
+  },
+  {
+    "name": "DTI/7/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2224252328,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/7/vin_1.pkl",
+    "compressed_size": 1099699,
+    "size": 3044920,
+    "offset": 2224252364,
+    "method": 8,
+    "crc32": 4175383395
+  },
+  {
+    "name": "DTI/7/vin_2.pkl",
+    "compressed_size": 6035259,
+    "size": 76112816,
+    "offset": 2225352108,
+    "method": 8,
+    "crc32": 208198162
+  },
+  {
+    "name": "DTI/7/vin_3.pkl",
+    "compressed_size": 35683823,
+    "size": 76547744,
+    "offset": 2231387412,
+    "method": 8,
+    "crc32": 2435686893
+  },
+  {
+    "name": "DTI/70/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2267071280,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/70/vin_1.pkl",
+    "compressed_size": 615582,
+    "size": 1588864,
+    "offset": 2267071317,
+    "method": 8,
+    "crc32": 3510975543
+  },
+  {
+    "name": "DTI/70/vin_2.pkl",
+    "compressed_size": 3292191,
+    "size": 39711416,
+    "offset": 2267686945,
+    "method": 8,
+    "crc32": 2704969333
+  },
+  {
+    "name": "DTI/70/vin_3.pkl",
+    "compressed_size": 18737075,
+    "size": 39938336,
+    "offset": 2270979182,
+    "method": 8,
+    "crc32": 1353233263
+  },
+  {
+    "name": "DTI/71/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2289716303,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/71/vin_1.pkl",
+    "compressed_size": 823836,
+    "size": 2111176,
+    "offset": 2289716340,
+    "method": 8,
+    "crc32": 1089692174
+  },
+  {
+    "name": "DTI/71/vin_2.pkl",
+    "compressed_size": 4535827,
+    "size": 52769216,
+    "offset": 2290540222,
+    "method": 8,
+    "crc32": 1815696784
+  },
+  {
+    "name": "DTI/71/vin_3.pkl",
+    "compressed_size": 24770571,
+    "size": 53070752,
+    "offset": 2295076095,
+    "method": 8,
+    "crc32": 3176198250
+  },
+  {
+    "name": "DTI/72/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2319846712,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/72/vin_1.pkl",
+    "compressed_size": 744915,
+    "size": 1909632,
+    "offset": 2319846749,
+    "method": 8,
+    "crc32": 151294683
+  },
+  {
+    "name": "DTI/72/vin_2.pkl",
+    "compressed_size": 4057751,
+    "size": 47730616,
+    "offset": 2320591710,
+    "method": 8,
+    "crc32": 3549618380
+  },
+  {
+    "name": "DTI/72/vin_3.pkl",
+    "compressed_size": 22436457,
+    "size": 48003360,
+    "offset": 2324649507,
+    "method": 8,
+    "crc32": 994623586
+  },
+  {
+    "name": "DTI/73/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2347086010,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/73/vin_1.pkl",
+    "compressed_size": 992669,
+    "size": 2602240,
+    "offset": 2347086047,
+    "method": 8,
+    "crc32": 769905337
+  },
+  {
+    "name": "DTI/73/vin_2.pkl",
+    "compressed_size": 5807789,
+    "size": 65045816,
+    "offset": 2348078762,
+    "method": 8,
+    "crc32": 37352406
+  },
+  {
+    "name": "DTI/73/vin_3.pkl",
+    "compressed_size": 30415123,
+    "size": 65417504,
+    "offset": 2353886597,
+    "method": 8,
+    "crc32": 2295772995
+  },
+  {
+    "name": "DTI/74/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2384301766,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/74/vin_1.pkl",
+    "compressed_size": 836977,
+    "size": 2192936,
+    "offset": 2384301803,
+    "method": 8,
+    "crc32": 3651442277
+  },
+  {
+    "name": "DTI/74/vin_2.pkl",
+    "compressed_size": 4820081,
+    "size": 54813216,
+    "offset": 2385138826,
+    "method": 8,
+    "crc32": 3238854236
+  },
+  {
+    "name": "DTI/74/vin_3.pkl",
+    "compressed_size": 25686322,
+    "size": 55126432,
+    "offset": 2389958953,
+    "method": 8,
+    "crc32": 1680102485
+  },
+  {
+    "name": "DTI/75/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2415645321,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/75/vin_1.pkl",
+    "compressed_size": 964845,
+    "size": 2528544,
+    "offset": 2415645358,
+    "method": 8,
+    "crc32": 4152654973
+  },
+  {
+    "name": "DTI/75/vin_2.pkl",
+    "compressed_size": 5370466,
+    "size": 63203416,
+    "offset": 2416610249,
+    "method": 8,
+    "crc32": 1333051227
+  },
+  {
+    "name": "DTI/75/vin_3.pkl",
+    "compressed_size": 29578931,
+    "size": 63564576,
+    "offset": 2421980761,
+    "method": 8,
+    "crc32": 1800231918
+  },
+  {
+    "name": "DTI/76/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2451559738,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/76/vin_1.pkl",
+    "compressed_size": 1014228,
+    "size": 2698448,
+    "offset": 2451559775,
+    "method": 8,
+    "crc32": 181584438
+  },
+  {
+    "name": "DTI/76/vin_2.pkl",
+    "compressed_size": 5604799,
+    "size": 67451016,
+    "offset": 2452574049,
+    "method": 8,
+    "crc32": 461308711
+  },
+  {
+    "name": "DTI/76/vin_3.pkl",
+    "compressed_size": 31781318,
+    "size": 67836448,
+    "offset": 2458178894,
+    "method": 8,
+    "crc32": 97012920
+  },
+  {
+    "name": "DTI/77/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2489960258,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/77/vin_1.pkl",
+    "compressed_size": 245975,
+    "size": 722320,
+    "offset": 2489960295,
+    "method": 8,
+    "crc32": 283400199
+  },
+  {
+    "name": "DTI/77/vin_2.pkl",
+    "compressed_size": 1360443,
+    "size": 18047816,
+    "offset": 2490206316,
+    "method": 8,
+    "crc32": 1092676581
+  },
+  {
+    "name": "DTI/77/vin_3.pkl",
+    "compressed_size": 8646789,
+    "size": 18150944,
+    "offset": 2491566805,
+    "method": 8,
+    "crc32": 292277743
+  },
+  {
+    "name": "DTI/78/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2500213640,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/78/vin_1.pkl",
+    "compressed_size": 192083,
+    "size": 503468,
+    "offset": 2500213677,
+    "method": 8,
+    "crc32": 2463571812
+  },
+  {
+    "name": "DTI/78/vin_2.pkl",
+    "compressed_size": 1041265,
+    "size": 12576616,
+    "offset": 2500405806,
+    "method": 8,
+    "crc32": 630191613
+  },
+  {
+    "name": "DTI/78/vin_3.pkl",
+    "compressed_size": 6086208,
+    "size": 12648480,
+    "offset": 2501447117,
+    "method": 8,
+    "crc32": 624798223
+  },
+  {
+    "name": "DTI/79/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2507533371,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/79/vin_1.pkl",
+    "compressed_size": 1224479,
+    "size": 3236608,
+    "offset": 2507533408,
+    "method": 8,
+    "crc32": 835410745
+  },
+  {
+    "name": "DTI/79/vin_2.pkl",
+    "compressed_size": 6968242,
+    "size": 80905016,
+    "offset": 2508757933,
+    "method": 8,
+    "crc32": 279030304
+  },
+  {
+    "name": "DTI/79/vin_3.pkl",
+    "compressed_size": 37984179,
+    "size": 81367328,
+    "offset": 2515726221,
+    "method": 8,
+    "crc32": 3303210469
+  },
+  {
+    "name": "DTI/8/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2553710446,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/8/vin_1.pkl",
+    "compressed_size": 1218588,
+    "size": 3323352,
+    "offset": 2553710482,
+    "method": 8,
+    "crc32": 3942477481
+  },
+  {
+    "name": "DTI/8/vin_2.pkl",
+    "compressed_size": 6743496,
+    "size": 83073616,
+    "offset": 2554929115,
+    "method": 8,
+    "crc32": 349746194
+  },
+  {
+    "name": "DTI/8/vin_3.pkl",
+    "compressed_size": 38978847,
+    "size": 83548320,
+    "offset": 2561672656,
+    "method": 8,
+    "crc32": 1642216853
+  },
+  {
+    "name": "DTI/9/",
+    "compressed_size": 0,
+    "size": 0,
+    "offset": 2600651548,
+    "method": 0,
+    "crc32": 0
+  },
+  {
+    "name": "DTI/9/vin_1.pkl",
+    "compressed_size": 1195138,
+    "size": 3168904,
+    "offset": 2600651584,
+    "method": 8,
+    "crc32": 1351445670
+  },
+  {
+    "name": "DTI/9/vin_2.pkl",
+    "compressed_size": 6798922,
+    "size": 79212416,
+    "offset": 2601846767,
+    "method": 8,
+    "crc32": 3735541380
+  },
+  {
+    "name": "DTI/9/vin_3.pkl",
+    "compressed_size": 37078040,
+    "size": 79665056,
+    "offset": 2608645734,
+    "method": 8,
+    "crc32": 3299199166
+  },
+  {
+    "name": "DTI/Labels.xls",
+    "compressed_size": 7057,
+    "size": 23040,
+    "offset": 2645723819,
+    "method": 8,
+    "crc32": 2802395145
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "date_local": "2026-10-22",
+  "rwth979878": {
+    "url": "https://publications.rwth-aachen.de/record/979878/files/Electric_Vehicle_and_Battery_Data.zip",
+    "result": "HTML JavaScript site challenge, not ZIP; no dataset bytes used",
+    "model_trained": false
+  },
+  "gis10656500": {
+    "metadata_accessed": true,
+    "archive_names": [
+      "DTI.zip",
+      "GIS.zip",
+      "QAS_1.zip",
+      "QAS_2.zip",
+      "QAS_3.zip",
+      "QAS_4.zip",
+      "QAS_5.zip"
+    ],
+    "new_archives_downloaded": false,
+    "qualification": "Prior GIS audit remains limited to GIS; do not infer labels are absent from other archives."
+  },
+  "autosun_v3": {
+    "metadata_request_result": "HTTP403",
+    "downloaded": false,
+    "model_trained": false
+  }
+}

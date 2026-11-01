@@ -1,50 +1,42 @@
-# HealthCar — Comprehensive EV Health Monitoring and Predictive Maintenance System
+# HealthCar
 
-**BDAPP · modular ML research · October 2026**  
-**Goal:** Develop a reproducible machine-learning system that processes available electric-vehicle measurements, monitors the current condition of critical components, flags unusual behavior, and — where longitudinal evidence supports it — predicts measurable degradation or well-defined future events. Results are communicated as evidence-based owner guidance; all maintenance decisions remain with the driver.
+**EV Health Monitoring and Predictive Maintenance · research project**
 
-## Permanent system architecture
+HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
 
-**Two top-level modules for every major component:**
+## Current checkpoint — 1 November 2026
 
-- **A · Health Monitoring:** observe current signals in their operating context, estimate expected behavior, and flag anomalies for review (not automatically confirmed faults).
-- **B · Predictive Maintenance:** forecast well-defined future targets, such as measurable degradation or validated events, and report uncertainty and applicability.
+**Active work: Battery EV Validation. Status: ACTIVE; full component acceptance pending.**
 
-| Component | A · Monitoring | B · Predictive Maintenance | Research status |
-|---|---|---|---|
-| Battery | Pack-voltage deviations under road operating conditions | Laboratory capacity / SOH forecasts at +1/+5/+10 cycles | **First component research package complete within its stated scope; no full-vehicle diagnosis** |
-| Electric motor | Paderborn laboratory bearing-state monitoring | PRONOSTIA 300-second future vibration-indicator forecasting | **First motor-bearing research milestone C1–C6 executed; EV traction-motor validation pending** |
-| Inverter | Electrical and thermal operating behavior | Power-electronic aging / defined events | Planned; dataset audit pending |
-| Thermal management | Temperature and cooling response | Future temperatures, justified threshold events and eventually defects | Planned; dataset audit pending |
-| Charging system | Charging-session profile and interruptions | Future interruption or deterioration of a specified subsystem | Planned; dataset audit pending |
+Initial selected A/B research has been executed for all five components. Each result has its own source domain and limitations. Some ML candidates did not beat a baseline; those results are retained. Component replay exists; final system integration remains open.
 
-### Plans and iteration workflow
+| Component | Completed research scope | Repository availability |
+|---|---|---|
+| [Battery](components/battery/README.md) | Road voltage; laboratory SOH; scoped EV reference-capacity; ongoing EV anomaly development | Initial code/results and [29 October validation checkpoint](components/battery/ev_validation/GITHUB_CHECKPOINT.md) |
+| [Motor](components/motor/README.md) | Laboratory bearing classification and +300 s vibration forecasting | Code, compressed derived tables and held-out results; forecast ML did not beat baseline |
+| [Inverter](components/inverter/README.md) | Vce monitoring/forecasting on four laboratory IGBT devices | Research report checkpoint; full execution package linked separately |
+| [Thermal](components/thermal/README.md) | Temperature tasks on four CUPRA Born | Verification report checkpoint; full execution package linked separately |
+| [Charging](components/charging/README.md) | Controlled current response; future technical session termination code | Research report checkpoint; full execution package linked separately |
 
-- [**Master Project Plan — v2.0 (RU)**](plans/00_master_plan.pdf): system goal, G1–G6 milestones, common interfaces, research validation, integration.
-- [**Component plans (RU)**](plans/README.md): Battery, Motor, Inverter, Thermal Management, Charging.
-- [**Battery research component**](components/battery/README.md): completed selected A/B experiments and replay, with scope limits.
-- [**Motor-bearing research component**](components/motor/README.md): two executed A/B laboratory-bearing experiments, retained negative forecast comparison and evidence limits.
-- [**Research milestone tracker**](docs/COMPONENT_MILESTONES.md): what is complete, what remains to be validated on an EV.
-- [**Capability tracking**](plans/capability_registry.csv): statuses and missing evidence for each module/component pair.
+Use [component milestones](docs/COMPONENT_MILESTONES.md), the [10-task registry](plans/capability_registry.csv), and [next gates](plans/NEXT_RESEARCH_GATES.md).
 
-**Development cycle:** master plan → component subplan → task card → data audit → baseline and ML experiment → held-out evaluation → unified result contract → system integration. No new model is declared validated without suitable held-out evidence.
+### Latest battery development
 
-## Current preliminary evidence
+| NC2023 profile | EVs | v9 Recall | v9 FPR | Decision |
+|---|---:|---:|---:|---|
+| brand1 | 198 | 56.67% | 6.55% | Recall below 70% |
+| brand2 | 49 | 50.00% | 3.03% | Recall below 70% |
+| brand3 | 100 | 55.56% | 8.79% | Recall below 70% |
 
-The battery research package contains **two independent research tracks**:
+Gates: ROC-AUC ≥0.75, Recall ≥70%, FPR ≤10%, AP above anomaly prevalence **for each claimed profile**. All 347 NC2023 EVs are exposed development data. v7–v9, unsuccessful transfer and the analysis of 19 persistent misses are preserved. A new fragment from a known EV is not a new independent test vehicle.
 
-1. **Battery Monitoring (BMW i3 road data):** mean pack-voltage estimation and statistical review flags on 8 trips / 547 scored 10-second windows. Selected-by-validation MAE 1.420 V; the *electrical Ridge baseline* performed better on the held-out combined result (1.143 V). Neither figure measures fault-detection accuracy.
-2. **Battery Predictive Maintenance (NASA / CALCE laboratory data):** +1/+5/+10-cycle laboratory SOH forecasts, external laboratory interval tests and replay. Laboratory cells are **not** linked to the BMW vehicle and do not establish SOH of that EV pack.
+The separate INL reference-capacity result remains **PASS_SCOPED** on four VINs: MAE 2.304 Ah vs 4.200 Ah persistence. It does not establish live pack SOH or a failure date. DTI has no model scores; channel mapping, normalization and physical-vehicle independence remain unresolved.
 
-**Motor research milestone (Paderborn / PRONOSTIA):** A = laboratory bearing-state classification, held-out macro F1 **0.748** (vibration), **0.631** (current) and **0.619** (fusion), across 12 Paderborn bearings. B = forecast the future vibration indicator **300 seconds** ahead on 6 PRONOSTIA bearings; selected procedure MAE **0.04732**, while the stronger simple baseline achieved **0.04069** (log1p-RMS scale). Nominal 90% intervals covered about **81.8%**. **The selected forecasting approach did not beat the baseline.** These results do not establish EV traction-motor RUL, field failures or vehicle-level diagnosis.
+**Next:** freeze the conditional voltage/temperature-response draft; compare 256-fragment sampling with complete clean histories and q90 with a predefined tail/residual statistic. Keep whole-EV splits, fit-only references and original gates. A successful development result still needs a fresh compatible physical-EV test.
 
-Historical [operating-power BMW research](docs/DATA_PROVENANCE.md) from the earlier iteration remains available in the existing `src`, `scripts` and `results` directories. It represents another operating behavior subproblem, not a component-level proof of failure prediction.
+## Verify saved results
 
-**Explicitly not claimed:** diagnosed EV component failures, validated fleet-level generalization, calibrated probabilities of road vehicle failure, OEM maintenance thresholds, a unified battery SOH of the BMW, or live connected car inference.
-
-## Reproducing existing and component-level experiments
-
-Previous core repository audit:
+Historical core, from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -52,32 +44,31 @@ python scripts/run_iteration19_release_audit.py
 python -m pytest -q
 ```
 
-Battery component research (separate environment recommended to preserve historical version pins):
+Latest battery checkpoint, in its own Python 3.12 environment:
 
 ```bash
-cd components/battery
+cd components/battery/ev_validation
 python -m pip install -r requirements.txt
-python scripts/fetch_sources.py  # fetch externally hosted primary BMW and derived CALCE CSV files, verify fixed Git blob IDs
-python scripts/run_battery.py
+python scripts/verify_oct29.py
+python scripts/verify_error_analysis.py
+python scripts/check_dti_schema.py
 ```
 
-Motor component research (isolated environment; compressed, hash-verified derived data included):
+These commands verify retained evidence; they do not train a new model or create independent validation. [Checkpoint instructions](components/battery/ev_validation/GITHUB_CHECKPOINT.md) describe reproduction and intentionally omitted files.
 
-```bash
-cd components/motor
-python -m pip install -r requirements.txt
-python scripts/restore_published_results.py
-python scripts/verify_motor_execution.py
-# For a fresh computationally heavier train/held-out test run:
-# python scripts/train_motor_models.py
-```
+Initial Battery and Motor commands remain in their READMEs. Battery imports six shared laboratory modules from root `src/healthcar/`; run it from this full repository. Inverter, Thermal and Charging full code/data packages are indexed in their READMEs; those implementations are not yet imported as complete runnable folders here.
 
-The repository stores **source code, small derived inputs, protocols and selected evidence**. Large generated traces, model binaries, and externally licensed raw road CSVs are intentionally not duplicated in Git. `components/battery/scripts/run_battery.py` reproduces generated result files after the verified inputs are available. `components/battery/README_EVIDENCE.md` explains retained and regenerated artifacts.
+## Repository map
 
-## Scientific and data provenance
+- `components/`: component entry points, evidence, current battery validation.
+- `plans/`: original v2.0 PDFs and current task/gate registries.
+- [Milestones](docs/COMPONENT_MILESTONES.md): supported results and open work.
+- [Historical release materials](docs/archive/release20/README.md): old presentation, report and manifest.
+- `src/`, `scripts/`, `notebooks/`, `results/`: retained earlier research pipelines.
+- [Cleanup record](docs/REPOSITORY_CLEANUP_2026-11-01.md): changes and verification.
 
-- BMW i3 road operating and voltage data: [third-party source mirror](https://github.com/HardikJain98/Temperature-Prediction-in-EVs) (the number of independent EV vehicles is unverified).
-- NASA PCoE Battery dataset: [NASA repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/), with published secondary capacity extraction in existing research.
-- CALCE: [University of Maryland CALCE](https://calce.umd.edu/data); the current laboratory evaluation uses a separately published *derived* cycle table.
+## Evidence boundaries
 
-**Do not combine distinct physical assets as a single vehicle history.** Engineering work and model claims remain bounded by their source domains. Original source rights and licences remain with their respective owners.
+Keep laboratory cells, bearings, IGBT devices, EVs and charging points as separate physical assets. Research execution, useful model improvement, EV-component acceptance and live operation are separate statuses. Unavailable functions report their limitation rather than a healthy state or zero risk.
+
+No full-vehicle diagnosis, universal fleet generalization, validated road failure probability or live connected-car operation is claimed. Provenance and attribution remain in source manifests and component reports. Source owners retain their rights. The [Master Plan](plans/00_master_plan.pdf) covers all five components.

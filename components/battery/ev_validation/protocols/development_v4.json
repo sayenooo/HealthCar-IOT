@@ -1,0 +1,17 @@
+{
+  "version": "battery_ev_anomaly_development_v4",
+  "date_local": "2026-10-22",
+  "status": "FROZEN_BEFORE_V4_SCORES",
+  "target": "Published vehicle-level normal/anomaly label; no snippet-specific fault, physical cause or fault-onset horizon",
+  "source": "NC2023 brand1, all 198 already-exposed EVs, 47343 fixed hash-selected snippets from the previous verified package",
+  "purpose": "Compare fixed candidate families and aggregation rules; development only",
+  "exclusions": "Vehicle ID, filename, label, timestamp, mileage, source duration, and snippet count are excluded as predictors",
+  "candidates": ["logistic_all_C0.01", "logistic_all_C0.1", "logistic_all_C1", "logistic_spreads_C0.1", "logistic_spreads_C1", "svm_rbf_C1", "extra_trees", "random_forest", "vehicle_hgb", "healthy_isolation_forest", "cell_spread_baseline", "weak_hgb_q50", "weak_hgb_q90", "weak_hgb_q95", "weak_hgb_q99"],
+  "configuration": "Exact estimators and parameters are specified in scripts/develop_v4.py, whose SHA256 is frozen in manifest.json before execution",
+  "split": "Five stratified whole-EV outer development folds, seed 20261022. Within each outer training group reserve stratified 20% for calibration with seed 20261022+fold. Fit only on remaining EVs.",
+  "weighting": "Snippet learner: equal total weight per EV within class, balanced classes. Vehicle estimators balanced where explicitly configured. All HGB early stopping disabled.",
+  "threshold": "Normal calibration EV scores only: rank ceil((n+1)*0.9), nextafter upward, score >= threshold. Infinity if rank exceeds sample count.",
+  "selection": "Highest mean outer-development standardized partial AUC at FPR 0.10; tie by mean fold recall, then method name. All outer results are development selection evidence, not nested final evaluation.",
+  "future_final_gates": {"auc_min": 0.75, "recall_min": 0.70, "fpr_max": 0.10, "ap_above_prevalence": true, "normal_evs_min": 10, "anomalous_evs_min": 3},
+  "release": "No production, integration or battery EV PASS from this development run. Preserve prior FAIL results. A fresh final source requires separate overlap audit, frozen source-specific input mapping and calibration/test roles before scoring."
+}

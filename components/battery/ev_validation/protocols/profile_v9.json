@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-29",
+  "stage": "DEVELOPMENT_ONLY",
+  "reason": "v8regularized features failed sensitivity. One pre-specified operating-point selection experiment; no subsequent post-outer threshold tuning.",
+  "candidates": "Same8v8candidates and cached inner scores",
+  "selection": "INNER pooled FPR<=.1 and mean fold AUC>=.75 and mean fold AP>prevalence; sort feasible desc, violation asc, recall desc, partial AUC desc, FPR asc, method asc. Violation=max(FPR-.1,0)+max(.75-AUC,0)+max(prevalence-AP,0).",
+  "roles": "Exactly same v8/v7 outer fit calibration roles; no test EV appears in cached inner scores",
+  "threshold": "Unchanged finite-sample normal-only threshold strict>; no alpha tuning",
+  "release": "All347EVs exposed, no fullPASS, no DTI test"
+}

@@ -1,0 +1,156 @@
+{
+  "date": "2026-10-29",
+  "scope": "EV0preflight only; not assumed representative of all80vehicles",
+  "sample_shapes": {
+    "1": [
+      74,
+      1,
+      7
+    ],
+    "2": [
+      74,
+      175
+    ],
+    "3": [
+      74,
+      176
+    ]
+  },
+  "sample_hashes": {
+    "1": "8037f8a9c330bc8b42a750f7135559652250bd251ab49b9ae28ffee4ca4969f5",
+    "2": "cc972995f2e197d661f8ec9b13680ede12970213a52a5e9d362db88b41fef8ae",
+    "3": "bcd84f14c987a918b082525a923bb3db3a09180c297def886a88996dda6166f6"
+  },
+  "blocks": {
+    "vin2": {
+      "global": {
+        "shape": [
+          74,
+          2
+        ],
+        "min": 0.0,
+        "max": 3669.1335007421117
+      },
+      "observed_candidate": {
+        "shape": [
+          74,
+          85
+        ],
+        "min": 3326.0,
+        "max": 3706.0
+      },
+      "model_candidate": {
+        "shape": [
+          74,
+          85
+        ],
+        "min": 0.0,
+        "max": 0.09999999999999964
+      },
+      "context": {
+        "shape": [
+          74,
+          3
+        ],
+        "min": 0.0,
+        "max": 132.70000000000005
+      }
+    },
+    "vin3": {
+      "global": {
+        "shape": [
+          74,
+          2
+        ],
+        "min": 0.0,
+        "max": 2445.641598887303
+      },
+      "observed_candidate": {
+        "shape": [
+          74,
+          85
+        ],
+        "min": 0.452,
+        "max": 45.2
+      },
+      "model_candidate": {
+        "shape": [
+          74,
+          85
+        ],
+        "min": -5.663110112632844e-53,
+        "max": 3.896366578034915e-53
+      },
+      "context": {
+        "shape": [
+          74,
+          4
+        ],
+        "min": 0.0,
+        "max": 1021.0
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "vin1 finite float64 numeric tensor",
+      "passed": true
+    },
+    {
+      "check": "vin1 exact source bytes roundtrip stable",
+      "passed": true
+    },
+    {
+      "check": "vin2 finite float64 numeric tensor",
+      "passed": true
+    },
+    {
+      "check": "vin2 exact source bytes roundtrip stable",
+      "passed": true
+    },
+    {
+      "check": "vin3 finite float64 numeric tensor",
+      "passed": true
+    },
+    {
+      "check": "vin3 exact source bytes roundtrip stable",
+      "passed": true
+    },
+    {
+      "check": "Three files align on74rows",
+      "passed": true
+    },
+    {
+      "check": "Input tensor has seven channels and one sequence step",
+      "passed": true
+    },
+    {
+      "check": "Two combined tensors imply85cells with3or4context columns",
+      "passed": true
+    },
+    {
+      "check": "110cell published example cannot directly slice this tensor",
+      "passed": true
+    },
+    {
+      "check": "All seven input columns attain0and1 in this example",
+      "passed": true
+    },
+    {
+      "check": "Candidate observed voltages exceed code activation units without conversion",
+      "passed": true
+    },
+    {
+      "check": "Known first source values preserved",
+      "passed": true
+    },
+    {
+      "check": "Unsupported constructor and truncated data both rejected",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "all80_vehicles_scored": false,
+  "physical_input_contract_verified": false,
+  "interpretation": "Layout85cells is an inference from shared tensor widths and published architecture. Channel order, scalers and units remain unverified. Numeric values are described in stored units; no automatic /1000 conversion is approved."
+}

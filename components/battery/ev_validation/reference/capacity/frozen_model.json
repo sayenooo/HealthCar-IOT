@@ -1,0 +1,363 @@
+{
+  "revision": "6",
+  "selected": {
+    "index": 1,
+    "candidate": [
+      "half_local",
+      0.5,
+      false
+    ],
+    "macro_mae_pp": 2.863572749929287
+  },
+  "q": 7.236376907194561,
+  "rank": 26,
+  "calibration_vins": 27,
+  "development_vins": 27,
+  "development_rows": 85,
+  "ranking": [
+    {
+      "index": 1,
+      "candidate": [
+        "half_local",
+        0.5,
+        false
+      ],
+      "macro_mae_pp": 2.863572749929287
+    },
+    {
+      "index": 12,
+      "candidate": [
+        "family",
+        0.0,
+        false
+      ],
+      "macro_mae_pp": 2.9246868459852267
+    },
+    {
+      "index": 13,
+      "candidate": [
+        "family",
+        0.0,
+        true
+      ],
+      "macro_mae_pp": 2.9246868459852267
+    },
+    {
+      "index": 14,
+      "candidate": [
+        "family",
+        0.25,
+        false
+      ],
+      "macro_mae_pp": 3.237255551930348
+    },
+    {
+      "index": 15,
+      "candidate": [
+        "family",
+        0.25,
+        true
+      ],
+      "macro_mae_pp": 3.237255551930348
+    },
+    {
+      "index": 2,
+      "candidate": [
+        "global",
+        0.0,
+        false
+      ],
+      "macro_mae_pp": 3.528637355248476
+    },
+    {
+      "index": 3,
+      "candidate": [
+        "global",
+        0.0,
+        true
+      ],
+      "macro_mae_pp": 3.528637355248476
+    },
+    {
+      "index": 16,
+      "candidate": [
+        "family",
+        0.5,
+        false
+      ],
+      "macro_mae_pp": 3.8021952309657494
+    },
+    {
+      "index": 17,
+      "candidate": [
+        "family",
+        0.5,
+        true
+      ],
+      "macro_mae_pp": 3.8021952309657494
+    },
+    {
+      "index": 4,
+      "candidate": [
+        "global",
+        0.25,
+        false
+      ],
+      "macro_mae_pp": 3.8559770246711063
+    },
+    {
+      "index": 5,
+      "candidate": [
+        "global",
+        0.25,
+        true
+      ],
+      "macro_mae_pp": 3.8559770246711063
+    },
+    {
+      "index": 6,
+      "candidate": [
+        "global",
+        0.5,
+        false
+      ],
+      "macro_mae_pp": 4.246306795728313
+    },
+    {
+      "index": 7,
+      "candidate": [
+        "global",
+        0.5,
+        true
+      ],
+      "macro_mae_pp": 4.246306795728313
+    },
+    {
+      "index": 18,
+      "candidate": [
+        "family",
+        0.75,
+        false
+      ],
+      "macro_mae_pp": 4.536749753027052
+    },
+    {
+      "index": 19,
+      "candidate": [
+        "family",
+        0.75,
+        true
+      ],
+      "macro_mae_pp": 4.536749753027052
+    },
+    {
+      "index": 8,
+      "candidate": [
+        "global",
+        0.75,
+        false
+      ],
+      "macro_mae_pp": 4.758805535408335
+    },
+    {
+      "index": 9,
+      "candidate": [
+        "global",
+        0.75,
+        true
+      ],
+      "macro_mae_pp": 4.758805535408335
+    },
+    {
+      "index": 10,
+      "candidate": [
+        "global",
+        1.0,
+        false
+      ],
+      "macro_mae_pp": 5.313303555922586
+    },
+    {
+      "index": 11,
+      "candidate": [
+        "global",
+        1.0,
+        true
+      ],
+      "macro_mae_pp": 5.313303555922586
+    },
+    {
+      "index": 20,
+      "candidate": [
+        "family",
+        1.0,
+        false
+      ],
+      "macro_mae_pp": 5.313303555922586
+    },
+    {
+      "index": 21,
+      "candidate": [
+        "family",
+        1.0,
+        true
+      ],
+      "macro_mae_pp": 5.313303555922586
+    },
+    {
+      "index": 0,
+      "candidate": [
+        "persistence",
+        0.0,
+        false
+      ],
+      "macro_mae_pp": 5.7078103567172205
+    }
+  ],
+  "priors": [
+    {
+      "vin": "1FADP3R40DL251700",
+      "family": "Focus",
+      "rate": -9.887523332350913
+    },
+    {
+      "vin": "1FADP3R42DL268207",
+      "family": "Focus",
+      "rate": -8.352252252252242
+    },
+    {
+      "vin": "1FADP3R43DL362578",
+      "family": "Focus",
+      "rate": -11.688252641926773
+    },
+    {
+      "vin": "1N4AZ0CP0DC405045",
+      "family": "Leaf",
+      "rate": -8.778928225735484
+    },
+    {
+      "vin": "1N4AZ0CP0DC419270",
+      "family": "Leaf",
+      "rate": -13.029245061250077
+    },
+    {
+      "vin": "1N4AZ0CP2DC420646",
+      "family": "Leaf",
+      "rate": -9.030609919524618
+    },
+    {
+      "vin": "1N4AZ0CP5DC417885",
+      "family": "Leaf",
+      "rate": -11.22236184263293
+    },
+    {
+      "vin": "JA3215H11CU033178",
+      "family": "iMiev",
+      "rate": -10.60553141120769
+    },
+    {
+      "vin": "JA3215H15CU024550",
+      "family": "iMiev",
+      "rate": -8.500000000000002
+    },
+    {
+      "vin": "KL8CL6S05FC718065",
+      "family": "Spark",
+      "rate": -6.2098757570612
+    },
+    {
+      "vin": "KL8CL6S09FC709952",
+      "family": "Spark",
+      "rate": -8.293146098682975
+    },
+    {
+      "vin": "KL8CL6S0XFC718708",
+      "family": "Spark",
+      "rate": -5.907111756168363
+    },
+    {
+      "vin": "KNDJX3AE0F7001919",
+      "family": "Soul",
+      "rate": -13.198627974396503
+    },
+    {
+      "vin": "KNDJX3AE9F7001918",
+      "family": "Soul",
+      "rate": -12.777914387869014
+    },
+    {
+      "vin": "WBY1Z2C50EV285658",
+      "family": "BMW",
+      "rate": -7.020514540023177
+    },
+    {
+      "vin": "WBY1Z2C58EV285486",
+      "family": "BMW",
+      "rate": -7.6243073166149955
+    },
+    {
+      "vin": "WBY1Z2C59EV285626",
+      "family": "BMW",
+      "rate": -7.430460412880384
+    },
+    {
+      "vin": "WDDVP9AB3FJ005157",
+      "family": "B-Class",
+      "rate": -6.663256299149413
+    },
+    {
+      "vin": "WDDVP9AB5FJ004477",
+      "family": "B-Class",
+      "rate": -10.811983553578242
+    },
+    {
+      "vin": "WDDVP9AB8FJ005042",
+      "family": "B-Class",
+      "rate": -9.397959307640688
+    },
+    {
+      "vin": "WMEEJ9AA1EK777525",
+      "family": "Smart",
+      "rate": -2.9127806524651203
+    },
+    {
+      "vin": "WMEEJ9AA3EK732764",
+      "family": "Smart",
+      "rate": -6.581917542888764
+    },
+    {
+      "vin": "WMEEJ9AA5EK732457",
+      "family": "Smart",
+      "rate": -5.55040595528564
+    },
+    {
+      "vin": "WVWKP7AU0FW906525",
+      "family": "e-Golf",
+      "rate": -11.090323539086791
+    },
+    {
+      "vin": "WVWKP7AUXFW905818",
+      "family": "e-Golf",
+      "rate": -10.246966201332137
+    },
+    {
+      "vin": "WVWPP7AU7FW902140",
+      "family": "e-Golf",
+      "rate": -9.042562305295943
+    },
+    {
+      "vin": "WVWPP7AU9FW902012",
+      "family": "e-Golf",
+      "rate": -9.819024488969841
+    }
+  ],
+  "source_hashes": {
+    "inl_reference_capacity.csv": "bbf72f30fc78b8a6e8e7f330e103f6c24cbb84c8b1fb40d3127e05765af89b2b",
+    "inl_external_final_capacity.csv": "981a342083151e5dabee4020e612508140dfa628a26e39a1e12d7cc32b1bd66d",
+    "inl_revision5_new_capacity.csv": "89366a8a8774dbf377dbe2c28de673d7f35e133dab8dc0b8c8d13d0cb00073b9",
+    "inl_interval_new_cohort.csv": "5560799054d0e60feb285e6ebad02e12aab511787aa677afbea2274c5c720ff4"
+  },
+  "uncertainty_qualification": "OOF residual interval, selected on same development data; no independent conformal guarantee",
+  "reconstructed_after_workspace_reset": true,
+  "new_target_metrics_seen": false
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "member": "DTI/Labels.xls",
+    "size": 23040,
+    "crc32_verified": true,
+    "sha256": "9b5d444beb2dfa3eaba7b32e5fdf0537484a7fdc92c68fe8ad8bcc12780070be",
+    "sheets": [
+      "Sheet1",
+      "Sheet2",
+      "Sheet3"
+    ],
+    "schemas": {
+      "Sheet1": {
+        "rows": 80,
+        "columns": [
+          "Num",
+          "Label"
+        ],
+        "dtypes": {
+          "Num": "int64",
+          "Label": "int64"
+        }
+      },
+      "Sheet2": {
+        "rows": 0,
+        "columns": [],
+        "dtypes": {}
+      },
+      "Sheet3": {
+        "rows": 0,
+        "columns": [],
+        "dtypes": {}
+      }
+    }
+  },
+  {
+    "member": "DTI/0/vin_1.pkl",
+    "size": 4553,
+    "crc32_verified": true,
+    "sha256": "8037f8a9c330bc8b42a750f7135559652250bd251ab49b9ae28ffee4ca4969f5",
+    "pickle_globals": []
+  }
+]

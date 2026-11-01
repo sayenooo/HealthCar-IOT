@@ -1,0 +1,30 @@
+{
+  "new_source": "NC2023 brand3",
+  "new_declared_vehicles": 100,
+  "new_vehicles_with_data": 100,
+  "new_snippets": 29598,
+  "new_columns": [
+    "volt",
+    "current",
+    "soc",
+    "max_single_volt",
+    "min_single_volt",
+    "max_temp",
+    "min_temp",
+    "timestamp"
+  ],
+  "new_bad_records": 0,
+  "new_missing_vehicle_ids": [],
+  "new_class_counts": {
+    "0": 91,
+    "1": 9
+  },
+  "old_source": "EVBattery dataset3 used previously",
+  "old_snippets": 176327,
+  "exact_six_channel_overlaps": {},
+  "exact_overlap_pairs": 0,
+  "fingerprint": "SHA256 of six released float64 sensor channels, excluding timestamp and pack-voltage channel",
+  "interpretation": "Any match establishes source data reuse for the mapped IDs. No exact match does not prove physical VIN independence; release identities remain anonymized.",
+  "new_source_sha256": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0",
+  "old_source_sha256": "0b258606d79d6392c0f8c76e74b1f544650ab7fbf29e758f078c2c6ab74630ad"
+}

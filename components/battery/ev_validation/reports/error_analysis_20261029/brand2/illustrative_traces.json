@@ -1,0 +1,290 @@
+[
+  {
+    "array_key": "brand2_EV215_first",
+    "source": "brand2",
+    "car": 215,
+    "kind": "first",
+    "member": "battery_brand2/train/17761.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 215,
+      "charge_segment": "223",
+      "mileage": 815.57032
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "1f66ea9e0c31ef8e52f9ea80ee0795a2e70ddbe4a9e89365b805a2e1e5d91143",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand2_EV215_peak_voltage",
+    "source": "brand2",
+    "car": 215,
+    "kind": "peak_voltage",
+    "member": "battery_brand2/train/82766.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 215,
+      "charge_segment": "191",
+      "mileage": 748.43176
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "01405b94b68bf1de152a5522b7103f1358f00d0dffd5d9ac1b91a72f9c49072a",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV215_peak_temperature",
+    "source": "brand2",
+    "car": 215,
+    "kind": "peak_temperature",
+    "member": "battery_brand2/train/95603.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 215,
+      "charge_segment": "175",
+      "mileage": 712.06504
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "f908f5b793d4d229fe757429342421afb4d860a1d8f38ddd919c40b17cc3f5bd",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV219_first",
+    "source": "brand2",
+    "car": 219,
+    "kind": "first",
+    "member": "battery_brand2/train/49316.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 219,
+      "charge_segment": "206",
+      "mileage": 790.39336
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "9d72b51ab1babc63e3604d7fdff684d0160d65f156087b2ec63142689a02635b",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV219_peak_voltage",
+    "source": "brand2",
+    "car": 219,
+    "kind": "peak_voltage",
+    "member": "battery_brand2/train/42228.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 219,
+      "charge_segment": "6",
+      "mileage": 162.95088
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "98ca9730f91999354cc8851bb914501b97818a7dd97da6b67d71a84b982333e6",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV219_peak_temperature",
+    "source": "brand2",
+    "car": 219,
+    "kind": "peak_temperature",
+    "member": "battery_brand2/train/31032.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 219,
+      "charge_segment": "7",
+      "mileage": 164.81584
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "58b2c72aaf7048dcc934efcd54ef0704a08592fda64b72ee2bfa10b873b38c24",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV225_first",
+    "source": "brand2",
+    "car": 225,
+    "kind": "first",
+    "member": "battery_brand2/train/8690.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 225,
+      "charge_segment": "65",
+      "mileage": 240.92952000000002
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "214263bc81a9558321d9f452e8309caf1250c8e6b10eb2f41b6a2efa3def2199",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV225_peak_voltage",
+    "source": "brand2",
+    "car": 225,
+    "kind": "peak_voltage",
+    "member": "battery_brand2/train/94761.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 225,
+      "charge_segment": "75",
+      "mileage": 263.30904
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "ddbc087fb4836716fec3a25f8622ea17cd9801314d6e606223dcf4cdf23abec9",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV225_peak_temperature",
+    "source": "brand2",
+    "car": 225,
+    "kind": "peak_temperature",
+    "member": "battery_brand2/train/52336.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 225,
+      "charge_segment": "24",
+      "mileage": 99.48396000000001
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "e178a5933659c86e0ce294ee7ad6d0a829a9bb3860d63f1473bbc45da78088f6",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV239_first",
+    "source": "brand2",
+    "car": 239,
+    "kind": "first",
+    "member": "battery_brand2/test/40596.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 239,
+      "charge_segment": "55",
+      "mileage": 220.8812
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "b31513eb840c1cf41a20e73d7177a997228b8b65e08e0bf49cfbb4e91a4db669",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV239_peak_voltage",
+    "source": "brand2",
+    "car": 239,
+    "kind": "peak_voltage",
+    "member": "battery_brand2/test/51365.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 239,
+      "charge_segment": "1",
+      "mileage": 18.80987
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "cc4bd8f262254965832e43f77c4dbe4511f902526c329f77071cf7d5a48b77fc",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV239_peak_temperature",
+    "source": "brand2",
+    "car": 239,
+    "kind": "peak_temperature",
+    "member": "battery_brand2/test/48777.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 239,
+      "charge_segment": "60",
+      "mileage": 245.47536000000002
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "a57cdc51048acf432c4de2bc0982ead5c848e7bb85832cbefdd29cc70c66dde2",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV240_first",
+    "source": "brand2",
+    "car": 240,
+    "kind": "first",
+    "member": "battery_brand2/test/46436.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 240,
+      "charge_segment": "32",
+      "mileage": 291.28344
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "c2fd3d97ba68369d04bb318b2350b02949e93f5ea8dcc42422976ec1ed0516d0",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV240_peak_voltage",
+    "source": "brand2",
+    "car": 240,
+    "kind": "peak_voltage",
+    "member": "battery_brand2/test/14621.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 240,
+      "charge_segment": "151",
+      "mileage": 554.4759200000001
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "0aff6279961acd36ba99940f1948c236788f3f2c8895349f0ad9af2045f5d941",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV240_peak_temperature",
+    "source": "brand2",
+    "car": 240,
+    "kind": "peak_temperature",
+    "member": "battery_brand2/test/59879.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 240,
+      "charge_segment": "164",
+      "mileage": 590.3764
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "598759a2b895c83ad94d03e856a2d1bfc795b7a52585393a87de095cffbfaf98",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV243_first",
+    "source": "brand2",
+    "car": 243,
+    "kind": "first",
+    "member": "battery_brand2/test/41906.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 243,
+      "charge_segment": "218",
+      "mileage": 799.71816
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "3f089d4481b37a70148c469dd181d583b21f183a9a89d86f44a7af12745edfb7",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand2_EV243_peak_voltage",
+    "source": "brand2",
+    "car": 243,
+    "kind": "peak_voltage",
+    "member": "battery_brand2/test/29112.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 243,
+      "charge_segment": "206",
+      "mileage": 759.62152
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "eab3075896491b10f261c2fc7e8828c45d68aa338b8202160d5a1e4da10d21c1",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand2_EV243_peak_temperature",
+    "source": "brand2",
+    "car": 243,
+    "kind": "peak_temperature",
+    "member": "battery_brand2/test/7977.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 243,
+      "charge_segment": "159",
+      "mileage": 528.83272
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "a7cc207384781b52288a9806944097d40d9325f9f2d91dfe503d31014904c048",
+    "selected_in_256_reservoir": false
+  }
+]

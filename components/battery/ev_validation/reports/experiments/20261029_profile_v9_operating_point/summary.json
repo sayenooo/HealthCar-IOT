@@ -1,0 +1,84 @@
+{
+  "experiment": "v9_operating_point_first",
+  "status": "DEVELOPMENT_ONLY",
+  "full_battery_ev_validation_passed": false,
+  "independent_final_test": false,
+  "production_enabled": false,
+  "final_integration_ready": false,
+  "source_evs": 347,
+  "results": [
+    {
+      "evs": 198,
+      "TN": 157,
+      "FP": 11,
+      "FN": 13,
+      "TP": 17,
+      "auc": 0.8129960317460317,
+      "AP": 0.5907382722086356,
+      "partial_auc_fpr010": 0.7273426622110832,
+      "recall": 0.5666666666666667,
+      "fpr": 0.06547619047619048,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.37427345060922074,
+        0.745392450096737
+      ],
+      "fpr_ci95": [
+        0.033135914463726414,
+        0.1141334921736226
+      ],
+      "source": "brand1",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 32,
+      "FP": 1,
+      "FN": 8,
+      "TP": 8,
+      "auc": 0.7575757575757576,
+      "AP": 0.6947040114060135,
+      "partial_auc_fpr010": 0.7177199627857522,
+      "recall": 0.5,
+      "fpr": 0.030303030303030304,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2465101114905753,
+        0.7534898885094247
+      ],
+      "fpr_ci95": [
+        0.0007669120750481087,
+        0.15759397227249683
+      ],
+      "source": "brand2",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 83,
+      "FP": 8,
+      "FN": 4,
+      "TP": 5,
+      "auc": 0.8931623931623931,
+      "AP": 0.36783753734973246,
+      "partial_auc_fpr010": 0.653621232568601,
+      "recall": 0.5555555555555556,
+      "fpr": 0.08791208791208792,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.21200850677886798,
+        0.8630043377348335
+      ],
+      "fpr_ci95": [
+        0.03872150228570739,
+        0.16589170174739576
+      ],
+      "source": "brand3",
+      "numeric_development_gates_met": false
+    }
+  ],
+  "all_profile_numeric_development_gates_met": false,
+  "selection": "Cached v8 INNER scores only. Feasible inner FPR<=.1,mean-fold AUC>=.75,mean-fold AP>prevalence; then smallest violation and highest recall,partial AUC,lowest FPR,name. Outer scores never select models or thresholds.",
+  "threshold": "Unchanged v7/v8 finite-sample normal-only calibration threshold, strict >",
+  "scope": "All347EVs previously exposed. This objective change is another disclosed development experiment, not a new final test. DTI has no predictions."
+}

@@ -1,0 +1,19 @@
+{
+  "article_url": "https://www.nature.com/articles/s41467-025-56832-8",
+  "article_html_sha256": "fe9ffb0b500e6d1f085005d45edad8eb94779735d1684248132659f5d0fd988d",
+  "supplement_pdf_sha256": "318bc7246da1df5bef7dd8818fce85d6eeb246b9ff200a7e9696fd82dc0f5db2",
+  "code_release_doi": "10.5281/zenodo.14555916",
+  "github_issue_4": "https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis/issues/4",
+  "issue4_status": "open;0comments at retrieval2026-10-29",
+  "code_release_files": [
+    "Class_.py",
+    "Function_.py",
+    "Train_.py",
+    "Test_.py",
+    "README.md",
+    "README.txt",
+    ".gitignore"
+  ],
+  "code_release_preprocessing_pipeline_included": false,
+  "qualification": "Article specifies physical quantities but does not establish exact serialization column meanings/scalers for this processed snapshot."
+}

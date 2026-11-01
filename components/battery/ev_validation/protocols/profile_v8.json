@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-29",
+  "stage": "DEVELOPMENT_ONLY",
+  "source": "347NC2023alreadyexposedEVs; no DTI test predictions",
+  "hypothesis": "Reduce estimator variance using fit-only feature selection/shrinkage and upper-tail normalized features. No repeated post-score parameter tuning in this run.",
+  "candidates": [
+    "reference_et_all",
+    "shrink_lda",
+    "tail_ridge_C01",
+    "tail_elastic_C01",
+    "anova16_rbf_C1",
+    "anova16_rbf_C10",
+    "anova32_hgb",
+    "anova32_extra"
+  ],
+  "features": "Raw cell/temperature spreads plus108(q90-median)/max(abs(IQR),normal-FIT median(abs(IQR))*.1,1e-6), clipped[-20,20]. Alternative raw324 shrinkage LDA; source IDs excluded.",
+  "selection": "Same v7 nested inner3fold partial AUC/FPR .1 then recall/fpr/name",
+  "roles": "Exactly same outer EV IDs and fit/calibration seeds as v7; all fitted preprocessing stays inside fit",
+  "threshold": "Same v7 finite-sample order statistic and strict > on normal-only calibration, min9normals",
+  "gates": {
+    "AUC": 0.75,
+    "recall": 0.7,
+    "FPR_max": 0.1,
+    "AP": "above prevalence"
+  },
+  "release": "No production, integration or independent final PASS. Report every profile, including failures."
+}

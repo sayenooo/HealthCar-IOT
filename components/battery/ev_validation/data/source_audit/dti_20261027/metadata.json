@@ -1,0 +1,166 @@
+{
+  "created": "2024-02-19T02:02:00.367773+00:00",
+  "modified": "2024-02-19T02:02:00.776852+00:00",
+  "id": 10656500,
+  "conceptrecid": "10656499",
+  "doi": "10.5281/zenodo.10656500",
+  "conceptdoi": "10.5281/zenodo.10656499",
+  "doi_url": "https://doi.org/10.5281/zenodo.10656500",
+  "metadata": {
+    "title": "Model-Constrained Deep Learning for Online Fault Diagnosis in Li-ion Batteries over Stochastic Conditions",
+    "doi": "10.5281/zenodo.10656500",
+    "publication_date": "2024-02-14",
+    "description": "<p><span>Here are the datasets for the publication named \"Model-Constrained Deep Learning for Online Fault Diagnosis in Li-ion Batteries over Stochastic Conditions\". We utilize data uploaded from vehicle onboard BMS for network design. We have released the real vehicle dataset of 18.2 million valid entries from 515 vehicles collected by the BMS data center on the cloud. The dataset primarily includes data from three battery manufacturers, which due to confidentiality restrictions, are referred to as DTI, QAS, and GIS in this paper. In addition to normal data samples, the dataset also contains four types of hard-to-collect safety failure samples: thermal runaway, electrolyte leakage, internal short circuit, and excessive aging.</span></p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Cao, Rui",
+        "affiliation": null
+      }
+    ],
+    "dates": [
+      {
+        "type": "submitted"
+      }
+    ],
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "10656499"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Model-Constrained Deep Learning for Online Fault Diagnosis in Li-ion Batteries over Stochastic Conditions",
+  "links": {
+    "self": "https://zenodo.org/api/records/10656500",
+    "self_html": "https://zenodo.org/records/10656500",
+    "preview_html": "https://zenodo.org/records/10656500?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.10656500",
+    "self_doi": "https://doi.org/10.5281/zenodo.10656500",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10656500",
+    "reserve_doi": "https://zenodo.org/api/records/10656500/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/10656499",
+    "parent_html": "https://zenodo.org/records/10656499",
+    "parent_doi": "https://doi.org/10.5281/zenodo.10656499",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10656499",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:10656500/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:10656500/sequence/default",
+    "files": "https://zenodo.org/api/records/10656500/files",
+    "media_files": "https://zenodo.org/api/records/10656500/media-files",
+    "latest": "https://zenodo.org/api/records/10656500/versions/latest",
+    "latest_html": "https://zenodo.org/records/10656500/latest",
+    "versions": "https://zenodo.org/api/records/10656500/versions",
+    "draft": "https://zenodo.org/api/records/10656500/draft",
+    "access_links": "https://zenodo.org/api/records/10656500/access/links",
+    "access_grants": "https://zenodo.org/api/records/10656500/access/grants",
+    "access_users": "https://zenodo.org/api/records/10656500/access/users",
+    "access_request": "https://zenodo.org/api/records/10656500/access/request",
+    "access": "https://zenodo.org/api/records/10656500/access",
+    "communities": "https://zenodo.org/api/records/10656500/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/10656500/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/10656500/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/10656500/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/10656500/quota-increase",
+    "requests": "https://zenodo.org/api/records/10656500/requests"
+  },
+  "updated": "2024-02-19T02:02:00.776852+00:00",
+  "recid": "10656500",
+  "revision": 4,
+  "files": [
+    {
+      "id": "985b2e4c-b7a1-436c-9b01-9f8e54f964f8",
+      "key": "DTI.zip",
+      "size": 2645761724,
+      "checksum": "md5:400135e26d8bac65cc171e63f71fd5dd",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/DTI.zip/content"
+      }
+    },
+    {
+      "id": "3fd06b2c-0c91-4e58-9849-0b9058fc1151",
+      "key": "GIS.zip",
+      "size": 389438075,
+      "checksum": "md5:2b4d5f9d0d045bbe5bb0318ea84f7e7e",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/GIS.zip/content"
+      }
+    },
+    {
+      "id": "de79beed-7bb1-43fb-adfd-55c835908e04",
+      "key": "QAS_1.zip",
+      "size": 6822055228,
+      "checksum": "md5:a3d3a182c7c82df26073a53f698148c8",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/QAS_1.zip/content"
+      }
+    },
+    {
+      "id": "feeaeaae-44f7-42bd-a066-666ff2798eb2",
+      "key": "QAS_2.zip",
+      "size": 6927601162,
+      "checksum": "md5:9183ff01f6cf3e187716ca3a2d7f6b53",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/QAS_2.zip/content"
+      }
+    },
+    {
+      "id": "acd07474-d4b3-4a67-9e83-60a933eeaa94",
+      "key": "QAS_3.zip",
+      "size": 6990430806,
+      "checksum": "md5:7cb6410cac2c44890eaccd9d594887bf",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/QAS_3.zip/content"
+      }
+    },
+    {
+      "id": "4992ac5c-6dc9-442b-96d1-babd54042314",
+      "key": "QAS_4.zip",
+      "size": 5949401675,
+      "checksum": "md5:d138ef98e2fb77c12afc88a6043e3be8",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/QAS_4.zip/content"
+      }
+    },
+    {
+      "id": "f3676c4c-6d81-4ecc-9d1e-c66fac15497f",
+      "key": "QAS_5.zip",
+      "size": 8338767634,
+      "checksum": "md5:f420b38bab7aca514ab834cbfa0010b8",
+      "links": {
+        "self": "https://zenodo.org/api/records/10656500/files/QAS_5.zip/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "1069398"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 45425,
+    "unique_downloads": 12305,
+    "views": 6373,
+    "unique_views": 5492,
+    "version_downloads": 45425,
+    "version_unique_downloads": 12305,
+    "version_unique_views": 5492,
+    "version_views": 6373
+  },
+  "state": "done",
+  "submitted": true
+}

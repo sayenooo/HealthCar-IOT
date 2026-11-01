@@ -1,0 +1,18 @@
+{
+  "created_at_utc": "2026-10-22T09:12:41.956604+00:00",
+  "prior_package_sha256": "ef17d618b9c89213b202ecf256e184e599b42d1e65162ee61f99451cdc4e8300",
+  "input_sha256": {
+    "brand1_snippet_features.npz": "91e5528cae5890bbeac07d467bbe10810c1b172b8187dfca8e0c96027cda125c",
+    "brand1_vehicle_features.csv": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "vehicle_feature_names.json": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+    "brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092"
+  },
+  "script_sha256": "ef1a9cb16d0bfc76257f6dc74877a90c6cb026b1c96f1944a7580c4750fd8dc4",
+  "protocol_sha256": "e4325518544464fbc585210ff3201360c9fa82ee1365befd93aef645bb9edd17",
+  "versions": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  }
+}

@@ -1,27 +1,37 @@
-# Next research gates — Battery, Motor, then all HealthCar components
+# Next research gates
 
-This backlog preserves the full [Master Plan](00_master_plan.pdf) and five component subplans. Complete research experiments stay frozen; each new task is a separate independently evaluated iteration.
+**1 November 2026 — current work: Battery EV Validation.**
 
-## Battery: open validation
-- [ ] Audit matching real-EV BMS telemetry and independent EV/pack identities; separate road voltage monitoring from lab SOH.
-- [ ] Test pack-specific monitoring on held-out vehicles/operating regimes; quantify review-alert burden and verify any fault labels.
-- [ ] Obtain longitudinal pack degradation measurements and a defensible SOH target for the **same physical pack**.
-- [ ] Only then model documented battery service events / time to intervention (if labels exist); evaluate prospective precision and calibrated risk.
-- [ ] Test online CSV replay of a single EV without filling missing data from unrelated lab cells.
+Initial selected A/B studies have been executed for all five components. Follow the [current milestones](../docs/COMPONENT_MILESTONES.md), not the historical progress wording in the v2.0 planning PDFs.
 
-## Motor: open validation
-- [x] Complete initial Paderborn laboratory bearing Monitoring experiment and independent held-out test.
-- [x] Complete PRONOSTIA +300s vibration-indicator forecasting experiment, **including the negative ML-vs-baseline comparison**.
-- [ ] Audit real traction-motor sensor availability, speed/load operating regimes and physical motor identity.
-- [ ] Evaluate whether bench-bearing features transfer; collect independent field-motor test assets and documented faults.
-- [ ] Find longitudinal damage progression and define an actual event/RUL target rather than calling vibration RMS a failure probability.
-- [ ] Improve calibration and evaluate warnings prospectively with realistic false-alert and lead-time metrics.
-- [ ] Validate common output/owner messaging for a genuine EV motor in system G5/G6.
+## Immediate next battery experiment
 
-## Remaining components
-- [ ] Inverter: planned A/B studies on electrical/thermal context and component degradation; bench IGBT research must not be advertised as whole-EV inverter validation.
-- [ ] Thermal: planned expected-temperature Monitoring and validated future threshold/condition tasks.
-- [ ] Charging: planned behavior/interruption Monitoring and labeled future interruption/degradation targets.
-- [ ] Each planned component follows task card → dataset audit → baseline → independent test → validated domain → replay integration.
+1. Read the [29 October checkpoint](../components/battery/ev_validation/GITHUB_CHECKPOINT.md), current state, failed transfer and 19-miss error analysis.
+2. Freeze the [conditional response draft](../components/battery/ev_validation/docs/NEXT_CONDITIONAL_RESPONSE_EXPERIMENT_DRAFT.md) before execution: voltage/temperature residual target, input contract, operating-condition controls, model/baseline, aggregation, splits and acceptance criteria.
+3. Predefine the comparison of 256-fragment sampling against complete clean histories, and q90 aggregation against a tail/residual statistic. The audit found six persistent misses affected by q90 aggregation, two outside the sample and eleven unexplained by those rules; analogous flags also occur in 33 normal EVs. These findings motivate an experiment, not a new detection claim.
+4. Keep whole-EV splits and fit-only normalization/reference estimation. Do not tune on held-out outcomes or relabel disclosed NC2023 vehicles as a fresh external test.
+5. Evaluate each claimed profile against the original gates: ROC-AUC ≥0.75, Recall ≥0.70, FPR ≤0.10 and AP above prevalence. Preserve negative results and compare false-alert burden as well as recall.
+6. If development passes, freeze the complete input/model/threshold procedure, then obtain a compatible independent physical-EV cohort for external evaluation. New fragments from known EVs do not satisfy this gate.
 
-**Rule:** A component may be tagged `research_milestone_executed` only for the stated targets and held-out source domain; `ev_component_validated` and `fully_integrated` remain false until their independent gates pass.
+No new model was trained during repository cleanup.
+
+## DTI — blocked input contract
+
+The retained schema check concerns EV 0 tensors, not model performance. Before scoring, establish channel meanings/units, scaler provenance and inversion, time/sampling semantics, label timing and physical-vehicle independence from previous sources. The source is described as 80 EVs with only three anomalous cases; this limits the strength of any eventual evaluation. Use the [required clarifications](../components/battery/ev_validation/docs/DTI_REQUIRED_CLARIFICATIONS_2026-10-29.md). No request has been sent.
+
+## Preserve separate evidence
+
+- INL reference-capacity remains **PASS_SCOPED** on four VINs and tested 216–406 day horizons. Do not turn it into live SOH, road failure risk or a universal maintenance date.
+- BMW road voltage, NASA/CALCE cells and NC2023 anomaly work retain separate physical identities and targets.
+- Motor: retain negative forecast comparison; obtain EV traction-motor data, documented faults and calibrated prospective warnings.
+- Inverter: distinguish four laboratory IGBT devices from a complete inverter; obtain field inputs and outcomes.
+- Thermal: retain successful temperature horizons and the failed 10 s improvement gate; acquire cooling-actuator channels and true fault labels.
+- Charging: retain time-ordered results; assess unseen stations and known EV identities, and distinguish termination codes from diagnosed defects.
+
+## Repository and integration work
+
+- Import full Inverter, Thermal and Charging code/data packages in separately reviewed changes, preserving their provenance and reproduction boundaries.
+- Keep the ten-task [capability registry](capability_registry.csv) current.
+- After component acceptance, test the common result contract, causal sequential replay, missing inputs and owner explanations on one genuine vehicle.
+
+A completed research experiment does not automatically set `ev_component_validated` or `fully_integrated` to true.

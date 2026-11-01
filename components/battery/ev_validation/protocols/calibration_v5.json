@@ -1,0 +1,10 @@
+{
+  "version": "v5_operating_point_development",
+  "reason": "V4 low-FPR ranking leader ExtraTrees achieved recall 56.7% at FPR 4.76%; development-only score diagnostic indicated room to improve recall. No final data is used.",
+  "status": "FROZEN_BEFORE_V5_SCORES",
+  "data": "Same 198 previously exposed brand1 EVs; same whole-EV folds and fit/calibration roles as v4",
+  "models": ["extra_trees", "random_forest", "weak_hgb_q95"],
+  "operating_points": "Empirical linear normal-calibration score quantiles 0.80, 0.85, 0.90, 0.95; no probabilistic FPR guarantee. Test outcomes never set fold thresholds.",
+  "selection": "Among development candidates with pooled FPR<=0.10, AUC>=0.75 and AP above prevalence, maximize recall, then minimize FPR, then maximize mean-fold partial AUC, then method name.",
+  "release": "DEVELOPMENT_ONLY; no independent pass or integration. The complete selection history, all failures, protocol and script hashes must be retained. Any fresh source requires frozen independent calibration/test roles and overlap verification."
+}

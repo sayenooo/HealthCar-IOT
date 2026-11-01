@@ -1,0 +1,121 @@
+{
+  "created": "2024-12-25T18:35:49.343737+00:00",
+  "modified": "2024-12-25T18:41:45.499568+00:00",
+  "id": 14555916,
+  "conceptrecid": "14555915",
+  "doi": "10.5281/zenodo.14555916",
+  "conceptdoi": "10.5281/zenodo.14555915",
+  "doi_url": "https://doi.org/10.5281/zenodo.14555916",
+  "metadata": {
+    "title": "Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis",
+    "doi": "10.5281/zenodo.14555916",
+    "publication_date": "2024-12-25",
+    "description": "<p>Model-Constrained Deep Learning for Online Fault Diagnosis in Li-ion Batteries over Stochastic Conditions for the Proposed Scenario Code. The meaning of the code file is as follows: Train: Training of the network in Fig 1(b) and Fig 1(c) of the proposed method with the directed linear layer in Fig 1(d) Test: Test on sample data Class: the desired class Function: the required function Dataset acquisition link: https://doi.org/10.5281/zenodo.10656500</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "crcaorui",
+        "affiliation": null
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis/tree/v1.0.0",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "version": "v1.0.0",
+    "custom": {
+      "code:codeRepository": "https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis"
+    },
+    "resource_type": {
+      "title": "Software",
+      "type": "software"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "14555915"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis",
+  "links": {
+    "self": "https://zenodo.org/api/records/14555916",
+    "self_html": "https://zenodo.org/records/14555916",
+    "preview_html": "https://zenodo.org/records/14555916?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.14555916",
+    "self_doi": "https://doi.org/10.5281/zenodo.14555916",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14555916",
+    "reserve_doi": "https://zenodo.org/api/records/14555916/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/14555915",
+    "parent_html": "https://zenodo.org/records/14555915",
+    "parent_doi": "https://doi.org/10.5281/zenodo.14555915",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.14555915",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:14555916/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:14555916/sequence/default",
+    "files": "https://zenodo.org/api/records/14555916/files",
+    "media_files": "https://zenodo.org/api/records/14555916/media-files",
+    "latest": "https://zenodo.org/api/records/14555916/versions/latest",
+    "latest_html": "https://zenodo.org/records/14555916/latest",
+    "versions": "https://zenodo.org/api/records/14555916/versions",
+    "draft": "https://zenodo.org/api/records/14555916/draft",
+    "access_links": "https://zenodo.org/api/records/14555916/access/links",
+    "access_grants": "https://zenodo.org/api/records/14555916/access/grants",
+    "access_users": "https://zenodo.org/api/records/14555916/access/users",
+    "access_request": "https://zenodo.org/api/records/14555916/access/request",
+    "access": "https://zenodo.org/api/records/14555916/access",
+    "communities": "https://zenodo.org/api/records/14555916/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/14555916/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/14555916/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/14555916/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/14555916/quota-increase",
+    "requests": "https://zenodo.org/api/records/14555916/requests"
+  },
+  "updated": "2024-12-25T18:41:45.499568+00:00",
+  "recid": "14555916",
+  "revision": 8,
+  "files": [
+    {
+      "id": "6ccde271-ee26-44d7-a697-c62ff35cb350",
+      "key": "crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis-v1.0.0.zip",
+      "size": 12656,
+      "checksum": "md5:ce396f04084e86d593488a687a2c0606",
+      "links": {
+        "self": "https://zenodo.org/api/records/14555916/files/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis-v1.0.0.zip/content"
+      }
+    }
+  ],
+  "swh": {
+    "swhid": "swh:1:dir:db508490fded01017d84fa91fcb2ed8bfdea64d5;origin=https://doi.org/10.5281/zenodo.14555915;visit=swh:1:snp:99ee76e999167338e881097b480cba416ff81453;anchor=swh:1:rel:5c593f06cc34842ea2a4b45399aa46f71de72e73;path=crcaorui-Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis-ede1f2c"
+  },
+  "owners": [
+    {
+      "id": "1069398"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 777,
+    "unique_downloads": 711,
+    "views": 2554,
+    "unique_views": 2323,
+    "version_downloads": 777,
+    "version_unique_downloads": 711,
+    "version_unique_views": 2323,
+    "version_views": 2554
+  },
+  "state": "done",
+  "submitted": true
+}

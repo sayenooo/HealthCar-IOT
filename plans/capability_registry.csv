@@ -1,11 +1,11 @@
-component,module,status,evidence_or_plan,missing_evidence
-battery,monitoring,executed_research,"BMW i3 road pack voltage; 8 trip holdouts, selected model 1.420 V; no verified faults",independent EV identity; true fault outcomes; field BMS signals
-battery,predictive_maintenance,executed_research,NASA lab cell SOH +1/+5/+10; CALCE external intervals,true longitudinal EV pack SOH / service outcomes
-motor,monitoring,executed_research,"Paderborn laboratory bearing state; 12 bearings / 952 examples; held-out bearing-balanced macro F1 vibration 0.748, currents 0.631, fusion 0.619","not verified on EV traction motor; prospective alerts; domain transfer"
-motor,predictive_maintenance,executed_research,"PRONOSTIA lab bearings; 6 independent bearings; +300s future vibration indicator selected MAE 0.04732 vs better baseline 0.04069, empirical interval coverage 81.8%","model does not beat baseline; not RUL/failure risk; EV-domain validation and calibration pending"
-inverter,monitoring,planned,inverter electrical/thermal subplan,actual EV inverter data; validated contexts
-inverter,predictive_maintenance,planned,NASA IGBT aging candidate,degradation history of physical units; EV inverter applicability
-thermal,monitoring,planned,thermal subplan,synchronized vehicle thermal/cooling logs
-thermal,predictive_maintenance,planned,temperature horizons or justified failure events,future temperature targets and/or confirmed defects
-charging,monitoring,planned,charging behavior / interruption detection,session-ID and station-ID data; interruption causes
-charging,predictive_maintenance,planned,future interruption / degradation plan,time-ordered labels / service histories; EV vs EVSE separation
+component,module,status,evidence_or_plan,missing_evidence,evidence_path
+battery,monitoring,executed_research,BMW road voltage MAE 1.420 V vs Ridge 1.143 V; NC2023 v9 recall 56.67/50.00/55.56% and FPR 6.55/3.03/8.79%; all 347 EVs development,ACTIVE: recall gate fails; compatible independent physical EVs; confirmed input contract,components/battery/README.md
+battery,predictive_maintenance,executed_research,"NASA/CALCE laboratory SOH; separate INL reference-capacity PASS_SCOPED on 4 VINs, MAE 2.304 vs 4.200 Ah; tested 216-406 days",Live pack SOH and actual failure/service events remain unsupported,components/battery/evidence/research_report_ru.md
+motor,monitoring,executed_research,"Paderborn lab: 12 bearings / 952 examples; held-out macro F1 vibration 0.748, currents 0.631, fusion 0.619",EV traction-motor transfer; documented faults and prospective alerts,components/motor/README.md
+motor,predictive_maintenance,executed_research,PRONOSTIA lab: 6 bearings; +300 s log1p RMS MAE 0.04732 vs better baseline 0.04069; interval coverage 81.8%,Useful improvement; EV-domain validation and calibration; not RUL/failure risk,components/motor/README.md
+inverter,monitoring,executed_research,4 lab IGBT devices; Vce MAE 0.1240 vs 0.1265 V; improvement 1.9% below 5%; coverage 80.9%,Whole EV inverter validation; field outcomes; full code package not imported here,components/inverter/README.md
+inverter,predictive_maintenance,executed_research,4 lab IGBT devices; future Vce persistence selected in all folds; MAE 0.1234 V,Useful ML improvement; whole-inverter field degradation/events,components/inverter/README.md
+thermal,monitoring,executed_research,4 CUPRA Born; 10 s MAE 0.286 vs 0.292 degC; improvement 2.1% below 5%,Cooling fault labels; pump/fan channels; full code package not imported here,components/thermal/README.md
+thermal,predictive_maintenance,executed_research,4 CUPRA Born; 30/60/120 s MAE improvement 17.2/25.9/34.1%,Broader EV validation; confirmed failure targets rather than only temperatures,components/thermal/README.md
+charging,monitoring,executed_research,Controlled current response MAE 0.1083 vs 0.1100 A; improvement 1.54% below 5%,Field transfer and actual defect labels; full code package not imported here,components/charging/README.md
+charging,predictive_maintenance,executed_research,Technical session termination <=30 min; Brier 0.08010 vs 0.09096; 155841 future sessions; all 92 test stations seen in train,Unseen stations and physical EV identities; termination code is not a defect diagnosis,components/charging/README.md

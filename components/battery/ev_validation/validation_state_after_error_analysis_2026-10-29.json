@@ -1,0 +1,414 @@
+{
+  "date_local": "2026-10-29",
+  "component": "battery",
+  "stage": "EV_validation",
+  "evaluation_status": "ACTIVE_EV_BATTERY_VALIDATION",
+  "overall_decision": "PARTIAL_EV_EVIDENCE_NOT_COMPONENT_PASS",
+  "full_battery_ev_validation_passed": false,
+  "real_EV_anomaly_screen_validated": false,
+  "production_enabled": false,
+  "final_integration_ready": false,
+  "development_v5": {
+    "method": "extra_trees__normal_q90",
+    "vehicles": 198,
+    "recall": 0.7,
+    "fpr": 0.08333333333333333,
+    "auc": 0.8612103174603175,
+    "decision": "NUMERIC_DEVELOPMENT_GATES_MET_ONLY"
+  },
+  "external_brand3": {
+    "test_vehicles": 65,
+    "normal": 59,
+    "anomalous": 6,
+    "TP": 0,
+    "FP": 7,
+    "recall": 0,
+    "fpr": 0.11864406779661017,
+    "auc": 0.5451977401129944,
+    "decision": "FAIL_PRESERVED"
+  },
+  "profile_development_v6": {
+    "vehicles": 347,
+    "pooled_recall": 0.7090909090909091,
+    "pooled_fpr": 0.0958904109589041,
+    "auc": 0.8874533001245329,
+    "decision": "DEVELOPMENT_ONLY_WITH_PROFILE_FAILURES",
+    "brand2_fpr": 0.21212121212121213,
+    "brand1_recall": 0.6666666666666666
+  },
+  "capacity_reference": {
+    "historical_decision": "PASS_SCOPED",
+    "vehicles": 4,
+    "mae_ah": 2.3037271601994913,
+    "persistence_mae_ah": 4.1999999999999975,
+    "current_action": "NUMERIC_REPRODUCTION_ONLY_NOT_NEW_VALIDATION"
+  },
+  "active_next_step": "Freeze a finite conditional voltage/temperature response experiment with current/SOC temporal relations, fit-only healthy references, robust tail pooling and a controlled sampling comparison. Retain original gates and all EV denominators. In parallel resolve DTI input mapping/scalers and physical source independence before a new final test.",
+  "preserved_order": [
+    "component_research",
+    "EV_component_validation",
+    "final_integration"
+  ],
+  "constraints": [
+    "All347NC2023EVs are now exposed development data",
+    "Cross-release anonymized IDs do not prove physical VIN independence",
+    "No prediction of fault-onset date or live pack SOH is validated",
+    "No move to next component or final integration"
+  ],
+  "development_v7": {
+    "status": "NESTED_DEVELOPMENT_ONLY",
+    "full_battery_ev_validation_passed": false,
+    "independent_final_test": false,
+    "production_enabled": false,
+    "final_integration_ready": false,
+    "source_evs": 347,
+    "results": [
+      {
+        "evs": 198,
+        "TN": 155,
+        "FP": 13,
+        "FN": 11,
+        "TP": 19,
+        "auc": 0.8317460317460318,
+        "AP": 0.556743375342829,
+        "partial_auc_fpr010": 0.7199265524923419,
+        "recall": 0.6333333333333333,
+        "fpr": 0.07738095238095238,
+        "prevalence": 0.15151515151515152,
+        "recall_ci95": [
+          0.43855984901195755,
+          0.8007013749879655
+        ],
+        "fpr_ci95": [
+          0.04184445176190326,
+          0.12868880045643227
+        ],
+        "source": "brand1",
+        "numeric_development_gates_met": false
+      },
+      {
+        "evs": 49,
+        "TN": 31,
+        "FP": 2,
+        "FN": 6,
+        "TP": 10,
+        "auc": 0.7632575757575757,
+        "AP": 0.685698110545031,
+        "partial_auc_fpr010": 0.7031000797448166,
+        "recall": 0.625,
+        "fpr": 0.06060606060606061,
+        "prevalence": 0.32653061224489793,
+        "recall_ci95": [
+          0.35434609430207814,
+          0.8480163249188779
+        ],
+        "fpr_ci95": [
+          0.0074258377422598025,
+          0.20226431252635502
+        ],
+        "source": "brand2",
+        "numeric_development_gates_met": false
+      },
+      {
+        "evs": 100,
+        "TN": 86,
+        "FP": 5,
+        "FN": 4,
+        "TP": 5,
+        "auc": 0.9285714285714286,
+        "AP": 0.4433162153750389,
+        "partial_auc_fpr010": 0.6947550500182079,
+        "recall": 0.5555555555555556,
+        "fpr": 0.054945054945054944,
+        "prevalence": 0.09,
+        "recall_ci95": [
+          0.21200850677886798,
+          0.8630043377348335
+        ],
+        "fpr_ci95": [
+          0.01807892650697888,
+          0.12358107731838751
+        ],
+        "source": "brand3",
+        "numeric_development_gates_met": false
+      }
+    ],
+    "pooled_descriptive": {
+      "evs": 347,
+      "TN": 272,
+      "FP": 20,
+      "FN": 21,
+      "TP": 34,
+      "auc": 0.8264009962640099,
+      "AP": 0.538076759711789,
+      "partial_auc_fpr010": 0.6882829739354612,
+      "recall": 0.6181818181818182,
+      "fpr": 0.0684931506849315,
+      "prevalence": 0.1585014409221902,
+      "recall_ci95": [
+        0.4772622549605021,
+        0.7459083516774546
+      ],
+      "fpr_ci95": [
+        0.04233627003969984,
+        0.1038020977033144
+      ]
+    },
+    "all_profile_numeric_development_gates_met": false,
+    "selection": "Inner 3-fold mean standardized partial AUC at FPR .1, then recall/fpr/name; no outer selection",
+    "threshold": "Normal-only calibration finite-sample 90th order statistic, strict >; minimum 9 normal calibration vehicles",
+    "scope": "All 347 vehicles were exposed before this experiment. Neither nested splits nor conformal calibration create fresh independent evidence. Exchangeability across future fleets is unproven.",
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3"
+    }
+  },
+  "new_source_preflight": {
+    "source": "DTI10656500",
+    "vehicles": 80,
+    "labels_0": 77,
+    "labels_1": 3,
+    "test_predictions_made": false,
+    "input_contract_compatible": false,
+    "physical_vehicle_independence_documented": false
+  },
+  "latest_experiment": "v9_operating_point_first",
+  "development_v8": {
+    "status": "NESTED_DEVELOPMENT_ONLY",
+    "full_battery_ev_validation_passed": false,
+    "independent_final_test": false,
+    "production_enabled": false,
+    "final_integration_ready": false,
+    "source_evs": 347,
+    "results": [
+      {
+        "evs": 198,
+        "TN": 156,
+        "FP": 12,
+        "FN": 14,
+        "TP": 16,
+        "auc": 0.7905753968253968,
+        "AP": 0.5067971330297985,
+        "partial_auc_fpr010": 0.6973684210526315,
+        "recall": 0.5333333333333333,
+        "fpr": 0.07142857142857142,
+        "prevalence": 0.15151515151515152,
+        "recall_ci95": [
+          0.3432552381607341,
+          0.7165819208164629
+        ],
+        "fpr_ci95": [
+          0.03745081226085846,
+          0.12144677063287315
+        ],
+        "source": "brand1",
+        "numeric_development_gates_met": false
+      },
+      {
+        "evs": 49,
+        "TN": 32,
+        "FP": 1,
+        "FN": 8,
+        "TP": 8,
+        "auc": 0.8153409090909091,
+        "AP": 0.7163048043345814,
+        "partial_auc_fpr010": 0.714546783625731,
+        "recall": 0.5,
+        "fpr": 0.030303030303030304,
+        "prevalence": 0.32653061224489793,
+        "recall_ci95": [
+          0.2465101114905753,
+          0.7534898885094247
+        ],
+        "fpr_ci95": [
+          0.0007669120750481087,
+          0.15759397227249683
+        ],
+        "source": "brand2",
+        "numeric_development_gates_met": false
+      },
+      {
+        "evs": 100,
+        "TN": 83,
+        "FP": 8,
+        "FN": 3,
+        "TP": 6,
+        "auc": 0.9426129426129426,
+        "AP": 0.5364534702769996,
+        "partial_auc_fpr010": 0.7487308013623803,
+        "recall": 0.6666666666666666,
+        "fpr": 0.08791208791208792,
+        "prevalence": 0.09,
+        "recall_ci95": [
+          0.29929505620854036,
+          0.9251453685803082
+        ],
+        "fpr_ci95": [
+          0.03872150228570739,
+          0.16589170174739576
+        ],
+        "source": "brand3",
+        "numeric_development_gates_met": false
+      }
+    ],
+    "pooled_descriptive": {
+      "evs": 347,
+      "TN": 271,
+      "FP": 21,
+      "FN": 25,
+      "TP": 30,
+      "auc": 0.8180261519302615,
+      "AP": 0.5101776361842191,
+      "partial_auc_fpr010": 0.6732647309431736,
+      "recall": 0.5454545454545454,
+      "fpr": 0.07191780821917808,
+      "prevalence": 0.1585014409221902,
+      "recall_ci95": [
+        0.405544891157339,
+        0.6802993200048335
+      ],
+      "fpr_ci95": [
+        0.04506675036904397,
+        0.10783485270160287
+      ]
+    },
+    "all_profile_numeric_development_gates_met": false,
+    "selection": "Inner 3-fold mean standardized partial AUC at FPR .1, then recall/fpr/name; no outer selection",
+    "threshold": "Normal-only calibration finite-sample 90th order statistic, strict >; minimum 9 normal calibration vehicles",
+    "scope": "All 347 vehicles were exposed before this experiment. Neither nested splits nor conformal calibration create fresh independent evidence. Exchangeability across future fleets is unproven.",
+    "versions": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3"
+    },
+    "protocol_sha256": "220b19b0f002bfd1f6dc3cca51db4a32136e3939de998f36f6905ca418a16385",
+    "experiment": "v8_regularized_features",
+    "candidate_count": 8,
+    "prior_disclosure": "All347NC2023EVs exposed before v8; DTI never scored. No full component PASS.",
+    "feature_hypothesis": "Normal-fit-scaled upper-tail/median/IQR features plus raw spreads; supervised feature selection fitted only inside each training role; stronger shrinkage."
+  },
+  "development_v9": {
+    "experiment": "v9_operating_point_first",
+    "status": "DEVELOPMENT_ONLY",
+    "full_battery_ev_validation_passed": false,
+    "independent_final_test": false,
+    "production_enabled": false,
+    "final_integration_ready": false,
+    "source_evs": 347,
+    "results": [
+      {
+        "evs": 198,
+        "TN": 157,
+        "FP": 11,
+        "FN": 13,
+        "TP": 17,
+        "auc": 0.8129960317460317,
+        "AP": 0.5907382722086356,
+        "partial_auc_fpr010": 0.7273426622110832,
+        "recall": 0.5666666666666667,
+        "fpr": 0.06547619047619048,
+        "prevalence": 0.15151515151515152,
+        "recall_ci95": [
+          0.37427345060922074,
+          0.745392450096737
+        ],
+        "fpr_ci95": [
+          0.033135914463726414,
+          0.1141334921736226
+        ],
+        "source": "brand1",
+        "numeric_development_gates_met": false
+      },
+      {
+        "evs": 49,
+        "TN": 32,
+        "FP": 1,
+        "FN": 8,
+        "TP": 8,
+        "auc": 0.7575757575757576,
+        "AP": 0.6947040114060135,
+        "partial_auc_fpr010": 0.7177199627857522,
+        "recall": 0.5,
+        "fpr": 0.030303030303030304,
+        "prevalence": 0.32653061224489793,
+        "recall_ci95": [
+          0.2465101114905753,
+          0.7534898885094247
+        ],
+        "fpr_ci95": [
+          0.0007669120750481087,
+          0.15759397227249683
+        ],
+        "source": "brand2",
+        "numeric_development_gates_met": false
+      },
+      {
+        "evs": 100,
+        "TN": 83,
+        "FP": 8,
+        "FN": 4,
+        "TP": 5,
+        "auc": 0.8931623931623931,
+        "AP": 0.36783753734973246,
+        "partial_auc_fpr010": 0.653621232568601,
+        "recall": 0.5555555555555556,
+        "fpr": 0.08791208791208792,
+        "prevalence": 0.09,
+        "recall_ci95": [
+          0.21200850677886798,
+          0.8630043377348335
+        ],
+        "fpr_ci95": [
+          0.03872150228570739,
+          0.16589170174739576
+        ],
+        "source": "brand3",
+        "numeric_development_gates_met": false
+      }
+    ],
+    "all_profile_numeric_development_gates_met": false,
+    "selection": "Cached v8 INNER scores only. Feasible inner FPR<=.1,mean-fold AUC>=.75,mean-fold AP>prevalence; then smallest violation and highest recall,partial AUC,lowest FPR,name. Outer scores never select models or thresholds.",
+    "threshold": "Unchanged v7/v8 finite-sample normal-only calibration threshold, strict >",
+    "scope": "All347EVs previously exposed. This objective change is another disclosed development experiment, not a new final test. DTI has no predictions."
+  },
+  "dti_schema_audit": {
+    "sample_EV": 0,
+    "samples_read": [
+      "vin_1.pkl",
+      "vin_2.pkl",
+      "vin_3.pkl"
+    ],
+    "shape_vin1": [
+      74,
+      1,
+      7
+    ],
+    "shape_vin2": [
+      74,
+      175
+    ],
+    "shape_vin3": [
+      74,
+      176
+    ],
+    "inferred_cells": 85,
+    "published_example_cells": 110,
+    "normalization_and_units_verified": false,
+    "test_predictions_made": false,
+    "physical_identity_independence_documented": false
+  },
+  "error_analysis": {
+    "raw_snippets_audited": 700582,
+    "source_evs": 347,
+    "common_missed_evs": 19,
+    "descriptive_aggregation_tail_flags": 6,
+    "descriptive_sampling_peak_flags": 2,
+    "remaining_misses_without_predefined_flags": 11,
+    "normal_evs_with_either_descriptive_flag": 33,
+    "causal_explanation_validated": false,
+    "new_model_trained": false,
+    "DTI_test_predictions_made": false,
+    "full_battery_ev_validation_passed": false
+  }
+}

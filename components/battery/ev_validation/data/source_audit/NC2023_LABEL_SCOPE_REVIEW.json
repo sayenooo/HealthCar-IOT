@@ -1,0 +1,9 @@
+{
+  "source_doi": "10.1038/s41467-023-41226-5",
+  "retrieved_date": "2026-10-29",
+  "article_html_sha256": "9d4f58a7c46d4b88a21ba62ef8b6a7997a386bce18e12ca1bfad27a33cc446ef",
+  "label_scope": "Engineer-confirmed vehicle-level labels, not per-snippet fault labels",
+  "curation": "Source paper reports removal of data at or near failures; histories intended for precursor identification",
+  "exact_horizon_validated_for_HealthCar": false,
+  "not_a_per_case_causal_explanation": true
+}

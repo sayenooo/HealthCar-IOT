@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-29",
+  "analysis_type": "POSTHOC_DESCRIPTIVE_ERROR_ANALYSIS_NOT_VALIDATION",
+  "cohort_definition": "Label1 EVs with v7/v8/v9 binary decisions all0; all347NC2023vehicles already exposed",
+  "missed_ids_by_source": {
+    "brand1": [
+      108,
+      49,
+      91,
+      150,
+      105,
+      184,
+      197,
+      21,
+      140,
+      192
+    ],
+    "brand2": [
+      243,
+      239,
+      215,
+      240,
+      225,
+      219
+    ],
+    "brand3": [
+      405,
+      419,
+      475
+    ]
+  },
+  "questions": [
+    "Are rare within-vehicle high voltage/temperature spreads lost by q90 aggregation?",
+    "Does deterministic <=256 snippet selection omit extremes present in complete source?",
+    "Are sensors/labels/timestamps malformed or duplicate?",
+    "Are missed EVs visibly different from source-matched normals?"
+  ],
+  "primary_metrics": [
+    "cell_voltage_spread_mean",
+    "cell_voltage_spread_max",
+    "temperature_spread_mean",
+    "temperature_spread_max"
+  ],
+  "summaries": [
+    "median",
+    "q90",
+    "q99",
+    "max"
+  ],
+  "healthy_reference": "Per-profile95th percentile across normal EV summaries, descriptive only; no threshold accepted for deployment",
+  "sampling": "Reproduce256minimum SHA256(member-name) reservoir then exclude cross-EV exact7channel duplicates; compare with archived aggregates before attributing sampling differences",
+  "time": "Report within-snippet order; no global calendar/onset inference unless metadata supports it",
+  "trace_examples": "Per missedEV retain first valid snippet, maximum voltage-spread snippet, maximum temperature-spread snippet; these are posthoc illustrative selections",
+  "excluded": "No DTI test, new model training, thresholds tuned on test, causal diagnosis or full BatteryPASS",
+  "input_sha256": {
+    "reports/experiments/20261027_profile_v7_nested/outer_predictions.csv": "c9de7e163d8db89a471ec10cecc7b890c7a9f7f46de6fb2edafbedbd309e4994",
+    "reports/experiments/20261029_profile_v8_regularized/outer_predictions.csv": "2c8b6ead5f76b29da6ff78a15322218eacc33dd48a5c0273194dcfd441547683",
+    "reports/experiments/20261029_profile_v9_operating_point/outer_predictions.csv": "0b9e7564658f05ae3d056c6ec9015001defb11dceb9aa129556d9cced1601fe5"
+  }
+}

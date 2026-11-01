@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis/blob/main/README.txt",
+    "sha": "21f058d7411c81dbc666841c602ce202b587e926",
+    "encoding": "utf-8",
+    "scope": "README"
+  },
+  {
+    "url": "https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis/blob/main/Function_.py",
+    "sha": "c3b1062e0fb1814e3c917004fb78d8363c38958b",
+    "encoding": "utf-8",
+    "scope": "Function_.py lines1-140; channel input contract not established"
+  }
+]

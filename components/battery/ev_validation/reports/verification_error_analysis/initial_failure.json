@@ -1,0 +1,7 @@
+{
+  "status": "FAILED_BEFORE_COMPLETION_NO_MODEL_SCORES",
+  "reason": "NumPy int64 inside source metadata not JSON serializable",
+  "affected_stage": "brand3 illustrative-trace metadata export",
+  "script_sha256_before_fix": "899f82454191a09beedfee06859d857960ec4052b7e8c05b64fe42e7a9412baf",
+  "methodological_change": false
+}

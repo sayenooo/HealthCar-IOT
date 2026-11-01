@@ -1,13 +1,13 @@
 # HealthCar components
 
-All five component subplans follow the common two-module architecture of [HealthCar](../README.md): **A · Health Monitoring** and **B · Predictive Maintenance**. Per-component folders are added when research evidence is available; planning documents always remain in [plans/](../plans/README.md).
+Current checkpoint: 1 November 2026. Every component has A — Health Monitoring and B — Predictive Maintenance tasks. Initial selected research is recorded for all five; complete EV-component acceptance remains open.
 
-| Component | Research milestone status | Validated on real EV across both modules? |
+| Component | Research evidence | Repository availability |
 |---|---|---|
-| [Battery](battery/) | Initial selected A/B experiments executed, scoped road/lab evidence | **No** |
-| [Motor](motor/) | Initial selected A/B experiments executed, laboratory bearing evidence | **No** |
-| Inverter | Planned, see [subplan](../plans/03_inverter_subplan.pdf) | **No** |
-| Thermal | Planned, see [subplan](../plans/04_thermal_subplan.pdf) | **No** |
-| Charging | Planned, see [subplan](../plans/05_charging_subplan.pdf) | **No** |
+| [Battery](battery/README.md) | Road/lab research; scoped reference capacity; active anomaly development | Initial implementation and [current validation](battery/ev_validation/GITHUB_CHECKPOINT.md) |
+| [Motor](motor/README.md) | Paderborn and PRONOSTIA laboratory bearings | Implementation and compact results |
+| [Inverter](inverter/README.md) | Four IGBT devices; negative ML comparison retained | Report; full package linked |
+| [Thermal](thermal/README.md) | Temperature tasks on four CUPRA Born | Verification report; full package linked |
+| [Charging](charging/README.md) | Current response and future session termination code | Report; full package linked |
 
-See [milestone details](../docs/COMPONENT_MILESTONES.md) and [pending validation tasks](../plans/NEXT_RESEARCH_GATES.md). The current research milestone closure **does not** claim a fully integrated HealthCar vehicle system.
+See [milestones](../docs/COMPONENT_MILESTONES.md) and [next gates](../plans/NEXT_RESEARCH_GATES.md). Battery EV validation is the active priority. Separate component replays do not constitute a validated integrated vehicle.

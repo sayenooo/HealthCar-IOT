@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-27",
+  "stage": "development_only",
+  "source": "All347previously exposed vehicles; no new validation claim",
+  "outer_split": "Reuse v6 whole-EV outer roles, separately by profile",
+  "model_selection": "Inner 3-fold stratified CV; mean partial AUC at FPR .10 then recall/fpr/name",
+  "candidates": [
+    "et_leaf1",
+    "et_leaf2",
+    "et_leaf4",
+    "rf_leaf3",
+    "logistic_all",
+    "logistic_spreads",
+    "svm_rbf"
+  ],
+  "calibration": "Normal EVs only; max(9,ceil(.35*n_normal)); rest fit including all positive pool EVs",
+  "threshold": "Finite sample order statistic ceil(.9*(n_cal+1)), strict >; infinity if unattainable",
+  "seed": 20261027,
+  "gates": {
+    "auc": 0.75,
+    "recall": 0.7,
+    "fpr_max": 0.1,
+    "AP": "above prevalence"
+  },
+  "acceptance": "Per-profile only; no tuning after this run; no production/integration",
+  "fresh_data": "Must be separately acquired and frozen before scoring; no current source becomes fresh by splitting"
+}

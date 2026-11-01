@@ -1,0 +1,40 @@
+{
+  "reconstructed_after_workspace_reset": true,
+  "prior_freeze_preserved": true,
+  "revision": "6.1",
+  "development_csvs": [
+    "inl_reference_capacity.csv",
+    "inl_external_final_capacity.csv",
+    "inl_revision5_new_capacity.csv",
+    "inl_interval_new_cohort.csv"
+  ],
+  "development_vins": 27,
+  "candidates": "persistence, half_local, global or family annual pp-rate priors with local weights 0,.25,.5,.75,1; positive rates retained or clipped at0",
+  "selection": "LOVO macro VIN MAE pp; all third-and-later queries; priors exclude heldout VIN",
+  "uncertainty": "90% quantile of per-VIN maximum OOF abs_pp/sqrt(horizon_years); empirical interval, no conformal guarantee",
+  "expected_frozen_model": "half_local",
+  "expected_frozen_q": 7.236376907194561,
+  "minimum_new_vins": 3,
+  "original_eight_vin_plan_complete": false,
+  "cohort_rule": "All remaining eligible distinct BEV VINs in fixed candidate report list; final complete query per VIN, at least3 tests, horizon30..730days; no targets/metrics used for selection",
+  "candidate_reports": [
+    "batteryBClass5630.pdf",
+    "batteryFocus4791.pdf",
+    "batterySoul1920.pdf",
+    "batterySpark4878.pdf",
+    "batteryi35626.pdf",
+    "batteryi5655.pdf",
+    "batterySmart5544.pdf",
+    "batteryleaf0356.pdf",
+    "batteryrpt2011NissanLeaf0356.pdf"
+  ],
+  "gates": {
+    "pooled_mae_ah_improvement_at_least": 0.05,
+    "macro_vin_mae_pp_improvement_at_least": 0.05,
+    "coverage_at_least": 0.9,
+    "full_width_pp_at_most": 20,
+    "all_primary_sources_verified": true
+  },
+  "stopping_rule": "One final cohort evaluation; do not retune, drop vehicles, widen interval or alter gates after scores",
+  "scope": "Dated C/3 reference capacity, not telemetry SOH, lab-cycle transfer, failures or production"
+}

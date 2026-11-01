@@ -1,0 +1,14 @@
+{
+  "source": "brand2",
+  "total_rows": 24863360,
+  "negative_exact": 142338,
+  "below_minus1e9": 142338,
+  "below_minus_point1": 142337,
+  "minimum_spread": -19.0,
+  "interpretation": "Differences beyond1e-9 require source-quality review; this output reports numerical severity, not a sensor-failure diagnosis. The follow-up was triggered by descriptive QC, not model selection.",
+  "affected_vehicle_ids": [
+    210,
+    212
+  ],
+  "roundoff_only": false
+}

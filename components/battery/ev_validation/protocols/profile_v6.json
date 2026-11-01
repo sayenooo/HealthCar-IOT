@@ -1,0 +1,12 @@
+{
+  "version": "v6_known_profile_development",
+  "status": "FROZEN_BEFORE_V6_SCORES",
+  "reason": "The frozen brand1-to-brand3 transfer failed; all brand3 outcomes are now disclosed. Investigate known-source modeling without calling it new independent validation.",
+  "source": "All347available source EVs from NC2023brand1/brand2/brand3; all now development-only",
+  "split": "Five folds stratified jointly by source and label; separate20% inner calibration, seed20261022+fold; whole-EV disjoint roles",
+  "candidates": ["pooled_raw ExtraTrees", "pooled_profile_normalized ExtraTrees", "separate_profile_models ExtraTrees"],
+  "normalization": "Per-source per-feature normal-FIT median and IQR; denominator max(source_IQR,0.1*global_fit_IQR,1e-6), clip transformed features to[-100,100]. No heldout values set normalization.",
+  "threshold": "Source-specific90th linear empirical quantile of normal calibration scores. Report small calibration sizes; no FPR guarantee.",
+  "domain_diagnostic": "Five-fold ExtraTrees classifier distinguishing brand1/brand3 sensor-summary distributions; post-test descriptive diagnostic only",
+  "release": "No fresh test, no battery PASS, no integration. This run informs future known-profile development and data acquisition only."
+}

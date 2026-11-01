@@ -1,0 +1,13 @@
+{
+  "frozen_at_utc": "2026-10-29T01:13:02.783749+00:00",
+  "hashes": {
+    "scripts/develop_profiles_v8.py": "2a7a2cf16c31f38620f5043b336a1b7a0d828a7f22d28d7ba9fa387a1dd47ad3",
+    "scripts/develop_profiles_v7.py": "8cf4406c380b1ec2ae42eb4d7d6624788b109dcbd1bb45077acd90c198f64d19",
+    "protocols/profile_v8.json": "220b19b0f002bfd1f6dc3cca51db4a32136e3939de998f36f6905ca418a16385",
+    "data/processed/vehicle_feature_names.json": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+    "data/splits/v6_profile_development_roles.csv": "2598c6de246f84449ec8d3ba48e70767239f09e2b5776a5a1ca9dcc3657cf906",
+    "data/processed/brand1_vehicle_features.csv": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "data/processed/brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+    "data/processed/brand3_vehicle_features.csv": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5"
+  }
+}

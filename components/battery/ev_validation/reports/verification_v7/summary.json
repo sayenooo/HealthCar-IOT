@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "check": "Frozen script protocol and all input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "Exactly 347 source/vehicle pairs scored once",
+      "passed": true
+    },
+    {
+      "check": "Outer heldout IDs match historical v6 roles",
+      "passed": true
+    },
+    {
+      "check": "All inner and outer whole-vehicle roles disjoint; outer absent from selection",
+      "passed": true
+    },
+    {
+      "check": "All thresholds and normal tail ranks reproduce from normal calibration only",
+      "passed": true
+    },
+    {
+      "check": "Selected candidates follow frozen inner ranking and inner scores reproduce",
+      "passed": true
+    },
+    {
+      "check": "Independent rank AUC AP and confusion arithmetic match all profile results",
+      "passed": true
+    },
+    {
+      "check": "Development cannot enable component PASS deployment or integration",
+      "passed": true
+    },
+    {
+      "check": "No individual profile meets every numeric target",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "scope": "Result arithmetic and role isolation; not independent battery validation"
+}

@@ -1,0 +1,109 @@
+{
+  "status": "NESTED_DEVELOPMENT_ONLY",
+  "full_battery_ev_validation_passed": false,
+  "independent_final_test": false,
+  "production_enabled": false,
+  "final_integration_ready": false,
+  "source_evs": 347,
+  "results": [
+    {
+      "evs": 198,
+      "TN": 155,
+      "FP": 13,
+      "FN": 11,
+      "TP": 19,
+      "auc": 0.8317460317460318,
+      "AP": 0.556743375342829,
+      "partial_auc_fpr010": 0.7199265524923419,
+      "recall": 0.6333333333333333,
+      "fpr": 0.07738095238095238,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.43855984901195755,
+        0.8007013749879655
+      ],
+      "fpr_ci95": [
+        0.04184445176190326,
+        0.12868880045643227
+      ],
+      "source": "brand1",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 31,
+      "FP": 2,
+      "FN": 6,
+      "TP": 10,
+      "auc": 0.7632575757575757,
+      "AP": 0.685698110545031,
+      "partial_auc_fpr010": 0.7031000797448166,
+      "recall": 0.625,
+      "fpr": 0.06060606060606061,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.35434609430207814,
+        0.8480163249188779
+      ],
+      "fpr_ci95": [
+        0.0074258377422598025,
+        0.20226431252635502
+      ],
+      "source": "brand2",
+      "numeric_development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 86,
+      "FP": 5,
+      "FN": 4,
+      "TP": 5,
+      "auc": 0.9285714285714286,
+      "AP": 0.4433162153750389,
+      "partial_auc_fpr010": 0.6947550500182079,
+      "recall": 0.5555555555555556,
+      "fpr": 0.054945054945054944,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.21200850677886798,
+        0.8630043377348335
+      ],
+      "fpr_ci95": [
+        0.01807892650697888,
+        0.12358107731838751
+      ],
+      "source": "brand3",
+      "numeric_development_gates_met": false
+    }
+  ],
+  "pooled_descriptive": {
+    "evs": 347,
+    "TN": 272,
+    "FP": 20,
+    "FN": 21,
+    "TP": 34,
+    "auc": 0.8264009962640099,
+    "AP": 0.538076759711789,
+    "partial_auc_fpr010": 0.6882829739354612,
+    "recall": 0.6181818181818182,
+    "fpr": 0.0684931506849315,
+    "prevalence": 0.1585014409221902,
+    "recall_ci95": [
+      0.4772622549605021,
+      0.7459083516774546
+    ],
+    "fpr_ci95": [
+      0.04233627003969984,
+      0.1038020977033144
+    ]
+  },
+  "all_profile_numeric_development_gates_met": false,
+  "selection": "Inner 3-fold mean standardized partial AUC at FPR .1, then recall/fpr/name; no outer selection",
+  "threshold": "Normal-only calibration finite-sample 90th order statistic, strict >; minimum 9 normal calibration vehicles",
+  "scope": "All 347 vehicles were exposed before this experiment. Neither nested splits nor conformal calibration create fresh independent evidence. Exchangeability across future fleets is unproven.",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

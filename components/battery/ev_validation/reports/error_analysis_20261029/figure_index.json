@@ -1,0 +1,97 @@
+[
+  {
+    "source": "brand1",
+    "car": 21,
+    "figure": "figures/brand1_EV21.png"
+  },
+  {
+    "source": "brand1",
+    "car": 49,
+    "figure": "figures/brand1_EV49.png"
+  },
+  {
+    "source": "brand1",
+    "car": 91,
+    "figure": "figures/brand1_EV91.png"
+  },
+  {
+    "source": "brand1",
+    "car": 105,
+    "figure": "figures/brand1_EV105.png"
+  },
+  {
+    "source": "brand1",
+    "car": 108,
+    "figure": "figures/brand1_EV108.png"
+  },
+  {
+    "source": "brand1",
+    "car": 140,
+    "figure": "figures/brand1_EV140.png"
+  },
+  {
+    "source": "brand1",
+    "car": 150,
+    "figure": "figures/brand1_EV150.png"
+  },
+  {
+    "source": "brand1",
+    "car": 184,
+    "figure": "figures/brand1_EV184.png"
+  },
+  {
+    "source": "brand1",
+    "car": 192,
+    "figure": "figures/brand1_EV192.png"
+  },
+  {
+    "source": "brand1",
+    "car": 197,
+    "figure": "figures/brand1_EV197.png"
+  },
+  {
+    "source": "brand2",
+    "car": 215,
+    "figure": "figures/brand2_EV215.png"
+  },
+  {
+    "source": "brand2",
+    "car": 219,
+    "figure": "figures/brand2_EV219.png"
+  },
+  {
+    "source": "brand2",
+    "car": 225,
+    "figure": "figures/brand2_EV225.png"
+  },
+  {
+    "source": "brand2",
+    "car": 239,
+    "figure": "figures/brand2_EV239.png"
+  },
+  {
+    "source": "brand2",
+    "car": 240,
+    "figure": "figures/brand2_EV240.png"
+  },
+  {
+    "source": "brand2",
+    "car": 243,
+    "figure": "figures/brand2_EV243.png"
+  },
+  {
+    "source": "brand3",
+    "car": 405,
+    "figure": "figures/brand3_EV405.png"
+  },
+  {
+    "source": "brand3",
+    "car": 419,
+    "figure": "figures/brand3_EV419.png"
+  },
+  {
+    "source": "brand3",
+    "car": 475,
+    "figure": "figures/brand3_EV475.png"
+  }
+]

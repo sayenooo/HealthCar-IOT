@@ -1,0 +1,24 @@
+check,passed
+v4 training script and preregistered protocol unchanged,True
+all original development input hashes unchanged,True
+frozen code and protocol calibration_v5.json,True
+frozen code and protocol external_transfer.json,True
+v6 code and protocol unchanged,True
+v4 whole-vehicle fit/calibration/development roles disjoint,True
+v6 whole-vehicle fit/calibration/development roles disjoint,True
+20261022_ev_fault_v4_development independent rank-AUC/AP and confusion arithmetic,True
+20261022_ev_fault_v4_development remains development-only with release disabled,True
+20261022_ev_fault_v5_calibration_development independent rank-AUC/AP and confusion arithmetic,True
+20261022_ev_fault_v5_calibration_development remains development-only with release disabled,True
+external test independent rank-AUC/AP and confusion arithmetic,True
+external FAIL preserved; no release or integration,True
+external source calibration and test disjoint and exhaustive,True
+saved model equals pre-test model hash,True
+model predictors exclude IDs labels timestamps mileage and counts,True
+all65saved external model scores match batch and single-object replay,True
+external threshold uses only32normal calibration EVs,True
+external predictions use frozen threshold unchanged,True
+v6 all source-specific and pooled metrics independently reproduced,True
+v6 source-specific failures retained despite pooled gate match,True
+historical four-EV capacity points and intervals independently reproduced with Decimal,True
+historical capacity MAE and baseline independently reproduced,True

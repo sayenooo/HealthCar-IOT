@@ -1,23 +1,26 @@
-# Battery — first HealthCar research component
+# Battery research and active EV validation
 
-This directory implements selected subproblems **A · Battery Health Monitoring** and **B · Battery Predictive Maintenance** as two independent, evidence-limited research pipelines.
+**1 November 2026: Battery EV Validation remains ACTIVE.**
 
-- [Battery research summary (RU)](README_RU.md)
-- [Results, limitations and reproduction guide (EN)](README_EVIDENCE.md)
-- [Battery component subplan (RU PDF)](../../plans/01_battery_subplan.pdf)
-- [Full HealthCar master plan (RU PDF)](../../plans/00_master_plan.pdf)
+Start with the [29 October development checkpoint](ev_validation/GITHUB_CHECKPOINT.md): NC2023 v7–v9, source/error audits, DTI schema and the next conditional-response draft. Full component acceptance is pending; all 347 NC2023 EVs are disclosed development data, and v9 recall is below 70% in every profile.
 
-## Research evidence
+A separate [INL reference-capacity result](evidence/research_report_ru.md) remains **PASS_SCOPED** on four VINs: MAE 2.304 Ah vs 4.200 Ah persistence at tested 216–406 day horizons. It is not live SOH or a failure-date prediction.
 
-**Monitoring:** BMW i3 road-trip pack-voltage estimation, with retrospective evaluation on held-out trips and statistical review flags. The selected model's combined MAE is **1.420 V**, while a simple electrical Ridge reference has **1.143 V**. These observations are **not** diagnosed vehicle failures.
+## Initial research retained
 
-**Prediction:** NASA laboratory cell capacity / SOH forecasts at +1, +5, and +10 cycles; CALCE external laboratory interval checks. Laboratory batteries and road vehicles are **distinct physical assets**.
+- [Original summary (RU)](README_RU.md).
+- [Evidence and reproduction guide](README_EVIDENCE.md).
+- [Battery subplan](../../plans/01_battery_subplan.pdf) and [master plan](../../plans/00_master_plan.pdf).
 
-**Status:** C1–C6 completed for the selected research scope, **not** for general EV field deployment or full battery failure prediction. Other HealthCar components are separately planned.
+A: BMW i3 pack-voltage estimation on eight road trips; selected MAE **1.420 V** vs electrical Ridge **1.143 V**. Statistical review flags are not confirmed failures.
 
-## Reproduce
+B: NASA laboratory SOH forecasts at +1/+5/+10 cycles and CALCE laboratory interval checks. These cells are separate physical assets from the BMW vehicle.
 
-From this directory, in a dedicated Python environment:
+C1–C6 execution refers only to those selected tasks. Current anomaly development and scoped capacity evidence have their own acceptance boundaries.
+
+## Reproduce the initial experiment
+
+From this directory in a dedicated environment:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -25,6 +28,6 @@ python scripts/fetch_sources.py
 python scripts/run_battery.py
 ```
 
-Raw third-party CSVs, large generated traces and model binaries are not committed. The downloader verifies fixed upstream Git blob hashes; do not bypass mismatches. See the evidence guide for the precise reproducibility boundary.
+The full repository is required: six laboratory modules are shared from root `src/healthcar/`. Byte-identical component copies were removed during cleanup. Raw third-party inputs are fetched with fixed Git blob checks; large generated traces are not bundled.
 
-Future component research follows the same package structure under `components/<component>/`, progressively integrated through the shared HealthCar architecture.
+Use the separate pinned environment and verification commands in the [EV checkpoint guide](ev_validation/GITHUB_CHECKPOINT.md) for the current work. See [next research gates](../../plans/NEXT_RESEARCH_GATES.md).

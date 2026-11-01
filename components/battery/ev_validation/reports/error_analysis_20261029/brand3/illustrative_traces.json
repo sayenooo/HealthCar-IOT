@@ -1,0 +1,146 @@
+[
+  {
+    "array_key": "brand3_EV405_first",
+    "source": "brand3",
+    "car": 405,
+    "kind": "first",
+    "member": "battery_brand3/data/28953.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 405,
+      "charge_segment": "73",
+      "mileage": 5713.77072
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "a9f28776de0f6023ed6d5d09f13f99b417fb1907836b23f8e543b58373b120f9",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV405_peak_voltage",
+    "source": "brand3",
+    "car": 405,
+    "kind": "peak_voltage",
+    "member": "battery_brand3/data/28981.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 405,
+      "charge_segment": "84",
+      "mileage": 5912.64828
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "ba090b423fcc0e29ee87c965d6d42ceb80bb68e72d955d6d0b54fae2db72fcea",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV405_peak_temperature",
+    "source": "brand3",
+    "car": 405,
+    "kind": "peak_temperature",
+    "member": "battery_brand3/data/28874.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 405,
+      "charge_segment": "44",
+      "mileage": 5155.993920000001
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "48bbc8d4e2c2dbf1213b0315e6d0508d6ba13bb9a923efca87657e6e04842d50",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV419_first",
+    "source": "brand3",
+    "car": 419,
+    "kind": "first",
+    "member": "battery_brand3/data/29164.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 419,
+      "charge_segment": "62",
+      "mileage": 9741.13056
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "0d581196da09204ef0543e59d3d5bc5c53ab1bd2bc74e5a99f4b10f03d7203c2",
+    "selected_in_256_reservoir": false
+  },
+  {
+    "array_key": "brand3_EV419_peak_voltage",
+    "source": "brand3",
+    "car": 419,
+    "kind": "peak_voltage",
+    "member": "battery_brand3/data/29019.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 419,
+      "charge_segment": "113",
+      "mileage": 11115.4092
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "00906eaac62dcd56ed29ef2e4ac1e6d15ad961af03c85ef81a372ac70d0a3fc5",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV419_peak_temperature",
+    "source": "brand3",
+    "car": 419,
+    "kind": "peak_temperature",
+    "member": "battery_brand3/data/29126.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 419,
+      "charge_segment": "51",
+      "mileage": 9366.70896
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "03a46612bf74fca01d65e1da7355594b6ce56c0d0585f308aafe5211920443c3",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV475_first",
+    "source": "brand3",
+    "car": 475,
+    "kind": "first",
+    "member": "battery_brand3/data/29527.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 475,
+      "charge_segment": "18",
+      "mileage": 3713.7282000000005
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "b66def4b0f249625f64f25f7b0a7e30b0ce34f5742df826c371cc3d981293f28",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV475_peak_voltage",
+    "source": "brand3",
+    "car": 475,
+    "kind": "peak_voltage",
+    "member": "battery_brand3/data/29535.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 475,
+      "charge_segment": "21",
+      "mileage": 3811.63188
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "f947a98e3f7233c005ef01e8045e5c9fb49289f55f0130770e819bcac29cd404",
+    "selected_in_256_reservoir": true
+  },
+  {
+    "array_key": "brand3_EV475_peak_temperature",
+    "source": "brand3",
+    "car": 475,
+    "kind": "peak_temperature",
+    "member": "battery_brand3/data/29518.pkl",
+    "metadata": {
+      "label": "10",
+      "car": 475,
+      "charge_segment": "13",
+      "mileage": 3599.44536
+    },
+    "posthoc_selected": true,
+    "signal_sha256": "2836720a93fba4426c1e02864939207f734d2c0d3aff9e020791241048bcf27d",
+    "selected_in_256_reservoir": true
+  }
+]

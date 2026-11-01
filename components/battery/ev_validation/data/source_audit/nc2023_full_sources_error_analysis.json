@@ -1,0 +1,23 @@
+[
+  {
+    "file": "battery_brand3.tar.gz",
+    "bytes": 55469605,
+    "md5": "038e953f199bc86f356e03c88098df99",
+    "sha256": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0",
+    "size_and_published_md5_verified": true
+  },
+  {
+    "file": "battery_brand2.tar.gz",
+    "bytes": 236920600,
+    "md5": "8e16ac45307edc13630bcf8b833f361e",
+    "sha256": "9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47",
+    "size_and_published_md5_verified": true
+  },
+  {
+    "file": "battery_brand1.tar.gz",
+    "bytes": 1191991306,
+    "md5": "8d32af34063c0475587c07f6021861a1",
+    "sha256": "eed43833f20dc81f943512a639c2a1896f4000f1280972270807ec3b19adb0f6",
+    "size_and_published_md5_verified": true
+  }
+]

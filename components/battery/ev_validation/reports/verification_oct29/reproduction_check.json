@@ -1,0 +1,18 @@
+{
+  "all_passed": true,
+  "results": [
+    {
+      "run": "20261029_profile_v8_regularized",
+      "vehicles": 347,
+      "same_models_roles_decisions": true,
+      "all_scores_match_atol": 1e-12
+    },
+    {
+      "run": "20261029_profile_v9_operating_point",
+      "vehicles": 347,
+      "same_models_roles_decisions": true,
+      "all_scores_match_atol": 1e-12
+    }
+  ],
+  "independent_validation": false
+}

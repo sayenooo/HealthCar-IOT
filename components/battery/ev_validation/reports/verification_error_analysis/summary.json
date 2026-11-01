@@ -1,0 +1,74 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "Fixed raw-audit script/cohort/protocol/input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "347uniqueEVs retain55anomalous and292normal labels",
+      "passed": true
+    },
+    {
+      "check": "Exactly19persistent misses with10/6/3source distribution",
+      "passed": true
+    },
+    {
+      "check": "All347raw/source labels agree with prior cohort labels",
+      "passed": true
+    },
+    {
+      "check": "Allselected counts at most256 and never exceed clean/full counts",
+      "passed": true
+    },
+    {
+      "check": "brand1 finite shape time labels and voltage order pass raw audit",
+      "passed": true
+    },
+    {
+      "check": "brand2 finite shape time labels and voltage order pass raw audit",
+      "passed": true
+    },
+    {
+      "check": "brand3 finite shape time labels and voltage order pass raw audit",
+      "passed": true
+    },
+    {
+      "check": "700582published raw fragments audited",
+      "passed": true
+    },
+    {
+      "check": "2776archived median/q90values and347sample counts reconstructed",
+      "passed": true
+    },
+    {
+      "check": "All19per-fragment tables independently reconstruct selected/full summaries",
+      "passed": true
+    },
+    {
+      "check": "57illustrative trace slots link to source records and their exact hashes",
+      "passed": true
+    },
+    {
+      "check": "All1388descriptive tail/sampling flags reconstruct from normal references",
+      "passed": true
+    },
+    {
+      "check": "UniqueEVflag categories agree across all347EVs",
+      "passed": true
+    },
+    {
+      "check": "All19case plots and descriptive overview exist",
+      "passed": true
+    },
+    {
+      "check": "Temperature-order severity and absence from common misses reproduce",
+      "passed": true
+    },
+    {
+      "check": "Error analysis creates no batteryPASS or DTItest",
+      "passed": true
+    }
+  ],
+  "scope": "Arithmetic, source reconstruction and trace linkage only; not independent predictive validation"
+}

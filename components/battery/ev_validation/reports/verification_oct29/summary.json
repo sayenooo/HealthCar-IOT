@@ -1,0 +1,78 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "v7 frozen code/data/protocol/roles unchanged",
+      "passed": true
+    },
+    {
+      "check": "v8 frozen code/data/protocol/roles unchanged",
+      "passed": true
+    },
+    {
+      "check": "v9 frozen code/data/protocol/roles unchanged",
+      "passed": true
+    },
+    {
+      "check": "v8 exactly347 unique EV predictions",
+      "passed": true
+    },
+    {
+      "check": "v8 same outer assignments as v7",
+      "passed": true
+    },
+    {
+      "check": "v8 nested role disjointness and outer exclusion",
+      "passed": true
+    },
+    {
+      "check": "v8 normal-only thresholds/ranks/decisions reproduced",
+      "passed": true
+    },
+    {
+      "check": "v8 independent AUC/AP/confusion arithmetic",
+      "passed": true
+    },
+    {
+      "check": "v8 profile gate flags derive from original gates",
+      "passed": true
+    },
+    {
+      "check": "v8 no independent PASS production or integration",
+      "passed": true
+    },
+    {
+      "check": "v9 exactly347 unique EV predictions",
+      "passed": true
+    },
+    {
+      "check": "v9 same outer assignments as v7",
+      "passed": true
+    },
+    {
+      "check": "v9 nested role disjointness and outer exclusion",
+      "passed": true
+    },
+    {
+      "check": "v9 normal-only thresholds/ranks/decisions reproduced",
+      "passed": true
+    },
+    {
+      "check": "v9 independent AUC/AP/confusion arithmetic",
+      "passed": true
+    },
+    {
+      "check": "v9 profile gate flags derive from original gates",
+      "passed": true
+    },
+    {
+      "check": "v9 no independent PASS production or integration",
+      "passed": true
+    },
+    {
+      "check": "v9 candidate choice independently reconstructed from inner scores",
+      "passed": true
+    }
+  ],
+  "scope": "Numerical correctness and role isolation; not real-EV anomaly acceptance"
+}

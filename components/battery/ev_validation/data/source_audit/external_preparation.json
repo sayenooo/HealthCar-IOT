@@ -1,0 +1,21 @@
+{
+  "source": "NC2023 brand3",
+  "source_sha256": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0",
+  "declared_vehicles": 100,
+  "data_vehicles": 100,
+  "snippets_audited": 29598,
+  "class_counts": {
+    "0": 91,
+    "1": 9
+  },
+  "missing_vehicle_ids": [],
+  "excluded_prior_overlap_ids": [],
+  "excluded_cross_vehicle_duplicate_hashes": 0,
+  "roles": "{('calibration', 0): 32, ('calibration', 1): 3, ('external_test', 0): 59, ('external_test', 1): 6}",
+  "feature_sha256": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5",
+  "role_sha256": "41cb4d4e565db5be83ba77b19030c514ceb1fa049ddb88ceece396ad5cfc8c91",
+  "prior_source_overlap_audit_complete": true,
+  "physical_vin_cross_release_mapping_verified": false,
+  "independence": "External source-group benchmark only. Cross-release physical VIN mapping is not supplied; zero exact signal matches cannot establish universal physical independence.",
+  "model_scores_seen": false
+}

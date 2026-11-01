@@ -1,38 +1,36 @@
-# HealthCar — research milestones and open validation gates
-**As of 19 October 2026 · BDAPP · single overarching goal, two permanent modules**
+# HealthCar — research milestones and validation gates
 
-This status document distinguishes (1) **experiment execution**, (2) **validation for an actual EV component**, and (3) **system integration**. A completed research milestone is **not** a deployed, comprehensive vehicle-health function.
+**Status reviewed 1 November 2026. Active work: Battery EV Validation.**
 
-| EV component | Module A — monitoring | Module B — predictive maintenance | EV validation | System-level integration |
-|---|---|---|---|---|
-| **Battery** | Executed: BMW i3 road pack-voltage expected-behavior model and review flags | Executed: NASA laboratory cell SOH forecasts (+1/+5/+10 cycles), CALCE external interval check | **Open** — same-pack or justified cross-vehicle evidence, confirmed outcomes | **Open** — independent research replay exists; not a validated single-car combined diagnosis |
-| **Motor** | Executed: Paderborn **laboratory** bearing-condition classification | Executed: PRONOSTIA **laboratory** future vibration-indicator forecast; ML **did not beat baseline** | **Open** — traction-motor field validation, prospective alerts, degradation/event targets | **Open** — shared result contract tested only in research replay |
-| Inverter | Planned | Planned | Open | Open |
-| Thermal management | Planned | Planned | Open | Open |
-| Charging | Planned | Planned | Open | Open |
+Experiment execution, useful improvement over a baseline, EV-component acceptance and system integration are separate decisions. Initial selected A/B studies exist for all five components. None establishes a complete EV-wide system.
 
-## Milestone closures — what “completed” means
+| Component | A — Monitoring | B — Predictive maintenance | Open acceptance |
+|---|---|---|---|
+| [Battery](../components/battery/README.md) | Initial BMW i3 voltage study; current NC2023 anomaly development | NASA/CALCE lab SOH; separate INL EV reference-capacity study | Current anomaly recall fails; fresh compatible physical EVs needed |
+| [Motor](../components/motor/README.md) | Paderborn laboratory bearing classification | PRONOSTIA +300 s vibration indicator | EV traction-motor transfer; forecast improvement and calibration |
+| [Inverter](../components/inverter/README.md) | Vce expected behavior on four laboratory IGBT devices | Future Vce on the same source domain | Whole EV inverter data; useful improvement and field outcomes |
+| [Thermal](../components/thermal/README.md) | Temperature behavior on four CUPRA Born | Future temperatures at 30/60/120 s | Cooling fault labels, missing channels and broader EV validation |
+| [Charging](../components/charging/README.md) | Controlled charging-current response | Future technical termination code within 30 min | Independent unseen stations/EVs; code is not component diagnosis |
 
-### Battery — first component research milestone completed (selected C1–C6)
-- Road BMW i3 pack-voltage estimation; selected-by-validation MAE **1.420 V**, an electrical Ridge reference scored **1.143 V** on held-out trip data. Review flags are not diagnosed battery defects.
-- NASA forecasts are on four separate **laboratory cells**; CALCE interval comparisons use separate laboratory cells. Predictions cannot be assigned to the BMW pack.
-- Scripts, results, reproducibility checks and laboratory/road-specific result contract were supplied and checked in the corresponding [Battery package](../components/battery/README.md).
-- **Open:** independent field-EV generalization, non-leaking battery SOH ground truth from matching packs, true failure/event predictions, live telemetry validation and user alert policy.
+## Evidence retained
 
-### Motor — first component research milestone completed (selected C1–C6)
-- Paderborn: 952 samples from **12 physical laboratory bearings**, evaluated on held-out bearings, vibration macro F1 **0.748**, currents **0.631**, fusion **0.619**.
-- PRONOSTIA: **6 physical laboratory bearings**; at horizon +300 seconds, MAE log1p(RMS) **0.04732** for selected procedure vs **0.04069** for tuned simple baseline; 90%-nominal interval coverage **81.8%**. This does **not** provide RUL or calibrated EV motor failure probability.
-- Restorable frozen derived data and independent evaluation are in the [Motor component](../components/motor/README.md). Full original high-frequency raw files and large trained binary artifacts are not copied into Git.
-- **Open:** transfer to real EV traction-motor measurements, fault taxonomy with verified labels, prospective warning accuracy, true degradation-to-event target, stronger calibration and further independent physical assets.
+- **Battery initial:** eight road trips, 547 scored ten-second windows. Selected voltage MAE **1.420 V** vs electrical Ridge **1.143 V**. NASA/CALCE cells are separate physical assets; their SOH is not BMW pack SOH.
+- **Battery active:** all **347 NC2023 EVs** are disclosed development data. v9 Recall/FPR: brand1 **56.67%/6.55%**, brand2 **50.00%/3.03%**, brand3 **55.56%/8.79%**. Recall remains below 70% in every profile. Retain the failed frozen brand1 → brand3 transfer and the 19-miss error analysis. DTI has no scores; the input contract and independence are unresolved.
+- **Battery capacity:** separate INL reference-capacity **PASS_SCOPED**, four VINs, MAE **2.304 Ah** vs persistence **4.200 Ah**. Tested horizons **216–406 days**. This is not live SOH or a failure-date predictor.
+- **Motor:** 12 Paderborn bearings, 952 examples, held-out macro F1 **0.748 / 0.631 / 0.619** for vibration/current/fusion. Six PRONOSTIA bearings, +300 s log1p(RMS) MAE **0.04732** vs better simple baseline **0.04069**; nominal 90% interval coverage **81.8%**. Retain this negative comparison.
+- **Inverter:** four laboratory IGBT devices. A MAE **0.1240 V** vs **0.1265 V**, about **1.9%**, below the 5% improvement criterion; interval coverage **80.9%**. B selected persistence in every fold, MAE **0.1234 V**. This is device-level evidence.
+- **Thermal:** four CUPRA Born. The 10 s task improves MAE **2.1%**, below 5%; 30/60/120 s tasks improve **17.2% / 25.9% / 34.1%**. No verified cooling-fault labels; pump/fan and other input gaps remain.
+- **Charging:** A MAE **0.1083 A** vs **0.1100 A**, **1.54%**, below 5%. B Brier **0.08010** vs **0.09096**, **11.94%** improvement, on **155,841** future sessions. Warning precision/recall **51.1%/42.3%**. All **92** test stations occurred in training; physical EV identity is unavailable.
 
-## Completion gates for future iterations
+The Battery and Motor implementations are retained here. Inverter, Thermal and Charging currently have report snapshots and full-package links, not complete local implementations. Capacity evidence is separately identified. See component READMEs for source boundaries.
 
-**G1–G2 · Definition and data evidence.** Maintain 10 separate A/B task cards; identify a specific target, physical asset and data provenance before introducing new model claims. Unavailable capabilities stay open.
+## Acceptance sequence
 
-**G3–G4 · Reproducible models and component tests.** For each task, freeze baseline, validation groups, test units and success criteria. A negative ML result is a legitimate scientific outcome.
+1. Define each physical asset, target, horizon, provenance and ten A/B task cards.
+2. Freeze independent groups, baseline, calibration and success criteria before evaluation.
+3. Report positive and negative results within the measured domain.
+4. Validate each claimed capability on compatible independent EV assets.
+5. Integrate the shared contract and sequential replay without combining unrelated assets into a fictitious vehicle.
+6. Evaluate live operation, missing data, uncertainty and owner-facing decisions on a genuine EV.
 
-**G5 · Shared HealthCar component interface.** Each output must identify the specific physical asset/source, component, task, observation origin, target and horizon, unit, model version, data quality and supported evidence domain. Do not merge unrelated assets into a fake car history.
-
-**G6 · System evaluation.** Verify end-to-end sequential CSV replay, uncertainty under shift, data dropouts, owner-facing explanations and subsequently permissioned live telemetry of an actual EV. A status of *complete EV-wide system* requires evidence for all claimed component capabilities.
-
-**Current truth:** Two research milestones complete; **zero components** fully validated as monitoring **and** predictive-maintenance systems for actual EVs; **zero** full-EV integrated completion claims.
+**Current decision:** Battery validation remains **ACTIVE**. Full component acceptance and final system integration remain open. [Next actions](../plans/NEXT_RESEARCH_GATES.md) define the next bounded experiment.

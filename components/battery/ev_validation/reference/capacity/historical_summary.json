@@ -1,0 +1,43 @@
+{
+  "revision": "6.1",
+  "task": "conditional_dated_C3_reference_capacity_forecast",
+  "verdict": "PASS_SCOPED",
+  "gates": {
+    "new_vins_disjoint": true,
+    "complete_locked_cohort": true,
+    "minimum_cohort": true,
+    "all_source_tables_verified": true,
+    "mae_ah_improvement_at_least_5pct": true,
+    "macro_mae_pp_improvement_at_least_5pct": true,
+    "interval_coverage_at_least_90pct": true,
+    "every_interval_full_width_at_most_20pp": true
+  },
+  "all_gates_passed": true,
+  "development_vins": 27,
+  "development_measurements": 85,
+  "new_test_vins": 4,
+  "new_reference_measurements": 12,
+  "queries": 4,
+  "mae_ah": 2.3037271601994913,
+  "persistence_mae_ah": 4.1999999999999975,
+  "improvement_fraction": 0.4514935332858351,
+  "macro_mae_pp": 2.73957255513934,
+  "persistence_macro_mae_pp": 5.715136476426795,
+  "macro_improvement_fraction": 0.5206461706663968,
+  "coverage": 1.0,
+  "coverage_exact95_lower_if_all_success": 0.3976353643835253,
+  "mean_full_width_pp": 13.357348513310553,
+  "max_full_width_pp": 15.26397897878042,
+  "per_vehicle_improved": 3,
+  "checks_passed": 8,
+  "primary_rows_verified": 97,
+  "production_enabled": false,
+  "universal_ev_validation_passed": false,
+  "original_eight_vin_plan_complete": false,
+  "qualification": "Small retrospective four-VIN C/3 reference-test result. Four models known in development; new vehicles, not unseen model families.90% is nominal; OOF interval has no distribution-free guarantee. All prior failed experiments retained. No telemetry SOH, physical-cycle transfer, fault or live validation.",
+  "freeze": {
+    "model_sha256": "f24767cf22393253bbc52d718d46b0d5a5e407beab776b70bd023fc69d67dec4",
+    "cohort_sha256": "0a102773806f0700c8ea6f98d256b9d43ed804307611ad59554ba182776fcbbc",
+    "service_sha256": "8b291a1f6c17bde72adfb135ab1290b50ac6fb59fd7aba7b3243531ec51ec82d"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "evaluation_status": "ACTIVE_EV_BATTERY_VALIDATION",
+  "overall_decision": "PARTIAL_EV_EVIDENCE_NOT_COMPONENT_PASS",
+  "full_battery_ev_validation_passed": false,
+  "scoped_battery_research_ev_validation_passed": false,
+  "individual_scoped_experiments_passed": true,
+  "real_EV_anomaly_screen_validated": false,
+  "production_enabled": false,
+  "failure_probability_validated": false,
+  "exact_event_horizon_validated": false,
+  "final_integration_ready": false,
+  "independent_anomaly_experiments": {
+    "NC2023brand2": "FAIL",
+    "NC2023brand1": "FAIL"
+  },
+  "development_v3_status": "DEVELOPMENT_ONLY_NOT_VALIDATED",
+  "raw_replay_boundary_checks_passed": 122,
+  "next_roadmap_step": "continue_battery_EV_validation",
+  "blocking_evidence": "Frozen independent anomaly tests failed. v2 ranking itself cannot meet TPR>=0.70 at FPR<=0.10; threshold retuning is insufficient. A stronger locked method and new independent whole-EV evidence are required.",
+  "previous_scoped_evidence_retained": "Previous v6.2 INL dated-capacity result and two source-specific voltage-change monitors remain individually scoped evidence; this supplement does not reclassify them as full battery readiness."
+}

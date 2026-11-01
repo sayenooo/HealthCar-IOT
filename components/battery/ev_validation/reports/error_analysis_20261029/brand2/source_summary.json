@@ -1,0 +1,29 @@
+{
+  "source": "brand2",
+  "archive_sha256": "9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47",
+  "raw_snippets": 194245,
+  "data_vehicles": 49,
+  "declared_labels": 50,
+  "declared_without_signals": [
+    230
+  ],
+  "qc": {
+    "negative_voltage_spread_rows": 0,
+    "negative_temperature_spread_rows": 142338
+  },
+  "cross_vehicle_duplicate_hashes": 10,
+  "cross_vehicle_duplicate_occurrences": 239,
+  "raw_metadata_labels_match_cached": true,
+  "all_archived_selected_metrics_reconstructed": true,
+  "target_missed_evs": 6,
+  "case_files": [
+    "EV_215_snippets.csv.gz",
+    "EV_219_snippets.csv.gz",
+    "EV_225_snippets.csv.gz",
+    "EV_239_snippets.csv.gz",
+    "EV_240_snippets.csv.gz",
+    "EV_243_snippets.csv.gz"
+  ],
+  "global_calendar_or_fault_onset_verified": false,
+  "scope": "Posthoc development-source audit; no new classifier, accepted threshold or battery PASS. Metadata labels are not treated as per-snippet fault-onset truth."
+}
