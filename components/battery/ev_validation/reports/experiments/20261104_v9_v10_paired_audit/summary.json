@@ -1,0 +1,110 @@
+{
+  "scope": "Posthoc disclosed-development audit; no retraining, accepted ensemble or independent test",
+  "sources": {
+    "reports/experiments/20261029_profile_v9_operating_point/outer_predictions.csv": "0b9e7564658f05ae3d056c6ec9015001defb11dceb9aa129556d9cced1601fe5",
+    "reports/experiments/20261104_conditional_v10/predictions.csv": "d80f8f10b3832515dda5945cadfc44eb6eba10a52e401f604a0e889b2ae21b6c"
+  },
+  "results": [
+    {
+      "source": "brand1",
+      "both_detected": [
+        68,
+        78,
+        98,
+        107,
+        130,
+        136,
+        169,
+        181,
+        182,
+        183,
+        185,
+        186,
+        190,
+        191,
+        194,
+        196
+      ],
+      "lost": [
+        171
+      ],
+      "gained": [
+        105,
+        150,
+        157,
+        174,
+        184,
+        197
+      ],
+      "both_missed": [
+        21,
+        49,
+        91,
+        108,
+        119,
+        140,
+        192
+      ],
+      "union_TP": 23,
+      "union_FP": 19,
+      "union_recall": 0.7666666666666667,
+      "union_fpr": 0.1130952380952381,
+      "union_is_posthoc_diagnostic_only": true
+    },
+    {
+      "source": "brand2",
+      "both_detected": [
+        204,
+        205,
+        206,
+        210,
+        212,
+        236,
+        241
+      ],
+      "lost": [
+        209
+      ],
+      "gained": [
+        237
+      ],
+      "both_missed": [
+        215,
+        219,
+        225,
+        239,
+        240,
+        243,
+        247
+      ],
+      "union_TP": 9,
+      "union_FP": 4,
+      "union_recall": 0.5625,
+      "union_fpr": 0.12121212121212122,
+      "union_is_posthoc_diagnostic_only": true
+    },
+    {
+      "source": "brand3",
+      "both_detected": [],
+      "lost": [
+        404,
+        424,
+        465,
+        473,
+        492
+      ],
+      "gained": [],
+      "both_missed": [
+        405,
+        419,
+        462,
+        475
+      ],
+      "union_TP": 5,
+      "union_FP": 15,
+      "union_recall": 0.5555555555555556,
+      "union_fpr": 0.16483516483516483,
+      "union_is_posthoc_diagnostic_only": true
+    }
+  ]
+}
