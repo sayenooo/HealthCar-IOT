@@ -4,7 +4,7 @@
 
 HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
 
-## Current checkpoint — 1 November 2026
+## Current checkpoint — 4 November 2026
 
 **Active work: Battery EV Validation. Status: ACTIVE; full component acceptance pending.**
 
@@ -22,6 +22,10 @@ Use [component milestones](docs/COMPONENT_MILESTONES.md), the [10-task registry]
 
 ### Latest battery development
 
+**4 November:** [conditional response v10 completed](components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md). Eight fixed variants, all 347 EVs, 177 independent checks. Ridge/full/q90 reaches Recall 73.33% and FPR 7.74% on brand1; brand2 and brand3 fail. No variant passes all profiles, and v10 is not accepted as a global replacement.
+
+Previous v9 reference:
+
 | NC2023 profile | EVs | v9 Recall | v9 FPR | Decision |
 |---|---:|---:|---:|---|
 | brand1 | 198 | 56.67% | 6.55% | Recall below 70% |
@@ -32,7 +36,7 @@ Gates: ROC-AUC ≥0.75, Recall ≥70%, FPR ≤10%, AP above anomaly prevalence *
 
 The separate INL reference-capacity result remains **PASS_SCOPED** on four VINs: MAE 2.304 Ah vs 4.200 Ah persistence. It does not establish live pack SOH or a failure date. DTI has no model scores; channel mapping, normalization and physical-vehicle independence remain unresolved.
 
-**Next:** freeze the conditional voltage/temperature-response draft; compare 256-fragment sampling with complete clean histories and q90 with a predefined tail/residual statistic. Keep whole-EV splits, fit-only references and original gates. A successful development result still needs a fresh compatible physical-EV test.
+**Next:** investigate v10/v9 misses in brand2/brand3 and register a new hypothesis before further modeling. The full-history conditional experiment is now executed; compatible independent physical-EV validation remains open.
 
 ## Verify saved results
 

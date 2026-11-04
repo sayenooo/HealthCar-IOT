@@ -1,10 +1,12 @@
 # Next research gates
 
-**1 November 2026 — current work: Battery EV Validation.**
+**4 November 2026 — current work: Battery EV Validation.**
+
+The conditional-response v10 experiment below is now executed: [results](../components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md). No variant passes all three profiles. Next, compare v10/v9 misses in brand2/brand3, establish a supported error hypothesis, and freeze any new experiment before evaluation. Do not choose per-profile winners using these outer results. Compatible independent physical-EV evidence is still required.
 
 Initial selected A/B studies have been executed for all five components. Follow the [current milestones](../docs/COMPONENT_MILESTONES.md), not the historical progress wording in the v2.0 planning PDFs.
 
-## Immediate next battery experiment
+## Executed v10 experiment — retained protocol rationale
 
 1. Read the [29 October checkpoint](../components/battery/ev_validation/GITHUB_CHECKPOINT.md), current state, failed transfer and 19-miss error analysis.
 2. Freeze the [conditional response draft](../components/battery/ev_validation/docs/NEXT_CONDITIONAL_RESPONSE_EXPERIMENT_DRAFT.md) before execution: voltage/temperature residual target, input contract, operating-condition controls, model/baseline, aggregation, splits and acceptance criteria.
@@ -13,7 +15,7 @@ Initial selected A/B studies have been executed for all five components. Follow 
 5. Evaluate each claimed profile against the original gates: ROC-AUC ≥0.75, Recall ≥0.70, FPR ≤0.10 and AP above prevalence. Preserve negative results and compare false-alert burden as well as recall.
 6. If development passes, freeze the complete input/model/threshold procedure, then obtain a compatible independent physical-EV cohort for external evaluation. New fragments from known EVs do not satisfy this gate.
 
-No new model was trained during repository cleanup.
+The 1 November cleanup did not train models. The separate 4 November v10 experiment fitted and evaluated constant and Ridge normal-response models.
 
 ## DTI — blocked input contract
 

@@ -1,6 +1,8 @@
 # HealthCar — research milestones and validation gates
 
-**Status reviewed 1 November 2026. Active work: Battery EV Validation.**
+**Status reviewed 4 November 2026. Active work: Battery EV Validation.**
+
+[Conditional response v10](../components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md) is executed: eight fixed variants on 347 disclosed EVs, 177 verification checks. Ridge/full/q90 meets numeric development gates on brand1 only; no variant passes all profiles. v9 metrics below are preserved historical reference.
 
 Experiment execution, useful improvement over a baseline, EV-component acceptance and system integration are separate decisions. Initial selected A/B studies exist for all five components. None establishes a complete EV-wide system.
 
