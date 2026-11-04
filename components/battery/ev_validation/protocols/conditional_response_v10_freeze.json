@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-11-04T14:16:38.709960+00:00",
+  "stage": "DEVELOPMENT_ONLY",
+  "hashes": {
+    "scripts/conditional_response_v10.py": "94fa7a6b5b4b8a70744eb091f03fd9950d79ea5b8db32f6a5f36e134e782957e",
+    "scripts/develop_profiles_v7.py": "8cf4406c380b1ec2ae42eb4d7d6624788b109dcbd1bb45077acd90c198f64d19",
+    "scripts/restricted_source_reader.py": "41e2e58dc09ff2288da43d8201cc64b596d6bd59c01ef28171e9ae6ca1622641",
+    "data/splits/v6_profile_development_roles.csv": "2598c6de246f84449ec8d3ba48e70767239f09e2b5776a5a1ca9dcc3657cf906",
+    "data/source_audit/fault_metadata.json": "9290abc2164ea770ea97852ac3f48f752807c3ae147be49f6e562a14316d7f6e"
+  },
+  "hypothesis": "Conditional response and complete clean histories reduce missed anomalies. No promised PASS.",
+  "inputs": [
+    "mean current",
+    "mean SOC",
+    "current std",
+    "SOC delta",
+    "initial voltage",
+    "initial midpoint temperature"
+  ],
+  "targets": [
+    "voltage delta",
+    "midpoint temperature delta",
+    "mean voltage spread",
+    "mean temperature spread"
+  ],
+  "models": [
+    "normal FIT EV weighted constant",
+    "normal FIT EV weighted standardized quadratic Ridge alpha=10"
+  ],
+  "weighting": "Each normal FIT EV has equal total training weight; target scaling uses normal FIT response SD only.",
+  "roles": "Same v7 outer split and final fit/calibration seed. Anomalous fit EVs unused.",
+  "comparisons": "2 models x full/sample256 history x q90/top10-percent mean; report all eight, no outer winner selection",
+  "sampling": "Lowest first64bits SHA256(member name), up to256 among clean non-cross-vehicle-duplicate fragments; QC differs from historical pipeline, old v9 comparison is descriptive.",
+  "qc": "128x8 finite; increasing time; reject entire fragment for inverted V/T extrema; exclude cross-EV duplicate signal hashes. Report exclusions; never drop an EV from denominator.",
+  "unsupported": "No clean calibration EV => stop; unsupported outer EV => abstain, count non-detection and prohibit gate pass.",
+  "gates": {
+    "auc_min": 0.75,
+    "recall_min": 0.7,
+    "fpr_max": 0.1,
+    "AP": "above profile prevalence"
+  },
+  "limitations": [
+    "All347EVs previously exposed",
+    "Snippet endpoint response is retrospective, not live causal failure prediction",
+    "No confirmed onset timing or fresh independent EV cohort",
+    "No full battery acceptance"
+  ]
+}
