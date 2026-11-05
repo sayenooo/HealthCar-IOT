@@ -18,7 +18,7 @@ Use the existing pinned Python 3.12 environment in `components/battery/ev_valida
 
 ```bash
 python scripts/fetch_nc_error_analysis_sources.py /path/to/nc2023_raw
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/feature_augmentation_v11.py \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reproduce_feature_augmentation_v11.py \
   --raw /path/to/nc2023_raw --cache /path/to/response_cache --out /path/to/new_v11_results
 python scripts/verify_feature_augmentation_v11.py /path/to/new_v11_results
 ```
@@ -28,3 +28,7 @@ On Windows, set thread environment variables separately. Archives are approximat
 Stored evidence includes all inner and outer predictions, per-policy selections, calibration scores, role records and source audits. Verification recomputes metrics, candidate selection, thresholds and calibration ranks and checks transform isolation under perturbation of outer inputs/targets. Round-trip float parsing preserves exact score ties.
 
 The procedure uses completed-snippet information and source-level anomaly labels. It is not a live failure forecast, failure-date model, pack SOH model or DTI evaluation. Prior v9/v10 findings remain separate evidence.
+
+## As-run dependency preservation
+
+The restored v10 dependency used during v11 contained exactly one additional trailing LF compared with its published version. CI identified this byte-level mismatch after publication. `reference/v11/conditional_response_v10.as_run.py` preserves the exact frozen bytes; its parsed Python code is identical to the published v10 source. The wrapper above creates a temporary checkout with that exact dependency before invoking the unchanged frozen v11 entry point. Verification requires both the original frozen hash and the exact one-LF relationship. Neither the frozen protocol, experiment code, metrics nor original v10 source is rewritten.

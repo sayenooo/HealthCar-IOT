@@ -12,7 +12,12 @@ def check(name,ok):
  assert bool(ok),name
  checks.append(name)
 freeze=ROOT/'protocols/feature_augmentation_v11_freeze.json'
-for p,h in json.loads(freeze.read_text())['hashes'].items():check('frozen:'+p,sha(ROOT/p)==h)
+for p,h in json.loads(freeze.read_text())['hashes'].items():
+ actual=ROOT/p
+ if p=='scripts/conditional_response_v10.py':
+  snapshot=ROOT/'reference/v11/conditional_response_v10.as_run.py'
+  check('frozen:'+p,sha(snapshot)==h and snapshot.read_bytes()==actual.read_bytes()+b'\n')
+ else:check('frozen:'+p,sha(actual)==h)
 check('protocol identity',sha(freeze)==summary['protocol_sha256'])
 i=read_csv(out/'inner_predictions.csv');allp=read_csv(out/'outer_all.csv');p=read_csv(out/'outer_selected.csv');r=read_csv(out/'roles.csv');sel=read_csv(out/'selection.csv');cal=read_csv(out/'calibration.csv')
 check('six candidates',set(allp.method)==set(METHODS))
