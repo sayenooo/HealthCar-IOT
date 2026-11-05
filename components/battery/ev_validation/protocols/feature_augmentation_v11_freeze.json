@@ -1,0 +1,28 @@
+{
+  "registered_utc": "2026-11-05T00:04:03.368825+00:00",
+  "stage": "DEVELOPMENT_ONLY",
+  "hashes": {
+    "scripts/feature_augmentation_v11.py": "9c2dd4cc4fb2d37b7c5abaed70c24e1560e91f0510177c4240beb95173ea69c4",
+    "scripts/conditional_response_v10.py": "c39a71f15a3948b2455dec63cb792f19664cecb7bd3b614e2f477e30c5eab1ed",
+    "scripts/restricted_source_reader.py": "41e2e58dc09ff2288da43d8201cc64b596d6bd59c01ef28171e9ae6ca1622641",
+    "scripts/develop_profiles_v7.py": "8cf4406c380b1ec2ae42eb4d7d6624788b109dcbd1bb45077acd90c198f64d19",
+    "scripts/develop_profiles_v8.py": "2a7a2cf16c31f38620f5043b336a1b7a0d828a7f22d28d7ba9fa387a1dd47ad3",
+    "scripts/develop_profiles_v9.py": "602ca7b7904b567bab0cb132dbfc067d931f8a1567a98934a0b2084ea274e527",
+    "data/splits/v6_profile_development_roles.csv": "2598c6de246f84449ec8d3ba48e70767239f09e2b5776a5a1ca9dcc3657cf906",
+    "data/processed/vehicle_feature_names.json": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+    "data/source_audit/fault_metadata.json": "9290abc2164ea770ea97852ac3f48f752807c3ae147be49f6e562a14316d7f6e",
+    "data/processed/brand1_vehicle_features.csv": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "data/processed/brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+    "data/processed/brand3_vehicle_features.csv": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5"
+  },
+  "hypothesis": "Conditional response features supplement original features; compare representations under same supervised classifier families",
+  "candidates": "old/response/combined x standardized Logistic C=.1 balanced max_iter5000 / ExtraTrees300 leaf2 max_features.5 balanced seed20261105",
+  "response": "12 features: each of four normal-Ridge standardized absolute response residuals aggregated by median/q90/top10% mean over all clean snippets. Ridge alpha10 weighted equally per normal FIT EV. Every inner split refits response and scales on its own normal FIT EVs.",
+  "split": "Same v7 outer5 and inner3 seeds and separate normal calibration roles. Outer selection prohibited.",
+  "selection": "v9 rank_candidates: inner feasibility FPR<=.1 meanAUC>=.75 meanAP>prevalence, then violation asc, recall desc, partialAUC desc, FPR asc, method asc. Select family per feature group and primary policy all6.",
+  "threshold": "Unchanged normal-only finite-sample .90 strict >; rank scores relative to normal calibration distribution",
+  "coverage": "Abort if any normal FIT or scored EV has no clean snippets; never shrink denominator",
+  "gates": "Each profile AUC>=.75 recall>=.70 FPR<=.10 AP>prevalence",
+  "stopping": "Run finite six candidates once; preserve negative outcomes. No outer-driven per-profile winner or retuning.",
+  "scope": "All347EVs disclosed development; fresh compatible physical-EV cohort required; DTI unscored; no fullPASS"
+}
