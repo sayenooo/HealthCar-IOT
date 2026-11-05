@@ -2,7 +2,9 @@
 
 **5 November 2026 — current work: Battery EV Validation.**
 
-**Latest:** [v11 feature augmentation is executed](../components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md). Primary policy meets gates only for brand1; the combined representation meets brand1/brand3 gates but fails brand2. Next: audit persistent brand2 misses and inner/outer selection stability before a new frozen experiment. No per-profile outer winner selection; independent physical-EV validation remains required.
+**Latest:** [v11 error and selection audit is complete](../components/battery/ev_validation/reports/experiments/20261105_v11_error_audit/REPORT.md). Five brand2 anomalies are missed by all six v11 candidates; their descriptive union reaches only 11/16, below the required 12/16. Brand3's union exceeds the FPR limit. All 60 inner policy choices were reproduced, and calibration influence was measured without changing thresholds. Next: audit full clean histories and label scope for the shared brand2 misses against normal controls; investigate original-feature sampling loss before a new frozen experiment. No v12 is executed and no independent validation is claimed.
+
+[v11 feature augmentation results](../components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md) remain unchanged. Primary policy meets gates only for brand1; the combined representation meets brand1/brand3 gates but fails brand2. No per-profile outer winner selection; independent physical-EV validation remains required.
 
 Previous v10 checkpoint:
 

@@ -32,3 +32,4 @@ jobs:
       - run: python scripts/check_dti_schema.py
       - run: python scripts/verify_conditional_v10.py reports/experiments/20261104_conditional_v10
       - run: python scripts/verify_feature_augmentation_v11.py reports/experiments/20261105_feature_augmentation_v11
+      - run: python scripts/audit_feature_augmentation_v11.py --check

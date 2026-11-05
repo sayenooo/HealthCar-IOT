@@ -1,0 +1,173 @@
+{
+  "status": "POSTHOC_DEVELOPMENT_DIAGNOSIS_ONLY",
+  "independent_final_test": false,
+  "full_battery_ev_validation_passed": false,
+  "models_retrained": false,
+  "production_policy_changed": false,
+  "input_manifest_sha256": "0c9b5666bde1ec49a0dcab3b59f9ae2c925e8648a5f6ff00767865c1c9f993cb",
+  "input_hashes": {
+    "REPORT.md": "e54ee055e3387aaaa415bab0e050cdcee3d5792052509f3869fb05e0a476e81e",
+    "calibration.csv": "8c4f9d1e92a276e3880022f097e294bfb52e14be6f3ba6e181c287e90676f792",
+    "comparison.csv": "6472671816296ad80950361bb36da5f5407d3c360ae9cd9ec8b122d1a6b9ed7c",
+    "inner_predictions.csv": "64e8f3b5271876e063c550836822717c65bf533a08cb76c45af0c51bcf01ee6c",
+    "outer_all.csv": "1589d77388169651b3df104087ef7193e5dcdd294d5b7f4cebf83fa4ad8d9d2c",
+    "outer_selected.csv": "87b85d4724124d70bbcfee1f040e77163ff0237c2c8efe2b31c0e85ead6756ac",
+    "roles.csv": "bef44e3aa707252a5a30e84175499744d7cc5d9f41b62936ace1ad589f805a42",
+    "selection.csv": "660588f1f1fd9c029a3d1de082480298a2350c3c2afb1a11b36ccd47e21692a0",
+    "summary.json": "b49bd0a84edd9e6d9e454ea3762dde24e07a77ce5dab35fe173aa57dd0ae8c40",
+    "verification.json": "0df1057dadb81d7fcfd08ee610a406abfcced3c429ca3d4fe0812331069190a8"
+  },
+  "audit_dependencies": {
+    "scripts/audit_feature_augmentation_v11.py": "4d2bfe30b75fb6bb68fcb28d178f7875212ae028668a5df0153da94515aaf70a",
+    "scripts/develop_profiles_v7.py": "8cf4406c380b1ec2ae42eb4d7d6624788b109dcbd1bb45077acd90c198f64d19",
+    "scripts/develop_profiles_v9.py": "602ca7b7904b567bab0cb132dbfc067d931f8a1567a98934a0b2084ea274e527"
+  },
+  "profiles": [
+    {
+      "source": "brand1",
+      "anomalies": 30,
+      "normals": 168,
+      "primary_TP": 21,
+      "primary_FP": 13,
+      "required_TP": 21,
+      "allowed_FP": 16,
+      "primary_missed_cars": [
+        49,
+        91,
+        108,
+        119,
+        140,
+        174,
+        184,
+        192,
+        197
+      ],
+      "all_six_missed_cars": [
+        49,
+        91,
+        108,
+        184,
+        192,
+        197
+      ],
+      "recoverable_by_existing_candidate_cars": [
+        119,
+        140,
+        174
+      ],
+      "descriptive_union_TP": 24,
+      "descriptive_union_FP": 31,
+      "selection_only_recall_ceiling": 0.8,
+      "primary_selection_counts": {
+        "combined__et": 2,
+        "old__et": 1,
+        "response__et": 1,
+        "response__logistic": 1
+      },
+      "inner_feasible_folds": 4,
+      "inner_recall_below_gate_folds": 3,
+      "primary_loo_sensitive_anomaly_cars": [
+        184
+      ],
+      "primary_loo_sensitive_normal_cars": [
+        11,
+        81
+      ]
+    },
+    {
+      "source": "brand2",
+      "anomalies": 16,
+      "normals": 33,
+      "primary_TP": 9,
+      "primary_FP": 2,
+      "required_TP": 12,
+      "allowed_FP": 3,
+      "primary_missed_cars": [
+        215,
+        219,
+        225,
+        239,
+        240,
+        243,
+        247
+      ],
+      "all_six_missed_cars": [
+        215,
+        219,
+        225,
+        239,
+        240
+      ],
+      "recoverable_by_existing_candidate_cars": [
+        243,
+        247
+      ],
+      "descriptive_union_TP": 11,
+      "descriptive_union_FP": 3,
+      "selection_only_recall_ceiling": 0.6875,
+      "primary_selection_counts": {
+        "combined__et": 1,
+        "old__et": 2,
+        "old__logistic": 1,
+        "response__et": 1
+      },
+      "inner_feasible_folds": 5,
+      "inner_recall_below_gate_folds": 5,
+      "primary_loo_sensitive_anomaly_cars": [
+        247
+      ],
+      "primary_loo_sensitive_normal_cars": [
+        202,
+        235
+      ]
+    },
+    {
+      "source": "brand3",
+      "anomalies": 9,
+      "normals": 91,
+      "primary_TP": 6,
+      "primary_FP": 7,
+      "required_TP": 7,
+      "allowed_FP": 9,
+      "primary_missed_cars": [
+        405,
+        462,
+        475
+      ],
+      "all_six_missed_cars": [],
+      "recoverable_by_existing_candidate_cars": [
+        405,
+        462,
+        475
+      ],
+      "descriptive_union_TP": 9,
+      "descriptive_union_FP": 15,
+      "selection_only_recall_ceiling": 1.0,
+      "primary_selection_counts": {
+        "combined__et": 1,
+        "combined__logistic": 2,
+        "old__et": 1,
+        "old__logistic": 1
+      },
+      "inner_feasible_folds": 5,
+      "inner_recall_below_gate_folds": 4,
+      "primary_loo_sensitive_anomaly_cars": [
+        462,
+        475
+      ],
+      "primary_loo_sensitive_normal_cars": [
+        434,
+        453,
+        464
+      ]
+    }
+  ],
+  "limitations": [
+    "All 347 EVs were previously exposed; this is posthoc descriptive analysis.",
+    "The union is not a trained or accepted policy. Its recall bounds choosing one of these six frozen decisions, not future models or recalibration.",
+    "LOO drops one normal calibration score while holding the fitted model fixed. It is not retraining, independent validation, or an approved threshold change.",
+    "Inner feasibility in inherited v9 ranking excludes the recall gate; it must not be read as full acceptance.",
+    "Small, overlapping folds do not supply independent replicates or a causal explanation for missed defects.",
+    "Vehicle identifiers are scoped by source; no physical failure diagnosis can be inferred from model scores."
+  ]
+}
