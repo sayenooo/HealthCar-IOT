@@ -1,0 +1,98 @@
+{
+  "processed_data_longer_than_30.xlsx": {
+    "bytes": 103137520,
+    "sha256": "8d7c676bbf2042a4cc8124d12aa5652b6a335bc43e3d4d984e819a0078e08c70",
+    "worksheet_count": 8,
+    "columns": [
+      "id",
+      "transaction_id",
+      "begin_time",
+      "end_time",
+      "total_charging_kwh",
+      "total_charging_min",
+      "current_soc",
+      "current_energy_meter_value",
+      "chargingv",
+      "charginga",
+      "out_power",
+      "charging_gun_temperature1",
+      "charging_gun_temperature2",
+      "types",
+      "class_judge",
+      "label"
+    ]
+  },
+  "fault_events.csv": {
+    "bytes": 8952818,
+    "sha256": "29da3f0849e65dfecd70f9f861b18d1cabc31f12b81ccd56e0c401824b1a06b1",
+    "rows": 29431,
+    "columns": [
+      "event_id",
+      "vehicle_id",
+      "model_id",
+      "vehicle_type",
+      "fuel_type",
+      "fault_code",
+      "fault_system",
+      "fault_category",
+      "fault_name",
+      "fault_description_raw",
+      "occurrence_date",
+      "mileage_at_fault",
+      "severity",
+      "difficulty",
+      "common_mileage",
+      "typical_season",
+      "required_tool",
+      "is_compound",
+      "related_faults",
+      "vehicle_age_at_fault",
+      "temperature_celsius",
+      "pressure_kpa",
+      "engine_rpm",
+      "temp_trend_1h",
+      "temp_trend_24h",
+      "pressure_trend_1h",
+      "rpm_variance",
+      "mileage_ratio",
+      "age_mileage_interaction",
+      "seasonal_risk_score",
+      "system_degradation_index",
+      "owner_type",
+      "primary_route"
+    ],
+    "electric_vehicle_type_counts": {
+      "电动货车": 1447
+    }
+  },
+  "vehicle_fleet.csv": {
+    "bytes": 186673,
+    "sha256": "1e526b8ea85c546dd24df10b19977d2b90af5736ab2d63576f0f2e6183430d19",
+    "rows": 936,
+    "columns": [
+      "vehicle_id",
+      "model_id",
+      "vehicle_name",
+      "manufacturer",
+      "vehicle_type",
+      "fuel_type",
+      "purchase_date",
+      "current_mileage",
+      "annual_mileage",
+      "vehicle_status",
+      "owner_type",
+      "primary_scenario",
+      "insurance_type",
+      "insurance_expiry",
+      "insurance_company",
+      "last_maintenance_date",
+      "next_maintenance_mileage",
+      "purchase_year",
+      "entry_year",
+      "exit_year"
+    ],
+    "electric_vehicle_type_counts": {
+      "电动货车": 47
+    }
+  }
+}

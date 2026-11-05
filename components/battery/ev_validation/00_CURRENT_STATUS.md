@@ -13,3 +13,5 @@ The [v11 error and selection audit](reports/experiments/20261105_v11_error_audit
 
 
 The [brand2 full-history comparison](reports/experiments/20261105_brand2_full_history/REPORT.md) is complete. The fixed ExtraTrees model detected 11/16 anomalies with the cleaned reservoir and 9/16 with all clean fragments, at 2/33 false alerts in both arms. All five shared misses persisted. Close this sampling experiment and prioritize dated fault/service evidence with aligned telemetry and comparable controls. Full battery acceptance remains open.
+
+The [dated incident source review](reports/source_search_20261105/README.md) verified the Shenzhen workbook and two fleet CSV files. A small time-aligned incident/control example from an in-service fleet is the next acquisition step. An English inquiry is prepared for the authors. No new cohort was scored.
