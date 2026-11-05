@@ -1,0 +1,9 @@
+# Brand2 full-history comparison, 5 November 2026
+
+The unit is one physical vehicle in the previously disclosed brand2 development cohort. Include all 49 vehicles with signals (16 source-labelled anomalies and 33 normals). Vehicle 230 has no signals in the published archive. The five shared v11 misses are the diagnostic subgroup. Labels apply to vehicles and supply no snippet-specific failure time.
+
+Reconstruct the 324 archived features from the original ranked reservoir of up to 256 snippets. Remove cross-vehicle duplicates. For the two new arms, also exclude snippets with inverted extrema. Keep the original membership of the reservoir after QC, without backfilling. Compare the cleaned reservoir to the full clean history using identical median, IQR and q90 pooling. These two arms isolate the change in coverage. The legacy reservoir is a reproduction control.
+
+Use v11 fixed old-feature ExtraTrees (300 trees, minimum leaf size 2, half of features per split, balanced classes, seed 20261105). Fix the original five outer FIT/calibration/test assignments, apply the normal-only v7 calibration rule with strict greater-than and use all held-out EVs once. Check legacy decisions and raw scores against v11. Record all arms, per-EV changes, and the four usual gates. The primary comparison is clean_full against clean_sample. This single-profile development study cannot establish external acceptance.
+
+Describe QC, the published spread-tail diagnostics against all development normals, and per-EV coverage of the marginal 1st to 99th percentile intervals for current and SOC from normal FIT snippets. These descriptive summaries are excluded from the classifier. If the full-history arm misses any gate, stop this branch and retain the negative result. No further threshold search on these outcomes.
