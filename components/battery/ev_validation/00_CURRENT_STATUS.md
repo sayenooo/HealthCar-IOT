@@ -1,10 +1,12 @@
-# Current HealthCar battery work — 4 November 2026
+# Current battery work — 5 November 2026
 
-Conditional response v10 has been implemented and executed on all 347 disclosed NC2023 EVs. All eight fixed variants are retained. 177 independent verification checks passed.
+v11 feature augmentation has been executed: six candidates, 347 disclosed EVs, 719 checks passed.
 
-Ridge/full/q90 meets numeric development gates for brand1 only (Recall 73.33%, FPR 7.74%); brand2 and brand3 fail. No variant passes all profiles. Full Battery EV Validation remains ACTIVE. No independent external test or DTI scoring was performed.
+Primary inner-selected recall/FPR: brand1 70.00%/7.74%, brand2 56.25%/6.06%, brand3 66.67%/7.69%. Only brand1 meets all primary development gates. The separately predeclared combined-feature comparison meets numeric gates for brand1 and brand3, but fails brand2; it is not substituted posthoc for the primary policy.
 
-Latest report: [v10 results](reports/experiments/20261104_conditional_v10/REPORT.md).
-Latest run state: [summary.json](reports/experiments/20261104_conditional_v10/summary.json).
+Full Battery EV Validation remains ACTIVE. No fresh independent cohort or DTI scoring. Scoped INL capacity evidence remains unchanged.
 
-Next: compare v10/v9 misses for brand2/brand3 and freeze a new hypothesis before additional evaluation; establish a compatible independent physical-EV cohort. Keep previous evidence and scoped capacity unchanged.
+Latest report: [v11](reports/experiments/20261105_feature_augmentation_v11/REPORT.md).
+Latest run state: [summary](reports/experiments/20261105_feature_augmentation_v11/summary.json).
+
+Next: analyze persistent brand2 misses and inner/outer selection stability before a new registered experiment; establish a compatible independent EV cohort.

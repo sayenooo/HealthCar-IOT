@@ -1,0 +1,341 @@
+{
+  "status": "NESTED_DEVELOPMENT_ONLY",
+  "full_battery_ev_validation_passed": false,
+  "independent_final_test": false,
+  "source_evs": 347,
+  "primary_policy": "all",
+  "results": [
+    {
+      "source": "brand1",
+      "policy": "all",
+      "gates_met": true,
+      "evs": 198,
+      "TN": 155,
+      "FP": 13,
+      "FN": 9,
+      "TP": 21,
+      "auc": 0.873015873015873,
+      "AP": 0.5733759255487458,
+      "partial_auc_fpr010": 0.7176274018379282,
+      "recall": 0.7,
+      "fpr": 0.07738095238095238,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.5060409585374464,
+        0.8526548152452988
+      ],
+      "fpr_ci95": [
+        0.04184445176190326,
+        0.12868880045643227
+      ]
+    },
+    {
+      "source": "brand1",
+      "policy": "combined",
+      "gates_met": true,
+      "evs": 198,
+      "TN": 153,
+      "FP": 15,
+      "FN": 9,
+      "TP": 21,
+      "auc": 0.8910714285714286,
+      "AP": 0.572882912712883,
+      "partial_auc_fpr010": 0.7053049289891395,
+      "recall": 0.7,
+      "fpr": 0.08928571428571429,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.5060409585374464,
+        0.8526548152452988
+      ],
+      "fpr_ci95": [
+        0.05083621986874283,
+        0.14298600851732193
+      ]
+    },
+    {
+      "source": "brand1",
+      "policy": "old",
+      "gates_met": false,
+      "evs": 198,
+      "TN": 155,
+      "FP": 13,
+      "FN": 12,
+      "TP": 18,
+      "auc": 0.8371031746031746,
+      "AP": 0.6447121207943302,
+      "partial_auc_fpr010": 0.7552005012531329,
+      "recall": 0.6,
+      "fpr": 0.07738095238095238,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.4060349300518187,
+        0.7734423511714064
+      ],
+      "fpr_ci95": [
+        0.04184445176190326,
+        0.12868880045643227
+      ]
+    },
+    {
+      "source": "brand1",
+      "policy": "response",
+      "gates_met": false,
+      "evs": 198,
+      "TN": 156,
+      "FP": 12,
+      "FN": 10,
+      "TP": 20,
+      "auc": 0.826388888888889,
+      "AP": 0.5220662137931389,
+      "partial_auc_fpr010": 0.7026852846401719,
+      "recall": 0.6666666666666666,
+      "fpr": 0.07142857142857142,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.47187995521011944,
+        0.8271257784739607
+      ],
+      "fpr_ci95": [
+        0.03745081226085846,
+        0.12144677063287315
+      ]
+    },
+    {
+      "source": "brand2",
+      "policy": "all",
+      "gates_met": false,
+      "evs": 49,
+      "TN": 31,
+      "FP": 2,
+      "FN": 7,
+      "TP": 9,
+      "auc": 0.7746212121212122,
+      "AP": 0.669338474025974,
+      "partial_auc_fpr010": 0.6842354465709729,
+      "recall": 0.5625,
+      "fpr": 0.06060606060606061,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2987768990831778,
+        0.8024658594673321
+      ],
+      "fpr_ci95": [
+        0.0074258377422598025,
+        0.20226431252635502
+      ]
+    },
+    {
+      "source": "brand2",
+      "policy": "combined",
+      "gates_met": false,
+      "evs": 49,
+      "TN": 32,
+      "FP": 1,
+      "FN": 8,
+      "TP": 8,
+      "auc": 0.7604166666666666,
+      "AP": 0.6854358439179867,
+      "partial_auc_fpr010": 0.7101525119617225,
+      "recall": 0.5,
+      "fpr": 0.030303030303030304,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2465101114905753,
+        0.7534898885094247
+      ],
+      "fpr_ci95": [
+        0.0007669120750481087,
+        0.15759397227249683
+      ]
+    },
+    {
+      "source": "brand2",
+      "policy": "old",
+      "gates_met": false,
+      "evs": 49,
+      "TN": 32,
+      "FP": 1,
+      "FN": 7,
+      "TP": 9,
+      "auc": 0.709280303030303,
+      "AP": 0.692828798185941,
+      "partial_auc_fpr010": 0.7336689261031366,
+      "recall": 0.5625,
+      "fpr": 0.030303030303030304,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2987768990831778,
+        0.8024658594673321
+      ],
+      "fpr_ci95": [
+        0.0007669120750481087,
+        0.15759397227249683
+      ]
+    },
+    {
+      "source": "brand2",
+      "policy": "response",
+      "gates_met": false,
+      "evs": 49,
+      "TN": 31,
+      "FP": 2,
+      "FN": 8,
+      "TP": 8,
+      "auc": 0.759469696969697,
+      "AP": 0.6338990169238428,
+      "partial_auc_fpr010": 0.6604665071770335,
+      "recall": 0.5,
+      "fpr": 0.06060606060606061,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2465101114905753,
+        0.7534898885094247
+      ],
+      "fpr_ci95": [
+        0.0074258377422598025,
+        0.20226431252635502
+      ]
+    },
+    {
+      "source": "brand3",
+      "policy": "all",
+      "gates_met": false,
+      "evs": 100,
+      "TN": 84,
+      "FP": 7,
+      "FN": 3,
+      "TP": 6,
+      "auc": 0.9426129426129426,
+      "AP": 0.47327980661313995,
+      "partial_auc_fpr010": 0.7151211361737678,
+      "recall": 0.6666666666666666,
+      "fpr": 0.07692307692307693,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.29929505620854036,
+        0.9251453685803082
+      ],
+      "fpr_ci95": [
+        0.03148622318937714,
+        0.1520875245620333
+      ]
+    },
+    {
+      "source": "brand3",
+      "policy": "combined",
+      "gates_met": true,
+      "evs": 100,
+      "TN": 84,
+      "FP": 7,
+      "FN": 2,
+      "TP": 7,
+      "auc": 0.9493284493284493,
+      "AP": 0.5126140633387011,
+      "partial_auc_fpr010": 0.7528115159694106,
+      "recall": 0.7777777777777778,
+      "fpr": 0.07692307692307693,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.39990642628368783,
+        0.9718550265221018
+      ],
+      "fpr_ci95": [
+        0.03148622318937714,
+        0.1520875245620333
+      ]
+    },
+    {
+      "source": "brand3",
+      "policy": "old",
+      "gates_met": false,
+      "evs": 100,
+      "TN": 84,
+      "FP": 7,
+      "FN": 4,
+      "TP": 5,
+      "auc": 0.9365079365079365,
+      "AP": 0.4616069158403254,
+      "partial_auc_fpr010": 0.696380374011953,
+      "recall": 0.5555555555555556,
+      "fpr": 0.07692307692307693,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.21200850677886798,
+        0.8630043377348335
+      ],
+      "fpr_ci95": [
+        0.03148622318937714,
+        0.1520875245620333
+      ]
+    },
+    {
+      "source": "brand3",
+      "policy": "response",
+      "gates_met": false,
+      "evs": 100,
+      "TN": 86,
+      "FP": 5,
+      "FN": 6,
+      "TP": 3,
+      "auc": 0.8711843711843712,
+      "AP": 0.31413323449037733,
+      "partial_auc_fpr010": 0.6112235717498875,
+      "recall": 0.3333333333333333,
+      "fpr": 0.054945054945054944,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.07485463141969183,
+        0.7007049437914596
+      ],
+      "fpr_ci95": [
+        0.01807892650697888,
+        0.12358107731838751
+      ]
+    }
+  ],
+  "source_audits": [
+    {
+      "source": "brand1",
+      "archive_sha256": "eed43833f20dc81f943512a639c2a1896f4000f1280972270807ec3b19adb0f6",
+      "cache_sha256": "1acc47477b38f6d32fdcb78bd56da7123635e5e7724019bbc3d9278c6bf23764",
+      "extractor_sha256": "c39a71f15a3948b2455dec63cb792f19664cecb7bd3b614e2f477e30c5eab1ed",
+      "qc": {
+        "raw": 476739,
+        "cross_vehicle_duplicates_removed": 0,
+        "clean": 476739
+      }
+    },
+    {
+      "source": "brand2",
+      "archive_sha256": "9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47",
+      "cache_sha256": "53a3805f4957df964d87464b731842d6768bcf42215b16e0481583c1e1b4f341",
+      "extractor_sha256": "c39a71f15a3948b2455dec63cb792f19664cecb7bd3b614e2f477e30c5eab1ed",
+      "qc": {
+        "raw": 194245,
+        "inverted_extrema": 1144,
+        "cross_vehicle_duplicates_removed": 239,
+        "clean": 192862
+      }
+    },
+    {
+      "source": "brand3",
+      "archive_sha256": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0",
+      "cache_sha256": "5067b9d6afa49546285fcaa0054b981154d1c5e24436d8146794d6c14e9487b0",
+      "extractor_sha256": "c39a71f15a3948b2455dec63cb792f19664cecb7bd3b614e2f477e30c5eab1ed",
+      "qc": {
+        "raw": 29598,
+        "cross_vehicle_duplicates_removed": 0,
+        "clean": 29598
+      }
+    }
+  ],
+  "protocol_sha256": "54d1a1c10cb02c74137ab52d3e244c0f6d7f779c841305f3e92dff6f01033b0d",
+  "all_profile_primary_gates_met": false,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "scope": "All347EVs exposed. Six finite candidates. All transforms refitted on normal FIT EVs inside every inner and final split. No outer outcome selection. No DTI test."
+}

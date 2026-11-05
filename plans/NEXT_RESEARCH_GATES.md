@@ -1,6 +1,10 @@
 # Next research gates
 
-**4 November 2026 — current work: Battery EV Validation.**
+**5 November 2026 — current work: Battery EV Validation.**
+
+**Latest:** [v11 feature augmentation is executed](../components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md). Primary policy meets gates only for brand1; the combined representation meets brand1/brand3 gates but fails brand2. Next: audit persistent brand2 misses and inner/outer selection stability before a new frozen experiment. No per-profile outer winner selection; independent physical-EV validation remains required.
+
+Previous v10 checkpoint:
 
 The conditional-response v10 experiment below is now executed: [results](../components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md). No variant passes all three profiles. Next, compare v10/v9 misses in brand2/brand3, establish a supported error hypothesis, and freeze any new experiment before evaluation. Do not choose per-profile winners using these outer results. Compatible independent physical-EV evidence is still required.
 

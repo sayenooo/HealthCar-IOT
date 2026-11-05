@@ -4,7 +4,7 @@
 
 HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
 
-## Current checkpoint — 4 November 2026
+## Current checkpoint — 5 November 2026
 
 **Active work: Battery EV Validation. Status: ACTIVE; full component acceptance pending.**
 
@@ -22,6 +22,8 @@ Use [component milestones](docs/COMPONENT_MILESTONES.md), the [10-task registry]
 
 ### Latest battery development
 
+**5 November:** [feature augmentation v11 completed](components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md). Six candidates, all 347 EVs, 719 verification checks. Primary inner-selected Recall/FPR: brand1 **70.00%/7.74%**, brand2 **56.25%/6.06%**, brand3 **66.67%/7.69%**. Only brand1 meets all primary development gates. The separate combined-feature comparison meets numeric gates for brand1/brand3 but fails brand2; no posthoc substitution or full acceptance.
+
 **4 November:** [conditional response v10 completed](components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md). Eight fixed variants, all 347 EVs, 177 independent checks. Ridge/full/q90 reaches Recall 73.33% and FPR 7.74% on brand1; brand2 and brand3 fail. No variant passes all profiles, and v10 is not accepted as a global replacement.
 
 Previous v9 reference:
@@ -36,7 +38,7 @@ Gates: ROC-AUC ≥0.75, Recall ≥70%, FPR ≤10%, AP above anomaly prevalence *
 
 The separate INL reference-capacity result remains **PASS_SCOPED** on four VINs: MAE 2.304 Ah vs 4.200 Ah persistence. It does not establish live pack SOH or a failure date. DTI has no model scores; channel mapping, normalization and physical-vehicle independence remain unresolved.
 
-**Next:** investigate v10/v9 misses in brand2/brand3 and register a new hypothesis before further modeling. The full-history conditional experiment is now executed; compatible independent physical-EV validation remains open.
+**Next:** analyze persistent brand2 misses and inner/outer selection stability before registering another finite experiment. Obtain a compatible independent physical-EV cohort; final acceptance remains open.
 
 ## Verify saved results
 
