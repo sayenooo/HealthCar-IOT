@@ -11,4 +11,5 @@ Latest run state: [summary](reports/experiments/20261105_feature_augmentation_v1
 
 The [v11 error and selection audit](reports/experiments/20261105_v11_error_audit/REPORT.md) is now complete. Five brand2 anomalies are missed by all six candidates; even their descriptive union reaches only 11/16 (68.75%), below the required 12/16. Brand3 misses are detected by other candidates, but their union violates FPR. All 60 inner policy choices were reproduced; calibration influence is documented without changing thresholds.
 
-Next: inspect the five shared brand2 misses against full clean histories, normal controls and label scope; investigate original-feature sampling loss before registering another finite experiment. A compatible independent physical-EV cohort remains necessary. No v12 or new validation PASS is claimed.
+
+The [brand2 full-history comparison](reports/experiments/20261105_brand2_full_history/REPORT.md) is complete. The fixed ExtraTrees model detected 11/16 anomalies with the cleaned reservoir and 9/16 with all clean fragments, at 2/33 false alerts in both arms. All five shared misses persisted. Close this sampling experiment and prioritize dated fault/service evidence with aligned telemetry and comparable controls. Full battery acceptance remains open.
