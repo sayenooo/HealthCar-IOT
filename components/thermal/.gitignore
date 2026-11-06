@@ -1,0 +1,5 @@
+data/raw/
+data/processed/
+results/
+*.joblib
+__pycache__/

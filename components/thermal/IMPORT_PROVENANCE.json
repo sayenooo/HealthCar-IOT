@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "component": "thermal",
+    "file": "HealthCar_Thermal_Research_Package(2).zip",
+    "library_file_id": "libfile_2c27cf51749c8191a77940a0db0e80e8",
+    "sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
+  },
+  "archive_root": "HealthCar_Thermal",
+  "import_policy": "Execution, preparation and source metadata imported byte-for-byte. Original archive retains raw data, trained models, large results and report builders.",
+  "files": [
+    {
+      "path": "scripts/fetch_sources.py",
+      "sha256": "17f1312646d7fd9c6b0c36086a2ace628a957c496b6f5a6c0b19c1c69d2dd329"
+    },
+    {
+      "path": "scripts/run_thermal.py",
+      "sha256": "3057cdbd27c5d60611d0ec2a4e7b45def5194d50dd31af0a45e64dc503c9900b"
+    },
+    {
+      "path": "scripts/verify_and_export.py",
+      "sha256": "ee10b6db742dbeac8160afa5a906785529c689e81f816ed4c9bbc925c3e98e19"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "66bc5fe1b66604daaabcef36ea45e98bc9ad0f3e95a35ddefda91f71e3081058"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "d9b333af88eb0be7e929584fbde0073e27f2a425691fe59bc148100f47f3e108"
+    },
+    {
+      "path": "reference/healthcar_contract_keys.json",
+      "sha256": "fab1c8de319775e1a17789ce83029e6f709c6b05c33d4941c374866bc79ef7bf"
+    },
+    {
+      "path": "reference/README.MD",
+      "sha256": "287ca2c1e3dbdf809b384679d42429b96f871c51dfa38c0d6925d143ec09c530"
+    },
+    {
+      "path": "data/source_manifest.json",
+      "sha256": "cd948f42c2a7f11569a04139a4c5507276188090eb98e5b4739fd1ca9cc059e0"
+    }
+  ]
+}

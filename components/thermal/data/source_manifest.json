@@ -1,0 +1,30 @@
+[
+  {
+    "asset_id": "CUP2",
+    "path": "data/raw/CUP2.parquet",
+    "sha256": "e9d8419110ee32a202d1c66c048b850516bf636f587b6ff7401d9cdfcc4f69d2",
+    "bytes": 33653130,
+    "url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP2.parquet"
+  },
+  {
+    "asset_id": "CUP3",
+    "path": "data/raw/CUP3.parquet",
+    "sha256": "38efe95854cfcd4014c4b5d96168e7d3d6a419d1daf7a45468772ee14ba38e26",
+    "bytes": 8814552,
+    "url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP3.parquet"
+  },
+  {
+    "asset_id": "CUP4",
+    "path": "data/raw/CUP4.parquet",
+    "sha256": "258fad717246e0854ecff706d809749e007c636df7eefe023fbf7db0ea504b59",
+    "bytes": 44228022,
+    "url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP4.parquet"
+  },
+  {
+    "asset_id": "CUP5",
+    "path": "data/raw/CUP5.parquet",
+    "sha256": "d3f33e96fd490bbe39bbb7cabd002341a0d289a249e5d5fba3b34235bea1820d",
+    "bytes": 29807276,
+    "url": "https://media.githubusercontent.com/media/TUMFTM/electric-vehicle-uds-dataset/6bac2936e280b2d7f45607e5cb624a18b41b3faa/data/uds_data/CUP5.parquet"
+  }
+]

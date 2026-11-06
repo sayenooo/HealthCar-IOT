@@ -1,0 +1,22 @@
+{
+  "frozen_before_training": "2026-10-20",
+  "source_repo": "https://github.com/TUMFTM/electric-vehicle-uds-dataset",
+  "commit": "6bac2936e280b2d7f45607e5cb624a18b41b3faa",
+  "vehicles": ["CUP2", "CUP3", "CUP4", "CUP5"],
+  "target": "coolant_temp_inverter_inlet", "target_value_id": 1269, "unit": "degC",
+  "grid_seconds": 10, "target_max_age_seconds": 7.5,
+  "session_gap_seconds": 30, "horizons_seconds": [30,60,120],
+  "signals": {"1269": ["temp",-40,200,7.5], "961": ["stator",-20,250,15], "4": ["speed",0,254,3], "15": ["ambient",-40,215,30], "56": ["aux",-20000,20000,3]},
+  "outer_roles": "test vehicle i; validation/calibration vehicle (i+1) mod 4; remaining two train",
+  "validation_calibration": "chronologically sorted sessions of role vehicle: even sessions select model, odd sessions calibrate intervals/episodes; no refit on role vehicle",
+  "features": "temperature, 30s causal temperature slope, stator, speed, ambient, aux, temp-ambient, stator-temp; no future context",
+  "candidates": ["persistence", "linear_trend_30s", "ridge_delta", "random_forest_delta"],
+  "ridge_alpha": 10, "forest_trees": 100, "forest_min_leaf": 15,
+  "selection": "macro session MAE on validation; complex model must improve persistence by >=5%; ties prefer listed order",
+  "interval": "absolute residual quantile at ceil((n+1)*0.90) on separate calibration sessions; empirical, not distribution free guarantee under correlated data",
+  "monitoring": "one-step 10s ahead expected temperature issued from previous grid snapshot, residual assessed when current value arrives",
+  "episodes": "3 consecutive residual exceedances open; 2 consecutive inside close; invalid or >10s gap resets; threshold max(calibration q90,0.1 C), increase calibration quantile to q95,q99,q995,q999,q100 until <=2 notification episodes/hour on calibration",
+  "acceptance": {"useful_mae_improvement":0.05,"nominal_interval_coverage":0.90,"calibration_notification_budget_per_hour":2},
+  "no_claims": ["fault diagnosis", "pump degradation", "overheating threshold forecast", "remaining useful life", "live vehicle deployment"],
+  "gaps": "No pump/fan commands, flow, fault labels, service history or manufacturer overheating threshold in selected data. Sessions are recording segments, not asserted to be trips. No verified driving/charging mode label."
+}
