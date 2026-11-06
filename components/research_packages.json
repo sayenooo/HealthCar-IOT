@@ -1,0 +1,84 @@
+{
+  "format_version": 1,
+  "packages": {
+    "battery": {
+      "component": "battery",
+      "file": "HealthCar_Battery_Completed_Research_Package(2).zip",
+      "library_file_id": "libfile_f0e30c7a1d20819184a2915578d6f296",
+      "sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+      "archive_root": "HealthCar_Battery",
+      "overlay_paths": []
+    },
+    "motor": {
+      "component": "motor",
+      "file": "HealthCar_Motor_Research_Experiments_Package(2).zip",
+      "library_file_id": "libfile_31b87ff4e9788191ae2e9106cd4ea66f",
+      "sha256": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+      "archive_root": "HealthCar_Motor",
+      "overlay_paths": []
+    },
+    "inverter": {
+      "component": "inverter",
+      "file": "HealthCar_Inverter_Completed_Research_Package(2).zip",
+      "library_file_id": "libfile_a78f151b18888191acdfab7fff633fd4",
+      "sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+      "archive_root": "HealthCar_Inverter",
+      "overlay_paths": [
+        "scripts/audit_inverter_data.py",
+        "scripts/fetch_inverter_source.py",
+        "scripts/prepare_inverter_tasks.py",
+        "scripts/train_inverter_models.py",
+        "scripts/verify_inverter_execution.py",
+        "scripts/verify_inverter_preparation.py",
+        "requirements.txt",
+        "sources/archive_inventory.json",
+        "sources/archive_manifest.json",
+        "sources/inner_inventory.json"
+      ]
+    },
+    "thermal": {
+      "component": "thermal",
+      "file": "HealthCar_Thermal_Research_Package(2).zip",
+      "library_file_id": "libfile_2c27cf51749c8191a77940a0db0e80e8",
+      "sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+      "archive_root": "HealthCar_Thermal",
+      "overlay_paths": [
+        "scripts/fetch_sources.py",
+        "scripts/run_thermal.py",
+        "scripts/verify_and_export.py",
+        "requirements.txt",
+        "protocol.json",
+        "reference/healthcar_contract_keys.json",
+        "reference/README.MD",
+        "data/source_manifest.json"
+      ]
+    },
+    "charging": {
+      "component": "charging",
+      "file": "HealthCar_Charging_Research_Experiments_Package(2).zip",
+      "library_file_id": "libfile_8ff3b5ae5f1081918290d83cf977cd60",
+      "sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+      "archive_root": "HealthCar_Charging",
+      "overlay_paths": [
+        "scripts/audit_and_prepare.py",
+        "scripts/fetch_sources.py",
+        "scripts/fetch_session_sources.py",
+        "scripts/prepare_session_risk.py",
+        "scripts/run_monitoring.py",
+        "scripts/run_session_risk.py",
+        "scripts/verify_monitoring.py",
+        "scripts/verify_preparation.py",
+        "scripts/verify_session_risk.py",
+        "requirements.txt",
+        "monitoring_protocol.json",
+        "session_risk_protocol.json",
+        "reference/healthcar_contract_keys.json",
+        "reference/SOURCE_LICENSE.txt",
+        "reference/source_license.json",
+        "reference/osf_project.json",
+        "data/source_manifest.json",
+        "data/transactions_source/source_manifest.json"
+      ]
+    }
+  }
+}

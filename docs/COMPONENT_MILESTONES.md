@@ -24,7 +24,7 @@ Experiment execution, useful improvement over a baseline, EV-component acceptanc
 - **Thermal:** four CUPRA Born. The 10 s task improves MAE **2.1%**, below 5%; 30/60/120 s tasks improve **17.2% / 25.9% / 34.1%**. No verified cooling-fault labels; pump/fan and other input gaps remain.
 - **Charging:** A MAE **0.1083 A** vs **0.1100 A**, **1.54%**, below 5%. B Brier **0.08010** vs **0.09096**, **11.94%** improvement, on **155,841** future sessions. Warning precision/recall **51.1%/42.3%**. All **92** test stations occurred in training; physical EV identity is unavailable.
 
-The Battery and Motor implementations are retained here. Inverter, Thermal and Charging currently have report snapshots and full-package links, not complete local implementations. Capacity evidence is separately identified. See component READMEs for source boundaries.
+All five components now have their execution code in the repository. Inverter, Thermal and Charging imports preserve original file hashes; the common offline runner hydrates their pinned source/model packages into isolated working directories. Large data/models remain external. This is executable research verification, not full-vehicle integration. See [runner instructions](COMPONENT_RUNNER.md) and component READMEs for source boundaries.
 
 ## Acceptance sequence
 
@@ -36,3 +36,4 @@ The Battery and Motor implementations are retained here. Inverter, Thermal and C
 6. Evaluate live operation, missing data, uncertainty and owner-facing decisions on a genuine EV.
 
 **Current decision:** Battery validation remains **ACTIVE**. Full component acceptance and final system integration remain open. [Next actions](../plans/NEXT_RESEARCH_GATES.md) define the next bounded experiment.
+

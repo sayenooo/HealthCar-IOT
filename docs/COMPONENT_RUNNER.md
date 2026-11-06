@@ -1,0 +1,55 @@
+# One-command offline component verification
+
+All five HealthCar components now have execution code in this repository. This runner verifies their separate research results against the original, pinned packages. It does not connect to a car, train a new end-to-end model, merge source identities, or close Battery/whole-vehicle acceptance.
+
+## Setup and run
+
+Use Python 3.11 or 3.12 in a dedicated environment:
+
+```bash
+python -m pip install -r requirements-integration.txt
+python scripts/run_component_checks.py \
+  --packages-dir /path/to/original-zips \
+  --work-dir /path/to/new-healthcar-check
+```
+
+`--work-dir` must not already exist. The command makes isolated working copies and leaves the ZIPs unchanged. Allow disk space for the extracted data/models and regenerated result files. The default timeout is 900 seconds per verifier; change it with `--timeout SECONDS`. Dependency installation may need a network connection; the verification command uses local files only.
+
+Put these five **original** packages directly in `--packages-dir`:
+
+| Component | Required package |
+|---|---|
+| Battery | [Completed research package](https://chatgpt.com/library?file_id=libfile_f0e30c7a1d20819184a2915578d6f296&account_id=personal) |
+| Motor | [Research experiments package](https://chatgpt.com/library?file_id=libfile_31b87ff4e9788191ae2e9106cd4ea66f&account_id=personal) |
+| Inverter | [Completed research package](https://chatgpt.com/library?file_id=libfile_a78f151b18888191acdfab7fff633fd4&account_id=personal) |
+| Thermal | [Research package](https://chatgpt.com/library?file_id=libfile_2c27cf51749c8191a77940a0db0e80e8&account_id=personal) |
+| Charging | [Research experiments package](https://chatgpt.com/library?file_id=libfile_8ff3b5ae5f1081918290d83cf977cd60&account_id=personal) |
+
+These links require access to the owner's project files. Exact archive hashes and filenames are in [research_packages.json](../components/research_packages.json). Renaming a ZIP is allowed; changing its contents is rejected. Missing or altered packages fail before extraction or execution. Do not replace these trusted archives with unreviewed model files.
+
+## What runs
+
+1. Verify all five archive SHA-256 hashes and extract to a new directory, rejecting path traversal and symbolic-link members.
+2. Overlay repository execution scripts, protocols and source metadata onto the isolated copies. Imported Inverter/Thermal/Charging files are byte-identical to their archived originals; each component has `IMPORT_PROVENANCE.json`. Motor runs the repository verifier and model functions. Battery runs the repository's saved-replay verifier and current streaming implementation.
+3. Verify Battery's eight frozen BMW-trip replays; Motor's saved features/results; Inverter's execution; Thermal's export; Charging's monitoring and session-risk branches. Existing verifiers may reconstruct features and fit small comparison models to check selection, but the launcher does not invoke a full training pipeline or source fetch.
+4. If every component verifier succeeds, audit the six result streams together for common interface invariants while keeping their source domains separate. A failed component blocks this final step.
+
+The Battery stage is the historical BMW replay, not NC2023 validation. NC2023 checkpoint checks remain in the existing CI job. The lab Battery output stream is checked structurally; this runner does not rerun all NASA/CALCE experiments. Component-specific preparation/ingestion scripts are imported for reproducibility but are not invoked by the runner.
+
+## Outputs and status
+
+- `summary.json`: each step's status/exit code/log, exact package hashes and repository code hashes. `fully_integrated` remains `false`; `ev_component_acceptance_changed` remains `false`.
+- `logs/`: separate verifier logs, including any failure traceback.
+- `battery_replay.json`: measured-window replay comparison.
+- `interface_audit.json`: field/quality inventories for all six saved streams.
+- `packages/`: isolated working copies with regenerated verification reports and exports.
+
+Exit code 0 means all seven engineering steps passed. A failed/timed-out verifier yields a failed summary and exit code 1. Invalid arguments, missing packages or an existing work directory are rejected with exit code 2. Other extraction/filesystem failures also stop execution; absence of a successful summary is not a pass.
+
+The output audit checks selected invariants rather than a complete task-level semantic schema. In particular, laboratory Battery `observed` is current measured SOH, while other forecasts leave future observations null. Charging session risk is a technical termination-code probability, not physical EV failure probability. Future live adapters must preserve these meanings explicitly.
+
+## Verified checkpoint
+
+On 6 November 2026 the common launcher completed all seven steps successfully, processing 776,301 saved events. The root suite passed 120 tests. See [runner evidence](../reports/component_runner_20261106/README.md) and the earlier [interface/replay audit](../reports/integration_20261106/README.md).
+
+CI continues running the root suite on Python 3.11/3.12 plus the separate Battery development checkpoint. The archive-dependent full runner was executed locally; CI does not have access to these private package downloads. Source data, fitted models and large generated results are not added to Git.

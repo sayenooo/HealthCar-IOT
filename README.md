@@ -8,6 +8,8 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
+[Common component runner](docs/COMPONENT_RUNNER.md): one offline command verifies all five research components in isolated copies of the original packages. Imported code, protocols and source metadata are versioned in this repository.
+
 **Active work: Battery EV Validation. Status: ACTIVE; full component acceptance pending.**
 
 Initial selected A/B research has been executed for all five components. Each result has its own source domain and limitations. Some ML candidates did not beat a baseline; those results are retained. Component replay exists; final system integration remains open.
@@ -16,9 +18,9 @@ Initial selected A/B research has been executed for all five components. Each re
 |---|---|---|
 | [Battery](components/battery/README.md) | Road voltage; laboratory SOH; scoped EV reference-capacity; ongoing EV anomaly development | Initial code/results and [29 October validation checkpoint](components/battery/ev_validation/GITHUB_CHECKPOINT.md) |
 | [Motor](components/motor/README.md) | Laboratory bearing classification and +300 s vibration forecasting | Code, compressed derived tables and held-out results; forecast ML did not beat baseline |
-| [Inverter](components/inverter/README.md) | Vce monitoring/forecasting on four laboratory IGBT devices | Research report checkpoint; full execution package linked separately |
-| [Thermal](components/thermal/README.md) | Temperature tasks on four CUPRA Born | Verification report checkpoint; full execution package linked separately |
-| [Charging](components/charging/README.md) | Controlled current response; future technical session termination code | Research report checkpoint; full execution package linked separately |
+| [Inverter](components/inverter/README.md) | Vce monitoring/forecasting on four laboratory IGBT devices | Execution scripts + provenance; data/models in pinned package |
+| [Thermal](components/thermal/README.md) | Temperature tasks on four CUPRA Born | Execution scripts + provenance; data/models in pinned package |
+| [Charging](components/charging/README.md) | Controlled current response; future technical session termination code | Execution scripts + provenance; data/models in pinned package |
 
 Use [component milestones](docs/COMPONENT_MILESTONES.md), the [10-task registry](plans/capability_registry.csv), and [next gates](plans/NEXT_RESEARCH_GATES.md).
 
@@ -64,7 +66,7 @@ python scripts/check_dti_schema.py
 
 These commands verify retained evidence; they do not train a new model or create independent validation. [Checkpoint instructions](components/battery/ev_validation/GITHUB_CHECKPOINT.md) describe reproduction and intentionally omitted files.
 
-Initial Battery and Motor commands remain in their READMEs. Battery imports six shared laboratory modules from root `src/healthcar/`; run it from this full repository. Inverter, Thermal and Charging full code/data packages are indexed in their READMEs; those implementations are not yet imported as complete runnable folders here.
+Initial Battery and Motor commands remain in their READMEs. Battery imports six shared laboratory modules from root `src/healthcar/`; run it from this full repository. Inverter, Thermal and Charging execution code is now imported with source hashes. Run all five component checks using the [common offline runner](docs/COMPONENT_RUNNER.md); frozen data/models remain in the pinned original packages.
 
 ## Repository map
 
