@@ -1,0 +1,97 @@
+{
+  "audited_base_commit": "5f73101b57c191facee0c85f4b5c83482e685753",
+  "packages": [
+    {
+      "component": "battery",
+      "file": "HealthCar_Battery_Completed_Research_Package(2).zip",
+      "library_file_id": "libfile_f0e30c7a1d20819184a2915578d6f296",
+      "sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6"
+    },
+    {
+      "component": "motor",
+      "file": "HealthCar_Motor_Research_Experiments_Package(2).zip",
+      "library_file_id": "libfile_31b87ff4e9788191ae2e9106cd4ea66f",
+      "sha256": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472"
+    },
+    {
+      "component": "inverter",
+      "file": "HealthCar_Inverter_Completed_Research_Package(2).zip",
+      "library_file_id": "libfile_a78f151b18888191acdfab7fff633fd4",
+      "sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343"
+    },
+    {
+      "component": "thermal",
+      "file": "HealthCar_Thermal_Research_Package(2).zip",
+      "library_file_id": "libfile_2c27cf51749c8191a77940a0db0e80e8",
+      "sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
+    },
+    {
+      "component": "charging",
+      "file": "HealthCar_Charging_Research_Experiments_Package(2).zip",
+      "library_file_id": "libfile_8ff3b5ae5f1081918290d83cf977cd60",
+      "sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "joblib": "1.5.3",
+    "pyarrow": "26.0.0",
+    "pytest": "9.2.0"
+  },
+  "checks": {
+    "inverter": {
+      "passed": 109,
+      "preparation_checks": 14,
+      "scope": "Numerical reproducibility and replay integrity; not proof of EV diagnostic validity."
+    },
+    "thermal": {
+      "independent_checks": 125,
+      "all_passed": true,
+      "common_results": 205393,
+      "forecast_and_assessment_counts": {
+        "coolant_inlet_temperature_monitoring": 51709,
+        "coolant_inlet_temperature_forecast": 117499
+      },
+      "notifications": 206,
+      "missing_warmup_quality_results": 36185
+    },
+    "charging_session_risk": {
+      "checks": 36,
+      "all_passed": true,
+      "independent_history_rows": 441072,
+      "test_model_replay_rows": 155841,
+      "single_record_checks": 32,
+      "issued_common_results": 155841,
+      "notifications": 14785,
+      "warning": "source end-code timestamp availability is assumed, not independently logged; 30min-delay stress test archived"
+    },
+    "motor": {
+      "core_checks": 55,
+      "independent_checks": 17,
+      "total_passed": 72,
+      "all_passed": true
+    },
+    "root_pytest": {
+      "passed": 111,
+      "baseline_before_changes": 91,
+      "added_regression_and_interface_tests": 20
+    },
+    "root_release_audit": {
+      "exit_code": 0,
+      "meaning": "Existing historical research release gates; not full project acceptance"
+    },
+    "charging_monitoring": {
+      "checks": 43,
+      "all_passed": true,
+      "common_results": 402971,
+      "notifications": 235,
+      "quality_results": 1278,
+      "selected_test_predictions": 200727,
+      "models_for_natural_failure": false
+    }
+  }
+}

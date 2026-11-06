@@ -1,0 +1,172 @@
+{
+  "scope": "Saved-stream interface checks only; no unified vehicle replay or G6 acceptance.",
+  "all_supplied_streams_passed": true,
+  "all_five_components_present": true,
+  "missing_components": [],
+  "events": 776301,
+  "files": [
+    {
+      "file": "healthcar_battery_events.jsonl",
+      "sha256": "156fa85f494a4208fc4c729429b54e22c66d8e084d886e604cb8465cf41c2a1d",
+      "events": 2403,
+      "notifications": 6,
+      "unavailable_estimates": 8,
+      "extension_fields": [],
+      "components": {
+        "battery": 2403
+      },
+      "tasks": {
+        "voltage_monitoring": 555,
+        "lab_soh_forecast": 1848
+      },
+      "asset_types": {
+        "road_ev": 555,
+        "laboratory_cell": 1848
+      },
+      "time_bases": {
+        "trip_elapsed_seconds": 555,
+        "recorded_discharge_cycle": 1848
+      },
+      "data_quality": {
+        "warmup": 8,
+        "valid": 547,
+        "valid_secondary_capacity_measurement": 1848
+      }
+    },
+    {
+      "file": "motor_events.jsonl",
+      "sha256": "dbbf7a1ef8ed4900aeafbc1e3df2255a8819d3bd62bd71252041d7d006a9bb25",
+      "events": 8449,
+      "notifications": 80,
+      "unavailable_estimates": 0,
+      "extension_fields": [],
+      "components": {
+        "motor": 8449
+      },
+      "tasks": {
+        "bearing_condition_monitoring": 952,
+        "future_vibration_indicator": 7497
+      },
+      "asset_types": {
+        "laboratory_drive_bearing": 8449
+      },
+      "time_bases": {
+        "source_measurement_datetime": 952,
+        "test_elapsed_seconds": 7497
+      },
+      "data_quality": {
+        "valid_completed_4s_record": 952,
+        "valid_observed_vibration_history": 7497
+      }
+    },
+    {
+      "file": "inverter_events.jsonl",
+      "sha256": "6b395a07d2b12e44fad2139a447a6ff7c07d297b2f1a1be67ac39b8e0fb33fa1",
+      "events": 1244,
+      "notifications": 16,
+      "unavailable_estimates": 48,
+      "extension_fields": [],
+      "components": {
+        "inverter": 1244
+      },
+      "tasks": {
+        "conditional_vce_monitoring": 622,
+        "future_vce_indicator": 622
+      },
+      "asset_types": {
+        "laboratory_power_semiconductor": 1244
+      },
+      "time_bases": {
+        "session_elapsed_seconds": 1244
+      },
+      "data_quality": {
+        "valid_pre_audited_capture": 1196,
+        "insufficient_valid_history": 48
+      }
+    },
+    {
+      "file": "healthcar_common_results.jsonl",
+      "sha256": "ee108549a37e64b6ca341def83eb3e34a12527ff1cdbf18b9c33cf925da2d622",
+      "events": 205393,
+      "notifications": 206,
+      "unavailable_estimates": 36185,
+      "extension_fields": [
+        "expected_snapshot_at",
+        "forecast_issued_at"
+      ],
+      "components": {
+        "thermal": 205393
+      },
+      "tasks": {
+        "coolant_inlet_temperature_monitoring": 87894,
+        "coolant_inlet_temperature_forecast": 117499
+      },
+      "asset_types": {
+        "road_ev": 205393
+      },
+      "time_bases": {
+        "source_timestamp_timezone_unspecified": 205393
+      },
+      "data_quality": {
+        "warmup": 8228,
+        "insufficient_data": 27957,
+        "valid": 169208
+      }
+    },
+    {
+      "file": "healthcar_charging_results.jsonl",
+      "sha256": "8c7d45fb81d825a46981caf98a0658b3ffc5926d51640c700f6d31ba40558632",
+      "events": 402971,
+      "notifications": 235,
+      "unavailable_estimates": 1278,
+      "extension_fields": [
+        "expected_snapshot_at",
+        "forecast_issued_at"
+      ],
+      "components": {
+        "charging": 402971
+      },
+      "tasks": {
+        "charging_current_response_monitoring": 202005,
+        "charging_current_response_expectation": 200966
+      },
+      "asset_types": {
+        "controlled_charging_test_recording": 402971
+      },
+      "time_bases": {
+        "seconds_since_individual_recording_start": 402971
+      },
+      "data_quality": {
+        "warmup": 1195,
+        "valid_released_file_snapshot": 401693,
+        "missing_input": 83
+      }
+    },
+    {
+      "file": "healthcar_session_risk_results.jsonl",
+      "sha256": "d3de8661b1b59f84c296e1588f222d84dc71fd3d992fad080ee9c9ff43a70b97",
+      "events": 155841,
+      "notifications": 14785,
+      "unavailable_estimates": 0,
+      "extension_fields": [
+        "history_latest_end",
+        "probability_definition"
+      ],
+      "components": {
+        "charging": 155841
+      },
+      "tasks": {
+        "session_technical_termination_risk": 155841
+      },
+      "asset_types": {
+        "reported_charging_post_identifier": 155841
+      },
+      "time_bases": {
+        "source_local_timestamp_timezone_unconfirmed": 155841
+      },
+      "data_quality": {
+        "retrospective_asof_history_valid_end_code_latency_assumed": 155841
+      }
+    }
+  ]
+}

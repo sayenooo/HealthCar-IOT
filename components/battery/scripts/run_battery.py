@@ -102,12 +102,23 @@ class StreamMonitor:
     streak:int=0
     last_notice:float=-1e30
     def step(self,row):
-        t=float(row['window_end_s'])
+        try:
+            raw_time=row['window_end_s']
+            t=float(raw_time)
+            if isinstance(raw_time,(bool,np.bool_)) or not np.isfinite(t):
+                raise ValueError('Invalid observation time')
+        except (KeyError,TypeError,ValueError,OverflowError):
+            self.previous=None;self.streak=0
+            return dict(status='insufficient_data',notification=False,review=False)
         if self.last_time is not None and t<=self.last_time:raise ValueError('Non-increasing observation time')
         if self.last_time is not None and t-self.last_time>10.001:
             self.previous=None;self.streak=0
         self.last_time=t
-        x=np.array([row.get(k,np.nan) for k in ALL],float)
+        try:
+            x=np.array([row.get(k,np.nan) for k in ALL],float)
+        except (TypeError,ValueError,OverflowError):
+            self.previous=None;self.streak=0
+            return dict(status='insufficient_data',notification=False,review=False)
         if not np.isfinite(x).all():
             self.previous=None;self.streak=0
             return dict(status='insufficient_data',notification=False,review=False)

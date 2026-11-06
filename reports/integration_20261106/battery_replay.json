@@ -1,0 +1,8 @@
+{
+  "all_passed": true,
+  "trips": 8,
+  "source_rows": 55843,
+  "replay_rows": 555,
+  "notifications": 6,
+  "scope": "Frozen BMW voltage replay only; no NC2023 or full Battery acceptance."
+}
