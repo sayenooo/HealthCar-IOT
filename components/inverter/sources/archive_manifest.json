@@ -1,0 +1,7 @@
+{
+  "source_url": "https://phm-datasets.s3.amazonaws.com/NASA/8.+IGBT+Accelerated+Aging.zip",
+  "origin_catalog": "https://data.nasa.gov/dataset/insulated-gate-bipolar-transistor-igbt-accelerated-aging",
+  "mirror_catalog": "https://data.phmsociety.org/nasa/",
+  "sha256": "5cd05410e0670f78fbb9b62e9784cd65638eac435c8dac6b738076395781b997",
+  "bytes": 240502381
+}

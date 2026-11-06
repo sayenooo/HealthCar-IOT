@@ -1,0 +1,52 @@
+{
+  "archive": {
+    "component": "inverter",
+    "file": "HealthCar_Inverter_Completed_Research_Package(2).zip",
+    "library_file_id": "libfile_a78f151b18888191acdfab7fff633fd4",
+    "sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343"
+  },
+  "archive_root": "HealthCar_Inverter",
+  "import_policy": "Execution, preparation and source metadata imported byte-for-byte. Original archive retains raw data, trained models, large results and report builders.",
+  "files": [
+    {
+      "path": "scripts/audit_inverter_data.py",
+      "sha256": "1c83724b8c00941f90cbff567ce70d13ad880cb944ece1aacc6d819d33013666"
+    },
+    {
+      "path": "scripts/fetch_inverter_source.py",
+      "sha256": "79c8901fd5df94e084b049d72d3b2de1656abda8005634125a73c6099e72c95f"
+    },
+    {
+      "path": "scripts/prepare_inverter_tasks.py",
+      "sha256": "9aa8282eac49a197e6547e7d8024f9c5506addd480b50b6bbd0b275d045e9b97"
+    },
+    {
+      "path": "scripts/train_inverter_models.py",
+      "sha256": "24583b0d3089fc825bdaf02fbcfa64c74cbb8dbdc0ac725e9917332abef30d2c"
+    },
+    {
+      "path": "scripts/verify_inverter_execution.py",
+      "sha256": "e7b0d5085722c56e5b757b52d2dd0ae5e0dcda585f52f373b738de39c259502d"
+    },
+    {
+      "path": "scripts/verify_inverter_preparation.py",
+      "sha256": "4cc022f10ff9abfeb380f8013953f62f8382e3ca744c5070850d4eb22dab736e"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "348e7f6c2eb0a0f117329a86b00235bacf51cd56dcbf2cce970002ef263a2ea4"
+    },
+    {
+      "path": "sources/archive_inventory.json",
+      "sha256": "28849f75ae0e93a1744981e788e6d7692765b43ee87301a4d34ea6120048f10e"
+    },
+    {
+      "path": "sources/archive_manifest.json",
+      "sha256": "e4f97a81232d717f4d3cb390c24c6b36888d18bff6e05c2dc214010cddf16800"
+    },
+    {
+      "path": "sources/inner_inventory.json",
+      "sha256": "438c5c16ee13dd1fecf680199a841156084cb6198c3d5536a2d6ebc125c9f175"
+    }
+  ]
+}

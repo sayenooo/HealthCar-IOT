@@ -1,0 +1,1550 @@
+[
+  {
+    "name": "IGBTAgingData_04022009/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 11/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 11/11.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 228212454
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 11/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1335,
+    "crc": 1374781727
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 11/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1534,
+    "crc": 3864296803
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 11/Turn On.csv",
+    "size": 5000,
+    "compressed": 1398,
+    "crc": 1392542069
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 12/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 12/12.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 3545041171
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 12/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1323,
+    "crc": 2285203340
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 12/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1533,
+    "crc": 1473883147
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 12/Turn On.csv",
+    "size": 5000,
+    "compressed": 1383,
+    "crc": 1770562183
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 13/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 13/13.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 759861038
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 13/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1329,
+    "crc": 108803532
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 13/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1531,
+    "crc": 2169395628
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 13/Turn On.csv",
+    "size": 5000,
+    "compressed": 1375,
+    "crc": 1861854345
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 14/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 14/14.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 1348728797
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 14/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1321,
+    "crc": 1313585647
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 14/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1539,
+    "crc": 2095353232
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 14/Turn On.csv",
+    "size": 5000,
+    "compressed": 1362,
+    "crc": 830207606
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 15/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 15/15.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2468756135
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 15/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1327,
+    "crc": 4230058980
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 15/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1537,
+    "crc": 39415992
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 15/Turn On.csv",
+    "size": 5000,
+    "compressed": 1377,
+    "crc": 2114926533
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 16/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 16/16.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 228158312
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 16/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1317,
+    "crc": 4066183145
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 16/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1538,
+    "crc": 384700542
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 16/Turn On.csv",
+    "size": 5000,
+    "compressed": 1371,
+    "crc": 2511274135
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 17/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 17/17.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 3470566930
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 17/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1318,
+    "crc": 4140789576
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 17/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1538,
+    "crc": 1002265463
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 17/Turn On.csv",
+    "size": 5000,
+    "compressed": 1378,
+    "crc": 3678288500
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 18/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 18/18.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2947058392
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 18/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1325,
+    "crc": 2374458561
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 18/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1535,
+    "crc": 154481142
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 18/Turn On.csv",
+    "size": 5000,
+    "compressed": 1361,
+    "crc": 3120248053
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 19/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 19/19.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2486781693
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 19/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1330,
+    "crc": 3269402065
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 19/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1540,
+    "crc": 428334220
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 19/Turn On.csv",
+    "size": 5000,
+    "compressed": 1361,
+    "crc": 2221800541
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1A/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1A/1A.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 1062060857
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1A/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1329,
+    "crc": 1966852939
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1A/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1533,
+    "crc": 3480261241
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1A/Turn On.csv",
+    "size": 5000,
+    "compressed": 1365,
+    "crc": 2280285547
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1B/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1B/1B.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2717029110
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1B/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1331,
+    "crc": 3563391212
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1B/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1537,
+    "crc": 3795270297
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1B/Turn On.csv",
+    "size": 5000,
+    "compressed": 1367,
+    "crc": 1113984145
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1C/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1C/1C.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 1656184716
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1C/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1326,
+    "crc": 4111796671
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1C/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1538,
+    "crc": 730500239
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1C/Turn On.csv",
+    "size": 5000,
+    "compressed": 1385,
+    "crc": 1729911592
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1D/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1D/1D.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 3288198478
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1D/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1333,
+    "crc": 436633174
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1D/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1534,
+    "crc": 1496266450
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1D/Turn On.csv",
+    "size": 5000,
+    "compressed": 1397,
+    "crc": 3703930676
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1E/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1E/1E.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 302878682
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1E/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1332,
+    "crc": 911478540
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1E/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1538,
+    "crc": 3480284293
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1E/Turn On.csv",
+    "size": 5000,
+    "compressed": 1389,
+    "crc": 4054683864
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1J/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1J/1J.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2165537741
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1J/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1345,
+    "crc": 2822734886
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1J/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1533,
+    "crc": 4260648141
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1J/Turn On.csv",
+    "size": 5000,
+    "compressed": 1411,
+    "crc": 1719057810
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1K/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1K/1K.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 3442745824
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1K/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1341,
+    "crc": 96222096
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1K/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1539,
+    "crc": 714344410
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1K/Turn On.csv",
+    "size": 5000,
+    "compressed": 1385,
+    "crc": 265035124
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1L/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1L/1L.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2728982269
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1L/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1341,
+    "crc": 34739244
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1L/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1534,
+    "crc": 3675431036
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 1L/Turn On.csv",
+    "size": 5000,
+    "compressed": 1394,
+    "crc": 2061007676
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8J/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8J/8J.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 3293871643
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8J/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1329,
+    "crc": 1863021041
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8J/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1535,
+    "crc": 986251136
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8J/Turn On.csv",
+    "size": 5000,
+    "compressed": 1364,
+    "crc": 175022633
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8K/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8K/8K.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 1439464117
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8K/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1330,
+    "crc": 3493465181
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8K/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1536,
+    "crc": 1195113711
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8K/Turn On.csv",
+    "size": 5000,
+    "compressed": 1367,
+    "crc": 2808856470
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8L/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8L/8L.txt",
+    "size": 60,
+    "compressed": 60,
+    "crc": 2196556493
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8L/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1339,
+    "crc": 3441240127
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8L/LeakageIV.csv",
+    "size": 5000,
+    "compressed": 1539,
+    "crc": 1464289590
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/IGBT-IRG4BC30K/Part 8L/Turn On.csv",
+    "size": 5000,
+    "compressed": 1420,
+    "crc": 797334448
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 1/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 10/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 10/10.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 3269708548
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 10/Breakdown.csv",
+    "size": 5001,
+    "compressed": 1197,
+    "crc": 1160211121
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 10/LeakageIV.csv",
+    "size": 5119,
+    "compressed": 1644,
+    "crc": 2305730766
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 10/Turn On.csv",
+    "size": 5005,
+    "compressed": 1062,
+    "crc": 3160599651
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 11/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 11/11.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 1660255749
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 11/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1185,
+    "crc": 2058041713
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 11/LeakageIV.csv",
+    "size": 5126,
+    "compressed": 1606,
+    "crc": 455339172
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 11/Turn On.csv",
+    "size": 5010,
+    "compressed": 1096,
+    "crc": 1616066200
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 12/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 12/12.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 3775119394
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 12/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1196,
+    "crc": 3393898152
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 12/LeakageIV.csv",
+    "size": 5129,
+    "compressed": 1673,
+    "crc": 3533960958
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 12/Turn On.csv",
+    "size": 5001,
+    "compressed": 1059,
+    "crc": 1698805053
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 13/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 13/13.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 2714370576
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 13/Breakdown.csv",
+    "size": 5001,
+    "compressed": 1216,
+    "crc": 2328781618
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 13/LeakageIV.csv",
+    "size": 5125,
+    "compressed": 1630,
+    "crc": 384166851
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 13/Turn On.csv",
+    "size": 5005,
+    "compressed": 1070,
+    "crc": 132773748
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 14/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 14/14.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 306855027
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 14/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1168,
+    "crc": 1114544997
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 14/LeakageIV.csv",
+    "size": 5131,
+    "compressed": 1600,
+    "crc": 2880306731
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 14/Turn On.csv",
+    "size": 5003,
+    "compressed": 1056,
+    "crc": 4074652683
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 15/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 15/15.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 2699634332
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 15/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1206,
+    "crc": 3449960108
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 15/LeakageIV.csv",
+    "size": 5114,
+    "compressed": 1621,
+    "crc": 3204696741
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 15/Turn On.csv",
+    "size": 5004,
+    "compressed": 1066,
+    "crc": 987728822
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 16/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 16/16.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 833238869
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 16/Breakdown.csv",
+    "size": 5006,
+    "compressed": 1227,
+    "crc": 3450787800
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 16/LeakageIV.csv",
+    "size": 5132,
+    "compressed": 1737,
+    "crc": 3883649409
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 16/Turn On.csv",
+    "size": 5000,
+    "compressed": 1052,
+    "crc": 2615920770
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 17/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 17/17.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 3034045832
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 17/Breakdown.csv",
+    "size": 5020,
+    "compressed": 1318,
+    "crc": 3736864320
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 17/LeakageIV.csv",
+    "size": 5125,
+    "compressed": 1633,
+    "crc": 1302283696
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 17/Turn On.csv",
+    "size": 5005,
+    "compressed": 1096,
+    "crc": 3072118820
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 18/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 18/18.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 2187925233
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 18/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1209,
+    "crc": 2992422239
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 18/LeakageIV.csv",
+    "size": 5133,
+    "compressed": 1618,
+    "crc": 3860634461
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 18/Turn On.csv",
+    "size": 5003,
+    "compressed": 1057,
+    "crc": 3695553036
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 19/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 19/19.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 818547742
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 19/Breakdown.csv",
+    "size": 5001,
+    "compressed": 1221,
+    "crc": 2235715809
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 19/LeakageIV.csv",
+    "size": 5136,
+    "compressed": 1658,
+    "crc": 2494694091
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 19/Turn On.csv",
+    "size": 5006,
+    "compressed": 1066,
+    "crc": 2202136769
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 1/1.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 1757072457
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 1/Breakdown.csv",
+    "size": 5003,
+    "compressed": 1243,
+    "crc": 3325967733
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 1/LeakageIV.csv",
+    "size": 5091,
+    "compressed": 1720,
+    "crc": 3511543495
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 1/Turn On.csv",
+    "size": 5004,
+    "compressed": 1054,
+    "crc": 3921718593
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 2/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 20/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 20/20.txt",
+    "size": 58,
+    "compressed": 58,
+    "crc": 3533712092
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 20/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1229,
+    "crc": 2949940725
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 20/LeakageIV.csv",
+    "size": 5145,
+    "compressed": 1686,
+    "crc": 1611043951
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 20/Turn On.csv",
+    "size": 5006,
+    "compressed": 1057,
+    "crc": 3849483701
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 2/2.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 4081517570
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 2/Breakdown.csv",
+    "size": 5005,
+    "compressed": 1233,
+    "crc": 1322229317
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 2/LeakageIV.csv",
+    "size": 5101,
+    "compressed": 1733,
+    "crc": 3428956774
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 2/Turn On.csv",
+    "size": 5006,
+    "compressed": 1078,
+    "crc": 3505200987
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 3/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 3/3.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 1105469165
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 3/Breakdown.csv",
+    "size": 5001,
+    "compressed": 1212,
+    "crc": 3998379048
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 3/LeakageIV.csv",
+    "size": 5107,
+    "compressed": 1666,
+    "crc": 1495324015
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 3/Turn On.csv",
+    "size": 5012,
+    "compressed": 1088,
+    "crc": 3752422063
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 4/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 4/4.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 2987148980
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 4/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1187,
+    "crc": 1567746807
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 4/LeakageIV.csv",
+    "size": 5140,
+    "compressed": 1633,
+    "crc": 3058497736
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 4/Turn On.csv",
+    "size": 5004,
+    "compressed": 1080,
+    "crc": 1094286071
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 5/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 5/5.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 2412628748
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 5/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1229,
+    "crc": 2783250033
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 5/LeakageIV.csv",
+    "size": 5132,
+    "compressed": 1644,
+    "crc": 2498218668
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 5/Turn On.csv",
+    "size": 5006,
+    "compressed": 1088,
+    "crc": 159244229
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 6/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 6/6.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 3028750926
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 6/Breakdown.csv",
+    "size": 5002,
+    "compressed": 1256,
+    "crc": 312316805
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 6/LeakageIV.csv",
+    "size": 5143,
+    "compressed": 1608,
+    "crc": 1036770020
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 6/Turn On.csv",
+    "size": 5011,
+    "compressed": 1092,
+    "crc": 1231196562
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 7/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 7/7.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 345089871
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 7/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1234,
+    "crc": 3802537046
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 7/LeakageIV.csv",
+    "size": 5141,
+    "compressed": 1608,
+    "crc": 58346072
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 7/Turn On.csv",
+    "size": 5005,
+    "compressed": 1075,
+    "crc": 923070759
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 8/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 8/8.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 1088702778
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 8/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1207,
+    "crc": 2663162918
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 8/LeakageIV.csv",
+    "size": 5143,
+    "compressed": 1711,
+    "crc": 3160630923
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 8/Turn On.csv",
+    "size": 5006,
+    "compressed": 1079,
+    "crc": 3877859050
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 9/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 9/9.txt",
+    "size": 57,
+    "compressed": 57,
+    "crc": 4064760789
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 9/Breakdown.csv",
+    "size": 5000,
+    "compressed": 1228,
+    "crc": 3339184353
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 9/LeakageIV.csv",
+    "size": 5139,
+    "compressed": 1610,
+    "crc": 3639572191
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/MOSFET-IRF520Npbf/Part 9/Turn On.csv",
+    "size": 5005,
+    "compressed": 1063,
+    "crc": 2271408707
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/SMU Data for new devices/Readme.doc",
+    "size": 28160,
+    "compressed": 5904,
+    "crc": 2121755961
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with DC at gate/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with DC at gate/20080429T135531.mat",
+    "size": 11132116,
+    "compressed": 10687465,
+    "crc": 3181284756
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with DC at gate/Readme.doc",
+    "size": 51200,
+    "compressed": 29828,
+    "crc": 2792266028
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2  1.mat",
+    "size": 24372269,
+    "compressed": 22760586,
+    "crc": 3287982858
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2b  1.mat",
+    "size": 14491707,
+    "compressed": 13439589,
+    "crc": 3830967040
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2check  1.mat",
+    "size": 1090971,
+    "compressed": 1049930,
+    "crc": 2287155116
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/Device3  1.mat",
+    "size": 22096794,
+    "compressed": 20624909,
+    "crc": 2596220074
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/Device3b  1.mat",
+    "size": 12345183,
+    "compressed": 11580350,
+    "crc": 3261335692
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 3/Device3check  1.mat",
+    "size": 776144,
+    "compressed": 740199,
+    "crc": 979304188
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 4/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 4/Device4  1.mat",
+    "size": 24579749,
+    "compressed": 22958776,
+    "crc": 589573286
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 4/Device4b  1.mat",
+    "size": 32352265,
+    "compressed": 30086076,
+    "crc": 3802309202
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 5/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 5/Device5  1.mat",
+    "size": 23445332,
+    "compressed": 21927951,
+    "crc": 1419750349
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 5/Device5check  1.mat",
+    "size": 703281,
+    "compressed": 667239,
+    "crc": 3808772795
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Device Aging log.xls",
+    "size": 25088,
+    "compressed": 6176,
+    "crc": 490154607
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Readme.doc",
+    "size": 29696,
+    "compressed": 6823,
+    "crc": 2340022352
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 1/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 1/1.txt",
+    "size": 66,
+    "compressed": 66,
+    "crc": 478171110
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 1/Breakdown.csv",
+    "size": 5334,
+    "compressed": 1580,
+    "crc": 3739108721
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 1/LeakageIV.csv",
+    "size": 5362,
+    "compressed": 1724,
+    "crc": 2158173602
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 1/Turn On.csv",
+    "size": 5017,
+    "compressed": 826,
+    "crc": 4152422718
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 2/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 2/2.txt",
+    "size": 66,
+    "compressed": 66,
+    "crc": 1238904720
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 2/Breakdown.csv",
+    "size": 5338,
+    "compressed": 1562,
+    "crc": 2001338308
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 2/LeakageIV.csv",
+    "size": 5382,
+    "compressed": 1660,
+    "crc": 569708938
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 2/Turn On.csv",
+    "size": 5019,
+    "compressed": 856,
+    "crc": 1054781250
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 3/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 3/3.txt",
+    "size": 66,
+    "compressed": 66,
+    "crc": 3662069990
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 3/Breakdown.csv",
+    "size": 5298,
+    "compressed": 1653,
+    "crc": 587555093
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 3/LeakageIV.csv",
+    "size": 5336,
+    "compressed": 1690,
+    "crc": 298645369
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 3/Turn On.csv",
+    "size": 5014,
+    "compressed": 861,
+    "crc": 4144071457
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 4/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 4/4.txt",
+    "size": 66,
+    "compressed": 66,
+    "crc": 1319713565
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 4/Breakdown.csv",
+    "size": 5277,
+    "compressed": 1631,
+    "crc": 3687656336
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 4/LeakageIV.csv",
+    "size": 5306,
+    "compressed": 1729,
+    "crc": 4203102051
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 4/Turn On.csv",
+    "size": 5016,
+    "compressed": 883,
+    "crc": 3476515965
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 5/",
+    "size": 0,
+    "compressed": 0,
+    "crc": 0
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 5/5.txt",
+    "size": 66,
+    "compressed": 66,
+    "crc": 4113190623
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 5/Breakdown.csv",
+    "size": 5289,
+    "compressed": 1629,
+    "crc": 756708918
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 5/LeakageIV.csv",
+    "size": 5343,
+    "compressed": 1732,
+    "crc": 1385083960
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/SMU Parameter Characterization/Part 5/Turn On.csv",
+    "size": 5016,
+    "compressed": 834,
+    "crc": 1646282452
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate/april22nd-23rdIgbtIRCG40BC30kd-A17.mat",
+    "size": 87693717,
+    "compressed": 82728781,
+    "crc": 1862995963
+  },
+  {
+    "name": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate/Readme.doc",
+    "size": 29184,
+    "compressed": 6489,
+    "crc": 2089369098
+  },
+  {
+    "name": "IGBTAgingData_04022009/Readme.doc",
+    "size": 39424,
+    "compressed": 9412,
+    "crc": 3676490268
+  },
+  {
+    "name": "IGBTAgingData_04022009/Sonnenfeld_Goebel_Celaya.pdf",
+    "size": 968614,
+    "compressed": 930617,
+    "crc": 3592337548
+  }
+]
