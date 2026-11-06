@@ -1,0 +1,98 @@
+{
+  "version": "charging-session-risk-v1",
+  "frozen_before_fit": true,
+  "source": "Figshare 28182251 version 3",
+  "source_manifest_sha256": "27f5db39f5f6775205e171bc676b7c6c69ee0eff6d6c30155b1cf7b731f913e3",
+  "target": "reported technical-fault-coded session termination in (start, start+30 min]",
+  "positive_flags": [
+    "is_nonsystem_fault",
+    "is_system_issue",
+    "is_EV_fault"
+  ],
+  "ambiguous_other_fault": "competing non-target termination; not asserted to be healthy or faulty",
+  "normal_user_stops": "non-target competing terminations",
+  "horizon_minutes": 30,
+  "cohort": "released completed sessions with positive duration and start+30 min <= latest reported end; source removes incomplete sessions, so representativeness limited",
+  "train_end": "2021-01-01",
+  "selection_end": "2021-04-01",
+  "calibration_end": "2021-07-01",
+  "test_end": "2022-01-01",
+  "split": "chronological by start; remove rows whose target ascertainment min(end,start+30min) crosses role boundary; no random row split",
+  "feature_availability": "at reported session start; history only sessions with strictly earlier end; simultaneous end/start excluded",
+  "history_windows_days": [
+    7,
+    30
+  ],
+  "prior": "Beta(1,9) smoothing fixed before fit, not estimated from future labels",
+  "numeric_features": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "log_completed_7d",
+    "log_completed_30d",
+    "technical_rate_7d",
+    "technical_rate_30d",
+    "target30_rate_7d",
+    "target30_rate_30d",
+    "previous_session_technical",
+    "hours_since_previous_end",
+    "has_history"
+  ],
+  "categorical_features": [
+    "Charging Post ID",
+    "Location Information",
+    "District Name"
+  ],
+  "excluded": [
+    "current-session end_time/end_cause/labels",
+    "duration",
+    "delivered energy",
+    "fees/payment",
+    "same-day mean weather",
+    "current user identifier",
+    "order metadata not confirmed available at start"
+  ],
+  "candidates": [
+    "train_prevalence",
+    "causal_charger_history30",
+    "logistic",
+    "hist_gradient_boosting"
+  ],
+  "logistic": {
+    "C": 1.0,
+    "max_iter": 400,
+    "class_weight": null
+  },
+  "hgb": {
+    "max_iter": 120,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "learning_rate": 0.08,
+    "l2_regularization": 10,
+    "early_stopping": false,
+    "random_state": 2026
+  },
+  "selection": "minimum selection Brier among baselines; choose logistic/HGB only if >=5% better than strongest baseline on selection; ties follow candidate order",
+  "calibration": "Apply the same Platt procedure to every candidate: fit on earlier half of calibration, accept only if later-half Brier improves, then refit accepted mapping on complete calibration; no test labels",
+  "alert_policy": "threshold fixed on calibration: maximize F1 among empirical probability-quantile thresholds with <=10% notified sessions; no model retraining on calibration",
+  "test_metrics": [
+    "average precision",
+    "ROC AUC",
+    "Brier",
+    "logloss",
+    "ECE10",
+    "alert precision/recall/F1/volume",
+    "lead time for true alerts",
+    "same post versus previously unseen post"
+  ],
+  "usefulness": {
+    "relative_test_brier_reduction_vs_prevalence": 0.05,
+    "calibration_notification_fraction": 0.1,
+    "relative_test_brier_reduction_vs_best_prespecified_baseline": 0.05
+  },
+  "scope": "session-level reported charging-point context; not remaining life or physical diagnosis of a vehicle/charger",
+  "history_in_test": "earlier completed test-period sessions may update history once their outcomes are observed; model parameters remain frozen"
+}

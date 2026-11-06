@@ -1,0 +1,27 @@
+{
+  "dataset_doi": "10.6084/m9.figshare.28182251.v3",
+  "version": 3,
+  "license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "files": [
+    {
+      "name": "Dataset.zip",
+      "url": "https://ndownloader.figshare.com/files/52886138",
+      "figshare_file_id": 52886138,
+      "bytes": 14901412,
+      "md5": "d2f43f19a3cfd5d364f97225e5f5d3ab",
+      "sha256": "a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181"
+    },
+    {
+      "name": "Code.zip",
+      "url": "https://ndownloader.figshare.com/files/52886141",
+      "figshare_file_id": 52886141,
+      "bytes": 11557,
+      "md5": "b95c6a24a1c5e91a51efea1043c6ebce",
+      "sha256": "0985a858de0a91e26f940a4d5d0bb377fe682e32567127a54fe5b90eca798e93"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Technical Validation Code.zip",
+    "url": "https://osf.io/download/t7bhp/",
+    "sha256": "3e6f1cecf9e0f64855be196ccfd8e84de7f46a9c16ebe45133bfedea70c6aaed",
+    "bytes": 16909,
+    "osf_file_id": "68e762666c40067393de4a7f",
+    "version": 1,
+    "modified": "2025-10-09T07:21:10.205693"
+  },
+  {
+    "name": "High-resolution dataset of electric vehicle charging responses under varied power quality disturbances.zip",
+    "url": "https://osf.io/download/k8qjs/",
+    "sha256": "aeda813fbc12dfa167e372bcaa594d9672b7ef3d34ae2f75ff2808252fabe943",
+    "bytes": 23008269,
+    "osf_file_id": "6948c599e53cf6025acff3c9",
+    "version": 1,
+    "modified": "2025-12-22T04:14:17.750587"
+  },
+  {
+    "name": "README.md",
+    "url": "https://osf.io/download/b6h8u/",
+    "sha256": "9899927eb0f72469cdddaecf8cf9467aeecb4e9d266a1caa1ca5c36177c4f71f",
+    "bytes": 5000,
+    "osf_file_id": "6948c5a725dd10e24741e236",
+    "version": 1,
+    "modified": "2025-12-22T04:14:31.514320"
+  }
+]

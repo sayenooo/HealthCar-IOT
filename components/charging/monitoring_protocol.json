@@ -1,0 +1,82 @@
+{
+  "version": "charging-monitor-v1",
+  "frozen_before_fit": true,
+  "date_local": "2026-10-20",
+  "source_manifest_sha256": "ee2357206605ead0308eaf8021aeefe30d13c1a36345982ac99c415c38c335e3",
+  "roles_manifest_sha256": "a8433c019598a0361052c574e78d90e919ea6ee88dca160d0884ef0cb39e0529",
+  "task": "current_response_monitoring",
+  "target": "published signed battery-current snapshot t+0.1 seconds",
+  "horizon_seconds": 0.1,
+  "grid_seconds": 0.1,
+  "feature_history_seconds": 0.5,
+  "features": [
+    "current",
+    "voltage",
+    "current_lag1",
+    "current_lag3",
+    "current_lag5",
+    "current_slope_05s",
+    "current_std_06",
+    "voltage_delta_05s"
+  ],
+  "training_target": "future current minus current",
+  "signals_used": [
+    "released battery current in A",
+    "released battery voltage in V"
+  ],
+  "excluded_features": [
+    "elapsed time",
+    "PQ type",
+    "injection start and duration",
+    "nominal AC amplitude/frequency",
+    "file SOC",
+    "final recording duration",
+    "termination reason",
+    "Charging_Status without codebook"
+  ],
+  "groups": "same normalized condition name across durations stays together; folds assigned within category by SHA256 order round-robin",
+  "outer_folds": 4,
+  "roles": "test fold i; selection (i+1)%4; calibration (i+2)%4; train (i+3)%4; no refit on selection/calibration",
+  "candidates": [
+    "persistence",
+    "linear_trend",
+    "ridge_delta",
+    "random_forest_delta"
+  ],
+  "hyperparameters": {
+    "ridge_alpha": 10,
+    "forest_trees": 100,
+    "forest_min_leaf": 15,
+    "forest_seed": 2026,
+    "forest_n_jobs": 1
+  },
+  "selection": "macro trial MAE on selection group; replacement of persistence requires >=5% improvement; ordered candidates break ties",
+  "interval": "90% nominal empirical absolute-residual finite sample quantile on separate calibration groups; no distribution-free guarantee under correlation or condition shift",
+  "episodes": {
+    "open_after_consecutive_exceedances": 3,
+    "close_after_consecutive_inside": 2,
+    "min_threshold_a": 0.2,
+    "quantiles": [
+      0.9,
+      0.95,
+      0.99,
+      0.995,
+      0.999,
+      1.0
+    ],
+    "max_notifications_per_evaluated_minute_calibration": 1,
+    "reset_on": "trial change, missing/stale signal, gaps, nonincreasing time"
+  },
+  "test_metrics": [
+    "pooled MAE",
+    "macro trial MAE",
+    "per category and nominal event phase MAE",
+    "empirical interval coverage and width",
+    "episode rate per evaluated minute"
+  ],
+  "usefulness_min_macro_trial_improvement": 0.05,
+  "replay": "every feature row computed sequentially; complete model-output comparison vectorized plus 16 single-record predictions per fold",
+  "data_provenance_warning": "only causal processing of the released files is verified; source describes interpolation using adjacent values; original live provenance unresolved",
+  "scope": "238 main controlled-condition recordings; no independent physical EV/EVSE generalization",
+  "B_unplanned_interruption_forecast": "not trained: verified natural interruption reasons and service histories unavailable"
+}

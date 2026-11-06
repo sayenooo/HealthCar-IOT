@@ -1,0 +1,7 @@
+data/raw/
+data/processed/
+results/
+*.joblib
+__pycache__/
+data/transactions_source/*
+!data/transactions_source/source_manifest.json

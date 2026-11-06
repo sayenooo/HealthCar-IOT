@@ -1,0 +1,84 @@
+{
+  "archive": {
+    "component": "charging",
+    "file": "HealthCar_Charging_Research_Experiments_Package(2).zip",
+    "library_file_id": "libfile_8ff3b5ae5f1081918290d83cf977cd60",
+    "sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+  },
+  "archive_root": "HealthCar_Charging",
+  "import_policy": "Execution, preparation and source metadata imported byte-for-byte. Original archive retains raw data, trained models, large results and report builders.",
+  "files": [
+    {
+      "path": "scripts/audit_and_prepare.py",
+      "sha256": "678da4096626496c55b7783c5b9e79ea6c596be9ade0ec7cb239c56fe236b560"
+    },
+    {
+      "path": "scripts/fetch_sources.py",
+      "sha256": "d7817743535ff3c385b9fb9cf930995edb0b03513f8e3560cb71d50ae1732a72"
+    },
+    {
+      "path": "scripts/fetch_session_sources.py",
+      "sha256": "5e9bf0cc3ff304e5a284cf4e586d3b80dbd486827a2d86ec12a320a9b0656de8"
+    },
+    {
+      "path": "scripts/prepare_session_risk.py",
+      "sha256": "8d59552c5cdfbdde508020c53973b38d017244059ab5f62a61a7fb0c297e922b"
+    },
+    {
+      "path": "scripts/run_monitoring.py",
+      "sha256": "cd8c5590b1c445d38a6aff1a02a6ebb59ba9616c347ec01a07a681b48ce113a4"
+    },
+    {
+      "path": "scripts/run_session_risk.py",
+      "sha256": "a8a84a70dc234b794b567ce8d71c2547242958dcc0dbb0592ae0b5b8414b4467"
+    },
+    {
+      "path": "scripts/verify_monitoring.py",
+      "sha256": "031f9b060ed5a4d1f9c2280ffa4eee0f5728b50ab47018832bc5b61cf5f76941"
+    },
+    {
+      "path": "scripts/verify_preparation.py",
+      "sha256": "302f398a662b7918b857f785683779ed5c4073f82a1cafb1f3b39660a285037d"
+    },
+    {
+      "path": "scripts/verify_session_risk.py",
+      "sha256": "20a502492c386addfee9a096c90026c5af64cffe02b636be1abf8e2b25014b5a"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ca59d449bba0f4da69744881b93c3927958b6c7247b5a6239d3c3cdd3c0bb7d1"
+    },
+    {
+      "path": "monitoring_protocol.json",
+      "sha256": "031c0157b28e47bb7b2f7288096572f0c3878248db72b668aad74031827abd41"
+    },
+    {
+      "path": "session_risk_protocol.json",
+      "sha256": "978bf2968f2b8ca5641f61ada85bff5bc4d0f722b7eb0e06f58d4799650fbf79"
+    },
+    {
+      "path": "reference/healthcar_contract_keys.json",
+      "sha256": "fab1c8de319775e1a17789ce83029e6f709c6b05c33d4941c374866bc79ef7bf"
+    },
+    {
+      "path": "reference/SOURCE_LICENSE.txt",
+      "sha256": "2e91064753e0c585d4c935b825c8065d264cca8aa845dacfda2738436f023810"
+    },
+    {
+      "path": "reference/source_license.json",
+      "sha256": "32fb3d7b32be0843803f96424fe7739f69574481211a2d323e16f8da8536c635"
+    },
+    {
+      "path": "reference/osf_project.json",
+      "sha256": "eab135651e777f14dfbb6f435d99fa196fcc13abd284d488e815778af27b05a5"
+    },
+    {
+      "path": "data/source_manifest.json",
+      "sha256": "ee2357206605ead0308eaf8021aeefe30d13c1a36345982ac99c415c38c335e3"
+    },
+    {
+      "path": "data/transactions_source/source_manifest.json",
+      "sha256": "27f5db39f5f6775205e171bc676b7c6c69ee0eff6d6c30155b1cf7b731f913e3"
+    }
+  ]
+}
