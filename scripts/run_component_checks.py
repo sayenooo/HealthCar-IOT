@@ -133,9 +133,15 @@ def main():
                               arguments + ['--output', work / 'interface_audit.json'], ROOT, logs, args.timeout))
     else:
         steps.append(dict(name='interface', status='blocked', reason='Component verification failed'))
+    if steps[-1]['status'] == 'passed':
+        steps.append(run_step('result_adapter', ROOT / 'scripts/adapt_component_outputs.py',
+                              arguments + ['--output-dir', work / 'adapted'], ROOT, logs, args.timeout))
+    else:
+        steps.append(dict(name='result_adapter', status='blocked', reason='Interface verification failed'))
     # Include the repository runtime actually used by Battery and the orchestration.
     for path in [*ROOT.glob('src/healthcar/*.py'), *ROOT.glob('components/battery/scripts/*.py'),
                  ROOT / 'scripts/verify_battery_saved_replay.py', ROOT / 'scripts/audit_component_outputs.py',
+                 ROOT / 'scripts/adapt_component_outputs.py',
                  Path(__file__).resolve()]:
         code_hashes[str(path.relative_to(ROOT))] = sha256(path)
     passed = all(step['status'] == 'passed' for step in steps)
@@ -150,3 +156,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+

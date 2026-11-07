@@ -41,9 +41,11 @@ The retained schema check concerns EV 0 tensors, not model performance. Before s
 ## Repository and integration work
 
 - Completed 6 November: Inverter, Thermal and Charging execution scripts/protocols/source metadata imported with per-file provenance; [common offline runner](../docs/COMPONENT_RUNNER.md) verifies all five components against pinned external archives. Large data/models remain outside Git.
-- Next engineering work: define task-specific current-versus-target observation semantics and a live adapter interface with explicit unavailable-input responses. This remains separate from final vehicle integration.
+- Completed 7 November: [task-aware result API](../docs/COMPONENT_RESULT_API.md) separates current observations from forecasts and provides explicit unavailable results. The common offline runner includes its semantic checks.
+- Next engineering work: wire each existing inference entry point to this contract with required-input schemas and per-source history management. This remains separate from final vehicle integration.
 - Keep the ten-task [capability registry](capability_registry.csv) current.
 - After component acceptance, test the common result contract, causal sequential replay, missing inputs and owner explanations on one genuine vehicle.
 
 A completed research experiment does not automatically set `ev_component_validated` or `fully_integrated` to true.
+
 

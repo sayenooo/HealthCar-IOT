@@ -1,0 +1,165 @@
+[
+  {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "lab_soh_forecast",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "battery",
+      "asset_id": "NASA_LAB_B0005",
+      "source_id": "NASA_SECONDARY_CAPACITY",
+      "asset_type": "laboratory_cell",
+      "evidence_domain": "heldout_laboratory_capacity_research"
+    },
+    "timing": {
+      "as_of": 6,
+      "time_basis": "recorded_discharge_cycle",
+      "forecast_issued_at": 6,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": 98.8782576985457,
+      "unit": "SOH_percent",
+      "role": "measurement_at_forecast_origin",
+      "measured_at": 6
+    },
+    "prediction": {
+      "value": 98.65390923825484,
+      "kind": "future_indicator",
+      "target": "relative_capacity_soh",
+      "unit": "SOH_percent",
+      "horizon": 1,
+      "horizon_unit": "recorded_cycles",
+      "interval": {
+        "lower": 97.3539740122505,
+        "upper": 99.95384446425918,
+        "interpretation": "source-calibrated empirical interval, no coverage guarantee"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Laboratory capacity forecast available; continue measurements. No vehicle-specific conclusion."
+    },
+    "model": {
+      "name": "drift_from_origin",
+      "version": "battery_execution_v1"
+    },
+    "data_quality": "valid_secondary_capacity_measurement",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "session_technical_termination_risk",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "charging",
+      "asset_id": "CN_figshare28182251_post_81",
+      "source_id": "Figshare28182251v3:row_392845",
+      "asset_type": "reported_charging_post_identifier",
+      "evidence_domain": "China_released_completed_sessions_temporal_test_known_charging_posts"
+    },
+    "timing": {
+      "as_of": "2021-07-01T00:00:32",
+      "time_basis": "source_local_timestamp_timezone_unconfirmed",
+      "forecast_issued_at": "2021-07-01T00:00:32",
+      "expected_snapshot_at": null,
+      "history_latest_end": "2021-06-30T23:54:55"
+    },
+    "observation": {
+      "value": null,
+      "unit": "probability",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": 0.12686798673165436,
+      "kind": "event_probability",
+      "target": "reported_technical_fault_coded_session_termination",
+      "unit": "probability",
+      "horizon": 30,
+      "horizon_unit": "minutes",
+      "interval": null
+    },
+    "event_probability": {
+      "value": 0.12686798673165436,
+      "definition": "reported technical session termination within 30 min, not physical component failure"
+    },
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Прогноз риска сохранён; низкая оценка не гарантирует успешную зарядку."
+    },
+    "model": {
+      "name": "hist_gradient_boosting",
+      "version": "charging-session-risk-v1"
+    },
+    "data_quality": "retrospective_asof_history_valid_end_code_latency_assumed",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "voltage_monitoring",
+    "status": "unavailable",
+    "unavailable_reason": "warmup",
+    "identity": {
+      "component": "battery",
+      "asset_id": "BMW_I3_SOURCE_VEHICLE_UNVERIFIED_ID",
+      "source_id": "BMW_PRIMARY_TripA01",
+      "asset_type": "road_ev",
+      "evidence_domain": "retrospective_8_trip_voltage_pattern_screening"
+    },
+    "timing": {
+      "as_of": 10.0,
+      "time_basis": "trip_elapsed_seconds",
+      "forecast_issued_at": 10.0,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": 391.2145,
+      "unit": "V",
+      "role": "current_measurement",
+      "measured_at": 10.0
+    },
+    "prediction": {
+      "value": null,
+      "kind": "current_expectation",
+      "target": "mean_pack_voltage_completed_10s",
+      "unit": "V",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": null
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Wait for sufficient valid measurements."
+    },
+    "model": {
+      "name": "context_ridge",
+      "version": "battery_execution_v1"
+    },
+    "data_quality": "warmup",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "schema_version": "healthcar.component_result.v1",
+  "scope": "Task-aware saved-result adapter only",
+  "fully_integrated": false,
+  "ev_component_acceptance_changed": false,
+  "status": "passed",
+  "records": 776301,
+  "files": [
+    {
+      "file": "healthcar_battery_events.jsonl",
+      "source_sha256": "156fa85f494a4208fc4c729429b54e22c66d8e084d886e604cb8465cf41c2a1d",
+      "normalized_sha256": "f7d726d2623a8233087b8bf6b9f95ca6170bed8af97441ab4b691e87de6c6663",
+      "records": 2403,
+      "statuses": {
+        "unavailable": 8,
+        "available": 2395
+      },
+      "tasks": {
+        "voltage_monitoring": 555,
+        "lab_soh_forecast": 1848
+      },
+      "components": [
+        "battery"
+      ]
+    },
+    {
+      "file": "motor_events.jsonl",
+      "source_sha256": "dbbf7a1ef8ed4900aeafbc1e3df2255a8819d3bd62bd71252041d7d006a9bb25",
+      "normalized_sha256": "1e89120756741d5973e68182c99a1ecc5889fdab57d7365b4fce58aee1e17be1",
+      "records": 8449,
+      "statuses": {
+        "available": 8449
+      },
+      "tasks": {
+        "bearing_condition_monitoring": 952,
+        "future_vibration_indicator": 7497
+      },
+      "components": [
+        "motor"
+      ]
+    },
+    {
+      "file": "inverter_events.jsonl",
+      "source_sha256": "6b395a07d2b12e44fad2139a447a6ff7c07d297b2f1a1be67ac39b8e0fb33fa1",
+      "normalized_sha256": "27a712f29eceb331b57fa6b3259562bd2a74eac4d56d9d4b0f40d05ca687cd3f",
+      "records": 1244,
+      "statuses": {
+        "available": 1196,
+        "unavailable": 48
+      },
+      "tasks": {
+        "conditional_vce_monitoring": 622,
+        "future_vce_indicator": 622
+      },
+      "components": [
+        "inverter"
+      ]
+    },
+    {
+      "file": "healthcar_common_results.jsonl",
+      "source_sha256": "ee108549a37e64b6ca341def83eb3e34a12527ff1cdbf18b9c33cf925da2d622",
+      "normalized_sha256": "b48f62ca455638700f17d6d43585d0f7b8627d3b4f0703d21c3f28a4840780d3",
+      "records": 205393,
+      "statuses": {
+        "unavailable": 36185,
+        "available": 169208
+      },
+      "tasks": {
+        "coolant_inlet_temperature_monitoring": 87894,
+        "coolant_inlet_temperature_forecast": 117499
+      },
+      "components": [
+        "thermal"
+      ]
+    },
+    {
+      "file": "healthcar_charging_results.jsonl",
+      "source_sha256": "8c7d45fb81d825a46981caf98a0658b3ffc5926d51640c700f6d31ba40558632",
+      "normalized_sha256": "31480f79e319859ef34d26e90ce67b59b4fb4f5d18dede76c5be5e7cae120f76",
+      "records": 402971,
+      "statuses": {
+        "unavailable": 1278,
+        "available": 401693
+      },
+      "tasks": {
+        "charging_current_response_monitoring": 202005,
+        "charging_current_response_expectation": 200966
+      },
+      "components": [
+        "charging"
+      ]
+    },
+    {
+      "file": "healthcar_session_risk_results.jsonl",
+      "source_sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7",
+      "normalized_sha256": "65fc233e613887a0f5fd2d41498111adec23d42fdb2f5afcdaa5c1dad1abad19",
+      "records": 155841,
+      "statuses": {
+        "available": 155841
+      },
+      "tasks": {
+        "session_technical_termination_risk": 155841
+      },
+      "components": [
+        "charging"
+      ]
+    }
+  ],
+  "components_present": [
+    "battery",
+    "charging",
+    "inverter",
+    "motor",
+    "thermal"
+  ]
+}

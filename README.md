@@ -4,11 +4,13 @@
 
 HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
 
-## Current checkpoint — 6 November 2026
+## Current checkpoint — 7 November 2026
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
 [Common component runner](docs/COMPONENT_RUNNER.md): one offline command verifies all five research components in isolated copies of the original packages. Imported code, protocols and source metadata are versioned in this repository.
+
+[Task-aware result API](docs/COMPONENT_RESULT_API.md): 180 tests passed; eight-step offline verification passed. Separates current measurements, predictions and unavailable inputs; preserves source identity and the meaning of charging-session risk.
 
 **Active work: Battery EV Validation. Status: ACTIVE; full component acceptance pending.**
 
@@ -82,4 +84,5 @@ Initial Battery and Motor commands remain in their READMEs. Battery imports six 
 Keep laboratory cells, bearings, IGBT devices, EVs and charging points as separate physical assets. Research execution, useful model improvement, EV-component acceptance and live operation are separate statuses. Unavailable functions report their limitation rather than a healthy state or zero risk.
 
 No full-vehicle diagnosis, universal fleet generalization, validated road failure probability or live connected-car operation is claimed. Provenance and attribution remain in source manifests and component reports. Source owners retain their rights. The [Master Plan](plans/00_master_plan.pdf) covers all five components.
+
 

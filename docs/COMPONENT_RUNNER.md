@@ -32,7 +32,8 @@ These links require access to the owner's project files. Exact archive hashes an
 1. Verify all five archive SHA-256 hashes and extract to a new directory, rejecting path traversal and symbolic-link members.
 2. Overlay repository execution scripts, protocols and source metadata onto the isolated copies. Imported Inverter/Thermal/Charging files are byte-identical to their archived originals; each component has `IMPORT_PROVENANCE.json`. Motor runs the repository verifier and model functions. Battery runs the repository's saved-replay verifier and current streaming implementation.
 3. Verify Battery's eight frozen BMW-trip replays; Motor's saved features/results; Inverter's execution; Thermal's export; Charging's monitoring and session-risk branches. Existing verifiers may reconstruct features and fit small comparison models to check selection, but the launcher does not invoke a full training pipeline or source fetch.
-4. If every component verifier succeeds, audit the six result streams together for common interface invariants while keeping their source domains separate. A failed component blocks this final step.
+4. If every component verifier succeeds, audit the six result streams together for common interface invariants while keeping their source domains separate. A failed component blocks this step.
+5. If the interface audit succeeds, apply the [task-aware result adapter](COMPONENT_RESULT_API.md), checking observation timing, task/unit/horizon semantics, unavailable inputs and the charging probability definition. A failed interface audit blocks adaptation.
 
 The Battery stage is the historical BMW replay, not NC2023 validation. NC2023 checkpoint checks remain in the existing CI job. The lab Battery output stream is checked structurally; this runner does not rerun all NASA/CALCE experiments. Component-specific preparation/ingestion scripts are imported for reproducibility but are not invoked by the runner.
 
@@ -42,14 +43,18 @@ The Battery stage is the historical BMW replay, not NC2023 validation. NC2023 ch
 - `logs/`: separate verifier logs, including any failure traceback.
 - `battery_replay.json`: measured-window replay comparison.
 - `interface_audit.json`: field/quality inventories for all six saved streams.
+- `adapted/summary.json` and `adapted/examples.json`: task-aware normalization checks and bounded examples; full normalized streams are opt-in through the standalone adapter CLI.
 - `packages/`: isolated working copies with regenerated verification reports and exports.
 
-Exit code 0 means all seven engineering steps passed. A failed/timed-out verifier yields a failed summary and exit code 1. Invalid arguments, missing packages or an existing work directory are rejected with exit code 2. Other extraction/filesystem failures also stop execution; absence of a successful summary is not a pass.
+Exit code 0 means all eight engineering steps passed. A failed/timed-out verifier yields a failed summary and exit code 1. Invalid arguments, missing packages or an existing work directory are rejected with exit code 2. Other extraction/filesystem failures also stop execution; absence of a successful summary is not a pass.
 
 The output audit checks selected invariants rather than a complete task-level semantic schema. In particular, laboratory Battery `observed` is current measured SOH, while other forecasts leave future observations null. Charging session risk is a technical termination-code probability, not physical EV failure probability. Future live adapters must preserve these meanings explicitly.
 
-## Verified checkpoint
+## Verified checkpoints
+
+The 7 November extension adds the task-aware adapter as step eight; see [adapter verification](../reports/result_adapter_20261107/README.md).
 
 On 6 November 2026 the common launcher completed all seven steps successfully, processing 776,301 saved events. The root suite passed 120 tests. See [runner evidence](../reports/component_runner_20261106/README.md) and the earlier [interface/replay audit](../reports/integration_20261106/README.md).
 
 CI continues running the root suite on Python 3.11/3.12 plus the separate Battery development checkpoint. The archive-dependent full runner was executed locally; CI does not have access to these private package downloads. Source data, fitted models and large generated results are not added to Git.
+
