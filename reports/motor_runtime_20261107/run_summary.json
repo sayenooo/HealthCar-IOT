@@ -1,0 +1,237 @@
+{
+  "status": "passed",
+  "scope": "Separate research component verification only",
+  "ev_component_acceptance_changed": false,
+  "fully_integrated": false,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "packages": {
+    "battery": {
+      "file": "HealthCar_Battery_Completed_Research_Package(2).zip",
+      "sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6"
+    },
+    "charging": {
+      "file": "HealthCar_Charging_Research_Experiments_Package(2).zip",
+      "sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
+    },
+    "inverter": {
+      "file": "HealthCar_Inverter_Completed_Research_Package(2).zip",
+      "sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343"
+    },
+    "motor": {
+      "file": "HealthCar_Motor_Research_Experiments_Package(2).zip",
+      "sha256": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472"
+    },
+    "thermal": {
+      "file": "HealthCar_Thermal_Research_Package(2).zip",
+      "sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
+    }
+  },
+  "code_sha256": {
+    "components/motor/scripts/train_motor_models.py": "463574e1bba075533b5d21c44754e75b20d11c363088d94e86f0133f40c74368",
+    "components/motor/scripts/verify_motor_execution.py": "155e196c8fcda0bc698998ecb2aee6eb991a53feb90e860ea76e2b3135049941",
+    "components/inverter/scripts/audit_inverter_data.py": "1c83724b8c00941f90cbff567ce70d13ad880cb944ece1aacc6d819d33013666",
+    "components/inverter/scripts/fetch_inverter_source.py": "79c8901fd5df94e084b049d72d3b2de1656abda8005634125a73c6099e72c95f",
+    "components/inverter/scripts/prepare_inverter_tasks.py": "9aa8282eac49a197e6547e7d8024f9c5506addd480b50b6bbd0b275d045e9b97",
+    "components/inverter/scripts/train_inverter_models.py": "24583b0d3089fc825bdaf02fbcfa64c74cbb8dbdc0ac725e9917332abef30d2c",
+    "components/inverter/scripts/verify_inverter_execution.py": "e7b0d5085722c56e5b757b52d2dd0ae5e0dcda585f52f373b738de39c259502d",
+    "components/inverter/scripts/verify_inverter_preparation.py": "4cc022f10ff9abfeb380f8013953f62f8382e3ca744c5070850d4eb22dab736e",
+    "components/inverter/requirements.txt": "348e7f6c2eb0a0f117329a86b00235bacf51cd56dcbf2cce970002ef263a2ea4",
+    "components/inverter/sources/archive_inventory.json": "28849f75ae0e93a1744981e788e6d7692765b43ee87301a4d34ea6120048f10e",
+    "components/inverter/sources/archive_manifest.json": "e4f97a81232d717f4d3cb390c24c6b36888d18bff6e05c2dc214010cddf16800",
+    "components/inverter/sources/inner_inventory.json": "438c5c16ee13dd1fecf680199a841156084cb6198c3d5536a2d6ebc125c9f175",
+    "components/thermal/scripts/fetch_sources.py": "17f1312646d7fd9c6b0c36086a2ace628a957c496b6f5a6c0b19c1c69d2dd329",
+    "components/thermal/scripts/run_thermal.py": "3057cdbd27c5d60611d0ec2a4e7b45def5194d50dd31af0a45e64dc503c9900b",
+    "components/thermal/scripts/verify_and_export.py": "ee10b6db742dbeac8160afa5a906785529c689e81f816ed4c9bbc925c3e98e19",
+    "components/thermal/requirements.txt": "66bc5fe1b66604daaabcef36ea45e98bc9ad0f3e95a35ddefda91f71e3081058",
+    "components/thermal/protocol.json": "d9b333af88eb0be7e929584fbde0073e27f2a425691fe59bc148100f47f3e108",
+    "components/thermal/reference/healthcar_contract_keys.json": "fab1c8de319775e1a17789ce83029e6f709c6b05c33d4941c374866bc79ef7bf",
+    "components/thermal/reference/README.MD": "287ca2c1e3dbdf809b384679d42429b96f871c51dfa38c0d6925d143ec09c530",
+    "components/thermal/data/source_manifest.json": "cd948f42c2a7f11569a04139a4c5507276188090eb98e5b4739fd1ca9cc059e0",
+    "components/charging/scripts/audit_and_prepare.py": "678da4096626496c55b7783c5b9e79ea6c596be9ade0ec7cb239c56fe236b560",
+    "components/charging/scripts/fetch_sources.py": "d7817743535ff3c385b9fb9cf930995edb0b03513f8e3560cb71d50ae1732a72",
+    "components/charging/scripts/fetch_session_sources.py": "5e9bf0cc3ff304e5a284cf4e586d3b80dbd486827a2d86ec12a320a9b0656de8",
+    "components/charging/scripts/prepare_session_risk.py": "8d59552c5cdfbdde508020c53973b38d017244059ab5f62a61a7fb0c297e922b",
+    "components/charging/scripts/run_monitoring.py": "cd8c5590b1c445d38a6aff1a02a6ebb59ba9616c347ec01a07a681b48ce113a4",
+    "components/charging/scripts/run_session_risk.py": "a8a84a70dc234b794b567ce8d71c2547242958dcc0dbb0592ae0b5b8414b4467",
+    "components/charging/scripts/verify_monitoring.py": "031f9b060ed5a4d1f9c2280ffa4eee0f5728b50ab47018832bc5b61cf5f76941",
+    "components/charging/scripts/verify_preparation.py": "302f398a662b7918b857f785683779ed5c4073f82a1cafb1f3b39660a285037d",
+    "components/charging/scripts/verify_session_risk.py": "20a502492c386addfee9a096c90026c5af64cffe02b636be1abf8e2b25014b5a",
+    "components/charging/requirements.txt": "ca59d449bba0f4da69744881b93c3927958b6c7247b5a6239d3c3cdd3c0bb7d1",
+    "components/charging/monitoring_protocol.json": "031c0157b28e47bb7b2f7288096572f0c3878248db72b668aad74031827abd41",
+    "components/charging/session_risk_protocol.json": "978bf2968f2b8ca5641f61ada85bff5bc4d0f722b7eb0e06f58d4799650fbf79",
+    "components/charging/reference/healthcar_contract_keys.json": "fab1c8de319775e1a17789ce83029e6f709c6b05c33d4941c374866bc79ef7bf",
+    "components/charging/reference/SOURCE_LICENSE.txt": "2e91064753e0c585d4c935b825c8065d264cca8aa845dacfda2738436f023810",
+    "components/charging/reference/source_license.json": "32fb3d7b32be0843803f96424fe7739f69574481211a2d323e16f8da8536c635",
+    "components/charging/reference/osf_project.json": "eab135651e777f14dfbb6f435d99fa196fcc13abd284d488e815778af27b05a5",
+    "components/charging/data/source_manifest.json": "ee2357206605ead0308eaf8021aeefe30d13c1a36345982ac99c415c38c335e3",
+    "components/charging/data/transactions_source/source_manifest.json": "27f5db39f5f6775205e171bc676b7c6c69ee0eff6d6c30155b1cf7b731f913e3",
+    "src/healthcar/context_monitor.py": "8ca7b32e4e0dd9c9b03bec0dad169852733c76fc163faddc153f1b7ee67070b5",
+    "src/healthcar/component_results.py": "a7dc0c92bda60f629d4644dd1cbf01d5a059e8800e57d762231bcea0e4c9d74a",
+    "src/healthcar/advisories.py": "67a81166b3add4af9322e7a617def4a43076f48bb946fdd02be59c8a4aa79d0a",
+    "src/healthcar/online_soh_adaptation.py": "81cf19e116a6c42081e1f6aaf860a0ca9f93e6a4a9ff70d8125585fb835a651d",
+    "src/healthcar/longitudinal_bms.py": "d0097284461e16f869d8695efa473cca514108cfcedd664396eadf57199b21c3",
+    "src/healthcar/tesla_power.py": "5b65e7a2a29ca624cbba52d7b71765e9966594195ef6c4906cf7170fe7c69116",
+    "src/healthcar/scut_field.py": "2f232dbbb009fd7d1791e71c9df2fd1a6182341ea875b884039a3a2e014aaea5",
+    "src/healthcar/cross_cell_soh.py": "002157c0f9c5711d0d3318a76b8c32ebf1eac64115c4120a9e9bb5e2747bf2ae",
+    "src/healthcar/tum_timeseries.py": "111b440f54c5e1d7fffc67cc19dfa6633737b3fcd9dcf91b47cdfbbaa2a427fc",
+    "src/healthcar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/healthcar/monitoring.py": "c451a8df07a1c6565f545a3d03d697c1951006b83911a3bf0e1d17d44eec2018",
+    "src/healthcar/tum_field.py": "f51f0e1c3134a1cdd9acbffdb1d970e451de5758f996e0390ddf8d6affd2fc09",
+    "src/healthcar/field_anomaly.py": "b9c1e6b16342aca264fad4af20f2bd16f39c24cec584e070d8faba29e1f73c18",
+    "src/healthcar/scut_multisensor.py": "eb84ce600985684480fdd85f35954314c433b62c5b8a9fd8cb5230db103243f2",
+    "src/healthcar/research_release.py": "5a1cd57e783bc5ed8d4d23a330a2e84a38a0d545d9cb21599f356bed8b46b6ef",
+    "src/healthcar/walkforward_robustness.py": "ba7b936b7037154ae0dad5c37cd50e6f3374f7fbe61c9b4def4104de9ee6be1e",
+    "src/healthcar/forecasting.py": "29ce67d49e4911e8bb320b7d4245ec919ba5d5d371ef3b8fd9d9a4582a73fa00",
+    "src/healthcar/integrated_research.py": "8d8d5ac3890ca21c59733c01332f278271c18dbcb138ee63d6c94fa99b675e8f",
+    "src/healthcar/external_calce.py": "5b886327a76018c6f4a67b929fd86008e95caea7e603abbef0f1f9c10b6aeb67",
+    "src/healthcar/soh_uncertainty.py": "4e1e1b9c1cc162b453d8ace97db057c4915c3b24b0f7233c72969445b6e669c3",
+    "src/healthcar/soh_threshold_events.py": "0fe86cb18ba9b0bdc1f9554cf61ffcaffe0f60d626cc13929e7d6bf8ce68393c",
+    "src/healthcar/inference.py": "da266bb320aa552103c3507ebeeabeef48ec8d8de17aaeba94788b3cefaf616a",
+    "components/battery/scripts/battery_runtime.py": "bd3eafb3f7f7f045bac8362c1b380a05f6277a0605767d4a04e51f98c2f9abb3",
+    "components/battery/scripts/fetch_sources.py": "e71497ba98715de41276ad3798996475651d7d88f917b1a2a12d38a2f464d801",
+    "components/battery/scripts/run_battery.py": "76ad55c91afab535a8d28f63a77b3d8d00d2b7cfbaee93876e780ce878de171e",
+    "components/motor/scripts/ingest_motor_cohorts.py": "33a877463153e4f47430bd6647c936813bfa16a871ea059cdbfa502c2c51931f",
+    "components/motor/scripts/build_motor_audit_package.py": "a5c77f031cae3fbd318a1035c36b3069ebd1c7279116ac689afc2d4d43bbcbad",
+    "components/motor/scripts/restore_published_results.py": "2e7b9be7569315b49d393642ccfcd73398a75428eff643b0f1031b809076679c",
+    "components/motor/scripts/audit_motor_sources.py": "f0d807c8bad18888d86bbca5f6967db2b30643ab93346679665cb5bbdee28446",
+    "components/motor/scripts/finalize_motor_research.py": "e571497e3292f57ced1577911d6e67e4bca4d5370fa1a2c5bf86378a6230f5d4",
+    "components/motor/scripts/motor_runtime.py": "38ac09fa9f444176b75fd5062982d76983a71686b132937be6eda5493e20a873",
+    "scripts/verify_motor_saved_replay.py": "3ca0397cc8e7a126502e2d6125046d4cf2f9323c240e977969cf51cb0a24d9e2",
+    "scripts/verify_battery_saved_replay.py": "12c06cb839f02dd6e0ef5e9a58ee8738212c555e1c5ee99b8327f26d6b7b7ef0",
+    "scripts/audit_component_outputs.py": "b0907b8e67887c3139db249be3729db74cdf63f3589f3fff926ee25029618c71",
+    "scripts/adapt_component_outputs.py": "d463cf7c67754ca18eee41230f99b7c45860d6d2a46fb6361560bdd0ae988bd1",
+    "scripts/run_component_checks.py": "1f723f2419706219b0155e14a831c594f04202607759ced9814b5814928dff65"
+  },
+  "steps": [
+    {
+      "name": "battery",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/battery.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<repository>/scripts/verify_battery_saved_replay.py",
+        "--package-root",
+        "<run_directory>/packages/HealthCar_Battery",
+        "--output",
+        "<run_directory>/battery_replay.json",
+        "--runtime-output",
+        "<run_directory>/battery_runtime_results.jsonl"
+      ]
+    },
+    {
+      "name": "motor",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/motor.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<run_directory>/packages/HealthCar_Motor/scripts/verify_motor_execution.py"
+      ]
+    },
+    {
+      "name": "motor_runtime",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/motor_runtime.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<repository>/scripts/verify_motor_saved_replay.py",
+        "--package-root",
+        "<run_directory>/packages/HealthCar_Motor",
+        "--output",
+        "<run_directory>/motor_replay.json",
+        "--runtime-output",
+        "<run_directory>/motor_runtime_results.jsonl"
+      ]
+    },
+    {
+      "name": "inverter",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/inverter.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<run_directory>/packages/HealthCar_Inverter/scripts/verify_inverter_execution.py"
+      ]
+    },
+    {
+      "name": "thermal",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/thermal.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<run_directory>/packages/HealthCar_Thermal/scripts/verify_and_export.py"
+      ]
+    },
+    {
+      "name": "charging_monitoring",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/charging_monitoring.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<run_directory>/packages/HealthCar_Charging/scripts/verify_monitoring.py"
+      ]
+    },
+    {
+      "name": "charging_session_risk",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/charging_session_risk.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<run_directory>/packages/HealthCar_Charging/scripts/verify_session_risk.py"
+      ]
+    },
+    {
+      "name": "interface",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/interface.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<repository>/scripts/audit_component_outputs.py",
+        "--input",
+        "<run_directory>/packages/HealthCar_Battery/results/healthcar_battery_events.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Motor/results/models/motor_events.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Inverter/results/models/inverter_events.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Thermal/results/healthcar_common_results.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Charging/results/monitoring/healthcar_charging_results.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Charging/results/session_risk/healthcar_session_risk_results.jsonl",
+        "--output",
+        "<run_directory>/interface_audit.json"
+      ]
+    },
+    {
+      "name": "result_adapter",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "<run_directory>/logs/result_adapter.log",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "<repository>/scripts/adapt_component_outputs.py",
+        "--input",
+        "<run_directory>/packages/HealthCar_Battery/results/healthcar_battery_events.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Motor/results/models/motor_events.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Inverter/results/models/inverter_events.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Thermal/results/healthcar_common_results.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Charging/results/monitoring/healthcar_charging_results.jsonl",
+        "--input",
+        "<run_directory>/packages/HealthCar_Charging/results/session_risk/healthcar_session_risk_results.jsonl",
+        "--output-dir",
+        "<run_directory>/adapted"
+      ]
+    }
+  ]
+}

@@ -115,6 +115,9 @@ def main():
          ['--package-root', packages['battery'], '--output', work / 'battery_replay.json',
           '--runtime-output', work / 'battery_runtime_results.jsonl'], ROOT),
         ('motor', packages['motor'] / 'scripts/verify_motor_execution.py', [], packages['motor']),
+        ('motor_runtime', ROOT / 'scripts/verify_motor_saved_replay.py',
+         ['--package-root', packages['motor'], '--output', work / 'motor_replay.json',
+          '--runtime-output', work / 'motor_runtime_results.jsonl'], ROOT),
         ('inverter', packages['inverter'] / 'scripts/verify_inverter_execution.py', [], packages['inverter']),
         ('thermal', packages['thermal'] / 'scripts/verify_and_export.py', [], packages['thermal']),
         ('charging_monitoring', packages['charging'] / 'scripts/verify_monitoring.py', [], packages['charging']),
@@ -139,8 +142,10 @@ def main():
                               arguments + ['--output-dir', work / 'adapted'], ROOT, logs, args.timeout))
     else:
         steps.append(dict(name='result_adapter', status='blocked', reason='Interface verification failed'))
-    # Include the repository runtime actually used by Battery and the orchestration.
+    # Include the Battery/Motor runtimes and the orchestration actually used.
     for path in [*ROOT.glob('src/healthcar/*.py'), *ROOT.glob('components/battery/scripts/*.py'),
+                 *ROOT.glob('components/motor/scripts/*.py'),
+                 ROOT / 'scripts/verify_motor_saved_replay.py',
                  ROOT / 'scripts/verify_battery_saved_replay.py', ROOT / 'scripts/audit_component_outputs.py',
                  ROOT / 'scripts/adapt_component_outputs.py',
                  Path(__file__).resolve()]:

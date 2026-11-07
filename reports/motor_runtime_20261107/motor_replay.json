@@ -1,0 +1,39 @@
+{
+  "all_passed": true,
+  "input_boundary": "published completed-record features",
+  "source_features": {
+    "paderborn": 952,
+    "pronostia": 7532
+  },
+  "physical_bearings": {
+    "paderborn": 12,
+    "pronostia": 6
+  },
+  "runtime_records": 8484,
+  "runtime_available": 8449,
+  "runtime_unavailable": 35,
+  "reference_records": 8449,
+  "runtime_matches_reference": true,
+  "runtime_numeric_atol": 1e-09,
+  "notifications": 80,
+  "task_counts": {
+    "bearing_condition_monitoring": 952,
+    "future_vibration_indicator": 7532
+  },
+  "source_sha256": {
+    "results/full_ingestion/paderborn_features.csv": "089456f7019a29791e508f2e6f2e4fea22f4879556e3c4f77c6c61e1a583410b",
+    "results/full_ingestion/pronostia_features.csv": "f9fc8ef4d98a8e4348e5090618ef313f5a617453feef20699f05b16e1c15b9e5",
+    "results/models/motor_events.jsonl": "dbbf7a1ef8ed4900aeafbc1e3df2255a8819d3bd62bd71252041d7d006a9bb25",
+    "results/models/A_fold1_fusion.joblib": "d4a517d5fff59df596572f831f4633afb3234c1cc2288181c31001867283abe0",
+    "results/models/A_fold2_fusion.joblib": "66f055867393283779718ed816afd689f78fd058dc27dfe61edb8122ba67ca2d",
+    "results/models/A_fold3_fusion.joblib": "f54f6712254c6f365b835de51035226c1e0eaae52318a9a844bd75718e17648f",
+    "results/models/B_fold1.joblib": "8b4147eb0313053554abb37bbfea2b1da5a8c2e78e1c3d4265bd7474712ebfce",
+    "results/models/B_fold2.joblib": "1b109afa4678ee405311a23e928f1a810dce91022ea7bea4fe39523b629627b5",
+    "results/models/B_fold3.joblib": "d00c79ad33e076363ad3d2a4639c06bedba4a952b68743956beaf102b6621673",
+    "results/models/B_fold4.joblib": "a8c379902f4352e19da73193f8c9760c99c943236839d866ef5dc6b335124df6",
+    "results/models/B_fold5.joblib": "65f6781ad427339845a01d9bb2c5236680c9475c120708999874c452bddb8862",
+    "results/models/B_fold6.joblib": "b3a350a9a2a684943c09ee6190a3b4b1d337b87263f3b7178f61b38e5d90ceb9"
+  },
+  "runtime_sha256": "1d37f81d8b042e7eaef8ada128aeebead86085a22c81085478b159639b26db9e",
+  "scope": "Frozen laboratory bearing monitoring and 300-second vibration forecast; no road-EV validation or RUL."
+}

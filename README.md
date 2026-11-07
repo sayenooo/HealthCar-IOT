@@ -81,6 +81,8 @@ Initial Battery and Motor commands remain in their READMEs. Battery imports six 
 - `src/`, `scripts/`, `notebooks/`, `results/`: retained earlier research pipelines.
 - [Cleanup record](docs/REPOSITORY_CLEANUP_2026-11-01.md): changes and verification.
 
+The [Motor laboratory runtimes](docs/MOTOR_RUNTIME.md) now compute shared results directly from completed-record features, with separate bearing histories and frozen-model replay verification.
+
 ## Evidence boundaries
 
 Keep laboratory cells, bearings, IGBT devices, EVs and charging points as separate physical assets. Research execution, useful model improvement, EV-component acceptance and live operation are separate statuses. Unavailable functions report their limitation rather than a healthy state or zero risk.

@@ -1,0 +1,214 @@
+{
+  "classification": {
+    "data_quality": "valid_completed_4s_record",
+    "decision": {
+      "notification": false,
+      "recommendation": "No damaged-state classification for this record; scope remains the laboratory drive system.",
+      "review": false
+    },
+    "event_probability": null,
+    "identity": {
+      "asset_id": "PADERBORN_K001",
+      "asset_type": "laboratory_drive_bearing",
+      "component": "motor",
+      "evidence_domain": "Paderborn laboratory drive-bearing condition",
+      "source_id": "K001/N15_M07_F10_K001_2.mat"
+    },
+    "model": {
+      "name": "logistic",
+      "version": "motor_execution_v1"
+    },
+    "observation": {
+      "measured_at": null,
+      "role": "not_provided",
+      "unit": "state_label",
+      "value": null
+    },
+    "physical_failure_probability": null,
+    "prediction": {
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": null,
+      "kind": "current_classification",
+      "target": "documented_bearing_state",
+      "unit": "state_label",
+      "value": "healthy_state"
+    },
+    "schema_version": "healthcar.component_result.v1",
+    "scope": {
+      "ev_component_acceptance_changed": false,
+      "evidence": "research_only",
+      "fully_integrated": false
+    },
+    "status": "available",
+    "task": "bearing_condition_monitoring",
+    "timing": {
+      "as_of": "2015-09-17 19:37:52",
+      "expected_snapshot_at": null,
+      "forecast_issued_at": "2015-09-17 19:37:52",
+      "history_latest_end": null,
+      "time_basis": "source_measurement_datetime"
+    },
+    "unavailable_reason": null
+  },
+  "notification": {
+    "data_quality": "valid_completed_4s_record",
+    "decision": {
+      "notification": true,
+      "recommendation": "Review repeated evidence of bearing damage in the tested drive system.",
+      "review": true
+    },
+    "event_probability": null,
+    "identity": {
+      "asset_id": "PADERBORN_K001",
+      "asset_type": "laboratory_drive_bearing",
+      "component": "motor",
+      "evidence_domain": "Paderborn laboratory drive-bearing condition",
+      "source_id": "K001/N09_M07_F10_K001_4.mat"
+    },
+    "model": {
+      "name": "logistic",
+      "version": "motor_execution_v1"
+    },
+    "observation": {
+      "measured_at": null,
+      "role": "not_provided",
+      "unit": "state_label",
+      "value": null
+    },
+    "physical_failure_probability": null,
+    "prediction": {
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": null,
+      "kind": "current_classification",
+      "target": "documented_bearing_state",
+      "unit": "state_label",
+      "value": "damaged_state"
+    },
+    "schema_version": "healthcar.component_result.v1",
+    "scope": {
+      "ev_component_acceptance_changed": false,
+      "evidence": "research_only",
+      "fully_integrated": false
+    },
+    "status": "available",
+    "task": "bearing_condition_monitoring",
+    "timing": {
+      "as_of": "2015-09-17 19:53:02",
+      "expected_snapshot_at": null,
+      "forecast_issued_at": "2015-09-17 19:53:02",
+      "history_latest_end": null,
+      "time_basis": "source_measurement_datetime"
+    },
+    "unavailable_reason": null
+  },
+  "warmup": {
+    "data_quality": "insufficient_valid_history",
+    "decision": {
+      "notification": false,
+      "recommendation": "Недостаточно корректных данных для оценки. Восстановите необходимые измерения; состояние компонента не определено.",
+      "review": false
+    },
+    "event_probability": null,
+    "identity": {
+      "asset_id": "PRONOSTIA_Bearing1_1",
+      "asset_type": "laboratory_drive_bearing",
+      "component": "motor",
+      "evidence_domain": "PRONOSTIA laboratory future vibration indicator",
+      "source_id": "acc_00001.csv"
+    },
+    "model": {
+      "name": null,
+      "version": null
+    },
+    "observation": {
+      "measured_at": null,
+      "role": "not_provided",
+      "unit": "source_acceleration_RMS",
+      "value": null
+    },
+    "physical_failure_probability": null,
+    "prediction": {
+      "horizon": 300,
+      "horizon_unit": "seconds",
+      "interval": null,
+      "kind": "future_indicator",
+      "target": "horizontal_centered_vibration_rms",
+      "unit": "source_acceleration_RMS",
+      "value": null
+    },
+    "schema_version": "healthcar.component_result.v1",
+    "scope": {
+      "ev_component_acceptance_changed": false,
+      "evidence": "research_only",
+      "fully_integrated": false
+    },
+    "status": "unavailable",
+    "task": "future_vibration_indicator",
+    "timing": {
+      "as_of": 0.0,
+      "expected_snapshot_at": null,
+      "forecast_issued_at": 0.0,
+      "history_latest_end": null,
+      "time_basis": "test_elapsed_seconds"
+    },
+    "unavailable_reason": "insufficient_valid_history"
+  },
+  "forecast": {
+    "data_quality": "valid_observed_vibration_history",
+    "decision": {
+      "notification": false,
+      "recommendation": "Forecast of a future laboratory vibration indicator; compare with later measurements. This is not a remaining-life or EV failure prediction.",
+      "review": false
+    },
+    "event_probability": null,
+    "identity": {
+      "asset_id": "PRONOSTIA_Bearing1_1",
+      "asset_type": "laboratory_drive_bearing",
+      "component": "motor",
+      "evidence_domain": "PRONOSTIA laboratory future vibration indicator",
+      "source_id": "acc_00006.csv"
+    },
+    "model": {
+      "name": "persistence",
+      "version": "motor_execution_v1"
+    },
+    "observation": {
+      "measured_at": null,
+      "role": "not_provided",
+      "unit": "source_acceleration_RMS",
+      "value": null
+    },
+    "physical_failure_probability": null,
+    "prediction": {
+      "horizon": 300,
+      "horizon_unit": "seconds",
+      "interval": {
+        "interpretation": "source-calibrated empirical log interval; no guaranteed coverage",
+        "lower": 0.46192873672614,
+        "upper": 0.6310641557630602
+      },
+      "kind": "future_indicator",
+      "target": "horizontal_centered_vibration_rms",
+      "unit": "source_acceleration_RMS",
+      "value": 0.5441824894597072
+    },
+    "schema_version": "healthcar.component_result.v1",
+    "scope": {
+      "ev_component_acceptance_changed": false,
+      "evidence": "research_only",
+      "fully_integrated": false
+    },
+    "status": "available",
+    "task": "future_vibration_indicator",
+    "timing": {
+      "as_of": 50.0,
+      "expected_snapshot_at": null,
+      "forecast_issued_at": 50.0,
+      "history_latest_end": null,
+      "time_basis": "test_elapsed_seconds"
+    },
+    "unavailable_reason": null
+  }
+}
