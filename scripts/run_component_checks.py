@@ -112,7 +112,8 @@ def main():
         code_hashes.update(overlay_code(component, package, registry))
     commands = [
         ('battery', ROOT / 'scripts/verify_battery_saved_replay.py',
-         ['--package-root', packages['battery'], '--output', work / 'battery_replay.json'], ROOT),
+         ['--package-root', packages['battery'], '--output', work / 'battery_replay.json',
+          '--runtime-output', work / 'battery_runtime_results.jsonl'], ROOT),
         ('motor', packages['motor'] / 'scripts/verify_motor_execution.py', [], packages['motor']),
         ('inverter', packages['inverter'] / 'scripts/verify_inverter_execution.py', [], packages['inverter']),
         ('thermal', packages['thermal'] / 'scripts/verify_and_export.py', [], packages['thermal']),

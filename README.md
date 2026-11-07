@@ -12,6 +12,8 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 [Task-aware result API](docs/COMPONENT_RESULT_API.md): 180 tests passed; eight-step offline verification passed. Separates current measurements, predictions and unavailable inputs; preserves source identity and the meaning of charging-session risk.
 
+[Battery voltage runtime](docs/BATTERY_RUNTIME.md): 222 tests passed; all eight verification steps passed. Completed-window measurements now run through the frozen BMW model directly into the common result API, with isolated trip history and explicit invalid-input handling.
+
 **Active work: Battery EV Validation. Status: ACTIVE; full component acceptance pending.**
 
 Initial selected A/B research has been executed for all five components. Each result has its own source domain and limitations. Some ML candidates did not beat a baseline; those results are retained. Component replay exists; final system integration remains open.

@@ -17,7 +17,7 @@ EXTENSIONS = {'forecast_issued_at', 'expected_snapshot_at', 'history_latest_end'
 UNAVAILABLE = frozenset(('warmup', 'insufficient_data', 'insufficient_valid_history',
     'missing_input', 'invalid_data', 'invalid_input', 'invalid_time', 'non_increasing_time',
     'missing_or_nonfinite', 'missing_or_invalid_input', 'stale_or_future_context',
-    'no_supported_waveform_region', 'wrong_physical_device_for_fold'))
+    'no_supported_waveform_region', 'wrong_physical_device_for_fold', 'source_mismatch'))
 
 
 class ResultInputError(ValueError):

@@ -40,7 +40,7 @@ ALL=INPUTS+['voltage_v']
 def dump(path,x):path.write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False,default=str),encoding='utf8')
 def gitblob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
 
-def load_bmw():
+def load_bmw(*, write_outputs=True):
     windows=[];audit=[]
     for trip,(sha,expected) in BMW.items():
         path=ROOT/'data/raw'/f'{trip}.csv';b=path.read_bytes()
@@ -74,8 +74,9 @@ def load_bmw():
                           soc_min_pct=float(r.soc_pct.min()),soc_max_pct=float(r.soc_pct.max()),
                           temperature_min_c=float(r.battery_temp_c.min()),temperature_max_c=float(r.battery_temp_c.max())))
     frame=pd.concat(windows,ignore_index=True)
-    frame.to_csv(ROOT/'data/processed/bmw_battery_10s.csv',index=False)
-    pd.DataFrame(audit).to_csv(OUT/'bmw_primary_data_audit.csv',index=False)
+    if write_outputs:
+        frame.to_csv(ROOT/'data/processed/bmw_battery_10s.csv',index=False)
+        pd.DataFrame(audit).to_csv(OUT/'bmw_primary_data_audit.csv',index=False)
     return frame,audit
 
 def models():
@@ -364,3 +365,4 @@ def main():
     dump(OUT/'battery_execution_summary.json',summary)
     print(json.dumps(summary,indent=2),flush=True)
 if __name__=='__main__':main()
+

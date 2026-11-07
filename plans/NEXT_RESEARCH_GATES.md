@@ -42,7 +42,8 @@ The retained schema check concerns EV 0 tensors, not model performance. Before s
 
 - Completed 6 November: Inverter, Thermal and Charging execution scripts/protocols/source metadata imported with per-file provenance; [common offline runner](../docs/COMPONENT_RUNNER.md) verifies all five components against pinned external archives. Large data/models remain outside Git.
 - Completed 7 November: [task-aware result API](../docs/COMPONENT_RESULT_API.md) separates current observations from forecasts and provides explicit unavailable results. The common offline runner includes its semantic checks.
-- Next engineering work: wire each existing inference entry point to this contract with required-input schemas and per-source history management. This remains separate from final vehicle integration.
+- Completed 7 November: [Battery voltage runtime](../docs/BATTERY_RUNTIME.md) connects the frozen BMW monitoring model directly to the result contract, with required-input checks and trip-isolated history.
+- Next engineering work: connect the next component inference entry point with its source-specific required inputs and state. Battery lab SOH and NC2023 validation remain separate; final vehicle integration is still open.
 - Keep the ten-task [capability registry](capability_registry.csv) current.
 - After component acceptance, test the common result contract, causal sequential replay, missing inputs and owner explanations on one genuine vehicle.
 

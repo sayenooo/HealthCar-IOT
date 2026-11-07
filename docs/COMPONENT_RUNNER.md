@@ -31,7 +31,7 @@ These links require access to the owner's project files. Exact archive hashes an
 
 1. Verify all five archive SHA-256 hashes and extract to a new directory, rejecting path traversal and symbolic-link members.
 2. Overlay repository execution scripts, protocols and source metadata onto the isolated copies. Imported Inverter/Thermal/Charging files are byte-identical to their archived originals; each component has `IMPORT_PROVENANCE.json`. Motor runs the repository verifier and model functions. Battery runs the repository's saved-replay verifier and current streaming implementation.
-3. Verify Battery's eight frozen BMW-trip replays; Motor's saved features/results; Inverter's execution; Thermal's export; Charging's monitoring and session-risk branches. Existing verifiers may reconstruct features and fit small comparison models to check selection, but the launcher does not invoke a full training pipeline or source fetch.
+3. Verify Battery's eight frozen BMW-trip replays and its [measurement-to-result runtime](BATTERY_RUNTIME.md); Motor's saved features/results; Inverter's execution; Thermal's export; Charging's monitoring and session-risk branches. Existing verifiers may reconstruct features and fit small comparison models to check selection, but the launcher does not invoke a full training pipeline or source fetch.
 4. If every component verifier succeeds, audit the six result streams together for common interface invariants while keeping their source domains separate. A failed component blocks this step.
 5. If the interface audit succeeds, apply the [task-aware result adapter](COMPONENT_RESULT_API.md), checking observation timing, task/unit/horizon semantics, unavailable inputs and the charging probability definition. A failed interface audit blocks adaptation.
 
@@ -41,7 +41,8 @@ The Battery stage is the historical BMW replay, not NC2023 validation. NC2023 ch
 
 - `summary.json`: each step's status/exit code/log, exact package hashes and repository code hashes. `fully_integrated` remains `false`; `ev_component_acceptance_changed` remains `false`.
 - `logs/`: separate verifier logs, including any failure traceback.
-- `battery_replay.json`: measured-window replay comparison.
+- `battery_replay.json`: measured-window replay and runtime-to-reference comparison.
+- `battery_runtime_results.jsonl`: results computed directly from the eight trips through the bound Battery runtime.
 - `interface_audit.json`: field/quality inventories for all six saved streams.
 - `adapted/summary.json` and `adapted/examples.json`: task-aware normalization checks and bounded examples; full normalized streams are opt-in through the standalone adapter CLI.
 - `packages/`: isolated working copies with regenerated verification reports and exports.
