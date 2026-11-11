@@ -17,7 +17,7 @@ python scripts/verify_battery_saved_replay.py \
 
 The verifier checks source hashes, builds the completed 10-second windows from the raw CSV files, loads the frozen model for each corresponding trip, executes the new runtime and compares every result to the preserved reference. The JSONL contains **newly computed inference results**, not copied saved predictions. An existing `--runtime-output` file is rejected. The optional flag may be omitted when only the verification summary is needed.
 
-The [common component runner](COMPONENT_RUNNER.md) invokes this automatically and writes `battery_runtime_results.jsonl` next to `battery_replay.json`. Its overall eight steps still keep source domains separate.
+The [common component runner](COMPONENT_RUNNER.md) invokes this automatically and writes `battery_runtime_results.jsonl` next to `battery_replay.json`. Its verification stages keep source domains separate.
 
 ## Python interface
 

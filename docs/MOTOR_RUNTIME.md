@@ -15,7 +15,7 @@ python scripts/verify_motor_saved_replay.py \
 
 Both outputs must be new files outside the source package. Before loading model objects, the verifier checks both feature tables, all nine used artifacts and the reference events against the repository-pinned evidence hashes. It does not fit, retune or write into the package. Saved events are used only for comparison. The JSONL contains newly computed results, including explicit unavailable responses absent from the historical event stream.
 
-The [common runner](COMPONENT_RUNNER.md) includes this as `motor_runtime`, in addition to the existing Motor scientific verifier. Its successful run now has nine steps.
+The [common runner](COMPONENT_RUNNER.md) includes this as `motor_runtime`, in addition to the existing Motor scientific verifier. See the common runner documentation for the current full verification sequence.
 
 ## API and input contract
 

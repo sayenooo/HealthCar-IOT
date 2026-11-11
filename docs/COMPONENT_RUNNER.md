@@ -30,8 +30,8 @@ These links require access to the owner's project files. Exact archive hashes an
 ## What runs
 
 1. Verify all five archive SHA-256 hashes and extract to a new directory, rejecting path traversal and symbolic-link members.
-2. Overlay repository execution scripts, protocols and source metadata onto the isolated copies. Imported Inverter/Thermal/Charging files are byte-identical to their archived originals; each component has `IMPORT_PROVENANCE.json`. Motor runs the repository verifier and model functions. Battery runs the repository's saved-replay verifier and current streaming implementation.
-3. Verify Battery's eight frozen BMW-trip replays and its [measurement-to-result runtime](BATTERY_RUNTIME.md); Motor's saved features/results and its [feature-to-result runtimes](MOTOR_RUNTIME.md); Inverter's execution; Thermal's export; Charging's monitoring and session-risk branches. Existing verifiers may reconstruct features and fit small comparison models to check selection, but the launcher does not invoke a full training pipeline or source fetch.
+2. Overlay repository execution scripts, protocols and source metadata onto the isolated copies. Inverter, Thermal and Charging retain original import hashes in their `IMPORT_PROVENANCE.json` files; subsequent Inverter changes are recorded there too; the Inverter model module now creates output folders only when training is explicitly run. Motor runs the repository verifier and model functions. Battery runs the repository's saved-replay verifier and current streaming implementation.
+3. Verify Battery's eight frozen BMW-trip replays and its [measurement-to-result runtime](BATTERY_RUNTIME.md); Motor's saved features/results and its [feature-to-result runtimes](MOTOR_RUNTIME.md); Inverter's execution and [capture-feature runtime](INVERTER_RUNTIME.md); Thermal's export; Charging's monitoring and session-risk branches. Existing verifiers may reconstruct features and fit small comparison models to check selection, but the launcher does not invoke a full training pipeline or source fetch.
 4. If every component verifier succeeds, audit the six result streams together for common interface invariants while keeping their source domains separate. A failed component blocks this step.
 5. If the interface audit succeeds, apply the [task-aware result adapter](COMPONENT_RESULT_API.md), checking observation timing, task/unit/horizon semantics, unavailable inputs and the charging probability definition. A failed interface audit blocks adaptation.
 
@@ -44,15 +44,18 @@ The Battery stage is the historical BMW replay, not NC2023 validation. NC2023 ch
 - `battery_replay.json`: measured-window replay and runtime-to-reference comparison.
 - `battery_runtime_results.jsonl`: results computed directly from the eight trips through the bound Battery runtime.
 - `motor_replay.json` and `motor_runtime_results.jsonl`: frozen Motor feature-to-result comparisons and newly computed results, including warmup/recovery.
+- `inverter_replay.json` and `inverter_runtime_results.jsonl`: frozen IGBT capture-feature replay, both normalized task results and comparison evidence.
 - `interface_audit.json`: field/quality inventories for all six saved streams.
 - `adapted/summary.json` and `adapted/examples.json`: task-aware normalization checks and bounded examples; full normalized streams are opt-in through the standalone adapter CLI.
 - `packages/`: isolated working copies with regenerated verification reports and exports.
 
-Exit code 0 means all nine engineering steps passed. A failed/timed-out verifier yields a failed summary and exit code 1. Invalid arguments, missing packages or an existing work directory are rejected with exit code 2. Other extraction/filesystem failures also stop execution; absence of a successful summary is not a pass.
+Exit code 0 means all ten engineering steps passed. A failed/timed-out verifier yields a failed summary and exit code 1. Invalid arguments, missing packages or an existing work directory are rejected with exit code 2. Other extraction/filesystem failures also stop execution; absence of a successful summary is not a pass.
 
 The output audit checks selected invariants rather than a complete task-level semantic schema. In particular, laboratory Battery `observed` is current measured SOH, while other forecasts leave future observations null. Charging session risk is a technical termination-code probability, not physical EV failure probability. Future live adapters must preserve these meanings explicitly.
 
 ## Verified checkpoints
+
+The 11 November Inverter extension adds `inverter_runtime`, bringing the workflow to ten checks; see [Inverter runtime evidence](../reports/inverter_runtime_20261111/README.md).
 
 The Motor extension adds `motor_runtime` as a separate ninth step; see [Motor runtime evidence](../reports/motor_runtime_20261107/README.md).
 

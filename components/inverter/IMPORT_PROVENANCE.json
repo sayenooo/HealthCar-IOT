@@ -6,7 +6,7 @@
     "sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343"
   },
   "archive_root": "HealthCar_Inverter",
-  "import_policy": "Execution, preparation and source metadata imported byte-for-byte. Original archive retains raw data, trained models, large results and report builders.",
+  "import_policy": "Original import hashes are preserved below. Subsequent repository changes are listed separately; the original archive retains raw data, trained models, large results and report builders.",
   "files": [
     {
       "path": "scripts/audit_inverter_data.py",
@@ -47,6 +47,13 @@
     {
       "path": "sources/inner_inventory.json",
       "sha256": "438c5c16ee13dd1fecf680199a841156084cb6198c3d5536a2d6ebc125c9f175"
+    }
+  ],
+  "repository_changes": [
+    {
+      "path": "scripts/train_inverter_models.py",
+      "sha256": "669a7a126347ffe817e00e97ee28a3ae52c89b136bf12b6b583c3849ee659797",
+      "reason": "Move output-directory creation from import time into main; imports are read-only and inference works without generated result directories. Model calculations and training protocol unchanged."
     }
   ]
 }

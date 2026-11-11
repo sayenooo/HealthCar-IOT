@@ -10,7 +10,7 @@ from sklearn.linear_model import Ridge
 from sklearn.ensemble import RandomForestRegressor
 from prepare_inverter_tasks import causal_rows
 
-ROOT=Path(__file__).resolve().parents[1];O=ROOT/'results/models';O.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];O=ROOT/'results/models'
 CARDS=ROOT/'results/inverter_task_cards.json'
 EXPECTED_CARD_SHA='29373899e79fcc7d5493ef7242e52bd531f46866904d4edf5fb2e859994c04ca'
 CONTEXT=['setting_supplyVoltage','setting_gateVoltage','setting_highTemp','setting_switchingFrequency','setting_dutyCycle']
@@ -128,6 +128,7 @@ def event(row,res,task,artifact,session_start):
         evidence_domain='NASA accelerated thermally overstressed IGBT; not EV inverter validation',fault_probability=None)
 
 def main():
+    O.mkdir(parents=True, exist_ok=True)
     assert hashlib.sha256(CARDS.read_bytes()).hexdigest()==EXPECTED_CARD_SHA,'Frozen task cards changed.'
     cards=json.loads(CARDS.read_text());fa=cards['A']['inputs'];fb=cards['B']['inputs']
     # Written before any candidate fit or test evaluation.
