@@ -50,6 +50,10 @@ The separate INL reference-capacity result remains **PASS_SCOPED** on four VINs:
 
 **Next:** the [selection audit and full-history comparison](plans/NEXT_RESEARCH_GATES.md) are complete; prioritize dated fault/service evidence with aligned telemetry and comparable controls. Obtain a compatible independent physical-EV cohort; final acceptance remains open.
 
+## Source-aware research demo (G5 engineering checkpoint)
+
+After a **successful full twelve-step offline run** with the original pinned packages, [build the source-aware research demo](docs/RESEARCH_DEMO.md). It summarizes five independent research-source streams, checks their result scope, and preserves unavailable states and provenance. This reporting layer does not represent one physical EV, establish EV-component acceptance, or complete G6 validation.
+
 ## Verify saved results
 
 Historical core, from the repository root:
