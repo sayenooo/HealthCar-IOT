@@ -5,7 +5,6 @@ field is complete, this program can only request an independent human/scientific
 review; it never authorizes a held-out performance claim.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -18,7 +17,13 @@ SOURCE_IDS = {
     "xie_zenodo_18328701",
     "other_public",
 }
-PARTITIONS = {"DTI", "QAS", "GIS", "all", "battery_dataset3", "one_ev_sample", "pilot", "other"}
+ALLOWED_PARTITIONS = {
+    "cao_zenodo_10656500": {"DTI", "QAS", "GIS", "all"},
+    "evbattery_figshare_23301881": {"battery_dataset3", "all"},
+    "changan_ivst": {"one_ev_sample", "all"},
+    "xie_zenodo_18328701": {"pilot", "all"},
+    "other_public": {"other"},
+}
 ENUMS = {
     "data_access": {"metadata_only", "sample_inspected", "full_test_cohort_inspected"},
     "license": {"unknown", "reviewed_permitted"},
@@ -78,16 +83,14 @@ def validate(manual):
     require(manual["schema"] == SCHEMA, "unsupported claim-sheet schema")
     candidate = manual["candidate"]
     require(type(candidate) is dict and
-            set(candidate) == {"source_id", "partition", "private_candidate_id"},
-            "candidate must specify source_id, partition, private_candidate_id only")
-    src, partition, private_id = (candidate["source_id"],
-                                  candidate["partition"],
-                                  candidate["private_candidate_id"])
+            set(candidate) == {"source_id", "partition"},
+            "candidate must specify public source_id and partition only; never include VINs")
+    src, partition = candidate["source_id"], candidate["partition"]
     require(type(src) is str and src in SOURCE_IDS, "unsupported public source ID")
-    require(type(partition) is str and partition in PARTITIONS, "unsupported partition")
-    require(type(private_id) is str and 1 <= len(private_id) <= 160,
-            "invalid private candidate ID")
-    require(manual["task"] in {"battery_a_fault", "battery_b_capacity"},
+    require(type(partition) is str and partition in ALLOWED_PARTITIONS[src],
+            "unsupported source-partition combination")
+    require(type(manual["task"]) is str and
+            manual["task"] in {"battery_a_fault", "battery_b_capacity"},
             "unsupported evaluation task")
     claims = manual["claims"]
     require(type(claims) is dict and set(claims) == set(ENUMS),
@@ -95,11 +98,11 @@ def validate(manual):
     for key, choices in ENUMS.items():
         require(type(claims[key]) is str and claims[key] in choices,
                 f"unsupported {key} evidence state")
-    return src, partition, private_id, manual["task"], claims
+    return src, partition, manual["task"], claims
 
 
 def evaluate(manual):
-    src, partition, private_id, task, c = validate(manual)
+    src, partition, task, c = validate(manual)
     blockers = []
 
     def block(code, detail):
@@ -148,7 +151,6 @@ def evaluate(manual):
         "schema": SCHEMA,
         "public_source_id": src,
         "public_partition": partition,
-        "candidate_token": hashlib.sha256(private_id.encode("utf-8")).hexdigest()[:16],
         "target": task,
         "status": "BLOCKED" if blockers else "REQUIRES_INDEPENDENT_REVIEW",
         "blockers": blockers,
