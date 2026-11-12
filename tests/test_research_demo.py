@@ -1,4 +1,5 @@
 """Read-only demo assembly: correct scope, provenance and fail-closed behavior."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -28,7 +29,18 @@ def build_runner(tmp_path):
                 if row['event']['component'] == component and row['event']['task'] in RUNTIME_TASKS[component]]
         assert rows, component
         (runner / filename).write_text(''.join(json.dumps(row) + '\n' for row in rows))
+    record_stream_digests(runner)
     return runner
+
+
+def record_stream_digests(runner):
+    summary_path = runner / 'summary.json'
+    summary = json.loads(summary_path.read_text())
+    summary['runtime_stream_sha256'] = {
+        component: hashlib.sha256((runner / filename).read_bytes()).hexdigest()
+        for component, filename in COMPONENT_STREAMS.items()
+    }
+    summary_path.write_text(json.dumps(summary))
 
 
 def run_demo(runner, output):
@@ -87,6 +99,7 @@ def test_reject_cross_component_record(tmp_path):
     battery = runner / COMPONENT_STREAMS['battery']
     motor = (runner / COMPONENT_STREAMS['motor']).read_text().splitlines()[0]
     battery.write_text(battery.read_text() + motor + '\n')
+    record_stream_digests(runner)
     result = run_demo(runner, tmp_path / 'demo')
     assert result.returncode == 1
     assert 'task/component' in result.stderr
@@ -97,6 +110,7 @@ def test_reject_lab_soh_in_road_battery_runtime(tmp_path):
     battery = runner / COMPONENT_STREAMS['battery']
     lab = next(row['event'] for row in FIXTURE if row['event']['task'] == 'lab_soh_forecast')
     battery.write_text(battery.read_text() + json.dumps(adapt_result(lab)) + '\n')
+    record_stream_digests(runner)
     result = run_demo(runner, tmp_path / 'demo')
     assert result.returncode == 1
     assert 'unsupported task for this runtime stream' in result.stderr
@@ -111,6 +125,7 @@ def test_reject_unavailable_with_fake_prediction_or_notification(tmp_path):
         pytest.skip('This source fixture has no unavailable Battery record')
     missing['prediction']['value'] = 0.
     battery.write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    record_stream_digests(runner)
     result = run_demo(runner, tmp_path / 'demo')
     assert result.returncode == 1
     assert 'unavailable output' in result.stderr
@@ -133,3 +148,25 @@ def test_refuse_output_inside_runner_and_existing_directory(tmp_path):
     result = run_demo(runner, output)
     assert result.returncode != 0
     assert list(output.iterdir()) == []
+
+
+def test_reject_runtime_stream_changed_after_checkpoint(tmp_path):
+    runner = build_runner(tmp_path)
+    path = runner / COMPONENT_STREAMS['battery']
+    path.write_bytes(path.read_bytes() + b'\\n')
+    result = run_demo(runner, tmp_path / 'demo')
+    assert result.returncode == 1
+    assert 'runtime output changed since successful checkpoint' in result.stderr
+    assert not (tmp_path / 'demo').exists()
+
+
+def test_reject_checkpoint_missing_digest_manifest(tmp_path):
+    runner = build_runner(tmp_path)
+    path = runner / 'summary.json'
+    checkpoint = json.loads(path.read_text())
+    checkpoint.pop('runtime_stream_sha256')
+    path.write_text(json.dumps(checkpoint))
+    result = run_demo(runner, tmp_path / 'demo')
+    assert result.returncode == 1
+    assert 'runtime stream digest manifest' in result.stderr
+    assert not (tmp_path / 'demo').exists()
