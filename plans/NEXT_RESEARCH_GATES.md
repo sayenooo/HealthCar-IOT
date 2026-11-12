@@ -40,6 +40,7 @@ The retained schema check concerns EV 0 tensors, not model performance. Before s
 
 ## Repository and integration work
 
+- **Completed 12 November:** [Cross-Python G5 checkpoint](../reports/g5_cross_python_replay_20261112/README.md) confirms the 12-step offline runner PASS on both Python 3.12.16 and 3.13.5, with exact matching SHA-256 for all five normalized runtime streams. This closes the interpreter-specific reproducibility check, not independent EV validation.
 - **Completed 12 November:** [twelve-step offline launcher PASS](../reports/g5_full_replay_20261112/README.md) across all five pinned research archives, with separately generated source-aware bounded demo and digest-bound output verification. Execution used Python 3.13.5; the recommended Python 3.11/3.12 run and real single-EV validation remain open. This does not alter any research acceptance decision.
 - Completed 6 November: Inverter, Thermal and Charging execution scripts/protocols/source metadata imported with per-file provenance; [common offline runner](../docs/COMPONENT_RUNNER.md) verifies all five components against pinned external archives. Large data/models remain outside Git.
 - Completed 7 November: [task-aware result API](../docs/COMPONENT_RESULT_API.md) separates current observations from forecasts and provides explicit unavailable results. The common offline runner includes its semantic checks.
