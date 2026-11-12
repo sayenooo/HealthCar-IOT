@@ -6,7 +6,7 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 ## Current checkpoint — 12 November 2026
 
-Latest: [Charging inference integration](reports/charging_runtime_20261112/README.md), 500 root tests passed and all 557,534 archived available Charging results reproduced. Focused Charging checks passed; the expanded twelve-step full runner has not been rerun to completion. Earlier component milestones below retain their original verification counts.
+Latest: [G5 full 12-step offline replay](reports/g5_full_replay_20261112/README.md) **PASS** on 12 November 2026 (Python 3.13.5): all five pinned original research packages matched, all twelve engineering checks exited successfully, and a bounded [source-aware demo](docs/RESEARCH_DEMO.md) was generated with output SHA-256 checks. The documented integration environment recommends Python 3.11/3.12, so that interpreter-specific rerun remains open. This is not single-EV integration or final EV acceptance. Earlier [Charging integration evidence](reports/charging_runtime_20261112/README.md) remains unchanged.
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
