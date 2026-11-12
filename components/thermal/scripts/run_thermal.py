@@ -8,7 +8,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import RandomForestRegressor
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'results'
 CFG=json.loads((ROOT/'protocol.json').read_text());VEH=CFG['vehicles']
 FEATURES=['temp','slope','stator','speed','ambient','aux','air_delta','motor_delta']
 CHECKS=[]
@@ -255,6 +255,7 @@ def summarize(preds):
  return rows
 
 def main():
+ OUT.mkdir(parents=True,exist_ok=True)
  import sys
  if '--resume-replay' in sys.argv:
   # Existing training outputs are immutable checkpoints; only replay/export is repeated.

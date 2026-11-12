@@ -6,7 +6,7 @@
     "sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4"
   },
   "archive_root": "HealthCar_Thermal",
-  "import_policy": "Execution, preparation and source metadata imported byte-for-byte. Original archive retains raw data, trained models, large results and report builders.",
+  "import_policy": "Original execution, preparation and source metadata import hashes are retained below. Subsequent repository changes are listed separately. The original archive retains raw data, trained models, large results and report builders.",
   "files": [
     {
       "path": "scripts/fetch_sources.py",
@@ -39,6 +39,13 @@
     {
       "path": "data/source_manifest.json",
       "sha256": "cd948f42c2a7f11569a04139a4c5507276188090eb98e5b4739fd1ca9cc059e0"
+    }
+  ],
+  "repository_changes": [
+    {
+      "path": "scripts/run_thermal.py",
+      "sha256": "11d2b85c644baad6f24e3b3fc0164e0701e4fc446503d27acf2d06ca935fa17c",
+      "reason": "Move output-directory creation from import time into main; imports are read-only. Feature calculations, model calculations and training protocol unchanged."
     }
   ]
 }

@@ -1,0 +1,225 @@
+{
+  "unavailable": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "coolant_inlet_temperature_monitoring",
+    "status": "unavailable",
+    "unavailable_reason": "warmup",
+    "identity": {
+      "component": "thermal",
+      "asset_id": "CUP2",
+      "source_id": "TUM_UDS_CUP2_00000",
+      "asset_type": "road_ev",
+      "evidence_domain": "TUM_CUPRA_Born_4_vehicle_temperature_research"
+    },
+    "timing": {
+      "as_of": "2022-11-21T08:43:20",
+      "time_basis": "source_timestamp_timezone_unspecified",
+      "forecast_issued_at": "2022-11-21T08:43:20",
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "degC",
+      "role": "current_measurement",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": null,
+      "kind": "current_expectation",
+      "target": "coolant_temp_inverter_inlet",
+      "unit": "degC",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": null
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Недостаточно корректных данных для оценки. Восстановите необходимые измерения; состояние компонента не определено."
+    },
+    "model": {
+      "name": null,
+      "version": null
+    },
+    "data_quality": "warmup",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "forecast": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "coolant_inlet_temperature_forecast",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "thermal",
+      "asset_id": "CUP2",
+      "source_id": "TUM_UDS_CUP2_00000",
+      "asset_type": "road_ev",
+      "evidence_domain": "TUM_CUPRA_Born_4_vehicle_temperature_research"
+    },
+    "timing": {
+      "as_of": "2022-11-21T08:43:50",
+      "time_basis": "source_timestamp_timezone_unspecified",
+      "forecast_issued_at": "2022-11-21T08:43:50",
+      "expected_snapshot_at": "2022-11-21T08:44:20",
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "degC",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": 20.219739255602075,
+      "kind": "future_indicator",
+      "target": "coolant_temp_inverter_inlet",
+      "unit": "degC",
+      "horizon": 30,
+      "horizon_unit": "seconds",
+      "interval": {
+        "lower": 19.47387602731586,
+        "upper": 20.96560248388829,
+        "nominal": 0.9,
+        "interpretation": "empirical residual band on separate calibration sessions; no coverage guarantee"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Сохранить прогноз для наблюдения за температурой; порог перегрева не установлен."
+    },
+    "model": {
+      "name": "random_forest_delta",
+      "version": "thermal-v1"
+    },
+    "data_quality": "valid",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "monitoring": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "coolant_inlet_temperature_monitoring",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "thermal",
+      "asset_id": "CUP2",
+      "source_id": "TUM_UDS_CUP2_00000",
+      "asset_type": "road_ev",
+      "evidence_domain": "TUM_CUPRA_Born_4_vehicle_temperature_research"
+    },
+    "timing": {
+      "as_of": "2022-11-21T08:44:00",
+      "time_basis": "source_timestamp_timezone_unspecified",
+      "forecast_issued_at": "2022-11-21T08:43:50",
+      "expected_snapshot_at": "2022-11-21T08:44:00",
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": 19.99,
+      "unit": "degC",
+      "role": "current_measurement",
+      "measured_at": "2022-11-21T08:44:00"
+    },
+    "prediction": {
+      "value": 19.878394082308738,
+      "kind": "current_expectation",
+      "target": "coolant_temp_inverter_inlet",
+      "unit": "degC",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": {
+        "lower": 19.292234587247158,
+        "upper": 20.464553577370317,
+        "nominal": 0.9,
+        "interpretation": "empirical residual band on separate calibration sessions; no coverage guarantee"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Нового уведомления нет; исправность системы этим не подтверждается."
+    },
+    "model": {
+      "name": "random_forest_delta",
+      "version": "thermal-v1"
+    },
+    "data_quality": "valid",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "notification": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "coolant_inlet_temperature_monitoring",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "thermal",
+      "asset_id": "CUP2",
+      "source_id": "TUM_UDS_CUP2_00009",
+      "asset_type": "road_ev",
+      "evidence_domain": "TUM_CUPRA_Born_4_vehicle_temperature_research"
+    },
+    "timing": {
+      "as_of": "2022-11-21T13:41:20",
+      "time_basis": "source_timestamp_timezone_unspecified",
+      "forecast_issued_at": "2022-11-21T13:41:10",
+      "expected_snapshot_at": "2022-11-21T13:41:20",
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": 21.56,
+      "unit": "degC",
+      "role": "current_measurement",
+      "measured_at": "2022-11-21T13:41:20"
+    },
+    "prediction": {
+      "value": 20.463198024626003,
+      "kind": "current_expectation",
+      "target": "coolant_temp_inverter_inlet",
+      "unit": "degC",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": {
+        "lower": 19.877038529564423,
+        "upper": 21.049357519687582,
+        "nominal": 0.9,
+        "interpretation": "empirical residual band on separate calibration sessions; no coverage guarantee"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": true,
+      "notification": true,
+      "recommendation": "Устойчивое отклонение тепловой реакции: проверить качество датчика и условия нагрузки. Причина неисправности не установлена."
+    },
+    "model": {
+      "name": "random_forest_delta",
+      "version": "thermal-v1"
+    },
+    "data_quality": "valid",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  }
+}

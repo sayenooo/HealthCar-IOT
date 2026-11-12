@@ -45,7 +45,8 @@ The retained schema check concerns EV 0 tensors, not model performance. Before s
 - Completed 7 November: [Battery voltage runtime](../docs/BATTERY_RUNTIME.md) connects the frozen BMW monitoring model directly to the result contract, with required-input checks and trip-isolated history.
 - Completed 7 November: [Motor runtimes](../docs/MOTOR_RUNTIME.md) connect frozen laboratory bearing classification and 300-second vibration forecasting to the common result API, with source-bound state and full saved-reference replay. This is an engineering integration, not road-EV Motor acceptance.
 - Completed 11 November: [Inverter runtime](../docs/INVERTER_RUNTIME.md) connects frozen conditional Vce monitoring and 60-second forecasting to the common result API. All archived capture results are reproduced; each source session owns its history and failed inference rolls back both tasks.
-- Next engineering work: connect the Thermal inference entry point with its source-specific required inputs and state. Battery lab SOH and NC2023 validation remain separate; final vehicle integration is still open.
+- Completed 12 November: [Thermal runtime](../docs/THERMAL_RUNTIME.md) connects delayed temperature monitoring and 30/60/120-second forecasts to the common result API. History is isolated by recording segment; all archived available results and feature-quality states are verified separately.
+- Next engineering work: connect Charging monitoring/current expectation and technical session-risk inference with their distinct source inputs and state. Battery lab SOH and NC2023 validation remain separate; final vehicle integration is still open.
 - Keep the ten-task [capability registry](capability_registry.csv) current.
 - After component acceptance, test the common result contract, causal sequential replay, missing inputs and owner explanations on one genuine vehicle.
 

@@ -15,7 +15,7 @@ python scripts/verify_inverter_saved_replay.py \
 
 Both outputs must be new files outside the input package. Before loading any model, the verifier checks the cohort, task cards, execution protocol, reference events and four artifacts against [runtime_sources.json](../components/inverter/reference/runtime_sources.json). These identities were extracted from the original ZIP after checking its SHA-256 against `components/research_packages.json`.
 
-The verifier executes both tasks on all 622 retained captures. Saved events are comparison targets only. It does not train, retune or write into the source package. The [common runner](COMPONENT_RUNNER.md) includes this as `inverter_runtime`, bringing its successful run to ten steps.
+The verifier executes both tasks on all 622 retained captures. Saved events are comparison targets only. It does not train, retune or write into the source package. The [common runner](COMPONENT_RUNNER.md) includes this as `inverter_runtime`; see that document for the current complete workflow.
 
 ## API
 
@@ -77,4 +77,4 @@ The model module's output-directory creation now happens inside its training `ma
 
 See [11 November runtime evidence](../reports/inverter_runtime_20261111/README.md): all 1,244 results match the archived reference, including 48 unavailable forecasts and 16 notifications. Numerical tolerance is absolute `1e-9`; metadata, recommendations and flags must match exactly.
 
-A remains conditional source-reference monitoring; B remains a voltage-indicator forecast, with original evaluation targets matched at 60 ±12 seconds. Neither is a fault diagnosis, RUL estimate or physical-failure probability. The original weak monitoring improvement and persistence-selected forecast results remain unchanged. EV inverter acceptance and whole-vehicle integration stay open. Next engineering work is the Thermal inference boundary.
+A remains conditional source-reference monitoring; B remains a voltage-indicator forecast, with original evaluation targets matched at 60 ±12 seconds. Neither is a fault diagnosis, RUL estimate or physical-failure probability. The original weak monitoring improvement and persistence-selected forecast results remain unchanged. EV inverter acceptance and whole-vehicle integration stay open. The [Thermal inference boundary](THERMAL_RUNTIME.md) is now implemented; Charging is the next engineering component.

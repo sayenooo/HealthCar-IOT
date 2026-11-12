@@ -4,7 +4,9 @@
 
 HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
 
-## Current checkpoint — 7 November 2026
+## Current checkpoint — 12 November 2026
+
+Latest: [Thermal inference integration](reports/thermal_runtime_20261112/README.md), 422 root tests passed and all 169,208 archived available Thermal results reproduced. Earlier component milestones below retain their original verification counts.
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
@@ -46,7 +48,7 @@ Gates: ROC-AUC ≥0.75, Recall ≥70%, FPR ≤10%, AP above anomaly prevalence *
 
 The separate INL reference-capacity result remains **PASS_SCOPED** on four VINs: MAE 2.304 Ah vs 4.200 Ah persistence. It does not establish live pack SOH or a failure date. DTI has no model scores; channel mapping, normalization and physical-vehicle independence remain unresolved.
 
-**Next:** analyze persistent brand2 misses and inner/outer selection stability before registering another finite experiment. Obtain a compatible independent physical-EV cohort; final acceptance remains open.
+**Next:** the [selection audit and full-history comparison](plans/NEXT_RESEARCH_GATES.md) are complete; prioritize dated fault/service evidence with aligned telemetry and comparable controls. Obtain a compatible independent physical-EV cohort; final acceptance remains open.
 
 ## Verify saved results
 
@@ -84,6 +86,8 @@ Initial Battery and Motor commands remain in their READMEs. Battery imports six 
 The [Motor laboratory runtimes](docs/MOTOR_RUNTIME.md) now compute shared results directly from completed-record features, with separate bearing histories and frozen-model replay verification.
 
 The [Inverter runtime](docs/INVERTER_RUNTIME.md) now returns current Vce monitoring and 60-second forecasts from the original laboratory capture features, with pinned session identity and atomic handling of model failures.
+
+The [Thermal runtime](docs/THERMAL_RUNTIME.md) now assesses temperature against the previous snapshot’s prediction and issues 30/60/120-second forecasts, with independent recording-segment history and explicit freshness checks. See the [verification evidence](reports/thermal_runtime_20261112/README.md).
 
 ## Evidence boundaries
 
