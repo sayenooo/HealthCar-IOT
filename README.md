@@ -6,7 +6,7 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 ## Current checkpoint — 12 November 2026
 
-Latest: [Thermal inference integration](reports/thermal_runtime_20261112/README.md), 422 root tests passed and all 169,208 archived available Thermal results reproduced. Earlier component milestones below retain their original verification counts.
+Latest: [Charging inference integration](reports/charging_runtime_20261112/README.md), 500 root tests passed and all 557,534 archived available Charging results reproduced. Focused Charging checks passed; the expanded twelve-step full runner has not been rerun to completion. Earlier component milestones below retain their original verification counts.
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
@@ -88,6 +88,8 @@ The [Motor laboratory runtimes](docs/MOTOR_RUNTIME.md) now compute shared result
 The [Inverter runtime](docs/INVERTER_RUNTIME.md) now returns current Vce monitoring and 60-second forecasts from the original laboratory capture features, with pinned session identity and atomic handling of model failures.
 
 The [Thermal runtime](docs/THERMAL_RUNTIME.md) now assesses temperature against the previous snapshot’s prediction and issues 30/60/120-second forecasts, with independent recording-segment history and explicit freshness checks. See the [verification evidence](reports/thermal_runtime_20261112/README.md).
+
+The [Charging runtimes](docs/CHARGING_RUNTIME.md) now issue signed-current expectations/assessments and technical session termination-code probabilities. History includes only outcomes both ended and reported before issuance, with an explicit feed-completeness assertion.
 
 ## Evidence boundaries
 

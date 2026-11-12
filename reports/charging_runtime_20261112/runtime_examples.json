@@ -1,0 +1,491 @@
+{
+  "charging_current_response_monitoring:unavailable:warmup": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_monitoring",
+    "status": "unavailable",
+    "unavailable_reason": "warmup",
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_00341f8fda126945",
+      "source_id": "OSF94gkc:664e1b3f6465499c02c34e6c974bf6fdfb7b797c6a0839813e425bc85e03e74d",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 0.8,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 0.8,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "A",
+      "role": "current_measurement",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": null,
+      "kind": "current_expectation",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": null
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Недостаточно корректных данных для оценки. Восстановите необходимые измерения; состояние компонента не определено."
+    },
+    "model": {
+      "name": null,
+      "version": null
+    },
+    "data_quality": "warmup",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "charging_current_response_expectation:unavailable:warmup": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_expectation",
+    "status": "unavailable",
+    "unavailable_reason": "warmup",
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_00341f8fda126945",
+      "source_id": "OSF94gkc:664e1b3f6465499c02c34e6c974bf6fdfb7b797c6a0839813e425bc85e03e74d",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 0.8,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 0.8,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "A",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": null,
+      "kind": "future_indicator",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0.1,
+      "horizon_unit": "seconds",
+      "interval": null
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Недостаточно корректных данных для оценки. Восстановите необходимые измерения; состояние компонента не определено."
+    },
+    "model": {
+      "name": null,
+      "version": null
+    },
+    "data_quality": "warmup",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "charging_current_response_expectation:available:False": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_expectation",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_00341f8fda126945",
+      "source_id": "OSF94gkc:664e1b3f6465499c02c34e6c974bf6fdfb7b797c6a0839813e425bc85e03e74d",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 1.3,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 1.3,
+      "expected_snapshot_at": 1.4,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "A",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": -0.03364475565991584,
+      "kind": "future_indicator",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0.1,
+      "horizon_unit": "seconds",
+      "interval": {
+        "lower": -0.1945282256840147,
+        "upper": 0.12723871436418302,
+        "nominal": 0.9,
+        "interpretation": "empirical residual interval; numerical equality tolerance 1e-12 A; no coverage guarantee"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Сохранить ожидаемый ток для последующей оценки отклонения; это не прогноз поломки."
+    },
+    "model": {
+      "name": "random_forest_delta",
+      "version": "charging-monitor-v1"
+    },
+    "data_quality": "valid_released_file_snapshot",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "charging_current_response_monitoring:available:False": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_monitoring",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_00341f8fda126945",
+      "source_id": "OSF94gkc:664e1b3f6465499c02c34e6c974bf6fdfb7b797c6a0839813e425bc85e03e74d",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 1.4,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 1.3,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": 0.0,
+      "unit": "A",
+      "role": "current_measurement",
+      "measured_at": 1.4
+    },
+    "prediction": {
+      "value": -0.03364475565991584,
+      "kind": "current_expectation",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": {
+        "lower": -0.1945282256840147,
+        "upper": 0.12723871436418302,
+        "nominal": 0.9,
+        "interpretation": "empirical residual interval; no guaranteed coverage"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Нового уведомления нет; исправность оборудования этим не подтверждена."
+    },
+    "model": {
+      "name": "random_forest_delta",
+      "version": "charging-monitor-v1"
+    },
+    "data_quality": "valid_released_file_snapshot",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "charging_current_response_monitoring:available:True": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_monitoring",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_0260441cb22e28e0",
+      "source_id": "OSF94gkc:a254854a03def9ff3872904ad0841ddf272af5af042ca6c5b1884cc4a500b935",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 9.9,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 9.8,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": 5.8,
+      "unit": "A",
+      "role": "current_measurement",
+      "measured_at": 9.9
+    },
+    "prediction": {
+      "value": 3.9,
+      "kind": "current_expectation",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": {
+        "lower": 3.6999999999999997,
+        "upper": 4.1,
+        "nominal": 0.9,
+        "interpretation": "empirical residual interval; no guaranteed coverage"
+      }
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": true,
+      "notification": true,
+      "recommendation": "Устойчивое отклонение тока зарядки: проверить качество измерений, условия питания и ограничения зарядки. Причина неисправности не установлена."
+    },
+    "model": {
+      "name": "persistence",
+      "version": "charging-monitor-v1"
+    },
+    "data_quality": "valid_released_file_snapshot",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "charging_current_response_monitoring:unavailable:missing_input": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_monitoring",
+    "status": "unavailable",
+    "unavailable_reason": "missing_input",
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_3b87c8d1cb150c70",
+      "source_id": "OSF94gkc:775745ad8172927a175390bcd015b88265c00c92a38750cfc9d413d88e59fbe9",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 86.7,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 86.7,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "A",
+      "role": "current_measurement",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": null,
+      "kind": "current_expectation",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0,
+      "horizon_unit": "seconds",
+      "interval": null
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Недостаточно корректных данных для оценки. Восстановите необходимые измерения; состояние компонента не определено."
+    },
+    "model": {
+      "name": null,
+      "version": null
+    },
+    "data_quality": "missing_input",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "charging_current_response_expectation:unavailable:missing_input": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "charging_current_response_expectation",
+    "status": "unavailable",
+    "unavailable_reason": "missing_input",
+    "identity": {
+      "component": "charging",
+      "asset_id": "OSF94gkc_trial_3b87c8d1cb150c70",
+      "source_id": "OSF94gkc:775745ad8172927a175390bcd015b88265c00c92a38750cfc9d413d88e59fbe9",
+      "asset_type": "controlled_charging_test_recording",
+      "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout"
+    },
+    "timing": {
+      "as_of": 86.7,
+      "time_basis": "seconds_since_individual_recording_start",
+      "forecast_issued_at": 86.7,
+      "expected_snapshot_at": null,
+      "history_latest_end": null
+    },
+    "observation": {
+      "value": null,
+      "unit": "A",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": null,
+      "kind": "future_indicator",
+      "target": "signed_battery_current",
+      "unit": "A",
+      "horizon": 0.1,
+      "horizon_unit": "seconds",
+      "interval": null
+    },
+    "event_probability": null,
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Недостаточно корректных данных для оценки. Восстановите необходимые измерения; состояние компонента не определено."
+    },
+    "model": {
+      "name": null,
+      "version": null
+    },
+    "data_quality": "missing_input",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "session_technical_termination_risk:available:False": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "session_technical_termination_risk",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "charging",
+      "asset_id": "CN_figshare28182251_post_1",
+      "source_id": "Figshare28182251v3:row_20539",
+      "asset_type": "reported_charging_post_identifier",
+      "evidence_domain": "China_released_completed_sessions_temporal_test_known_charging_posts"
+    },
+    "timing": {
+      "as_of": "2021-07-01T12:31:51",
+      "time_basis": "source_local_timestamp_timezone_unconfirmed",
+      "forecast_issued_at": "2021-07-01T12:31:51",
+      "expected_snapshot_at": null,
+      "history_latest_end": "2021-06-30T18:13:41"
+    },
+    "observation": {
+      "value": null,
+      "unit": "probability",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": 0.13277757206158175,
+      "kind": "event_probability",
+      "target": "reported_technical_fault_coded_session_termination",
+      "unit": "probability",
+      "horizon": 30,
+      "horizon_unit": "minutes",
+      "interval": null
+    },
+    "event_probability": {
+      "value": 0.13277757206158175,
+      "definition": "reported technical session termination within 30 min, not physical component failure"
+    },
+    "physical_failure_probability": null,
+    "decision": {
+      "review": false,
+      "notification": false,
+      "recommendation": "Прогноз риска сохранён; низкая оценка не гарантирует успешную зарядку."
+    },
+    "model": {
+      "name": "hist_gradient_boosting",
+      "version": "charging-session-risk-v1"
+    },
+    "data_quality": "retrospective_asof_history_valid_end_code_latency_assumed",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  },
+  "session_technical_termination_risk:available:True": {
+    "schema_version": "healthcar.component_result.v1",
+    "task": "session_technical_termination_risk",
+    "status": "available",
+    "unavailable_reason": null,
+    "identity": {
+      "component": "charging",
+      "asset_id": "CN_figshare28182251_post_1",
+      "source_id": "Figshare28182251v3:row_20383",
+      "asset_type": "reported_charging_post_identifier",
+      "evidence_domain": "China_released_completed_sessions_temporal_test_known_charging_posts"
+    },
+    "timing": {
+      "as_of": "2021-07-07T19:27:42",
+      "time_basis": "source_local_timestamp_timezone_unconfirmed",
+      "forecast_issued_at": "2021-07-07T19:27:42",
+      "expected_snapshot_at": null,
+      "history_latest_end": "2021-07-07T19:26:54"
+    },
+    "observation": {
+      "value": null,
+      "unit": "probability",
+      "role": "not_provided",
+      "measured_at": null
+    },
+    "prediction": {
+      "value": 0.49666684331920913,
+      "kind": "event_probability",
+      "target": "reported_technical_fault_coded_session_termination",
+      "unit": "probability",
+      "horizon": 30,
+      "horizon_unit": "minutes",
+      "interval": null
+    },
+    "event_probability": {
+      "value": 0.49666684331920913,
+      "definition": "reported technical session termination within 30 min, not physical component failure"
+    },
+    "physical_failure_probability": null,
+    "decision": {
+      "review": true,
+      "notification": true,
+      "recommendation": "Повышен риск зарегистрированного технического завершения сессии в ближайшие 30 минут. Проверьте статус станции и готовность автомобиля к зарядке; причина сбоя не установлена."
+    },
+    "model": {
+      "name": "hist_gradient_boosting",
+      "version": "charging-session-risk-v1"
+    },
+    "data_quality": "retrospective_asof_history_valid_end_code_latency_assumed",
+    "scope": {
+      "evidence": "research_only",
+      "fully_integrated": false,
+      "ev_component_acceptance_changed": false
+    }
+  }
+}

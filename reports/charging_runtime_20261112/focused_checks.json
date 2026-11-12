@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "scope": "Focused Charging verification plus root regression suite and retained release audit",
+  "date": "2026-11-12",
+  "python": "3.12.14",
+  "fully_integrated": false,
+  "ev_component_acceptance_changed": false,
+  "training_or_retuning": false,
+  "full_component_workflow": {
+    "configured_steps": 12,
+    "executed_in_this_checkpoint": false,
+    "last_complete_steps": 11,
+    "last_complete_commit": "5a640572b9995ca445e6863f17f9de2140c31d95"
+  },
+  "tests": {
+    "command": "python -m pytest -q",
+    "passed": 500,
+    "charging_cases": 78
+  },
+  "release_audit": {
+    "command": "python scripts/run_iteration19_release_audit.py",
+    "exit_code": 0,
+    "evidence_files": 8
+  },
+  "charging_monitoring": {
+    "checks": 43,
+    "all_passed": true,
+    "common_results": 402971,
+    "notifications": 235,
+    "quality_results": 1278,
+    "selected_test_predictions": 200727,
+    "models_for_natural_failure": false
+  },
+  "charging_session_risk": {
+    "checks": 36,
+    "all_passed": true,
+    "independent_history_rows": 441072,
+    "test_model_replay_rows": 155841,
+    "single_record_checks": 32,
+    "issued_common_results": 155841,
+    "notifications": 14785,
+    "warning": "source end-code timestamp availability is assumed, not independently logged; 30min-delay stress test archived"
+  },
+  "charging_runtime": {
+    "all_passed": true,
+    "available_reference_matches": 557534,
+    "runtime_records": 560329,
+    "runtime_sha256": "0211a3fe390df350a1ef592b8f5e67e115c8a7cd0bed38d719f6305b9adeca8b"
+  },
+  "interface": {
+    "scope": "Saved-stream interface checks only; no unified vehicle replay or G6 acceptance.",
+    "all_supplied_streams_passed": true,
+    "all_five_components_present": false,
+    "missing_components": [
+      "battery",
+      "inverter",
+      "motor",
+      "thermal"
+    ],
+    "events": 558812,
+    "files": [
+      {
+        "file": "healthcar_charging_results.jsonl",
+        "sha256": "8c7d45fb81d825a46981caf98a0658b3ffc5926d51640c700f6d31ba40558632",
+        "events": 402971,
+        "notifications": 235,
+        "unavailable_estimates": 1278,
+        "extension_fields": [
+          "expected_snapshot_at",
+          "forecast_issued_at"
+        ],
+        "components": {
+          "charging": 402971
+        },
+        "tasks": {
+          "charging_current_response_monitoring": 202005,
+          "charging_current_response_expectation": 200966
+        },
+        "asset_types": {
+          "controlled_charging_test_recording": 402971
+        },
+        "time_bases": {
+          "seconds_since_individual_recording_start": 402971
+        },
+        "data_quality": {
+          "warmup": 1195,
+          "valid_released_file_snapshot": 401693,
+          "missing_input": 83
+        }
+      },
+      {
+        "file": "healthcar_session_risk_results.jsonl",
+        "sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7",
+        "events": 155841,
+        "notifications": 14785,
+        "unavailable_estimates": 0,
+        "extension_fields": [
+          "history_latest_end",
+          "probability_definition"
+        ],
+        "components": {
+          "charging": 155841
+        },
+        "tasks": {
+          "session_technical_termination_risk": 155841
+        },
+        "asset_types": {
+          "reported_charging_post_identifier": 155841
+        },
+        "time_bases": {
+          "source_local_timestamp_timezone_unconfirmed": 155841
+        },
+        "data_quality": {
+          "retrospective_asof_history_valid_end_code_latency_assumed": 155841
+        }
+      }
+    ]
+  },
+  "result_adapter": {
+    "schema_version": "healthcar.component_result.v1",
+    "scope": "Task-aware saved-result adapter only",
+    "fully_integrated": false,
+    "ev_component_acceptance_changed": false,
+    "status": "passed",
+    "records": 558812,
+    "files": [
+      {
+        "file": "healthcar_charging_results.jsonl",
+        "source_sha256": "8c7d45fb81d825a46981caf98a0658b3ffc5926d51640c700f6d31ba40558632",
+        "normalized_sha256": "31480f79e319859ef34d26e90ce67b59b4fb4f5d18dede76c5be5e7cae120f76",
+        "records": 402971,
+        "statuses": {
+          "unavailable": 1278,
+          "available": 401693
+        },
+        "tasks": {
+          "charging_current_response_monitoring": 202005,
+          "charging_current_response_expectation": 200966
+        },
+        "components": [
+          "charging"
+        ]
+      },
+      {
+        "file": "healthcar_session_risk_results.jsonl",
+        "source_sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7",
+        "normalized_sha256": "65fc233e613887a0f5fd2d41498111adec23d42fdb2f5afcdaa5c1dad1abad19",
+        "records": 155841,
+        "statuses": {
+          "available": 155841
+        },
+        "tasks": {
+          "session_technical_termination_risk": 155841
+        },
+        "components": [
+          "charging"
+        ]
+      }
+    ],
+    "components_present": [
+      "charging"
+    ]
+  },
+  "code_sha256": {
+    "components/charging/scripts/charging_runtime.py": "f78df39425be8e0a6ac85d6242af7ee3e4d28de0d14bda78d93b5cf3633a6111",
+    "components/charging/scripts/run_monitoring.py": "28ee01f83818b9cc099fd4cd79a7a99a7a913f8bef6dfabd7e667e6335054106",
+    "components/charging/scripts/prepare_session_risk.py": "ff9e07646d4965e80b1ce8f255828b3f0249b4aca5f32eea6693fcffd4ff2fe4",
+    "components/charging/scripts/verify_monitoring.py": "031f9b060ed5a4d1f9c2280ffa4eee0f5728b50ab47018832bc5b61cf5f76941",
+    "components/charging/scripts/verify_session_risk.py": "20a502492c386addfee9a096c90026c5af64cffe02b636be1abf8e2b25014b5a",
+    "components/charging/scripts/run_session_risk.py": "a8a84a70dc234b794b567ce8d71c2547242958dcc0dbb0592ae0b5b8414b4467",
+    "components/charging/reference/runtime_sources.json": "24d31f89ce0cb0ed502f772d1518b08cc350e9ccae22b1eb9800d7f25e69535a",
+    "components/charging/monitoring_protocol.json": "031c0157b28e47bb7b2f7288096572f0c3878248db72b668aad74031827abd41",
+    "components/charging/session_risk_protocol.json": "978bf2968f2b8ca5641f61ada85bff5bc4d0f722b7eb0e06f58d4799650fbf79",
+    "src/healthcar/component_results.py": "053213411a58f617bf998d834106ba94e642711f5dc248f43599f8451b1d5446",
+    "scripts/verify_charging_saved_replay.py": "d98be05c16971522c620973fec1c101a4138de7025685445f57abb1c39e2a23f",
+    "scripts/run_component_checks.py": "473e33e81030436f586f7b5dedd915acd3bac45eb4de6451358d244b9a287a46",
+    "tests/test_charging_runtime.py": "db1acb6a856a535ecab66b13c67f481db4964cafec879a9808d4182bc5a6ea6d"
+  },
+  "executed_replay_verifier_sha256": "6f1593db3717e80c6d0f8cd0219525bc988c547c84873b2dd54e24dc53d39efa",
+  "verifier_bootstrap_note": "Replay ran with PYTHONPATH=src. Afterwards only the source-path bootstrap was made explicit in the verifier and its unit tests; standalone --help and the full 500-test suite passed without PYTHONPATH. Runtime, replay comparisons and models are unchanged.",
+  "logs_sha256": {
+    "all_tests": "6d5030b06578b0b2c2a4f53b625d98b62d9cf7c0e8c5513fe0da1ac78dd69883",
+    "release": "d701fd893620b89e42fc6e4692a635019869979d582ecb9d33822ef6bc836cdc",
+    "monitoring": "4a4eec53d6f054228bf49bce3c6710ee14a49ba1bbd04da419b423061434174f",
+    "session_risk": "b37070f12cb8a84987f4aa05ba2d93f17a7ef2bf6747ad3fc69070e75fad7e26",
+    "replay": "4d45b77fc2d22a1ef2c9d22ff1be7f0c71b821a665842874b82416fb6b47ed6b",
+    "interface": "ec3aa7984a899b8dd56a246a236772a2def0f222d226bc7062a62b63f209b4f2",
+    "adapter": "c559ee5866ae847f5c10e2e0384dff5f4572e90f5873eed19a600f2cccf6449d",
+    "cli_help": "67f3856f44f82b3a4932765abd4b97090354fc386ac36f3cd729236f33c45834"
+  }
+}

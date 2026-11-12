@@ -128,6 +128,9 @@ def main():
           '--runtime-output', work / 'thermal_runtime_results.jsonl'], ROOT),
         ('charging_monitoring', packages['charging'] / 'scripts/verify_monitoring.py', [], packages['charging']),
         ('charging_session_risk', packages['charging'] / 'scripts/verify_session_risk.py', [], packages['charging']),
+        ('charging_runtime', ROOT / 'scripts/verify_charging_saved_replay.py',
+         ['--package-root', packages['charging'], '--output', work / 'charging_replay.json',
+          '--runtime-output', work / 'charging_runtime_results.jsonl'], ROOT),
     ]
     steps = [run_step(name, script, arguments, cwd, logs, args.timeout)
              for name, script, arguments, cwd in commands]
@@ -153,6 +156,9 @@ def main():
                  *ROOT.glob('components/motor/scripts/*.py'),
                  *ROOT.glob('components/inverter/scripts/*.py'),
                  *ROOT.glob('components/thermal/scripts/*.py'),
+                 *ROOT.glob('components/charging/scripts/*.py'),
+                 ROOT / 'components/charging/reference/runtime_sources.json',
+                 ROOT / 'scripts/verify_charging_saved_replay.py',
                  ROOT / 'components/thermal/reference/runtime_sources.json',
                  ROOT / 'scripts/verify_thermal_saved_replay.py',
                  ROOT / 'components/inverter/reference/runtime_sources.json',

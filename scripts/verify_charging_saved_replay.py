@@ -20,7 +20,7 @@ from verify_battery_saved_replay import assert_result_matches
 from run_component_checks import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'components/charging/scripts'))
+sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'components/charging/scripts')]
 from charging_runtime import ChargingCurrentRuntime, ChargingSessionRiskRuntime, SOURCES, NUM, CAT, FLAGS
 from healthcar.component_results import adapt_result
 
