@@ -73,6 +73,14 @@ After the original SoC-only two-car result, we fixed **5°C pack-temperature bin
 
 Both VW ID.3 recordings have **19 measured `pack_temp_N` probes**; temperature-median ranges were **21.4–23.4°C** (paper fault-labelled) and **23.1–25.5°C** (comparison). **Only 9 SoC×5°C cells** were comparable, all coarsely [20,25)°C; SoC **50–60% was explicitly NOT comparable** because the cars fell into different 5°C bands. Their **actual temperature ranges overlap only 23.1–23.4°C**, so this is **not proof of matched thermal conditions**. The low-SoC spread difference persisted within the coarse band (+24 mV at 10–20% SoC), and was +24.5 mV after selecting the first sample per elapsed 300-second block (**469 and 522 source time blocks** retained; 10/10 SoC bins comparable). These are still serially correlated observations from **two cars only**, not G6 model results. No independent confirmed healthy comparator, fault onset or physical EV cross-paper identity has been adjudicated.
 
+## Strict 0.5°C shared-temperature follow-up — **NOT COMPARABLE** (13 November)
+
+See the [protocol committed before this rerun](../plans/G6_TUM_ID3_NARROW_TEMP_SUPPORT_20261113.md) and the [actual source report](../reports/tum_bilfinger2025_id3_strict_temp_20261113/README.md). We reverified the original TUM 29/29 inner-source SHA-512 and checked the **exact temperature range shared by both ID.3 recordings: 23.1–23.4°C**.
+
+Inside that temperature range, the fault-labelled ID.3 has **19,931 source rows only at 50–80% SoC** while the reference ID.3 has **7,703 rows only at 0–30% SoC**. Under a preregistered grid of 10 SoC bins × 0.5°C bins, **0/200** meet minimum within-stratum support, and **0/200** pass the fixed five-minute downsampling support requirement.
+
+This is a critical *common-support failure*: the previously observed unadjusted +24 mV cell-spread difference at low SoC **cannot be called temperature-matched or temperature-controlled evidence**. It does not prove the fault-related signal false — it means the paired source cannot answer the temperature-controlled question. **No model result, early warning, healthy negative or external Battery G6 acceptance is established.**
+
 ## 4. Scientific decisions and next actions
 
 | Path | Current action | Status |
