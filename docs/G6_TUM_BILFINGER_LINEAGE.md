@@ -1,0 +1,66 @@
+# G6 physical-source lineage: TUM UDS / Bilfinger vehicle SOH studies
+
+**13 November 2026 — source audit; Battery A/B independent external acceptance: NOT ESTABLISHED.**
+
+## 1. Executed: HealthCar Thermal original inputs (exact bytes)
+
+This result comes from hashing the **original five-component research package** previously pinned in HealthCar, *not* from any model result or the TUM website. The archive `HealthCar_Thermal_Research_Package(2).zip` has SHA-256:
+`6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4`.
+
+The internal `HealthCar_Thermal/data/source_manifest.json` pins commit `6bac2936e280b2d7f45607e5cb624a18b41b3faa` in [TUMFTM/electric-vehicle-uds-dataset](https://github.com/TUMFTM/electric-vehicle-uds-dataset). Re-hashing actual ZIP member bytes confirmed **4/4** original raw Parquet files, with sizes and provenance URLs exactly matching that source manifest.
+
+| Thermal vehicle alias | Raw Parquet bytes | Verified SHA-256 |
+|---|---:|---|
+| `CUP2` | 33,653,130 | `e9d8419110ee32a202d1c66c048b850516bf636f587b6ff7401d9cdfcc4f69d2` |
+| `CUP3` | 8,814,552 | `38efe95854cfcd4014c4b5d96168e7d3d6a419d1daf7a45468772ee14ba38e26` |
+| `CUP4` | 44,228,022 | `258fad717246e0854ecff706d809749e007c636df7eefe023fbf7db0ea504b59` |
+| `CUP5` | 29,807,276 | `d3f33e96fd490bbe39bbb7cabd002341a0d289a249e5d5fba3b34235bea1820d` |
+
+**Physical provenance:** all four records belong to the TUM field-operation **CUPRA Born** domain, November 2022–May 2023, as specified in the original Thermal passport. There are no independently adjudicated future fault labels in the Thermal package. The physical crosswalk to the vehicles in the following Bilfinger papers is **unknown**, even though the university and model family match. Hash equivalence within the Thermal archive does *not* prove that two separately published datasets came from distinct cars.
+
+To verify the same ZIP without data export:
+
+```bash
+python scripts/verify_tum_thermal_source_provenance.py \
+  --archive /path/to/HealthCar_Thermal_Research_Package\(2\).zip \
+  --output /path/to/NEW_tum_source_metadata_only.json
+```
+
+The script verifies entire source-package hash, each internal member's checksum/size, source URLs and exact pinned repo commit. It outputs metadata only, never the raw sensor data or VIN. Synthetic tests live in `tests/test_tum_thermal_provenance.py`. No test automatically proves cross-paper independence or Battery scientific acceptance.
+
+## 2. Source lineage of Bilfinger 2024/2025/2026
+
+### Papers and official data
+
+| Publication | Official research evidence | Research target and overlap |
+|---|---|---|
+| Bilfinger et al. 2024, [eTransportation](https://doi.org/10.1016/j.etran.2024.100356) | [mediaTUM 1737452](https://mediatum.ub.tum.de/1737452) and [authors' code](https://github.com/TUMFTM/Battery-Pack-Diagnostics-for-Electric-Vehicles) | Two road EVs and lab-to-pack DVA/ICA comparisons; not independently measured dated failure outcomes |
+| Bilfinger et al. 2025, [npj Clean Energy](https://doi.org/10.1038/s44406-025-00010-8) | [mediaTUM 1765567](https://mediatum.ub.tum.de/1765567), [authors' code](https://github.com/TUMFTM/nature_soh) | Twelve real EVs (VW ID.3, five CUPRA Born, Porsche Taycan, Tesla Model 3 / Model Y), **17 vehicle recordings** and four lab files in the released archive, per an independent curator's inspected manifest |
+| Bilfinger et al. 2026, [eTransportation](https://doi.org/10.1016/j.etran.2026.100589) | [mediaTUM 1840112](https://mediatum.ub.tum.de/1840112), [authors' code](https://github.com/TUMFTM/EV_DVA_robustness) | Seven physical EVs (five CUPRA, one VW ID.3, one Tesla Model 3) and **22 vehicle recordings** in release; repeated charges within vehicle, not 22 EVs |
+
+**Observed/reported cross-release reuse:** the independent [public-battery-field-data curator's 2025 schema](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/bilfinger2025_SCHEMA.md) records exact reused charging files from Bilfinger 2024 and vehicle links to the 2026 dataset. The [2026 schema](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/bilfinger2026_SCHEMA.md) reports byte/content-identical recordings of the prior VW ID.3 and Tesla Model 3. These are **secondary reproductions** we have not re-run with their 2024/2025/2026 full archives in HealthCar. Multiple research papers or files therefore must not be counted as new independent cars.
+
+**Important unresolved relation to Thermal:** the four HealthCar UDS aliases `CUP2-CUP5` and Bilfinger's published CUPRA numbers `204, 213, 288, 349, 397` are different identification systems. **Do not equate or distinguish them without an author crosswalk or physical VIN/pack proof.** For conservative G6 evaluation, classify all CUPRA records as **potential cross-source overlap** until adjudicated. This is not a declaration that they are definitely the same vehicles.
+
+## 3. One concrete fault-associated vehicle is available in the 2025 paper
+
+The original 2025 npj Clean Energy paper explicitly states that the **second VW ID.3 had a defective cell** limiting pack performance, and explains why its voltage cutoffs terminate the proposed standardized measurement early (Fig. 4d). The source archive's publicly documented file name is `VW_ID3_JB_8A_CEE7_GB_2024_cell_defect` (curator's archive inventory, **not yet independently downloaded here**).
+
+- **Potential role:** a **single positive case study** of cell imbalance/defective-cell effects on charging voltage and early cutoff, alongside matched VW ID.3 records; only after auditing source metadata, pack identity and the paper's operational/repair adjudication.
+- **Not established:** when the defect began, whether warnings preceded diagnosis, an independently held-out negative population, or a prospective target horizon. No field RUL, fault probability, sensitivity or false-positive rate can be claimed from this one vehicle.
+- **SOH limitation:** the authors explicitly say this defective-cell vehicle may not reach the voltage window required for their standardized SOH procedure. Therefore do **not** fabricate a numeric reference SOH or force a complete-cycle metric on this case.
+- The 2025 study also includes two Porsche Taycans and two Tesla Model Ys measured from different physical specimens of the same model. These are interesting **capacity/energy measurement feasibility** candidates, **not yet independent/accepted Battery B SOH ground truth**.
+
+## 4. Scientific decisions and next actions
+
+| Path | Current action | Status |
+|---|---|---|
+| Source provenance of HealthCar Thermal `CUP2-CUP5` | 4/4 original SHA-256, archive hash and TUM commit validated locally | **PASS: source bytes only** |
+| Cross-paper CUPRA identities | Map alias `CUP2-CUP5` to numbers `204/213/288/349/397` using source documentation, author clarification or non-identifying verifiable pack identities | **BLOCKED** |
+| Bilfinger 2025 VW ID.3 defect | Acquire legally open release, verify ZIP internal checksums and extract metadata-only file schema / measurement-window QC | **CANDIDATE — not yet executed** |
+| Battery A independent fault test | Get event dates, fault adjudication, pre-event inputs, physically independent normal controls, freeze model/threshold | **NOT EVALUABLE** |
+| Battery B independent SOH | Specify compatible reference-capacity method, fixed voltage range, baseline, EV-level holdout groups and no cross-publication overlap | **NOT EVALUABLE** |
+
+**No original model, threshold or published project metric was modified.** Separate Thermal field temperature monitoring remains engineering reproducibility evidence, not external Battery G6 scientific acceptance.
+
+The dataset is open for academic research, but data and code can have different licenses; source rights must be checked per release and no raw data redistributed. The article (2025) explicitly encourages unrestricted academic access to measurements, whereas the TUM UDS repo has **CC BY-NC 4.0**. Cite the original article and the relevant mediaTUM record for any derivative claims.
