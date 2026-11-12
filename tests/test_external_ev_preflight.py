@@ -21,7 +21,6 @@ def claimed_ready(*, source="other_public", partition="other",
         "candidate": {
             "source_id": source,
             "partition": partition,
-            "private_candidate_id": "PRIVATE_VIN_DO_NOT_PUBLISH_123",
         },
         "task": task,
         "claims": {
@@ -58,8 +57,8 @@ def test_all_green_self_report_is_still_not_scientific_acceptance():
     assert got["eligible_for_automatic_external_test"] is False
     assert got["independent_ev_acceptance"] is False
     assert got["model_evaluation_performed"] is False
-    assert "PRIVATE_VIN_DO_NOT_PUBLISH_123" not in json.dumps(got)
-    assert len(got["candidate_token"]) == 16
+    assert "candidate_token" not in got
+    assert "private_candidate_id" not in got
 
 
 @pytest.mark.parametrize(("source", "partition", "blocked_code"), [
@@ -152,6 +151,13 @@ def test_unknown_fields_and_task_are_rejected():
     v["candidate"]["source_id"] = "PRIVATE_VIN_DO_NOT_PUBLISH_123"
     with pytest.raises(ValueError):
         evaluate(v)
+    v = claimed_ready()
+    v["candidate"]["private_candidate_id"] = "EXAMPLE_SECRET_VIN"
+    with pytest.raises(ValueError, match="never include VINs"):
+        evaluate(v)
+    v = claimed_ready(source="cao_zenodo_10656500", partition="other")
+    with pytest.raises(ValueError, match="source-partition"):
+        evaluate(v)
 
 
 def test_cli_nonidentifying_report_preserves_private_claims(tmp_path):
@@ -166,7 +172,8 @@ def test_cli_nonidentifying_report_preserves_private_claims(tmp_path):
     assert result.returncode == 0, result.stderr
     got = json.loads(out.read_text())
     assert got["status"] == "REQUIRES_INDEPENDENT_REVIEW"
-    assert "PRIVATE_VIN_DO_NOT_PUBLISH_123" not in out.read_text()
+    assert "candidate_token" not in out.read_text()
+    assert "private_candidate_id" not in out.read_text()
     assert original.read_bytes() == original_before
 
 
@@ -210,4 +217,5 @@ def test_checked_in_dti_example_stays_blocked_and_nonidentifying(tmp_path):
     assert "KNOWN_SOURCE_EXPOSURE_DTI" in codes(report)
     assert "FAULT_EVENT_TIME_UNVERIFIED" in codes(report)
     assert report["independent_ev_acceptance"] is False
-    assert "EXAMPLE_DTI_PARTITION_NO_REAL_IDENTIFIER" not in output.read_text()
+    assert "candidate_token" not in output.read_text()
+    assert "private_candidate_id" not in output.read_text()
