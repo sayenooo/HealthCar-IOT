@@ -1,0 +1,25 @@
+{
+  "schema": "healthcar.external_ev_gate.v1",
+  "candidate": {
+    "source_id": "cao_zenodo_10656500",
+    "partition": "DTI",
+    "private_candidate_id": "EXAMPLE_DTI_PARTITION_NO_REAL_IDENTIFIER"
+  },
+  "task": "battery_a_fault",
+  "claims": {
+    "data_access": "metadata_only",
+    "license": "reviewed_permitted",
+    "domain": "passenger_ev",
+    "physical_ev_ids": "unknown",
+    "physical_pack_ids": "unknown",
+    "development_overlap": "unknown",
+    "clock": "absent",
+    "measured_inputs": "unknown",
+    "derived_inputs": "unknown",
+    "label_provenance": "vehicle_binary",
+    "fault_event_dates": "absent",
+    "negative_controls": "unknown",
+    "capacity_reference": "unknown",
+    "target_horizon": "not_frozen"
+  }
+}
