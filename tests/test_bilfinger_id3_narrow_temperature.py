@@ -104,7 +104,7 @@ def test_negative_contrast_retained_in_full_predeclared_grid():
 
 def test_sensor_mismatch_and_clock_reversal_fail_closed():
     faulty, reference = specimen(), specimen()
-    with pytest.raises(ValueError, match="sensor positions"):
+    with pytest.raises(ValueError, match="pack-temperature positions"):
         compare_narrow_support(faulty, reference.drop(columns=["pack_temp_18"]))
     faulty.loc[5, "time_s"] = -2.0
     with pytest.raises(ValueError, match="clock is not nondecreasing"):
