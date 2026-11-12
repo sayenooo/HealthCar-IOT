@@ -1,4 +1,4 @@
-name: Temporary Bilfinger 2025 published archive probe
+name: Temporary Bilfinger 2025 inner SHA512 and defect QA
 on:
   push:
     branches:
@@ -73,6 +73,7 @@ jobs:
           with open(out,'x') as f:json.dump(record,f,sort_keys=True,indent=2)
           print(record)
           PY
+      # The public-share ZIP is dynamically re-packed; pin internal member SHA-512, not the ZIP SHA-256.
       - name: Audit original defective VW ID3 Feather (measurements only)
         run: |
           python scripts/audit_bilfinger2025_defect.py \
