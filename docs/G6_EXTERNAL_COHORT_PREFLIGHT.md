@@ -25,7 +25,7 @@ None of these statements creates an independent EV performance result.
 - **Battery B**: independently measured reference capacity/SOH, a known measurement method and a frozen prediction horizon.
 - Special known source conflicts: Cao DTI, EVBattery dataset3, the Changan one-EV sample.
 
-The CLI is **fail-closed** on missing/unknown fields, extra schema fields and malformed states. It doesn't open source telemetry or check whether human assertions are true.
+The CLI is **fail-closed** on missing/unknown fields, extra schema fields, mismatched public source/partition combinations and malformed states. It doesn't open source telemetry or check whether human assertions are true.
 
 ## Run (no new dataset required)
 
@@ -41,7 +41,7 @@ python -m pytest -q tests/test_external_ev_preflight.py
 
 The checked-in example is deliberately **BLOCKED**. The output reports which criteria are missing; e.g. `KNOWN_SOURCE_EXPOSURE_DTI`, `FAULT_EVENT_TIME_UNVERIFIED`, `MEASUREMENT_CONTRACT_UNVERIFIED`, `DEV_OVERLAP_NOT_EXCLUDED`.
 
-Use the example as a *schema template*, not as a representation of newly verified field facts. Edit a **private local copy** and keep actual VINs/pack IDs, raw evidence, private provider emails and license agreements **outside the repo**. The output never emits the private candidate name; only its 16-character SHA-256-derived token. Public source identifiers and predeclared source partitions are constrained to a fixed list.
+Use the example as a *schema template*, not as a representation of newly verified field facts. Edit a **local copy** and keep actual VINs/pack IDs, raw evidence, private provider emails and license agreements **outside the repo and outside this tool's input JSON**. The input schema **rejects private asset identifiers entirely**, including VINs and pack IDs. The output includes only fixed public source IDs and allowed partitions. Physical-source independence must be verified through separate private evidence and external review, not an identifier submitted to this tool.
 
 ## Result meanings
 
