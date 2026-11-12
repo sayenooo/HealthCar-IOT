@@ -43,6 +43,12 @@ Repeat `--input` to check additional local CSVs. The command:
 - Returns `SCHEMA_ONLY`, `SCHEMA_INCOMPLETE` or `QUALITY_ISSUES`. Even `SCHEMA_ONLY` is **not** scientific validation.
 - Does **not** access network, reconstruct SOH, fit models, score faults, certify assets as distinct, or write source telemetry to GitHub.
 
+## Prepared research follow-through
+
+- [Battery external evaluation preregistration — DRAFT](../plans/BATTERY_G6_EXTERNAL_VALIDATION_PROTOCOL_DRAFT.md) separates genuinely confirmed Battery A faults from Battery B independently measured SOH/capacity. No independent EV test has been opened, no new metric is asserted, and the source-specific details must be frozen before evaluation.
+- [IVST sample access guide and unsent inquiry](IVST_SAMPLE_ACCESS_GUIDE.md) lists the official form, applicable terms, sample-use wording and missing scientific metadata to request. The researcher must independently accept the terms; nothing was submitted.
+- Large embedded voltage/probe CSV values are handled by a bounded parser field-size limit, and empty headers are rejected rather than silently repaired.
+
 ## Acceptance sequence (not yet executed)
 
 - [x] Source publisher and dataset schema documented from official pages
