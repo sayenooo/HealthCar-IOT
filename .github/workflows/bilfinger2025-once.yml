@@ -12,9 +12,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install published Feather inspection dependencies
+        run: python -m pip install --disable-pip-version-check pyarrow==26.0.0 pandas==2.2.3 numpy==2.3.5
       - name: Inspect open mediaTUM share and download with public-share cookies
         shell: bash
         run: |
@@ -70,10 +73,15 @@ jobs:
           with open(out,'x') as f:json.dump(record,f,sort_keys=True,indent=2)
           print(record)
           PY
+      - name: Audit original defective VW ID3 Feather (measurements only)
+        run: |
+          python scripts/audit_bilfinger2025_defect.py \
+            --archive "$RUNNER_TEMP/tum/release.zip" \
+            --output "$RUNNER_TEMP/tum/faulty_id3_schema_only.json"
       - name: Retain metadata only
         uses: actions/upload-artifact@v4
         with:
-          name: bilfinger2025-public-archive-metadata-only
+          name: bilfinger2025-public-defect-qc-only
           path: ${{ runner.temp }}/tum/source_qc.json
           if-no-files-found: error
           retention-days: 1
