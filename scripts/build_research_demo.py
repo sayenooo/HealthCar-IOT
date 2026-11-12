@@ -188,17 +188,17 @@ def render_markdown(report):
     for component, data in report['components'].items():
         lines.append(f"### {component.title()}")
         lines.append('')
-        lines.append('Tasks: ' + ', '.join(f'\`{k}\` ({n:,})' for k, n in data['tasks'].items()) + '.')
+        lines.append('Tasks: ' + ', '.join(f'`{k}` ({n:,})' for k, n in data['tasks'].items()) + '.')
         lines.append('')
         lines.append('Boundary: ' + limits[component])
         if data['unavailable_reasons']:
             lines.append('')
-            lines.append('Unavailable reasons: ' + ', '.join(f'\`{k}\` ({n:,})' for k, n in data['unavailable_reasons'].items()) + '.')
+            lines.append('Unavailable reasons: ' + ', '.join(f'`{k}` ({n:,})' for k, n in data['unavailable_reasons'].items()) + '.')
         lines.append('')
     lines.extend([
         '## Verification and next gates', '',
         '- The original runner checkpoint reports all 12 configured steps passed; this script only summarizes the emitted results.',
-        '- Five original package SHA-256 values and each runtime JSONL SHA-256 are recorded in \`summary.json\`.',
+        '- Five original package SHA-256 values and each runtime JSONL SHA-256 are recorded in `summary.json`.',
         '- Full-vehicle G5 integration, independent EV-component acceptance and G6 scientific validation are **not** established by this report.',
         '- Next: obtain independent physical-EV fault/service evidence; verify source-aware sequential operation on a genuine EV; review owner-facing actions and real failure outcomes.',
         '',
