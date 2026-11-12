@@ -67,6 +67,12 @@ A **separate pairwise comparison** was performed on original published `VW_ID3_J
 - Predeclared 10% SoC bins all met the 30-row-per-arm criterion; **10/10** fixed SoC bins and **10/10** SoC+[0,5) A bins could be compared. Largest median gap was **+24 mV at 10–20% SoC** (36 vs 12 mV).
 - The comparison is **not** an adjudicated healthy EV; environmental and pack-history confounding remain. No HealthCar model scoring, fault-onset time, RUL or independently measured SOH. **G6 acceptance remains false.**
 
+## Temperature and time sensitivity — follow-up completed (13 November)
+
+After the original SoC-only two-car result, we fixed **5°C pack-temperature bins** and **300-second first-valid-row thinning** in [the follow-up protocol](../plans/G6_TUM_ID3_TEMP_TIME_SENSITIVITY_20261113.md) before viewing the *new* conditioned outcomes. The [actual measured-data report](../reports/tum_bilfinger2025_id3_temp_time_20261113/README.md) confirms both original Feather sources and all **29/29 publisher SHA-512**.
+
+Both VW ID.3 recordings have **19 measured `pack_temp_N` probes**; temperature-median ranges were **21.4–23.4°C** (paper fault-labelled) and **23.1–25.5°C** (comparison). **Only 9 SoC×5°C cells** were comparable, all coarsely [20,25)°C; SoC **50–60% was explicitly NOT comparable** because the cars fell into different 5°C bands. Their **actual temperature ranges overlap only 23.1–23.4°C**, so this is **not proof of matched thermal conditions**. The low-SoC spread difference persisted within the coarse band (+24 mV at 10–20% SoC), and was +24.5 mV after selecting the first sample per elapsed 300-second block (**469 and 522 source time blocks** retained; 10/10 SoC bins comparable). These are still serially correlated observations from **two cars only**, not G6 model results. No independent confirmed healthy comparator, fault onset or physical EV cross-paper identity has been adjudicated.
+
 ## 4. Scientific decisions and next actions
 
 | Path | Current action | Status |
