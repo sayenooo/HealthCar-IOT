@@ -61,6 +61,13 @@ def read_checkpoint(directory):
     for component, data in checkpoint['packages'].items():
         require(isinstance(data, dict) and isinstance(data.get('sha256'), str) and
                 len(data['sha256']) == 64, 'invalid package digest for ' + component)
+    hashes = checkpoint.get('runtime_stream_sha256')
+    require(isinstance(hashes, dict) and set(hashes) == set(COMPONENT_STREAMS),
+            'missing complete runtime stream digest manifest')
+    for component, digest in hashes.items():
+        require(isinstance(digest, str) and len(digest) == 64 and
+                all(ch in '0123456789abcdef' for ch in digest),
+                'invalid runtime digest: ' + component)
     return checkpoint
 
 
@@ -242,6 +249,9 @@ def main(argv=None):
         checkpoint = read_checkpoint(runner)
         components = {component: summarize_stream(runner / filename, component)
                       for component, filename in COMPONENT_STREAMS.items()}
+        for component, info in components.items():
+            require(info['sha256'] == checkpoint['runtime_stream_sha256'][component],
+                    'runtime output changed since successful checkpoint: ' + component)
         report = dict(status='research_demo_ready',
                       scope='Source-aware retrospective research streams only; not one EV or G6 acceptance',
                       fully_integrated=False, ev_component_acceptance_changed=False,
