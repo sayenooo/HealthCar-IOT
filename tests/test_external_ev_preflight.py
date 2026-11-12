@@ -196,3 +196,18 @@ def test_cli_oversized_claims_refused_without_report(tmp_path):
     ], text=True, capture_output=True)
     assert proc.returncode == 1
     assert not out.exists()
+
+
+def test_checked_in_dti_example_stays_blocked_and_nonidentifying(tmp_path):
+    sample = ROOT / "examples" / "g6" / "cao_dti_metadata_claims.json"
+    output = tmp_path / "dti_report.json"
+    result = subprocess.run([
+        sys.executable, str(SCRIPT), "--claims", str(sample), "--output", str(output),
+    ], text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(output.read_text())
+    assert report["status"] == "BLOCKED"
+    assert "KNOWN_SOURCE_EXPOSURE_DTI" in codes(report)
+    assert "FAULT_EVENT_TIME_UNVERIFIED" in codes(report)
+    assert report["independent_ev_acceptance"] is False
+    assert "EXAMPLE_DTI_PARTITION_NO_REAL_IDENTIFIER" not in output.read_text()
