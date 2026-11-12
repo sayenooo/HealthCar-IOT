@@ -1,0 +1,14 @@
+{
+  "all_passed": true,
+  "trips": 8,
+  "source_rows": 55843,
+  "replay_rows": 555,
+  "notifications": 6,
+  "runtime_records": 555,
+  "runtime_available": 547,
+  "runtime_unavailable": 8,
+  "runtime_matches_reference": true,
+  "runtime_numeric_atol": 1e-09,
+  "runtime_sha256": "133e9687b1aee7089f20785174cf24b3daeed9e3453dc72696eaec8c10b370a3",
+  "scope": "Frozen BMW voltage replay only; no NC2023 or full Battery acceptance."
+}

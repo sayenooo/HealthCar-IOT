@@ -57,6 +57,8 @@ The output audit checks selected invariants rather than a complete task-level se
 
 ## Verified checkpoints
 
+On 13 November the complete twelve-step workflow passed against all five pinned packages; see [full verification](../reports/full_component_check_20261113/README.md). The root suite passed 500 tests. Earlier checkpoints below retain their original scope.
+
 The 12 November Charging extension adds `charging_runtime` as the twelfth configured check; see [Charging evidence](../reports/charging_runtime_20261112/README.md). This checkpoint reruns Charging verification and the root suite. It does not claim a completed full twelve-step run; the previous complete eleven-step checkpoint remains below.
 
 The 12 November Thermal extension adds `thermal_runtime`, bringing the workflow to eleven checks; see [Thermal runtime evidence](../reports/thermal_runtime_20261112/README.md). Allow a longer timeout, for example `--timeout 1800`, when replaying all per-snapshot frozen forest predictions on slower machines.
@@ -70,4 +72,5 @@ The earlier 7 November extension adds the task-aware adapter as step eight; see 
 On 6 November 2026 the common launcher completed all seven steps successfully, processing 776,301 saved events. The root suite passed 120 tests. See [runner evidence](../reports/component_runner_20261106/README.md) and the earlier [interface/replay audit](../reports/integration_20261106/README.md).
 
 CI continues running the root suite on Python 3.11/3.12 plus the separate Battery development checkpoint. The archive-dependent full runner was executed locally; CI does not have access to these private package downloads. Source data, fitted models and large generated results are not added to Git.
+
 

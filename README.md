@@ -6,7 +6,7 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 ## Current checkpoint — 12 November 2026
 
-Latest: [Charging inference integration](reports/charging_runtime_20261112/README.md), 500 root tests passed and all 557,534 archived available Charging results reproduced. Focused Charging checks passed; the expanded twelve-step full runner has not been rerun to completion. Earlier component milestones below retain their original verification counts.
+Latest: [Charging inference integration](reports/charging_runtime_20261112/README.md), 500 root tests passed and all 557,534 archived available Charging results reproduced. The [complete twelve-step offline verification](reports/full_component_check_20261113/README.md) passed on 13 November. Earlier component milestones below retain their original verification counts.
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
@@ -96,5 +96,6 @@ The [Charging runtimes](docs/CHARGING_RUNTIME.md) now issue signed-current expec
 Keep laboratory cells, bearings, IGBT devices, EVs and charging points as separate physical assets. Research execution, useful model improvement, EV-component acceptance and live operation are separate statuses. Unavailable functions report their limitation rather than a healthy state or zero risk.
 
 No full-vehicle diagnosis, universal fleet generalization, validated road failure probability or live connected-car operation is claimed. Provenance and attribution remain in source manifests and component reports. Source owners retain their rights. The [Master Plan](plans/00_master_plan.pdf) covers all five components.
+
 
 

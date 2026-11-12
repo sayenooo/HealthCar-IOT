@@ -1,0 +1,30 @@
+{
+  "all_passed": true,
+  "input_boundary": "pre-audited completed-capture features",
+  "source_captures": 622,
+  "physical_devices": 4,
+  "source_sessions": 7,
+  "runtime_records": 1244,
+  "runtime_available": 1196,
+  "runtime_unavailable": 48,
+  "reference_records": 1244,
+  "runtime_matches_reference": true,
+  "runtime_numeric_atol": 1e-09,
+  "notifications": 16,
+  "task_counts": {
+    "conditional_vce_monitoring": 622,
+    "future_vce_indicator": 622
+  },
+  "source_sha256": {
+    "results/modeling_cohort.csv": "29714916e1a61e63839ba940e7a1fa989197c65493cb992209ed209d2dfe7d34",
+    "results/inverter_task_cards.json": "29373899e79fcc7d5493ef7242e52bd531f46866904d4edf5fb2e859994c04ca",
+    "results/models/inverter_events.jsonl": "6b395a07d2b12e44fad2139a447a6ff7c07d297b2f1a1be67ac39b8e0fb33fa1",
+    "results/models/execution_protocol.json": "9b8299f84cc2110515624611265669bbaf849ee65a7421e21483aca185f0a1d3",
+    "results/models/inverter_fold1.joblib": "4d0e94cb44700de266ce55ae47c5f17ea37abbc4db8b294c1e49144fdce2a34f",
+    "results/models/inverter_fold2.joblib": "b6cf23e2f596dbf38918d600a437400c1ad0b1383586f969b3be944ce36906ae",
+    "results/models/inverter_fold3.joblib": "ff2caced52f7cff23b9aae63bd1b9f1d7afe9fd7ad05ff360dfaefe6706a5162",
+    "results/models/inverter_fold4.joblib": "ad9a0c2297f38a07ad33cc332ca74b4b90eebea93e4acef331769ac2dc5cd6e7"
+  },
+  "runtime_sha256": "27a712f29eceb331b57fa6b3259562bd2a74eac4d56d9d4b0f40d05ca687cd3f",
+  "scope": "Four laboratory IGBTs: conditional Vce monitoring and nominal 60-second forecast; no EV inverter validation or RUL."
+}
