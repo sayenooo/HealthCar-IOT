@@ -1,0 +1,35 @@
+name: G5 temporary Python 3.12 portable environment
+on:
+  push:
+    branches:
+      - feat/g5-source-aware-research-demo-20261112
+    paths:
+      - .github/workflows/g5-python312-kit.yml
+permissions:
+  contents: read
+jobs:
+  package-python312:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install only required verification dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --no-cache-dir \
+            numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 \
+            scikit-learn==1.8.0 joblib==1.5.3 pyarrow==26.0.0 \
+            xlrd==2.0.1 matplotlib==3.10.7 pytest==9.0.1
+      - name: Package Python runtime and installed dependencies
+        run: |
+          python -c 'import sys, numpy, pandas, scipy, sklearn, pyarrow; print(sys.version, numpy.__version__, pandas.__version__, scipy.__version__, sklearn.__version__, pyarrow.__version__)'
+          PREFIX="$(python -c 'import sys; print(sys.prefix)')"
+          tar -C "$PREFIX" --exclude='*.pyc' --exclude='__pycache__' --exclude='test' --exclude='tests' --exclude='*.a' -czf python312-check-env.tgz .
+          sha256sum python312-check-env.tgz > python312-check-env.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: healthcar-python312-portable-verification
+          path: |
+            python312-check-env.tgz
+            python312-check-env.sha256
+          retention-days: 1
