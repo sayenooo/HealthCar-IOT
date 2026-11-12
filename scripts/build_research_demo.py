@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -54,10 +55,21 @@ def read_checkpoint(directory):
     return checkpoint
 
 
+def finite_tree(value):
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, dict):
+        return all(finite_tree(v) for v in value.values())
+    if isinstance(value, list):
+        return all(finite_tree(v) for v in value)
+    return True
+
+
 def check_result(result, component, line_number):
     prefix = f'{component}:{line_number}: '
     require(isinstance(result, dict) and result.get('schema_version') == SCHEMA_VERSION,
             prefix + 'unexpected result schema')
+    require(finite_tree(result), prefix + 'nonfinite result')
     task = result.get('task')
     require(task in TASKS and TASKS[task].component == component,
             prefix + 'task/component is not source-scoped')
@@ -159,7 +171,7 @@ def summarize_stream(path, component):
                     recommendation=result['decision']['recommendation'])
     require(count > 0, path.name + ': empty stream')
     return dict(file=path.name, sha256=digest.hexdigest(), records=count,
-                independent_source_lanes=len(sources), statuses=dict(sorted(statuses.items())),
+                source_lanes=len(sources), statuses=dict(sorted(statuses.items())),
                 tasks=dict(sorted(tasks.items())), unavailable_reasons=dict(sorted(reasons.items())),
                 notifications=notifications, examples=list(examples.values()))
 
@@ -176,7 +188,7 @@ def render_markdown(report):
         '|---|---:|---:|---:|---:|---:|',
     ]
     for component, data in report['components'].items():
-        lines.append(f"| {component.title()} | {data['records']:,} | {data['statuses'].get('available', 0):,} | {data['statuses'].get('unavailable', 0):,} | {data['notifications']:,} | {data['independent_source_lanes']:,} |")
+        lines.append(f"| {component.title()} | {data['records']:,} | {data['statuses'].get('available', 0):,} | {data['statuses'].get('unavailable', 0):,} | {data['notifications']:,} | {data['source_lanes']:,} |")
     lines.extend(['', '## Research tasks and limitations', ''])
     limits = {
         'battery': 'BMW road-voltage runtime only; lab SOH and NC2023 EV anomaly acceptance remain separate and open.',
