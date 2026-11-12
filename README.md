@@ -8,7 +8,7 @@ HealthCar studies five EV components through **A — Health Monitoring** and **B
 
 Latest: [G5 cross-Python verification](reports/g5_cross_python_replay_20261112/README.md) **PASS**: the full 12-step workflow succeeded on Python 3.12.16 and 3.13.5 using the same five pinned archives, and all five normalized runtime streams have identical SHA-256. No new independent EV-component acceptance or single-vehicle integration is claimed.
 
-Earlier: Latest: [G5 full 12-step offline replay](reports/g5_full_replay_20261112/README.md) **PASS** on 12 November 2026 (Python 3.13.5): all five pinned original research packages matched, all twelve engineering checks exited successfully, and a bounded [source-aware demo](docs/RESEARCH_DEMO.md) was generated with output SHA-256 checks. The documented integration environment recommends Python 3.11/3.12, so that interpreter-specific rerun remains open. This is not single-EV integration or final EV acceptance. Earlier [Charging integration evidence](reports/charging_runtime_20261112/README.md) remains unchanged.
+Earlier: [G5 Python 3.13 offline replay](reports/g5_full_replay_20261112/README.md) first established 12/12 PASS on the pinned research packages and generated the bounded [source-aware demo](docs/RESEARCH_DEMO.md). The independent Python 3.12 rerun has now passed as documented above. Historical [Charging integration evidence](reports/charging_runtime_20261112/README.md) remains unchanged.
 
 [Engineering interface/replay check](reports/integration_20261106/README.md): 111 tests passed; 776,301 saved events checked across five components; malformed Battery streaming inputs now abstain safely. This does not close final vehicle integration.
 
