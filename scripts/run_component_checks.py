@@ -169,10 +169,27 @@ def main():
                  Path(__file__).resolve()]:
         code_hashes[str(path.relative_to(ROOT))] = sha256(path)
     passed = all(step['status'] == 'passed' for step in steps)
+    runtime_stream_sha256 = {}
+    runtime_stream_integrity_error = None
+    if passed:
+        # Pin the exact normalized runtime files accepted by the completed run.
+        # A later research demo must reject post-checkpoint changes to these files.
+        for component in ('battery', 'motor', 'inverter', 'thermal', 'charging'):
+            path = work / f'{component}_runtime_results.jsonl'
+            try:
+                if not path.is_file() or path.stat().st_size == 0:
+                    raise ValueError('missing or empty verified runtime stream: ' + str(path))
+                runtime_stream_sha256[component] = sha256(path)
+            except (ValueError, OSError) as exc:
+                passed = False
+                runtime_stream_integrity_error = str(exc)
+                runtime_stream_sha256 = {}
+                break
     report = dict(status='passed' if passed else 'failed', scope='Separate research component verification only',
                   ev_component_acceptance_changed=False, fully_integrated=False, python=sys.version,
                   packages={c: dict(file=p.name, sha256=registry[c]['sha256']) for c, p in archives.items()},
-                  code_sha256=code_hashes, steps=steps)
+                  code_sha256=code_hashes, runtime_stream_sha256=runtime_stream_sha256,
+                  runtime_stream_integrity_error=runtime_stream_integrity_error, steps=steps)
     (work / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Summary: ' + str(work / 'summary.json'), flush=True)
     return 0 if passed else 1
