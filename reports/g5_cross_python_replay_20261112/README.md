@@ -44,7 +44,7 @@ The Python 3.12 runtime checked the existing task-aware runtime streams, isolate
 This proves **exact reproducibility of these frozen offline component results across the two tested Python versions**, not that the models are valid for all EVs or support a live connected-vehicle maintenance recommendation.
 
 - `fully_integrated=false` and `ev_component_acceptance_changed=false` are unchanged.
-- Battery validation on genuinely independent physical-EV anomalies and service outcomes remains **open**. See [the independent-data audit issue](../../issues/6).
+- Battery validation on genuinely independent physical-EV anomalies and service outcomes remains **open**. See [the independent-data audit issue](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/issues/6).
 - Motor/Inverter transfer to EV hardware; Thermal cooling-fault labels; Charging unseen-station/physical EV validation; owner-facing live operation and G6 scientific acceptance remain **open**.
 - Keep the five domains separate and avoid any claims of fully validated vehicle diagnosis or failure probability.
 
