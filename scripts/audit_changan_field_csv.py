@@ -40,12 +40,18 @@ def inspect(path, limit):
     physical_ids = set()
     seen = 0
     prefix_only = False
+    # Released EV telemetry can contain long comma-separated cell-voltage
+    # arrays. Keep the standard library parser bounded but above its 128 KiB
+    # default; never silently truncate a row to "repair" the source.
+    csv.field_size_limit(2 * 1024 * 1024)
     with path.open("r", encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
         headers = reader.fieldnames
         if not headers or any(header is None for header in headers):
             raise ValueError(f"{path.name}: missing or invalid CSV header")
         normalized = [canonical(header) for header in headers]
+        if any(not name for name in normalized):
+            raise ValueError("invalid empty canonical column name")
         if len(normalized) != len(set(normalized)):
             raise ValueError(f"{path.name}: duplicate canonical column names")
         column_map = dict(zip(normalized, headers))
