@@ -57,6 +57,16 @@ The **complete open Bilfinger 2025 source ZIP was downloaded** in an isolated CI
 
 **Hashing caveat:** mediaTUM's public Nextcloud share dynamically repacks the outer ZIP; downloads of equal byte size did not share ZIP SHA-256. Therefore the publication's 29 **internal** SHA-512 values, rather than a re-packed ZIP SHA, are the source-integrity pin. Raw Feather SHA-256 is separately recorded in the report.
 
+## Executed preregistered VW ID.3 pair comparison (13 November)
+
+A **separate pairwise comparison** was performed on original published `VW_ID3_JB_8A_CEE7_GB_2024_cell_defect.feather` and the **predeclared** `VW_ID3_JB_8A_CEE7_FTM_2024.feather`. [Frozen-in-advance method](../plans/G6_BILFINGER_ID3_PAIR_PROTOCOL_20261113.md) and [full numerical report](../reports/tum_bilfinger2025_id3_pair_20261113/README.md).
+
+- Both Feather inputs came from a ZIP whose **29/29 inner publisher SHA-512 matched**. Neither raw recording was committed.
+- Fault case **69,408** usable rows, comparison **45,325** usable rows (6 excluded), both with 108 cell voltage positions.
+- Global within-row max-minus-min cell-voltage spread median **13 mV vs 10 mV**; p95 **38 mV vs 16 mV**. These are descriptive **row distributions from two cars**, not independent sample-level predictions.
+- Predeclared 10% SoC bins all met the 30-row-per-arm criterion; **10/10** fixed SoC bins and **10/10** SoC+[0,5) A bins could be compared. Largest median gap was **+24 mV at 10–20% SoC** (36 vs 12 mV).
+- The comparison is **not** an adjudicated healthy EV; environmental and pack-history confounding remain. No HealthCar model scoring, fault-onset time, RUL or independently measured SOH. **G6 acceptance remains false.**
+
 ## 4. Scientific decisions and next actions
 
 | Path | Current action | Status |
