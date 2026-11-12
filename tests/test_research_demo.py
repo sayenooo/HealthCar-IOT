@@ -153,7 +153,7 @@ def test_refuse_output_inside_runner_and_existing_directory(tmp_path):
 def test_reject_runtime_stream_changed_after_checkpoint(tmp_path):
     runner = build_runner(tmp_path)
     path = runner / COMPONENT_STREAMS['battery']
-    path.write_bytes(path.read_bytes() + b'\\n')
+    path.write_bytes(path.read_bytes().replace(b'"research_only"', b'"research_only" ', 1))
     result = run_demo(runner, tmp_path / 'demo')
     assert result.returncode == 1
     assert 'runtime output changed since successful checkpoint' in result.stderr
