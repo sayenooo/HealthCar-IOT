@@ -22,6 +22,15 @@ COMPONENT_STREAMS = {
     'thermal': 'thermal_runtime_results.jsonl',
     'charging': 'charging_runtime_results.jsonl',
 }
+RUNTIME_TASKS = {
+    'battery': {'voltage_monitoring'},
+    'motor': {'bearing_condition_monitoring', 'future_vibration_indicator'},
+    'inverter': {'conditional_vce_monitoring', 'future_vce_indicator'},
+    'thermal': {'coolant_inlet_temperature_monitoring', 'coolant_inlet_temperature_forecast'},
+    'charging': {'charging_current_response_monitoring',
+                 'charging_current_response_expectation', 'session_technical_termination_risk'},
+}
+
 REQUIRED_STEPS = (
     'battery', 'motor', 'motor_runtime', 'inverter', 'inverter_runtime',
     'thermal', 'thermal_runtime', 'charging_monitoring',
@@ -73,6 +82,7 @@ def check_result(result, component, line_number):
     task = result.get('task')
     require(task in TASKS and TASKS[task].component == component,
             prefix + 'task/component is not source-scoped')
+    require(task in RUNTIME_TASKS[component], prefix + 'unsupported task for this runtime stream')
     spec = TASKS[task]
     identity = result.get('identity')
     require(isinstance(identity, dict) and identity.get('component') == component,
