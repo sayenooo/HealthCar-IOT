@@ -6,7 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import RandomForestRegressor
-R=Path(__file__).resolve().parents[1];O=R/'results/monitoring';O.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];O=R/'results/monitoring'
 C=json.loads((R/'monitoring_protocol.json').read_text());F=C['features'];CHECKS=[]
 def ck(name,value):
  CHECKS.append(dict(check=name,passed=bool(value)))
@@ -167,6 +167,7 @@ def summarize(p):
   for label,sub in sel.groupby(field):regime.append(dict(regime_type=field,regime=label,n=len(sub),trials=sub.trial_id.nunique(),mae_a=float((sub.truth-sub.prediction).abs().mean()),coverage=float((np.abs(sub.truth-sub.prediction)<=(sub.upper-sub.lower)/2+1e-12).mean())))
  pd.DataFrame(regime).to_csv(O/'regime_metrics.csv',index=False);return summary
 def main():
+ O.mkdir(parents=True,exist_ok=True)
  g=load_data()
  if '--resume-replay' in __import__('sys').argv:
   d=pd.read_parquet(O/'samples.parquet');p=pd.read_parquet(O/'predictions.parquet');roles=json.loads((O/'roles_and_calibration.json').read_text())

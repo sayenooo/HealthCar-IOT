@@ -6,7 +6,7 @@
     "sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160"
   },
   "archive_root": "HealthCar_Charging",
-  "import_policy": "Execution, preparation and source metadata imported byte-for-byte. Original archive retains raw data, trained models, large results and report builders.",
+  "import_policy": "Original archive hashes retained below; repository changes are explicitly listed. Raw data, models and large outputs stay in the original archive.",
   "files": [
     {
       "path": "scripts/audit_and_prepare.py",
@@ -79,6 +79,18 @@
     {
       "path": "data/transactions_source/source_manifest.json",
       "sha256": "27f5db39f5f6775205e171bc676b7c6c69ee0eff6d6c30155b1cf7b731f913e3"
+    }
+  ],
+  "repository_changes": [
+    {
+      "path": "scripts/run_monitoring.py",
+      "sha256": "28ee01f83818b9cc099fd4cd79a7a99a7a913f8bef6dfabd7e667e6335054106",
+      "reason": "Move output-directory creation into main; importing inference helpers is read-only. Research calculations unchanged."
+    },
+    {
+      "path": "scripts/prepare_session_risk.py",
+      "sha256": "ff9e07646d4965e80b1ce8f255828b3f0249b4aca5f32eea6693fcffd4ff2fe4",
+      "reason": "Move output-directory creation into main; importing inference helpers is read-only. Research calculations unchanged."
     }
   ]
 }

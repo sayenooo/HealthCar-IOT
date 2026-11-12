@@ -4,7 +4,7 @@ from collections import deque,defaultdict
 from zipfile import ZipFile
 import json,hashlib
 import numpy as np,pandas as pd
-R=Path(__file__).resolve().parents[1];S=R/'data/transactions_source';O=R/'results/session_risk';O.mkdir(exist_ok=True)
+R=Path(__file__).resolve().parents[1];S=R/'data/transactions_source';O=R/'results/session_risk'
 C=json.loads((R/'session_risk_protocol.json').read_text())
 FLAGS=['is_nonsystem_fault','is_system_issue','is_EV_fault']
 def load():
@@ -23,6 +23,7 @@ def load():
  for c in C['categorical_features']:d[c]=d[c].astype(str).str.replace('\\t','',regex=False).str.strip()
  return d
 def main():
+ O.mkdir(parents=True,exist_ok=True)
  raw=load();onehot=['is_full_charge','is_user_stop','is_nonsystem_fault','is_system_issue','is_EV_fault','is_other_fault']
  assert raw[onehot].sum(axis=1).eq(1).all()
  assert raw.is_abnormal.eq(raw[['is_nonsystem_fault','is_system_issue','is_EV_fault','is_other_fault']].max(axis=1)).all()
