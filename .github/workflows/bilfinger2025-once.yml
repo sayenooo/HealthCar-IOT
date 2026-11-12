@@ -82,6 +82,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bilfinger2025-public-defect-qc-only
-          path: ${{ runner.temp }}/tum/source_qc.json
+          path: |
+            ${{ runner.temp }}/tum/source_qc.json
+            ${{ runner.temp }}/tum/faulty_id3_schema_only.json
           if-no-files-found: error
           retention-days: 1
