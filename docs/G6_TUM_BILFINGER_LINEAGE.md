@@ -51,13 +51,19 @@ The original 2025 npj Clean Energy paper explicitly states that the **second VW 
 - **SOH limitation:** the authors explicitly say this defective-cell vehicle may not reach the voltage window required for their standardized SOH procedure. Therefore do **not** fabricate a numeric reference SOH or force a complete-cycle metric on this case.
 - The 2025 study also includes two Porsche Taycans and two Tesla Model Ys measured from different physical specimens of the same model. These are interesting **capacity/energy measurement feasibility** candidates, **not yet independent/accepted Battery B SOH ground truth**.
 
+## Newly executed real-data verification (13 November)
+
+The **complete open Bilfinger 2025 source ZIP was downloaded** in an isolated CI environment, and the author's original internal `checksums.sha512` verified **all 29 release members byte-for-byte**. We then actually read the single published defective VW ID.3 Feather: **69,408 rows, 139 columns, 108 cell-voltage channels**, with median/p95/maximum across-cell voltage spread of **0.013 / 0.038 / 0.074 V**. This is raw data QA, not model accuracy. See the full [real source QA evidence](../reports/tum_bilfinger2025_defect_20261113/README.md) and the `scripts/audit_bilfinger2025_defect.py` reproducer.
+
+**Hashing caveat:** mediaTUM's public Nextcloud share dynamically repacks the outer ZIP; downloads of equal byte size did not share ZIP SHA-256. Therefore the publication's 29 **internal** SHA-512 values, rather than a re-packed ZIP SHA, are the source-integrity pin. Raw Feather SHA-256 is separately recorded in the report.
+
 ## 4. Scientific decisions and next actions
 
 | Path | Current action | Status |
 |---|---|---|
 | Source provenance of HealthCar Thermal `CUP2-CUP5` | 4/4 original SHA-256, archive hash and TUM commit validated locally | **PASS: source bytes only** |
 | Cross-paper CUPRA identities | Map alias `CUP2-CUP5` to numbers `204/213/288/349/397` using source documentation, author clarification or non-identifying verifiable pack identities | **BLOCKED** |
-| Bilfinger 2025 VW ID.3 defect | Acquire legally open release, verify ZIP internal checksums and extract metadata-only file schema / measurement-window QC | **CANDIDATE — not yet executed** |
+| Bilfinger 2025 VW ID.3 defect | Published ZIP **downloaded**, 29/29 original file SHA-512 verified and faulty Feather schema/QC audited, no model scored | **PASS for source QC only; NOT EVALUABLE for Battery A/B** |
 | Battery A independent fault test | Get event dates, fault adjudication, pre-event inputs, physically independent normal controls, freeze model/threshold | **NOT EVALUABLE** |
 | Battery B independent SOH | Specify compatible reference-capacity method, fixed voltage range, baseline, EV-level holdout groups and no cross-publication overlap | **NOT EVALUABLE** |
 
