@@ -14,7 +14,7 @@ from compare_bilfinger_id3_pair import (
 )
 
 
-def mock_id3(*, add_spread_mv=0.0, current=3.5, n=80):
+def mock_id3(*, add_spread_mv=0.0, current=3.5, n=160):
     soc = np.repeat([25., 45., 65., 85.], n // 4)
     count = len(soc)
     columns = {
@@ -71,7 +71,7 @@ def test_missing_or_invalid_measurements_are_discarded_and_counted():
     ref = mock_id3()
     result = compare_tables(fault, ref)
     assert result["profiles"]["paper_fault_case"]["discarded_rows"] == 3
-    assert result["profiles"]["paper_fault_case"]["usable_rows"] == 77
+    assert result["profiles"]["paper_fault_case"]["usable_rows"] == 157
     assert result["battery_g6_accepted"] is False
 
 
@@ -92,11 +92,18 @@ def test_fixed_reference_name_no_cherry_picking():
     reference.file_size = 3000
     another = ZipInfo("m1765567/data/VW/another_ID3_run.feather")
     another.file_size = 3000
-    assert choose_exact_member([defect, reference, another], REFERENCE_MARK).filename == reference.filename
+    class FakeZip:
+        def __init__(self, files):
+            self._files = files
+
+        def infolist(self):
+            return self._files
+
+    assert choose_exact_member(FakeZip([defect, reference, another]), REFERENCE_MARK).filename == reference.filename
     with pytest.raises(ValueError, match="expected exactly one"):
-        choose_exact_member([defect, another], REFERENCE_MARK)
+        choose_exact_member(FakeZip([defect, another]), REFERENCE_MARK)
     with pytest.raises(ValueError, match="expected exactly one"):
-        choose_exact_member([reference, reference], REFERENCE_MARK)
+        choose_exact_member(FakeZip([reference, reference]), REFERENCE_MARK)
 
 
 def test_non_numeric_measured_channel_rejected():
