@@ -57,6 +57,8 @@ The output audit checks selected invariants rather than a complete task-level se
 
 ## Verified checkpoints
 
+**12 November — completed twelve-step offline run:** [G5 replay evidence](../reports/g5_full_replay_20261112/README.md) confirms all 12 step exit codes 0 against the five original hash-pinned ZIPs. The run used Python 3.13.5 rather than the documented Python 3.11/3.12. It produced all five normalized runtime streams, recorded and checked their SHA-256 values, and generated a bounded [source-aware research demo](RESEARCH_DEMO.md). This is separate-source research verification; `fully_integrated=false` and EV-component acceptance is unchanged.
+
 The 12 November Charging extension adds `charging_runtime` as the twelfth configured check; see [Charging evidence](../reports/charging_runtime_20261112/README.md). This checkpoint reruns Charging verification and the root suite. It does not claim a completed full twelve-step run; the previous complete eleven-step checkpoint remains below.
 
 The 12 November Thermal extension adds `thermal_runtime`, bringing the workflow to eleven checks; see [Thermal runtime evidence](../reports/thermal_runtime_20261112/README.md). Allow a longer timeout, for example `--timeout 1800`, when replaying all per-snapshot frozen forest predictions on slower machines.
