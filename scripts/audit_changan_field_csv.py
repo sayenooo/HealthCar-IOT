@@ -6,6 +6,7 @@ It only produces aggregated field-presence and input-quality statistics.
 """
 import argparse
 import csv
+import hashlib
 import json
 import math
 from collections import Counter
@@ -81,7 +82,7 @@ def inspect(path, limit):
                     physical_ids.add((column, raw.strip()))
     # Counts are always sampled row prefixes, not generalization claims.
     return {
-        "filename": path.name,
+        "filename_token": hashlib.sha256(path.name.encode("utf-8")).hexdigest()[:16],
         "bytes_on_disk": path.stat().st_size,
         "rows_examined": seen,
         "prefix_only": prefix_only,
@@ -97,7 +98,8 @@ def inspect(path, limit):
         "voltage_array_encoding_verified": False,
         "soh_reference_target_verified": False,
         "dated_fault_or_service_outcomes_verified": False,
-        "gate": "SCHEMA_INCOMPLETE" if missing or not seen else "SCHEMA_ONLY",
+        "gate": ("SCHEMA_INCOMPLETE" if missing or not seen else
+                 "QUALITY_ISSUES" if counts or invalid_numeric else "SCHEMA_ONLY"),
     }
 
 
