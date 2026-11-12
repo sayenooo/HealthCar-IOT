@@ -140,3 +140,27 @@ def test_missing_files_and_invalid_limits_do_not_create_report(tmp_path):
     write_csv(source)
     result = run_audit(source, output, ("--max-rows", "0"))
     assert result.returncode != 0 and not output.exists()
+
+
+
+def test_long_cell_voltage_field_is_audited_without_exporting_raw_data(tmp_path):
+    source = tmp_path / "restricted_sample.csv"
+    output = tmp_path / "summary.json"
+    row = ROW.copy()
+    row[11] = "3.650 " * 25000  # >128 KiB, deliberately synthetic
+    write_csv(source, rows=[row])
+    result = run_audit(source, output)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(output.read_text())
+    assert report["files"][0]["rows_examined"] == 1
+    assert report["files"][0]["gate"] == "SCHEMA_ONLY"
+    assert row[11][:200] not in output.read_text()
+
+
+def test_blank_column_name_rejected(tmp_path):
+    source, output = tmp_path / "sample.csv", tmp_path / "summary.json"
+    write_csv(source, columns=["SOC", "  "], rows=[["70", "71"]])
+    result = run_audit(source, output)
+    assert result.returncode == 1
+    assert "invalid empty canonical column name" in result.stderr
+    assert not output.exists()
