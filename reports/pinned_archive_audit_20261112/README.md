@@ -16,6 +16,19 @@ This record is **not** a completed 12-step integrated runner, not proof of a new
 | Thermal | `HealthCar_Thermal_Research_Package(2).zip` | `6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4` | PASS |
 | Charging | `HealthCar_Charging_Research_Experiments_Package(2).zip` | `9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160` | PASS |
 
+
+### Intra-archive manifest verification
+
+Additionally, the `EVIDENCE_SHA256.json` manifest inside each archive that has one was checked against **every** member it references, using the extracted byte content from the original ZIP:
+
+- Battery: **74/74** member hashes matched.
+- Motor: **117/117** member hashes matched.
+- Thermal: **66/66** member hashes matched.
+- Charging: **95/95** member hashes matched.
+- Inverter: no `EVIDENCE_SHA256.json` in this pinned ZIP; its complete archive SHA-256 matched the registry, and the 109 source numerical checks passed.
+
+Total: **352/352** referenced member hashes matched across the four archives that include the file-level manifest. This is an integrity check, **not** a substitute for model execution or independent scientific validation.
+
 ## Independent original-package execution
 
 | Component | Command after extraction into a fresh work directory | Outcome | Evidence |
