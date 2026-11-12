@@ -51,7 +51,7 @@ def test_five_component_demo_keeps_independent_sources_and_provenance(tmp_path):
     for component, data in report['components'].items():
         assert len(data['sha256']) == 64
         assert data['records'] > 0
-        assert data['independent_source_lanes'] > 0
+        assert data['source_lanes'] > 0
         assert all(e['identity']['component'] == component for e in data['examples'])
     md = (output / 'README.md').read_text()
     assert 'not one connected EV' in md
