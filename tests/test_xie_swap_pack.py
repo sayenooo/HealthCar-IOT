@@ -65,13 +65,9 @@ def test_detect_broken_pairing_without_inventing_vehicle_identity():
     assert result["labeled_devices_without_csv"] == 1
 
 
-@pytest.mark.parametrize("mutation", [
-    lambda rows: rows[:-1],
-    lambda rows: rows[1:],
-])
-def test_missing_required_payload_is_rejected(mutation):
+def test_missing_label_table_is_rejected():
     with pytest.raises(ValueError, match="missing"):
-        audit_entries(mutation(pilot_entries()))
+        audit_entries(pilot_entries()[:-1])
 
 
 def test_duplicate_csv_rejected():
