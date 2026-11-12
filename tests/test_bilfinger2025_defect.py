@@ -1,7 +1,8 @@
 """Synthetic numeric table contract tests; no public TUM raw files committed."""
 from pathlib import Path
+import hashlib
 import sys
-from zipfile import ZipInfo
+from zipfile import ZipInfo, ZipFile, ZIP_DEFLATED
 
 import numpy as np
 import pandas as pd
@@ -9,7 +10,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from audit_bilfinger2025_defect import choose_case, summarize_table, CASE_MARK
+from audit_bilfinger2025_defect import (
+    choose_case, summarize_table, published_member_checksums, CASE_MARK,
+)
 
 
 class FakeArrowTable:
@@ -87,3 +90,38 @@ def test_case_size_guard():
     entry.file_size = 50 * 1024 * 1024 + 1
     with pytest.raises(ValueError, match="bounded size"):
         choose_case([entry])
+
+
+
+def write_checksum_fixture(tmp_path, corrupt=False):
+    source = tmp_path / "published.zip"
+    files = {
+        f"data/VW/{CASE_MARK}.feather": b"synthetic-feather-payload",
+    }
+    files.update({f"data/font/font_{i}.bin": f"synthetic-{i}".encode()
+                  for i in range(28)})
+    sums = [(hashlib.sha512(data).hexdigest(), name)
+            for name, data in files.items()]
+    with ZipFile(source, "w", compression=ZIP_DEFLATED) as z:
+        for name, contents in files.items():
+            if corrupt and "cell_defect" in name:
+                contents = b"synthetic-feather-corrupt"
+            z.writestr("m1765567/" + name, contents)
+        z.writestr("m1765567/checksums.sha512", "\n".join(
+            f"{digest}  {name}" for digest, name in sums) + "\n")
+    return source
+
+
+def test_all_twenty_nine_inner_source_files_verified(tmp_path):
+    path = write_checksum_fixture(tmp_path)
+    with ZipFile(path) as z:
+        result = published_member_checksums(z)
+    assert result["publisher_member_sha512_verified"] == 29
+    assert len(result["defective_id3_publisher_sha512"]) == 128
+
+
+def test_corrupt_member_is_rejected_despite_valid_outer_zip(tmp_path):
+    path = write_checksum_fixture(tmp_path, corrupt=True)
+    with ZipFile(path) as z:
+        with pytest.raises(ValueError, match="publisher SHA512 mismatch"):
+            published_member_checksums(z)
