@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from healthcar.component_results import adapt_result
-from scripts.build_research_demo import COMPONENT_STREAMS, REQUIRED_STEPS
+from scripts.build_research_demo import COMPONENT_STREAMS, REQUIRED_STEPS, RUNTIME_TASKS
 
 FIXTURE = json.loads((ROOT / 'tests/fixtures/component_events.json').read_text())['records']
 
@@ -25,7 +25,7 @@ def build_runner(tmp_path):
     (runner / 'summary.json').write_text(json.dumps(checkpoint))
     for component, filename in COMPONENT_STREAMS.items():
         rows = [adapt_result(row['event']) for row in FIXTURE
-                if row['event']['component'] == component]
+                if row['event']['component'] == component and row['event']['task'] in RUNTIME_TASKS[component]]
         assert rows, component
         (runner / filename).write_text(''.join(json.dumps(row) + '\n' for row in rows))
     return runner
@@ -90,6 +90,16 @@ def test_reject_cross_component_record(tmp_path):
     result = run_demo(runner, tmp_path / 'demo')
     assert result.returncode == 1
     assert 'task/component' in result.stderr
+
+
+def test_reject_lab_soh_in_road_battery_runtime(tmp_path):
+    runner = build_runner(tmp_path)
+    battery = runner / COMPONENT_STREAMS['battery']
+    lab = next(row['event'] for row in FIXTURE if row['event']['task'] == 'lab_soh_forecast')
+    battery.write_text(battery.read_text() + json.dumps(adapt_result(lab)) + '\n')
+    result = run_demo(runner, tmp_path / 'demo')
+    assert result.returncode == 1
+    assert 'unsupported task for this runtime stream' in result.stderr
 
 
 def test_reject_unavailable_with_fake_prediction_or_notification(tmp_path):
