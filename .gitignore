@@ -12,3 +12,10 @@ results/telemetry_demo/
 *.log
 # Legacy intermediate omitted from the curated EV checkpoint.
 components/battery/ev_validation/data/processed/brand1_snippet_features.npz
+
+# Restricted Changan/IVST field telemetry: keep original CSV/RAR/ZIPs outside Git.
+# The audit script accepts explicit external --input paths. If a user keeps local
+# extracts inside the checkout, these folders must not be staged accidentally.
+data/external/changan/
+data/restricted_changan/
+reports/changan_raw/
