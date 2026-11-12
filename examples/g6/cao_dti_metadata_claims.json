@@ -2,8 +2,7 @@
   "schema": "healthcar.external_ev_gate.v1",
   "candidate": {
     "source_id": "cao_zenodo_10656500",
-    "partition": "DTI",
-    "private_candidate_id": "EXAMPLE_DTI_PARTITION_NO_REAL_IDENTIFIER"
+    "partition": "DTI"
   },
   "task": "battery_a_fault",
   "claims": {
