@@ -87,6 +87,8 @@ def _hybrid(encoded, bitwidth, required):
         header, cursor = _varint(encoded, cursor)
         if header & 1:
             count = (header >> 1) * 8
+            if count == 0:
+                raise ValueError("empty packed RLE group")
             size = (count * bitwidth + 7) // 8
             if count > ROWS+16 or cursor+size > len(encoded):
                 raise ValueError("truncated source bitpack")
@@ -103,6 +105,8 @@ def _hybrid(encoded, bitwidth, required):
             cursor += size
         else:
             count = header >> 1
+            if count == 0:
+                raise ValueError("empty RLE group")
             size = (bitwidth+7)//8
             if count > ROWS+16 or cursor+size > len(encoded):
                 raise ValueError("truncated source RLE run")
