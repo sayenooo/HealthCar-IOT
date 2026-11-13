@@ -13,6 +13,22 @@ from healthcar.research_replay import run
 def scenario(tmp_path):
     directory = tmp_path / 'input'
     shutil.copytree(ROOT / 'examples/research_replay', directory)
+    # Existing Windows clones may still hold CRLF from an earlier checkout
+    # before .gitattributes required canonical LF for byte-hashed JSONL.
+    # Normalize only the *synthetic test copy* and only when its exact LF
+    # bytes authenticate against the manifest's stored SHA-256. Production
+    # replay still rejects altered bytes without any normalization.
+    manifest = json.loads((directory / 'scenario.json').read_text(encoding='utf-8'))
+    for item in manifest['streams']:
+        source = directory / item['path']
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != item['sha256']:
+            original_lf = data.replace(b'\r\n', b'\n')
+            assert original_lf != data, 'fixture source changed, not Windows CRLF'
+            assert hashlib.sha256(original_lf).hexdigest() == item['sha256'], (
+                'fixture source SHA does not match manifest: ' + item['id']
+            )
+            source.write_bytes(original_lf)
     return directory / 'scenario.json'
 
 def test_all_components_and_reproducibility(scenario, tmp_path):
