@@ -69,3 +69,47 @@ The command does not send any telemetry to an external host. It operates on loca
 - The Battery reference SOH remains a **laboratory cell** task; charging risk is a **coded technical-termination event**, not physical EV failure. Source-state and model-provenance limitations of the original components remain.
 
 **Research flags stay**: `fully_integrated=false`, `g5_full_acceptance=false`, `g6_independent_ev_acceptance=false`. To finish the full G5 goal, demonstrate this one-command scenario against the five original packages and add a truly configurable **source-input-to-frozen-model scenario router**, appropriate input quality/recovery tests, and an original hardware workload/latency profile. Scientific Battery G6 remains dependent on separate independent field health outcomes.
+
+
+## 5. G6 two-run offline reproducibility audit (new)
+
+After completing two **separate** real original-five-ZIP G5 runs using the
+same frozen manifest, source packages and code, compare them without re-running
+models or exposing individual source records:
+
+```bash
+python scripts/compare_g5_runs.py \
+  --first /path/to/first-completed-run \
+  --second /path/to/second-completed-run
+```
+
+The checker is **read-only**. Both directories must contain independently
+successful strict G5 reports, 12-step original-verifier attestations and
+source-separated post-run inventories. It rehashes **all five actual emitted
+JSONL streams** and checks their exact record counts and byte sizes against
+the original runner bindings, inventory and top-level G5 report. It also
+checks the frozen five source package checksums against the repository
+registry and the original code SHA-256 map and Python version. It does not
+compare absolute log paths or the runner summary byte hash between distinct
+runs (those can differ because paths differ).
+
+Results and command exit codes:
+
+- `matched` (exit **0**): same source/manifest/code/Python provenance and
+  **identical bytes for all five output streams**. This is a bounded
+  engineering replay comparison, *not* a scientific validation.
+- `different` (exit **1**): same provenance, but one or more source-separated
+  streams differ. Names of affected components are reported; no raw source
+  records are printed. Investigate model stochasticity/hardware/runtime.
+- `incomparable` (exit **1**): source packages, manifest, code or Python
+  version differ, so output differences cannot be attributed to same-source
+  reproducibility.
+- **Blocked** (exit **2**): invalid, incomplete, tampered or missing evidence,
+  or the same directory given twice. Do not treat it as a replay PASS.
+
+The PR's tests exercise this new comparison using independent **synthetic
+runner wrappers and the existing 15 representative source-event fixtures**.
+They do not establish two original-five-ZIP reproducible runs. To close
+G6 engineering reproducibility, execute two original-package runs on known
+hardware, archive local logs/hardware versions privately, and record this
+comparison result. This does **not** close G6 independent EV fault validation.
