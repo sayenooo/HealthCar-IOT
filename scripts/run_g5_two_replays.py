@@ -32,8 +32,25 @@ def run_twice(manifest, packages_dir, output_root, *, timeout=1800,
             or preflight.get('python_supported') is not True
             or preflight.get('issues') != []
             or preflight.get('do_not_consume') is not False):
+        # Surface only stable diagnostic issue codes. Never expose private ZIP
+        # file locations or model source records from a failed preflight.
+        issues = preflight.get('issues') if isinstance(preflight, dict) else None
+        safe_issues = []
+        for item in (issues if isinstance(issues, list) else []):
+            if isinstance(item, str) and (
+                item in {'unsupported_python_version',
+                         'unsafe_or_missing_packages_directory',
+                         'incomplete_or_unsafe_source_archives',
+                         'missing_or_hash_mismatched_original_archives'}
+                or (item.startswith('dependency_mismatch:') and
+                    item.partition(':')[2] in {
+                        'numpy', 'pandas', 'scipy', 'scikit-learn',
+                        'joblib', 'pyarrow', 'xlrd'})
+            ):
+                safe_issues.append(item)
         return dict(status='blocked', do_not_consume=True,
                     stage='five_original_sources_and_canonical_environment',
+                    issues=sorted(set(safe_issues)) or ['invalid_preflight_attestation'],
                     g5_full_acceptance=False, g6_independent_ev_acceptance=False)
     out.mkdir(exist_ok=False)
     summary = dict(schema_version='healthcar.g5_two_source_replays.v1',
