@@ -70,6 +70,15 @@ def main():
     except ImportError:
         from read_pinned_thermal_grid import decode_pinned_grid
         grid = decode_pinned_grid(original_grid_path.read_bytes())
+    # Always restore the original sensor's microsecond clock, including
+    # when the canonical Python 3.12 environment has installed PyArrow.
+    # Previously only the source-specific fallback restored this precision,
+    # while the normal PyArrow path could report false stale/future sensors.
+    # verify_package() above has already hashed the immutable source bytes.
+    from read_pinned_thermal_grid import original_source_timestamp
+    grid['ambient_source_time'] = original_source_timestamp(
+        'ambient_source_time', grid['ambient_source_time']
+    )
     grid = grid[grid.asset_id.isin(selected_assets)]
     counts = Counter(); examples = {}; digest = hashlib.sha256(); sessions = 0
     args.runtime_output.parent.mkdir(parents=True, exist_ok=True)
