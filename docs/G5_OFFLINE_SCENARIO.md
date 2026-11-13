@@ -46,7 +46,7 @@ summary.json, runtime_report/summary.json, runtime_report/report.md
 
 The manifest names each of five components, source package SHA-256, expected runtime-output filename, supported task list, physical asset types and **original clock bases** (lab discharge cycles, trip elapsed seconds, source event timestamps, etc.). It cannot instruct the launcher to score new external cars, merge identities, choose different hyperparameters or run shell commands.
 
-A failed, missing, changed or reordered source component declaration blocks the run. Every downstream normalized event must agree with `healthcar.component_result.v1`. It preserves source-local elapsed/time/cycle and original available/unavailable/notification semantics. BMW trips, NASA laboratory cells, Paderborn bearings, IGBT devices, CUPRA observations and charging stations **remain distinct**. Grouping by component is a presentation convenience, not one physical EV.
+A failed, missing, changed or reordered source component declaration blocks the run. **Every emitted runtime JSONL stream must match the original runner's self-recorded SHA-256, exact byte size and result count**; missing, altered, silently deleted or reordered valid records fail the new strict G5 scenario. A legacy runner without all five stream attestations is rejected, even if its twelve steps declare PASS. Every downstream normalized event must agree with `healthcar.component_result.v1`. It preserves source-local elapsed/time/cycle and original available/unavailable/notification semantics. BMW trips, NASA laboratory cells, Paderborn bearings, IGBT devices, CUPRA observations and charging stations **remain distinct**. Grouping by component is a presentation convenience, not one physical EV.
 
 ## 3. Files and failure recovery
 
