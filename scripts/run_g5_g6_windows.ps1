@@ -1,0 +1,64 @@
+# Run the strict G5/G6 original-source verifier on a Windows computer.
+# Does not upload source archives or model artifacts anywhere.
+# Installs only publicly distributed Python wheels from requirements-integration.txt.
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory=$true)][string]$PackagesDir,
+    [Parameter(Mandatory=$true)][string]$OutputRoot,
+    [ValidateRange(1,1800)][int]$Timeout = 1800
+)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$env:PYTHONDONTWRITEBYTECODE = "1"
+
+$repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$requirements = Join-Path $repo "requirements-integration.txt"
+$preflight = Join-Path $repo "scripts/preflight_g5_environment.py"
+$twoRuns = Join-Path $repo "scripts/run_g5_two_replays.py"
+if (-not (Test-Path -LiteralPath $requirements -PathType Leaf)) {
+    throw "Missing pinned requirements-integration.txt in repository."
+}
+if (-not (Test-Path -LiteralPath $PackagesDir -PathType Container)) {
+    throw "Original ZIP directory not found. Keep private packages locally."
+}
+if (Test-Path -LiteralPath $OutputRoot) {
+    throw "OutputRoot already exists. Choose a fresh output directory."
+}
+$resolvedSource = (Resolve-Path -LiteralPath $PackagesDir).Path
+
+$pyLauncher = Get-Command "py.exe" -ErrorAction SilentlyContinue
+if ($null -eq $pyLauncher) {
+    throw "Python Windows launcher py.exe was not found. Install official Python 3.12 with py launcher."
+}
+& $pyLauncher.Source -3.12 -c "import sys; assert sys.version_info[:2] == (3,12)"
+if ($LASTEXITCODE -ne 0) {
+    throw "Python 3.12 is required. Install it from python.org and rerun."
+}
+
+# Separate venv avoids changing the user's default Python packages.
+$venv = Join-Path $env:LOCALAPPDATA "HealthCar-g5-pinned-python312"
+$python = Join-Path $venv "Scripts/python.exe"
+if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
+    & $pyLauncher.Source -3.12 -m venv $venv
+    if ($LASTEXITCODE -ne 0) { throw "Could not create Python 3.12 virtual environment." }
+}
+& $python -c "import sys; assert sys.version_info[:2] == (3,12)"
+if ($LASTEXITCODE -ne 0) { throw "Existing HealthCar venv is not Python 3.12; stop." }
+
+& $python -m pip install --requirement $requirements
+if ($LASTEXITCODE -ne 0) {
+    throw "Pinned dependencies could not be installed. Check access to PyPI; do not bypass with arbitrary versions."
+}
+Write-Host "Preflight: five original ZIP hashes, interpreter, pinned libraries..."
+& $python $preflight --packages-dir $resolvedSource
+if ($LASTEXITCODE -ne 0) {
+    throw "Canonical original-source preflight BLOCKED. No model execution attempted."
+}
+
+Write-Host "Starting two independent full five-source G5 runs."
+& $python $twoRuns --packages-dir $resolvedSource --output-root $OutputRoot --timeout $Timeout
+if ($LASTEXITCODE -ne 0) {
+    throw "Full G5/G6 original-source verification failed. Inspect the local output directory; DO NOT report 12/12 PASS."
+}
+Write-Host "Two full original-source run outputs matched; see local two_run_summary.json."
+Write-Host "Research-only evidence: NOT physical EV fault validation or live deployment."
