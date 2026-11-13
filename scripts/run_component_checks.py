@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # pre-processing and numerical reproducibility.
 REPRODUCIBILITY_DISTRIBUTIONS = (
     'numpy', 'pandas', 'scipy', 'scikit-learn',
-    'joblib', 'pyarrow', 'xlrd', 'threadpoolctl',
+    'joblib', 'pyarrow', 'xlrd', 'thrift', 'threadpoolctl',
 )
 
 
