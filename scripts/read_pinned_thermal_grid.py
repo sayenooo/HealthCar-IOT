@@ -202,6 +202,22 @@ def _read_column(source, metadata, snappy):
     return name,data
 
 
+
+def original_source_timestamp(column, series):
+    """Restore the original sensor's microsecond clock from float64 nanoseconds.
+
+    The one approved Thermal grid stores ambient_source_time as float64
+    nanoseconds, with up to 128 ns IEEE754 representation residue. The
+    original source timestamps and age_s are millisecond precision. Round
+    only this column to microseconds, not source values or target times.
+    This source-specific rule is allowed only under the pinned grid SHA.
+    """
+    parsed = pd.to_datetime(series, unit="ns")
+    if column == "ambient_source_time":
+        parsed = parsed.dt.round("us")
+    return parsed
+
+
 def decode_pinned_grid(raw):
     """Decode only exact original Thermal 10-second grid bytes to DataFrame.
 
@@ -238,7 +254,7 @@ def decode_pinned_grid(raw):
     frame = pd.DataFrame(columns)
     for key in COLUMNS:
         if key=="time" or key.endswith("_source_time"):
-            frame[key] = pd.to_datetime(frame[key],unit="ns")
+            frame[key] = original_source_timestamp(key, frame[key])
         elif key not in ("asset_id","session_id"):
             frame[key] = pd.to_numeric(frame[key],errors="raise")
     if frame.groupby("asset_id").size().to_dict() != {
