@@ -38,6 +38,13 @@ def test_exact_common_temperature_and_current_support_meets_fixed_bins():
     assert result["soc_temperature_current_cells_min30_each"] == 2
     assert result["soc_temperature_cells_300s_min5_each"] == 2
     assert result["soc_temperature_current_cells_300s_min5_each"] == 2
+    assert len(result["matched_soc_temperature_current_cells"]) == 2
+    assert len(result["matched_soc_temperature_current_300s_cells"]) == 2
+    assert result["matched_soc_temperature_current_cells"][0]["soc_band_pct"] == [10,20]
+    assert result["matched_soc_temperature_current_cells"][0]["temperature_band_c"] == [22.0,22.5]
+    assert result["matched_soc_temperature_current_cells"][0]["current_band_a"] == [0,5]
+    assert result["matched_soc_temperature_current_cells"][0]["case_count"] == 40
+    assert result["matched_soc_temperature_current_cells"][0]["candidate_count"] == 40
 
 
 def test_nominal_healthy_status_is_never_assigned_by_coverage_screen():
