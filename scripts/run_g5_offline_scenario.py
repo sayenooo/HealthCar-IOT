@@ -202,7 +202,9 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
         # Independently verify successful twelve-step runner status and every
         # task result through the existing API.
         result["stage"] = "runtime_output_validation"
-        inventory = inspect_runtime_outputs(work, output_dir / "runtime_report")
+        inventory = inspect_runtime_outputs(
+            work, output_dir / "runtime_report", require_stream_binding=True
+        )
         if inventory["status"] != "passed":
             result["error"] = "runtime result inventory failed; see its local summary"
             return result
