@@ -44,6 +44,8 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
     )["packages"]
     summary = {
         "status": status,
+        "python": sys.version,
+        "code_sha256": {"tests/synthetic_fixture.py": "b" * 64},
         "fully_integrated": False,
         "ev_component_acceptance_changed": False,
         "packages": {
