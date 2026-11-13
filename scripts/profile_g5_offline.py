@@ -12,6 +12,8 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from healthcar.g5_reproducibility import evidence as inspect_completed_g5
 
 
 def sample_rss(root_process, psutil_module):
@@ -103,20 +105,13 @@ def profile_run(manifest, packages_dir, output_dir, timeout, interval, *, psutil
                         child.kill()
                         child.wait()
                 raise
-        if report["child_exit_code"] == 0:
-            summary_path = output / "summary.json"
-            if summary_path.is_file() and not summary_path.is_symlink():
-                summary = json.loads(summary_path.read_text(encoding="utf-8"))
-                if (isinstance(summary, dict) and
-                    summary.get("status") == "passed" and
-                    summary.get("stage") == "complete_source_separated_offline_verification" and
-                    summary.get("pinned_original_component_verifiers_completed") is True and
-                    summary.get("post_run_inventory_completed") is True and
-                    summary.get("fully_integrated") is False and
-                    summary.get("g5_full_acceptance") is False and
-                    summary.get("g6_independent_ev_acceptance") is False and
-                    report["sample_count"] > 0):
-                    report["status"] = "g5_offline_passed"
+        if report["child_exit_code"] == 0 and report["sample_count"] > 0:
+            # Never trust a status-only JSON summary as proof of a full G5 run.
+            # This re-reads all five actual emitted streams against their
+            # runner/inventory/top-level attestations and source hashes.
+            attested = inspect_completed_g5(output)
+            report["attested_components"] = sorted(attested["streams"])
+            report["status"] = "g5_offline_passed"
         if report["status"] != "g5_offline_passed":
             report["error"] = (
                 "no readable process-tree RSS samples were collected"
