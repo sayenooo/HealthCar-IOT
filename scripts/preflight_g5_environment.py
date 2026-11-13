@@ -23,6 +23,7 @@ REQUIRED = {
     "joblib": "1.5.3",
     "pyarrow": "26.0.0",
     "xlrd": "2.0.1",
+    "thrift": "0.25.0",
 }
 ALLOWED_PYTHON = {(3, 11), (3, 12)}
 
