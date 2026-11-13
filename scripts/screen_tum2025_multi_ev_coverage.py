@@ -150,6 +150,25 @@ def candidate_coverage(case, other):
     def count(arms, grid, minimum):
         return int(((arms["case"][grid] >= minimum) &
                     (arms["other"][grid] >= minimum)).sum())
+
+    def matching_current_cells(arms, minimum):
+        # Return coarse strata for EVERY candidate in fixed source order.
+        # This is coverage metadata only, never source measurements.
+        accepted = np.argwhere(
+            (arms["case"][1] >= minimum) & (arms["other"][1] >= minimum)
+        )
+        return [
+            {
+                "soc_band_pct": [SOC_EDGES[int(i)], SOC_EDGES[int(i)+1]],
+                "temperature_band_c": [TEMP_EDGES_C[int(j)], TEMP_EDGES_C[int(j)+1]],
+                "current_band_a": [CURRENT_EDGES_A[int(k)], CURRENT_EDGES_A[int(k)+1]],
+                "case_count": int(arms["case"][1][i,j,k]),
+                "candidate_count": int(arms["other"][1][i,j,k]),
+            }
+            for i,j,k in accepted
+        ]
+    matching_raw = matching_current_cells(full, MIN_ROWS_PER_ARM)
+    matching_thin = matching_current_cells(thin, MIN_BLOCKS_PER_ARM)
     return {
         "status": (
             "NO_COMMON_TEMPERATURE_SUPPORT" if not overlapping else
@@ -167,6 +186,8 @@ def candidate_coverage(case, other):
         "soc_temperature_current_cells_min30_each": count(full, 1, MIN_ROWS_PER_ARM),
         "soc_temperature_cells_300s_min5_each": count(thin, 0, MIN_BLOCKS_PER_ARM),
         "soc_temperature_current_cells_300s_min5_each": count(thin, 1, MIN_BLOCKS_PER_ARM),
+        "matched_soc_temperature_current_cells": matching_raw,
+        "matched_soc_temperature_current_300s_cells": matching_thin,
     }
 
 
