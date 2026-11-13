@@ -7,10 +7,10 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from compare_charging_b_replays import compare, SOURCE_SHA, MODEL_SHA, RAW_SHA
+from compare_charging_b_replays import compare, SOURCE_SHA, MODEL_SHA, RAW_SHA, EXPECTED_STREAM_SHA
 
 
-def report(stream='a'*64):
+def report(stream=EXPECTED_STREAM_SHA):
     return {
       'schema_version':'healthcar.g5.charging_risk_original_frozen.v1',
       'status':'passed','original_zip_sha256':SOURCE_SHA,
@@ -46,7 +46,7 @@ def test_two_complete_original_runs_match(tmp_path):
 def test_different_stream_or_notification_detected(tmp_path):
     a=save(tmp_path/'a.json',report())
     b=save(tmp_path/'b.json',report('b'*64))
-    with pytest.raises(ValueError,match='normalized_event_stream_sha256'):
+    with pytest.raises(ValueError,match='pinned original full-source replay'):
         compare(a,b)
     changed=report();changed['notified_events']+=1
     save(b,changed)
