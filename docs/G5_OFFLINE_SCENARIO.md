@@ -156,7 +156,7 @@ sensitive original-run output, **never publish**). All three destinations must
 be new. The profile includes the wall time **including original archive
 preflight**, RSS sample interval, sample count, maximum simultaneous visible
 process count, and **peak RSS across sampled process-tree snapshots**.
-A G5 failure, incomplete original runner attestation, or **zero readable RSS samples** leaves the profiling report `status=failed` and `do_not_consume=true`, even if the child process exited zero. A child that exits before PID sampling is treated as missing measurement evidence, not a successful memory profile.
+A G5 failure, incomplete original runner attestation, or **zero readable RSS samples** leaves the profiling report `status=failed` and `do_not_consume=true`, even if the child process exited zero. A child that exits before PID sampling is treated as missing measurement evidence, not a successful memory profile. **The profiler independently rechecks the entire five-stream G5 report via the same strict reproducibility evidence reader**, including original 12-step summary, package/code/version provenance, all five actual emitted JSONL SHA-256/bytes/counts, inventory and top-level summary. Status flags alone cannot produce `g5_offline_passed`; extra stream rehashing may increase the recorded end-to-end profiling wall time.
 
 **Accuracy limits:** RSS is sampled, not a precise operating-system maximum:
 short-lived subprocesses and peaks between samples may be missed, and shared
