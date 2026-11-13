@@ -30,7 +30,14 @@ def test_archive_paths_checked_before_extraction(tmp_path, launcher, member):
     archive = tmp_path / 'source.zip'
     with zipfile.ZipFile(archive, 'w') as target:
         target.writestr('Package/valid.txt', 'first valid entry')
-        target.writestr(member, 'bad')
+        # ZipInfo(str) normalizes backslashes to '/' on Windows.
+        # Set the raw member name explicitly to exercise unsafe ZIP bytes.
+        if '\\' in member:
+            info = zipfile.ZipInfo('Package/placeholder')
+            info.filename = member
+            target.writestr(info, 'bad')
+        else:
+            target.writestr(member, 'bad')
     destination = tmp_path / 'output'
     with pytest.raises(ValueError, match='Unsafe archive'):
         launcher['extract_package'](archive, destination, 'Package')
