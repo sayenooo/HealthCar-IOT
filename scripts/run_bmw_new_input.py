@@ -174,10 +174,8 @@ def run_batch(manifest_path, input_path, model_zip, output_dir, *,
     output = Path(output_dir).resolve()
     require(not output.exists(), "choose a new output directory")
     require(output.parent.is_dir(), "output parent directory must exist")
-    require(output != input_path and output != model_zip and
-            not output.is_relative_to(input_path.parent) and
-            not output.is_relative_to(model_zip.parent),
-            "output cannot be placed in source input/model directory")
+    require(output != input_path and output != model_zip,
+            "output must not replace any source input or frozen model file")
     registry = json.loads((ROOT / "components/research_packages.json").read_text())["packages"]
     declaration = load_manifest(manifest_path, registry)
     rows = decode_measurements(input_path, declaration)
