@@ -29,6 +29,31 @@ def verify_package(package):
             raise ValueError('Package hash mismatch: '+name)
 
 
+
+def load_original_verified_grid(original_grid_path):
+    """Restore the same pinned original source clock with or without PyArrow.
+
+    Caller must verify the original immutable source package *first*.
+    The fallback additionally verifies the pinned Parquet member SHA-256.
+    No arbitrary new telemetry or altered source is accepted.
+    """
+    try:
+        grid = pd.read_parquet(original_grid_path)
+    except ImportError:
+        from read_pinned_thermal_grid import decode_pinned_grid
+        grid = decode_pinned_grid(original_grid_path.read_bytes())
+    from read_pinned_thermal_grid import original_source_timestamp
+    # PyArrow's reader used to bypass the clock restoration performed by
+    # the source-only decoder. Exactly one original source timestamp column
+    # needs microsecond restoration; this is idempotent on the fallback.
+    if 'ambient_source_time' not in grid:
+        raise ValueError('Missing original ambient sensor clock')
+    grid['ambient_source_time'] = original_source_timestamp(
+        'ambient_source_time', grid['ambient_source_time']
+    )
+    return grid
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package-root', type=Path, required=True)
@@ -65,20 +90,7 @@ def main():
     if len(expected_quality) != len(quality) or len(quality) != legacy_quality_count:
         raise ValueError('Ambiguous quality reference')
     original_grid_path = package/'data/processed/thermal_grid_10s.parquet'
-    try:
-        grid = pd.read_parquet(original_grid_path)
-    except ImportError:
-        from read_pinned_thermal_grid import decode_pinned_grid
-        grid = decode_pinned_grid(original_grid_path.read_bytes())
-    # Always restore the original sensor's microsecond clock, including
-    # when the canonical Python 3.12 environment has installed PyArrow.
-    # Previously only the source-specific fallback restored this precision,
-    # while the normal PyArrow path could report false stale/future sensors.
-    # verify_package() above has already hashed the immutable source bytes.
-    from read_pinned_thermal_grid import original_source_timestamp
-    grid['ambient_source_time'] = original_source_timestamp(
-        'ambient_source_time', grid['ambient_source_time']
-    )
+    grid = load_original_verified_grid(original_grid_path)
     grid = grid[grid.asset_id.isin(selected_assets)]
     counts = Counter(); examples = {}; digest = hashlib.sha256(); sessions = 0
     args.runtime_output.parent.mkdir(parents=True, exist_ok=True)
