@@ -44,10 +44,10 @@ def file_binding(path):
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             size += len(chunk)
-            count += chunk.count(b"\\n")
+            count += chunk.count(b"\n")
             h.update(chunk)
             tail = chunk[-1:]
-    require(size > 0 and count > 0 and tail == b"\\n",
+    require(size > 0 and count > 0 and tail == b"\n",
             "empty or unframed stream: " + path.name)
     return {"file": path.name, "sha256": h.hexdigest(),
             "bytes": size, "records": count}
