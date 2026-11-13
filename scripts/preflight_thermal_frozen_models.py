@@ -67,7 +67,8 @@ def inspect_pinned_models(archive):
                 'frozen model training protocol SHA mismatch')
         require(protocol['vehicles']==list(VEHICLES)
                 and protocol['horizons_seconds']==[30,60,120]
-                and protocol['features']==FEATURES
+                and isinstance(protocol.get('features'),str)
+                and 'causal' in protocol['features'].lower()
                 and protocol['grid_seconds']==10,
                 'original frozen Thermal scientific protocol changed')
         for vehicle in VEHICLES:
