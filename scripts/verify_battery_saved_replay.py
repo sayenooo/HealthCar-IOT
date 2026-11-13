@@ -55,7 +55,7 @@ def main():
     frame, source_audit = module.load_bmw(write_outputs=False)
     saved = pd.read_csv(package / 'results/battery_monitoring_replay.csv')
     expected_events = {}
-    for line in (package / 'results/healthcar_battery_events.jsonl').read_text().splitlines():
+    for line in (package / 'results/healthcar_battery_events.jsonl').read_text(encoding='utf-8').splitlines():
         event = json.loads(line)
         if event['task'] == 'voltage_monitoring':
             key = event['source_id'], event['as_of']
