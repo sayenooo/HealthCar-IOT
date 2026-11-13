@@ -21,7 +21,9 @@ import run_g5_offline_scenario as scenario
 from run_component_checks import bind_runtime_result_streams, run_step
 from healthcar.component_results import adapt_result
 from healthcar.runtime_inventory import RUNTIME_FILES, REQUIRED_STEPS
-from healthcar.g5_reproducibility import compare as compare_g5_runs, ComparisonError
+from healthcar.g5_reproducibility import (
+    compare as compare_g5_runs, ComparisonError, REPRODUCIBILITY_DISTRIBUTIONS
+)
 from compare_g5_runs import main as compare_g5_main
 
 MANIFEST = ROOT / "examples" / "g5_offline" / "scenario.json"
