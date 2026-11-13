@@ -94,7 +94,11 @@ def eligible_source_rows(grid):
         slice_['horizon_s']=horizon
         outputs.append(slice_)
     combined=pd.concat(outputs,ignore_index=True)
-    require(len(combined)==169208,'incomplete original source-label-eligible experiment')
+    # Each original horizon must match its pinned count; total is their sum.
+    # This also allows deliberately smaller synthetic source fixtures in tests
+    # without weakening any per-horizon original-source count assertion.
+    require(len(combined)==sum(EXPECTED_HORIZON_COUNTS.values()),
+            'incomplete original source-label-eligible experiment')
     return combined
 
 
