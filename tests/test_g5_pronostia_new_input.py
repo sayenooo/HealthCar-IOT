@@ -24,7 +24,7 @@ def source_rows(count=9,*,gap_after=None):
         row=dict(
             bearing_id=BEARING,record_index=i+1,condition_id=1,
             source_file=f'acc_{i+1:05d}.csv',
-            source_blob_sha=f'{i+1:040x}',elapsed_s=t,
+            source_blob_sha=('a'*39+str((i+1)%10)),elapsed_s=t,
             horizontal_centered_rms=0.5+0.01*i,
             vertical_centered_rms=0.3+0.01*i,
             horizontal_kurtosis=3.0,
