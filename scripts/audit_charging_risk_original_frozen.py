@@ -37,10 +37,14 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+def canonical_event_bytes(x):
+    """Unambiguous normalized event encoding for both per-row and stream SHA."""
+    return json.dumps(x, ensure_ascii=False, allow_nan=False, sort_keys=True,
+                      separators=(',',':')).encode('utf-8')
+
+
 def digest_record(x):
-    return hashlib.sha256(json.dumps(
-        x,ensure_ascii=False,allow_nan=False,sort_keys=True,
-        separators=(',',':')).encode('utf-8')).hexdigest()
+    return hashlib.sha256(canonical_event_bytes(x)).hexdigest()
 
 
 def checked_member(zipfile, name, hashes):
@@ -129,8 +133,7 @@ def audit(archive, report):
                 raise ValueError('Mismatch with original frozen charging B event')
             # Include post-group ordering, canonical event contents and exact
             # per-source boundary in a stable byte-stream fingerprint.
-            canonical_stream.update((json.dumps(event, ensure_ascii=False,
-                allow_nan=False, sort_keys=True, separators=(',',':'))+'\n').encode('utf-8'))
+            canonical_stream.update(canonical_event_bytes(event) + b'\n')
             matched+=1
             notified+=int(event['decision']['notification'])
         per_post[post]=len(predicted)
