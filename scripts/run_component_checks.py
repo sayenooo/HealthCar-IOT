@@ -28,6 +28,42 @@ REPRODUCIBILITY_DISTRIBUTIONS = (
 )
 
 
+
+# Explicit files that define the canonical frozen-source run or its readers.
+# The prior code inventory omitted the *original Thermal Parquet decoder* and
+# these G5 launchers, so a changed reader or orchestration script could remain
+# invisible in two-run code provenance even if event hashes still happened to
+# match. Never substitute a generic commit SHA for individual source digests.
+CANONICAL_G5_PROVENANCE_FILES = (
+    'scripts/read_pinned_thermal_grid.py',
+    'scripts/read_pinned_charging_grid.py',
+    'scripts/run_g5_offline_scenario.py',
+    'scripts/report_verified_runtime_outputs.py',
+    'scripts/preflight_g5_environment.py',
+    'scripts/run_g5_canonical.py',
+    'scripts/run_g5_two_replays.py',
+    'scripts/compare_g5_runs.py',
+    'scripts/run_g5_g6_windows.ps1',
+    'requirements.txt',
+    'requirements-integration.txt',
+)
+
+
+def canonical_g5_code_hashes(root=ROOT):
+    """Attest every canonical input decoder, launcher and dependency lockfile.
+
+    Called by the original source-bound runner. Missing files are a hard error
+    rather than silently omitted provenance in a nominally successful report.
+    """
+    result = {}
+    for relative in CANONICAL_G5_PROVENANCE_FILES:
+        path = root / relative
+        if not path.is_file() or path.is_symlink():
+            raise ValueError('Missing or unsafe canonical G5 provenance file: ' + relative)
+        result[relative] = sha256(path)
+    return result
+
+
 def installed_dependency_versions():
     versions = {}
     for distribution in REPRODUCIBILITY_DISTRIBUTIONS:
@@ -242,7 +278,9 @@ def main():
                               arguments + ['--output-dir', work / 'adapted'], ROOT, logs, args.timeout))
     else:
         steps.append(dict(name='result_adapter', status='blocked', reason='Interface verification failed'))
-    # Include runtime code, source bindings and orchestration actually used.
+    # Include every canonical reader/launcher/lockfile in G6 proof, in
+    # addition to underlying model, source bindings and runtime code.
+    code_hashes.update(canonical_g5_code_hashes())
     for path in [*ROOT.glob('src/healthcar/*.py'), *ROOT.glob('components/battery/scripts/*.py'),
                  *ROOT.glob('components/motor/scripts/*.py'),
                  *ROOT.glob('components/inverter/scripts/*.py'),
