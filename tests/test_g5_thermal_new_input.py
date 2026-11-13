@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import run_thermal_new_input as thermal
 import prepare_thermal_verified_input as producer
+from thermal_runtime import FEATURES  # Frozen model feature schema, not a CLI export
 
 ASSET='CUP2'
 SESSION='CUP2_00000'
@@ -38,7 +39,7 @@ def models(_,asset):
     bundles={}
     for h in thermal.HORIZONS:
         bundles[h]=dict(
-            test_asset=asset,horizon_s=h,features=thermal.FEATURES,
+            test_asset=asset,horizon_s=h,features=list(FEATURES),
             name='persistence',model_version='thermal-v1',
             source_commit=thermal.CFG['commit'],
             domain='TUM_CUPRA_Born_observed_coolant_inverter_inlet',
