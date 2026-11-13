@@ -74,6 +74,8 @@ jobs:
           path: |
             scripts/run_thermal_new_input.py
             scripts/prepare_thermal_verified_input.py
+            scripts/preflight_thermal_original_archive.py
+            scripts/preflight_thermal_frozen_models.py
             components/thermal/scripts/*.py
             components/thermal/protocol.json
             components/thermal/reference/runtime_sources.json
