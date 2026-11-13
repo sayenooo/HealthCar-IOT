@@ -52,7 +52,7 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
             package: "0.0.0-synthetic"
             for package in (
                 "numpy", "pandas", "scipy", "scikit-learn",
-                "joblib", "pyarrow", "threadpoolctl",
+                "joblib", "pyarrow", "xlrd", "threadpoolctl",
             )
         },
         "fully_integrated": False,
