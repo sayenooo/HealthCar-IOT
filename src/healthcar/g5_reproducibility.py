@@ -12,6 +12,10 @@ from healthcar.runtime_inventory import (
 )
 
 SCENARIO_SCHEMA = "healthcar.g5_pinned_offline_scenario.v1"
+REPRODUCIBILITY_DISTRIBUTIONS = frozenset((
+    "numpy", "pandas", "scipy", "scikit-learn",
+    "joblib", "pyarrow", "threadpoolctl",
+))
 MAX_SUMMARY_BYTES = 10 * 1024 * 1024
 
 
@@ -131,19 +135,28 @@ def evidence(run_dir):
                 for k, v in code.items()) and
             isinstance(python, str) and python,
             "original code/Python provenance missing; comparison is not trustworthy")
+    dependencies = original.get("dependency_versions")
+    require(isinstance(dependencies, dict) and
+            set(dependencies) == REPRODUCIBILITY_DISTRIBUTIONS and
+            all(isinstance(version, str) and version.strip()
+                for version in dependencies.values()),
+            "original installed dependency provenance missing or incomplete")
     manifest = top.get("manifest_sha256")
     require(isinstance(manifest, str) and len(manifest) == 64 and
             all(c in "0123456789abcdef" for c in manifest),
             "missing scenario manifest digest")
     return {"manifest_sha256": manifest, "source_package_sha256": source_hashes,
-            "code_sha256": code, "python": python, "streams": hashes,
-            "record_counts": counts}
+            "code_sha256": code, "python": python, "dependency_versions": dependencies,
+            "streams": hashes, "record_counts": counts}
 
 
 def compare(first, second):
     """Only identical provenance allows a determinism PASS or mismatch finding."""
     left, right = evidence(first), evidence(second)
-    provenance = ("manifest_sha256", "source_package_sha256", "code_sha256", "python")
+    provenance = (
+        "manifest_sha256", "source_package_sha256", "code_sha256",
+        "python", "dependency_versions",
+    )
     differences = [name for name in provenance if left[name] != right[name]]
     result = {
         "schema_version": "healthcar.g5_two_run_comparison.v1",
