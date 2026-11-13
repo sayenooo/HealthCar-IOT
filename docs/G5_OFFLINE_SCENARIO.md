@@ -13,7 +13,7 @@ python scripts/run_g5_offline_scenario.py \
   --manifest examples/g5_offline/scenario.json \
   --packages-dir /path/to/five-original-zips \
   --output-dir /path/to/a-brand-new-g5-run \
-  --timeout 900
+  --timeout 1800
 ```
 
 The output directory **must not already exist** and must not be inside the source ZIP directory. Five component archive SHA-256s are verified **before creating the output directory**. The original runner checks archive integrity a second time before unpacking. The exact five source package digests are frozen in [the scenario file](../examples/g5_offline/scenario.json) and checked against [the project's original package registry](../components/research_packages.json).
