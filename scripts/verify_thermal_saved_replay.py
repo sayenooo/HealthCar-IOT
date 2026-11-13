@@ -34,6 +34,8 @@ def main():
     parser.add_argument('--package-root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--runtime-output', type=Path, required=True)
+    parser.add_argument('--asset', choices=tuple(CFG['vehicles']), default=None,
+                        help='Verify one complete original CUPRA vehicle shard')
     args = parser.parse_args(); package = args.package_root.resolve()
     partial = args.runtime_output.with_name(args.runtime_output.name+'.partial')
     paths = [args.output, args.runtime_output, partial]
@@ -42,11 +44,14 @@ def main():
     if any(p.exists() or p.resolve().is_relative_to(package) for p in paths):
         parser.error('Outputs must be new files outside the package')
     verify_package(package)
+    selected_assets = (args.asset,) if args.asset is not None else tuple(CFG['vehicles'])
     expected = {}; legacy_quality_count = 0
     def key(r):
         return (r['identity']['asset_id'], r['identity']['source_id'], r['task'], r['timing']['as_of'], r['prediction']['horizon'])
     for line in (package/'results/healthcar_common_results.jsonl').open():
         event = json.loads(line)
+        if event['asset_id'] not in selected_assets:
+            continue
         if event['estimate'] is None:
             legacy_quality_count += 1
             continue
@@ -55,14 +60,21 @@ def main():
         expected[key(r)] = r
     available_reference_count = len(expected)
     quality = pd.read_csv(package/'results/input_quality_log.csv')
+    quality = quality[quality.asset_id.isin(selected_assets)]
     expected_quality = {(r.asset_id, r.session_id, pd.Timestamp(r.time).isoformat()): r.status for r in quality.itertuples()}
     if len(expected_quality) != len(quality) or len(quality) != legacy_quality_count:
         raise ValueError('Ambiguous quality reference')
-    grid = pd.read_parquet(package/'data/processed/thermal_grid_10s.parquet')
+    original_grid_path = package/'data/processed/thermal_grid_10s.parquet'
+    try:
+        grid = pd.read_parquet(original_grid_path)
+    except ImportError:
+        from read_pinned_thermal_grid import decode_pinned_grid
+        grid = decode_pinned_grid(original_grid_path.read_bytes())
+    grid = grid[grid.asset_id.isin(selected_assets)]
     counts = Counter(); examples = {}; digest = hashlib.sha256(); sessions = 0
     args.runtime_output.parent.mkdir(parents=True, exist_ok=True)
     with partial.open('xb') as output:
-        for asset in CFG['vehicles']:
+        for asset in selected_assets:
             bundles = {h: joblib.load(package/f'results/models/{asset}_h{h}.joblib') for h in HORIZONS}
             for session, rows in grid[grid.asset_id==asset].groupby('session_id', sort=True):
                 runtime = ThermalSessionRuntime(asset_id=asset, session_id=session, bundles=bundles)
@@ -96,7 +108,8 @@ def main():
         raise ValueError('Unmatched reference rows')
     partial.rename(args.runtime_output)
     summary = dict(all_passed=True, input_boundary='pinned causal 10-second snapshots with source timestamps and ages',
-        physical_vehicles=len(CFG['vehicles']), recording_segments=sessions, input_snapshots=len(grid),
+        physical_vehicles=len(selected_assets), selected_asset=args.asset,
+        recording_segments=sessions, input_snapshots=len(grid),
         runtime_counts=dict(counts), available_reference_records=available_reference_count,
         legacy_input_quality_records=legacy_quality_count, all_available_references_match=True,
         all_causal_feature_quality_states_match=True, numeric_atol=1e-9,
