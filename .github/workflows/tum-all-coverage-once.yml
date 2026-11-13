@@ -39,6 +39,7 @@ jobs:
           assert zipfile.is_zipfile(p)
           print('Public TUM source ZIP obtained:', os.path.getsize(p),'bytes')
           PY
+      # Rerun only to retain coarse matched bins for ALL candidates, not to select winners.
       - name: Verify 29 source member hashes and screen every predeclared candidate
         shell: bash
         run: |
