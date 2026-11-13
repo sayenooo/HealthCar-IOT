@@ -173,7 +173,7 @@ def test_one_command_runs_existing_verifier_then_source_aware_report(monkeypatch
         scenario.run_scenario(MANIFEST, tmp_path / "original", out)
 
 
-@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete"])
+@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete","runner_hash_mismatch"])
 def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,failure):
     def mutation(work):
         if failure == "runtime_tamper":
@@ -181,10 +181,13 @@ def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,f
             p.write_text('{"faked":"EV healthy"}\n')
         elif failure == "missing_stream":
             (work / RUNTIME_FILES["charging"]).unlink()
-        elif failure == "runner_incomplete":
+        elif failure in {"runner_incomplete", "runner_hash_mismatch"}:
             p = work / "summary.json"
             x = json.loads(p.read_text())
-            x["steps"][0]["status"] = "failed"
+            if failure == "runner_incomplete":
+                x["steps"][0]["status"] = "failed"
+            else:
+                x["packages"]["battery"]["sha256"] = "0"*64
             p.write_text(json.dumps(x))
     patch_source_and_runner(
         monkeypatch, mutation=mutation,
