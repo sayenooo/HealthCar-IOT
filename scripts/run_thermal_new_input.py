@@ -77,11 +77,19 @@ def verified_member(z, member, cap):
 def verified_grid(archive):
     with trusted_archive(archive) as z:
         raw=verified_member(z, GRID_MEMBER, MAX_GRID_BYTES)
-    # pandas needs pyarrow or fastparquet; report unavailable dependency
-    # rather than pretending that original model data was inspected.
-    try: grid=pd.read_parquet(BytesIO(raw))
-    except ImportError as exc:
-        raise ThermalInputError('parquet reader missing; install requirements-integration.txt') from exc
+    # Prefer the standard Parquet engine. If unavailable, the research-only
+    # fallback supports ONLY this exact SHA-pinned 90,579-row original grid.
+    # Never use this limited decoder for arbitrary Parquet/vehicle data.
+    try:
+        grid = pd.read_parquet(BytesIO(raw))
+    except ImportError:
+        try:
+            from read_pinned_thermal_grid import decode_pinned_grid
+            grid = decode_pinned_grid(raw)
+        except (ImportError, OSError) as exc:
+            raise ThermalInputError(
+                'No Parquet engine; original-grid fallback requires thrift '
+                'and system libsnappy.so.1') from exc
     require(len(grid)==90579 and set(COLUMNS).issubset(grid.columns),
             'original Thermal completed 10s grid row/schema mismatch')
     return grid, sha(raw)
