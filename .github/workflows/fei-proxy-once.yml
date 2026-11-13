@@ -1,0 +1,91 @@
+name: One-time Fei original real-EV-bus proxy holdout
+on:
+  push:
+    branches:
+      - feat/g6-rwth-field-capacity-20261113
+    paths:
+      - .github/workflows/fei-proxy-once.yml
+permissions:
+  contents: read
+jobs:
+  source-verified-four-bus-benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve original public Fei Mendeley CSV files and publisher hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fei/source"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          root=Path(os.environ['RUNNER_TEMP'])/'fei'
+          expected={'vin1.csv','vin5.csv','vin12.csv','vin19.csv'}
+          base='https://data.mendeley.com/public-api/datasets/j9ky68gnd3'
+          def get_json(url):
+              with urlopen(Request(url,headers={'User-Agent':'public-battery-research/1.0'}),timeout=60) as reply:
+                  return json.load(reply)
+          entries=get_json(base+'/files?folder_id=root&version=3')
+          observed={e['filename']:e for e in entries}
+          assert set(observed)==expected, ('unexpected Mendeley file listing',set(observed))
+          manifest={'dataset_id':'j9ky68gnd3','version':3,'files':{}}
+          for filename in sorted(expected):
+              details=observed[filename]['content_details']
+              url=details['download_url']
+              published_sha=details['sha256_hash'].lower()
+              published_size=int(details['size'])
+              assert 0 < published_size < 10*1024*1024
+              assert len(published_sha)==64
+              output=root/'source'/filename
+              digest=hashlib.sha256()
+              size=0
+              with urlopen(Request(url,headers={'User-Agent':'public-battery-research/1.0'}),timeout=90) as remote, output.open('xb') as destination:
+                  for chunk in iter(lambda:remote.read(128*1024),b''):
+                      size+=len(chunk)
+                      assert size<=published_size
+                      digest.update(chunk)
+                      destination.write(chunk)
+              assert size==published_size and digest.hexdigest()==published_sha, filename
+              manifest['files'][filename]={'bytes':size,'sha256':published_sha}
+              print('Publisher hash matched for',filename,'bytes',size)
+          with (root/'original_metadata.json').open('x') as f:
+              json.dump(manifest,f,indent=2,sort_keys=True)
+          PY
+      - name: Execute fixed leave-one-original-bus-out proxy baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/benchmark_fei_bus_proxy.py \
+            --data-dir "$RUNNER_TEMP/fei/source" \
+            --manifest "$RUNNER_TEMP/fei/original_metadata.json" \
+            --output "$RUNNER_TEMP/fei/proxy_lobo_aggregate_only.json"
+          python - "$RUNNER_TEMP/fei/proxy_lobo_aggregate_only.json" <<'PY'
+          import json,sys
+          report=json.load(open(sys.argv[1]))
+          assert report['physical_vehicle_heldout_folds']==4
+          assert report['battery_g6_accepted'] is False
+          assert report['target_is_independently_measured_reference_soh'] is False
+          assert report['model_is_healthcar_original_battery_model'] is False
+          for bus, result in report['folds'].items():
+              print(bus,'rows',result['held_out_rows'],
+                    'constant MAE',result['constant_train_bus_mean_mae_proxy_units'],
+                    'mileage ridge MAE',result['fixed_ridge_mileage_mae_proxy_units'])
+          PY
+      - name: Upload only bounded aggregate four-bus proxy report and API SHA list
+        uses: actions/upload-artifact@v4
+        with:
+          name: fei-real-four-bus-proxy-only
+          path: |
+            ${{ runner.temp }}/fei/original_metadata.json
+            ${{ runner.temp }}/fei/proxy_lobo_aggregate_only.json
+          retention-days: 1
+          if-no-files-found: error
