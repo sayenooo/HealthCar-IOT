@@ -154,6 +154,28 @@ def run_step(name, script, args, cwd, logs, timeout):
                 command=command, wall_seconds=elapsed)
 
 
+def run_verifier_chain(commands, logs, timeout):
+    """Fail fast: once any real verification fails, no later heavy task runs.
+
+    Preserve all declared step names with an explicit blocked outcome so the
+    final summary remains auditable. A blocked stage is NEVER a pass.
+    """
+    steps = []
+    failure = None
+    for name, script, arguments, cwd in commands:
+        if failure is not None:
+            steps.append(dict(
+                name=name, status='blocked', exit_code=None,
+                reason='Prerequisite verification did not pass: ' + failure,
+            ))
+            continue
+        step = run_step(name, script, arguments, cwd, logs, timeout)
+        steps.append(step)
+        if step['status'] != 'passed':
+            failure = name
+    return steps
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packages-dir', type=Path, required=True, help='Directory containing the five pinned ZIPs')
@@ -202,8 +224,7 @@ def main():
          ['--package-root', packages['charging'], '--output', work / 'charging_replay.json',
           '--runtime-output', work / 'charging_runtime_results.jsonl'], ROOT),
     ]
-    steps = [run_step(name, script, arguments, cwd, logs, args.timeout)
-             for name, script, arguments, cwd in commands]
+    steps = run_verifier_chain(commands, logs, args.timeout)
     events = [packages['battery'] / 'results/healthcar_battery_events.jsonl',
               packages['motor'] / 'results/models/motor_events.jsonl',
               packages['inverter'] / 'results/models/inverter_events.jsonl',
