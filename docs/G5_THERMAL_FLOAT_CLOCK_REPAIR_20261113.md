@@ -1,0 +1,23 @@
+# Original Thermal source-time precision bug: diagnosis and bounded repair (2026-11-13)
+
+**Scope:** only the SHA-256-pinned original TUM CUPRA 10-second grid of 90,579 snapshots and its existing limited decoder `scripts/read_pinned_thermal_grid.py`. This is a source restoration correction, **not** model retraining, changed signals/targets, horizon resampling or external EV fault validation.
+
+## Original failure reproduced with authentic source ZIP
+
+Original Thermal ZIP SHA-256: `6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4`.
+
+- Exactly **25/25 original verifier-required members** separately hashed and matched their immutable runtime-source registry, including the original processed 10-second Parquet grid, 16 frozen model bundles and archived output quality reference.
+- The original Parquet grid was decoded with the SHA-pinned, source-specific Thrift/Snappy reader: **90,579 × 18**, **1,683 original sessions**, original per-asset row counts.
+- Of **90,577** non-null `ambient_source_time` values, **67,612** have sub-microsecond nanosecond residues from storing epoch-nanosecond clocks in `float64` (representative `2022-11-21T08:43:23.023000064` rather than intended original `...23.023000`). The five source signals and their nominal sensor age values are unchanged.
+- Original stateful verifier aborted on snapshot 2 of `CUP2_00000`: `stale_or_future_input != warmup`. Reason: `Timedelta.total_seconds()` is microsecond-resolution, and the floating-point difference can be fractionally **greater** than the original 1e-6 s absolute sensor-age tolerance.
+- Correcting **only** `ambient_source_time` to the archived source's recorded microsecond precision makes the first five statuses match exactly: `insufficient_data, warmup, warmup, ok, ok`.
+
+## Code and controls
+
+The decoder now calls `original_source_timestamp(column, values)`: identical original `pd.to_datetime(...,unit='ns')` for all timestamps, with `.dt.round('us')` **only** for the original `ambient_source_time` column. It cannot decode an arbitrary substituted Parquet grid: the strict original full ZIP and grid-member hashes still gate access. Added `tests/test_thermal_pinned_float_source_clock.py` to check float64 precision residues, null preservation, strict chronology, non-ambient unchanged values and ≤0.5 microsecond rounding.
+
+## Acceptance boundary
+
+A local complete original four-CUPRA stateful verifier is in progress at this checkpoint. **Do not claim all 362,316 events passed until it finishes.** The verifier independently compares original 10-second source quality labels and each archived available frozen-model result. This work is on current host Python 3.13.5 and the one-SHA decoder; it is **NOT** the Python 3.12 + PyArrow canonical full G5 12/12 or independent scientifically diagnosed EV cooling failure validation.
+
+GitHub Actions currently cannot allocate even a zero-dependency hosted runner (`runner_id=0`, no steps, for Ubuntu 22.04/24.04); CI is separately blocked in [Issue #18](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/issues/18).
