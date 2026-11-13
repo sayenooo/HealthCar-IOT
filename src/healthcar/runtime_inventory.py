@@ -55,7 +55,7 @@ def json_line(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True)
 
 
-def validate_runner_summary(path):
+def validate_runner_summary(path, *, require_stream_binding=False):
     require(path.is_file() and not path.is_symlink() and
             0 < path.stat().st_size <= MAX_SUMMARY_BYTES,
             "missing/unsafe completed runner summary.json")
@@ -86,9 +86,24 @@ def validate_runner_summary(path):
                 len(package["sha256"]) == 64 and
                 all(c in "0123456789abcdef" for c in package["sha256"].lower()),
                 "malformed original source-package hash for " + component)
-    # We establish the runner's reported success; its summary does NOT
-    # cryptographically bind every subsequent runtime JSONL byte. We create
-    # new hashes for all consumed streams and disclose that limitation.
+    bound = summary.get("runtime_streams")
+    if bound is None:
+        require(not require_stream_binding,
+                "original runner did not bind emitted runtime stream hashes")
+    else:
+        require(summary.get("runtime_stream_binding_version") == 1 and
+                isinstance(bound, dict) and set(bound) == set(RUNTIME_FILES),
+                "malformed five-stream original runner binding")
+        for component, item in bound.items():
+            require(isinstance(item, dict) and
+                    set(item) == {"file", "sha256", "bytes", "records"} and
+                    item["file"] == RUNTIME_FILES[component] and
+                    isinstance(item["sha256"], str) and
+                    len(item["sha256"]) == 64 and
+                    all(c in "0123456789abcdef" for c in item["sha256"]) and
+                    type(item["bytes"]) is int and item["bytes"] > 0 and
+                    type(item["records"]) is int and item["records"] > 0,
+                    "malformed runner emitted-result binding: " + component)
     return summary
 
 
@@ -163,7 +178,7 @@ def legacy_from_normalized(record):
     return record
 
 
-def run(work_dir, output_dir):
+def run(work_dir, output_dir, *, require_stream_binding=False):
     """Inspect previously executed runtime outputs; never overwrite evidence."""
     work_dir, output_dir = Path(work_dir).resolve(), Path(output_dir).resolve()
     require(work_dir.is_dir(), "completed component runner work directory required")
@@ -172,7 +187,7 @@ def run(work_dir, output_dir):
             not work_dir.is_relative_to(output_dir),
             "inventory output cannot be inside or contain original runner directory")
     summary_path = work_dir / "summary.json"
-    runner = validate_runner_summary(summary_path)
+    runner = validate_runner_summary(summary_path, require_stream_binding=require_stream_binding)
     for name, filename in RUNTIME_FILES.items():
         path = work_dir / filename
         require(path.is_file() and not path.is_symlink() and path.stat().st_size > 0,
@@ -192,6 +207,7 @@ def run(work_dir, output_dir):
             k: runner["packages"][k]["sha256"] for k in RUNTIME_FILES
         },
         "files": [],
+        "runtime_streams_bound_to_original_runner": runner.get("runtime_streams") is not None,
     }
     groups = {}
     # Each logical stream has its *own* source clock. Never order across
@@ -288,9 +304,18 @@ def run(work_dir, output_dir):
                         "prediction_value_redacted": True,
                     })
             require(counted["records"] > 0, "empty verified runtime result " + filename)
+            consumed_sha256 = sha256_file(path)
+            declared = (runner.get("runtime_streams") or {}).get(component)
+            if declared is not None:
+                require(
+                    declared["sha256"] == consumed_sha256 and
+                    declared["bytes"] == path.stat().st_size and
+                    declared["records"] == counted["records"],
+                    "runtime stream missing/modified since original runner: " + component
+                )
             report["files"].append({
                 "component": component, "name": filename,
-                "sha256_as_consumed": sha256_file(path),
+                "sha256_as_consumed": consumed_sha256,
                 "records": counted["records"],
                 "available": counted["available"],
                 "unavailable": counted["unavailable"],
@@ -319,10 +344,13 @@ def run(work_dir, output_dir):
                 examples[k] for k in sorted(examples)
             ],
             integrity_limit=(
-                "Runner summary attests successful 12-step original source/model checks; "
-                "the summary does not bind each runtime JSONL checksum. "
-                "This post-run command revalidates task semantics and records "
-                "the JSONL SHA-256 values as read, not an independent model replay."
+                "The original runner binds exact five emitted JSONL SHA-256/bytes/record "
+                "counts and the post-run audit compares all three; this prevents silent "
+                "drop, edit or reorder after the runner, but is not a new model replay."
+                if runner.get("runtime_streams") is not None else
+                "Legacy runner summary has NO original output-stream binding. "
+                "Only as-consumed file hashes and task semantics are checked; silent "
+                "row deletion in a legacy file may be undetectable."
             ),
         )
     except (OSError, ValueError, TypeError, KeyError) as exc:
@@ -346,9 +374,11 @@ def run(work_dir, output_dir):
             f"unavailable: **{report['total_unavailable']:,}**, "
             f"original research notifications: **{report['total_notifications']:,}**.",
             "",
-            "The prior 12-step runner must report PASS; original ZIP/model data "
-            "are not available to this separate post-run summary command. "
-            "The report hashes each consumed stream but does not re-run inference.",
+            "The prior 12-step runner must report PASS. "
+            + ("Exact runtime stream bytes/records match the original runner binding."
+               if report["runtime_streams_bound_to_original_runner"] else
+               "This legacy source runner does not bind output bytes; integrity is limited.")
+            + " The report never re-runs models or independent scientific validation.",
             "",
         ]
         for component in RUNTIME_FILES:
