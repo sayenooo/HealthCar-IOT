@@ -79,3 +79,17 @@ def test_preflight_report_alias_denied_without_writing(tmp_path,monkeypatch):
         preflight_g5_environment.main(
             ['--packages-dir',str(source),'--report',str(link)])
     assert err.value.code==2 and not target.exists()
+
+
+def test_canonical_manifest_alias_denied_before_large_archive_hashing(tmp_path):
+    original=tmp_path/'manifest.json';original.write_text('{}')
+    fake=tmp_path/'manifest_alias';alias(fake,original)
+    with pytest.raises(ValueError,match='manifest, source and output symlinks are forbidden'):
+        execute(fake,tmp_path/'source',tmp_path/'fresh',checker=forbidden,runner=forbidden)
+
+
+def test_two_run_manifest_alias_denied_before_large_archive_hashing(tmp_path):
+    original=tmp_path/'manifest.json';original.write_text('{}')
+    fake=tmp_path/'manifest_alias';alias(fake,original)
+    with pytest.raises(ValueError,match='manifest, source and output symlinks are forbidden'):
+        run_twice(fake,tmp_path/'source',tmp_path/'fresh',checker=forbidden,single_run=forbidden)
