@@ -26,6 +26,46 @@ def sha256(path):
     return digest.hexdigest()
 
 
+RUNTIME_RESULT_FILES = {
+    "battery": "battery_runtime_results.jsonl",
+    "motor": "motor_runtime_results.jsonl",
+    "inverter": "inverter_runtime_results.jsonl",
+    "thermal": "thermal_runtime_results.jsonl",
+    "charging": "charging_runtime_results.jsonl",
+}
+
+
+def bind_runtime_result_streams(work):
+    """Pin exact emitted runtime bytes/counts in the successful runner summary.
+
+    This runs only after all 12 original checks pass. SHA-256 catches silent
+    row deletion, editing and reordering even when a remaining JSONL record
+    still satisfies the result adapter and source-local clock.
+    """
+    results = {}
+    for component, filename in RUNTIME_RESULT_FILES.items():
+        path = work / filename
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("Missing/unsafe runtime stream: " + component)
+        digest = hashlib.sha256()
+        total_bytes, records, last_byte = 0, 0, b""
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1 << 20), b""):
+                total_bytes += len(block)
+                records += block.count(b"\n")
+                digest.update(block)
+                last_byte = block[-1:]
+        if total_bytes == 0 or records == 0 or last_byte != b"\n":
+            raise ValueError("Empty/unframed runtime stream: " + component)
+        results[component] = {
+            "file": filename,
+            "sha256": digest.hexdigest(),
+            "bytes": total_bytes,
+            "records": records,
+        }
+    return results
+
+
 def resolve_archives(directory, registry):
     """Identify content by digest; archive filenames may differ after download."""
     found = {}
@@ -169,10 +209,21 @@ def main():
                  Path(__file__).resolve()]:
         code_hashes[str(path.relative_to(ROOT))] = sha256(path)
     passed = all(step['status'] == 'passed' for step in steps)
+    runtime_streams, integrity_error = None, None
+    if passed:
+        try:
+            runtime_streams = bind_runtime_result_streams(work)
+        except (OSError, ValueError) as exc:
+            passed = False
+            integrity_error = str(exc)
     report = dict(status='passed' if passed else 'failed', scope='Separate research component verification only',
                   ev_component_acceptance_changed=False, fully_integrated=False, python=sys.version,
                   packages={c: dict(file=p.name, sha256=registry[c]['sha256']) for c, p in archives.items()},
-                  code_sha256=code_hashes, steps=steps)
+                  code_sha256=code_hashes, steps=steps,
+                  runtime_stream_binding_version=1 if passed else None,
+                  runtime_streams=runtime_streams)
+    if integrity_error is not None:
+        report['runtime_stream_integrity_error'] = integrity_error
     (work / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Summary: ' + str(work / 'summary.json'), flush=True)
     return 0 if passed else 1
