@@ -16,7 +16,14 @@ def test_original_zip_symlink_rejected_before_sha_read(tmp_path, monkeypatch):
     actual = tmp_path/'original.zip'
     actual.write_bytes(b'mock archived data')
     link = tmp_path/'linked.zip'
-    link.symlink_to(actual)
+    try:
+        link.symlink_to(actual)
+    except OSError as exc:
+        if getattr(exc, 'winerror', None) == 1314:
+            pytest.skip('Windows user cannot create symlinks')
+        raise
+    except NotImplementedError:
+        pytest.skip('Host cannot create symlinks')
     dst = tmp_path.parent / ('audit_output_' + tmp_path.name + '.json')
     def forbidden(*_a, **_kw):
         raise AssertionError('Original archive hash/ZIP parser must not run')
@@ -33,7 +40,14 @@ def test_original_report_symlink_rejected_before_zip_read(tmp_path, monkeypatch)
     fake.write_bytes(b'mock data')
     outside = tmp_path.parent/'report_target.txt'
     output = tmp_path/'result_link.json'
-    output.symlink_to(outside)
+    try:
+        output.symlink_to(outside)
+    except OSError as exc:
+        if getattr(exc, 'winerror', None) == 1314:
+            pytest.skip('Windows user cannot create symlinks')
+        raise
+    except NotImplementedError:
+        pytest.skip('Host cannot create symlinks')
     def forbidden(*_a, **_kw):
         raise AssertionError('Source verification must not execute')
     monkeypatch.setattr(
