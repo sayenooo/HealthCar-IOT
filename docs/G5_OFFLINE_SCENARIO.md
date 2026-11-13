@@ -1,0 +1,71 @@
+# G5 — one-command five-component pinned OFFLINE research scenario
+
+**Scope:** A practical engineering launcher that runs the project's existing five component source/model verification workflows **and then** produces the separate source-aware research report. This is a single command for a **fixed set of five originally verified research packages**, **not** arbitrary live vehicle data, end-to-end same-car diagnosis, independent EV fault validation, or an EV-wide health score.
+
+The launcher is `scripts/run_g5_offline_scenario.py`. It builds directly on the already established `scripts/run_component_checks.py` and the new `healthcar.runtime_inventory`. It does **not** train new production models, change model thresholds or permit an arbitrary user-supplied executable.
+
+## 1. Run
+
+Install the [pinned integration dependencies](../requirements-integration.txt) with Python 3.11/3.12. Obtain all five source/model packages from the same original approved archives listed in [the existing runner guide](COMPONENT_RUNNER.md); do not use arbitrary substitute ZIPs.
+
+```bash
+python scripts/run_g5_offline_scenario.py \
+  --manifest examples/g5_offline/scenario.json \
+  --packages-dir /path/to/five-original-zips \
+  --output-dir /path/to/a-brand-new-g5-run \
+  --timeout 900
+```
+
+The output directory **must not already exist** and must not be inside the source ZIP directory. Five component archive SHA-256s are verified **before creating the output directory**. The original runner checks archive integrity a second time before unpacking. The exact five source package digests are frozen in [the scenario file](../examples/g5_offline/scenario.json) and checked against [the project's original package registry](../components/research_packages.json).
+
+`--timeout` is the maximum **per original verifier stage** in seconds, between 1 and 1800. A separate outer deadline prevents an indefinitely blocked verifier. The entire execution can be computationally expensive and requires the full original source archives/model files locally; the small CI tests cannot reproduce those full conditions.
+
+## 2. What actually executes
+
+```text
+scenario.json (strict source package, asset type, task and clock declarations)
+    |
+    v
+source archive SHA-256 verification (five packages, no output yet)
+    |
+    v
+existing 12-step offline component runner
+    |-- original source-bound Battery runtime verification
+    |-- Motor bearing runtime verification
+    |-- Inverter IGBT runtime verification
+    |-- Thermal CUPRA runtime verification
+    |-- Charging current + session-event runtime verification
+    |-- saved interface and legacy adapter checks
+    |
+    v
+separate post-run source-aware inventory of five real runtime JSONL streams
+    |
+    v
+summary.json, runtime_report/summary.json, runtime_report/report.md
+```
+
+The manifest names each of five components, source package SHA-256, expected runtime-output filename, supported task list, physical asset types and **original clock bases** (lab discharge cycles, trip elapsed seconds, source event timestamps, etc.). It cannot instruct the launcher to score new external cars, merge identities, choose different hyperparameters or run shell commands.
+
+A failed, missing, changed or reordered source component declaration blocks the run. Every downstream normalized event must agree with `healthcar.component_result.v1`. It preserves source-local elapsed/time/cycle and original available/unavailable/notification semantics. BMW trips, NASA laboratory cells, Paderborn bearings, IGBT devices, CUPRA observations and charging stations **remain distinct**. Grouping by component is a presentation convenience, not one physical EV.
+
+## 3. Files and failure recovery
+
+The new output directory contains:
+
+- `summary.json`: status, original scenario digest, source-package SHA-256, code stage, per-component result counts and hashes of files consumed. `status=passed` means the existing **twelve-step offline research verifier** plus the follow-up runtime inventory both succeeded. **It does not close the broader full G5 / independent Battery G6 scientific gates**.
+- `component_run/`: the original runner's complete local analysis folder, unpacked source/model data, verifier outputs and logs (may contain raw source data; **do not publish this directory**).
+- `runtime_report/summary.json` and `runtime_report/report.md`: original task-specific source-separated counts, scoped research review notifications, and bounded redacted result examples.
+- `logs/component_verification.log`: local original runner output; inspect on failures.
+
+On a nonzero verifier return, missing runtime stream, failure in source/task/clock semantics or timeout, the top-level report stays `status=failed` with `do_not_consume=true`. An interrupted process may leave an incomplete run folder; **absence of a complete passed summary means failure**, and retrying must use a **new** output directory. Never interpret partial logs as a successful result.
+
+The command does not send any telemetry to an external host. It operates on locally provided original packages. No automatic upload to GitHub, no external communication, no changes to the model package ZIPs and no forced merge of branch changes.
+
+## 4. Evidence and limitations
+
+- The earlier full **twelve-step original-source verification** was documented separately in [the previous checkpoint](../reports/full_component_check_20261113/README.md).
+- This PR's GitHub CI uses the existing **15 recorded representative source-event examples** wrapped inside **synthetic 12-step runner results** to test the launcher and downstream report. Unit tests explicitly mock the heavy full runner; **CI passing does not prove a new full five-package inference run**.
+- The launcher uses the original runner rather than yet implementing an arbitrary per-source live input/router abstraction. It therefore demonstrates a one-command **pinned offline research execution path**, not a deployment-grade streaming inference service.
+- The Battery reference SOH remains a **laboratory cell** task; charging risk is a **coded technical-termination event**, not physical EV failure. Source-state and model-provenance limitations of the original components remain.
+
+**Research flags stay**: `fully_integrated=false`, `g5_full_acceptance=false`, `g6_independent_ev_acceptance=false`. To finish the full G5 goal, demonstrate this one-command scenario against the five original packages and add a truly configurable **source-input-to-frozen-model scenario router**, appropriate input quality/recovery tests, and an original hardware workload/latency profile. Scientific Battery G6 remains dependent on separate independent field health outcomes.
