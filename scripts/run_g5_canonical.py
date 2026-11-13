@@ -20,10 +20,11 @@ def execute(manifest, packages_dir, output_dir, *, timeout=1800,
         raise ValueError("timeout must be a positive integer <= 1800")
     # Check aliases BEFORE resolve(): a dangling output symlink can
     # otherwise disappear and redirect a run to an unintended location.
+    raw_manifest = Path(manifest)
     original_sources = Path(packages_dir)
     raw_destination = Path(output_dir)
-    if original_sources.is_symlink() or raw_destination.is_symlink():
-        raise ValueError("G5 source and output symlinks are forbidden")
+    if any(p.is_symlink() for p in (raw_manifest, original_sources, raw_destination)):
+        raise ValueError("G5 manifest, source and output symlinks are forbidden")
     destination = raw_destination.resolve()
     if destination.exists():
         raise ValueError("output directory already exists; no overwrite")
