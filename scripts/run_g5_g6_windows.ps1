@@ -5,13 +5,17 @@
 param(
     [Parameter(Mandatory=$true)][string]$PackagesDir,
     [Parameter(Mandatory=$true)][string]$OutputRoot,
-    [ValidateRange(1,1800)][int]$Timeout = 1800
+    [ValidateRange(1,1800)][int]$Timeout = 1800,
+    [switch]$PreflightOnly
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $env:PYTHONDONTWRITEBYTECODE = "1"
 
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+# The local pytest gate must run from the repository root regardless of the
+# terminal directory used to launch this script.
+Set-Location -LiteralPath $repo
 $requirements = Join-Path $repo "requirements-integration.txt"
 $preflight = Join-Path $repo "scripts/preflight_g5_environment.py"
 $twoRuns = Join-Path $repo "scripts/run_g5_two_replays.py"
@@ -54,6 +58,20 @@ Write-Host "Preflight: five original ZIP hashes, interpreter, pinned libraries..
 if ($LASTEXITCODE -ne 0) {
     throw "Canonical original-source preflight BLOCKED. No model execution attempted."
 }
+if ($PreflightOnly) {
+    Write-Host "PASS: Python 3.12, pinned libraries, and five original archive SHA-256 hashes."
+    Write-Host "No tests or frozen models have executed; full G5/G6 is still OPEN."
+    return
+}
+
+# GitHub-hosted Actions are currently failing before runner assignment.
+# Reproduce the same repository-wide source-only pytest gate locally instead.
+Write-Host "Running local research pytest gate before any original model execution..."
+& $python -m pytest -q
+if ($LASTEXITCODE -ne 0) {
+    throw "Local source-only pytest gate FAILED. Do not start original model replay."
+}
+Write-Host "Local source-only pytest gate PASS (not a GitHub Actions CI result)."
 
 Write-Host "Starting two independent full five-source G5 runs."
 & $python $twoRuns --packages-dir $resolvedSource --output-root $OutputRoot --timeout $Timeout
