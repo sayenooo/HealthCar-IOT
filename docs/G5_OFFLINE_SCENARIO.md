@@ -70,6 +70,8 @@ The command does not send any telemetry to an external host. It operates on loca
 - The launcher uses the original runner rather than yet implementing an arbitrary per-source live input/router abstraction. It therefore demonstrates a one-command **pinned offline research execution path**, not a deployment-grade streaming inference service.
 - The Battery reference SOH remains a **laboratory cell** task; charging risk is a **coded technical-termination event**, not physical EV failure. Source-state and model-provenance limitations of the original components remain.
 
+**First narrow new-input increment:** [G5 BMW completed-window adapter](G5_BMW_NEW_INPUT.md) now accepts a new versioned CSV input, binds a pinned original Battery model ZIP, and invokes the real stateful BMW voltage runtime. This is **not** part of the five-package original replay command; it is a separately exercised, BMW trip-specific development adapter. Submitted completed means are not independently authenticated against the raw 10-Hz primary measurements; it does not validate a new EV, live sensor input, lab SOH or the other four components. Do not mark full G5 complete because of this bounded increment.
+
 **Research flags stay**: `fully_integrated=false`, `g5_full_acceptance=false`, `g6_independent_ev_acceptance=false`. To finish the full G5 goal, demonstrate this one-command scenario against the five original packages and add a truly configurable **source-input-to-frozen-model scenario router**, appropriate input quality/recovery tests, and an original hardware workload/latency profile. Scientific Battery G6 remains dependent on separate independent field health outcomes.
 
 
