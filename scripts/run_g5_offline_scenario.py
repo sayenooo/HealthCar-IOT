@@ -28,6 +28,10 @@ MODE = "pinned_five_component_source_bound_verification"
 MAX_MANIFEST_BYTES = 65536
 MAX_TIMEOUT_PER_STEP = 1800
 
+# The Battery laboratory-cell SOH card exists in the global task registry but
+# this offline executable only produces the BMW voltage inference stream.
+NOT_EXECUTED_IN_OFFLINE_SCENARIO = frozenset({"lab_soh_forecast"})
+
 
 class ScenarioError(ValueError):
     """Invalid scenario or unsupported source/model verification scope."""
@@ -153,6 +157,12 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=1800):
             item["component"]: item["supported_tasks"]
             for item in declaration["components"]
         },
+        "tasks_not_executed_by_scenario": {
+            item["component"]: sorted(
+                set(item["supported_tasks"]) & NOT_EXECUTED_IN_OFFLINE_SCENARIO
+            )
+            for item in declaration["components"]
+        },
         "pinned_original_component_verifiers_completed": False,
         "post_run_inventory_completed": False,
         "one_physical_ev_across_sources": False,
@@ -240,9 +250,12 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=1800):
             for name in sorted(RUNTIME_FILES)
         }
         for name, tasks in result["observed_tasks_by_component"].items():
-            require(set(tasks).issubset(
-                set(result["scenario_declares_supported_tasks"][name])),
-                "runtime inventory observed undeclared task")
+            expected = (
+                set(result["scenario_declares_supported_tasks"][name])
+                - NOT_EXECUTED_IN_OFFLINE_SCENARIO
+            )
+            require(set(tasks) == expected,
+                    "runtime inventory task coverage missing/extra: " + name)
         result["status"] = "passed"
         result["stage"] = "complete_source_separated_offline_verification"
         return result
