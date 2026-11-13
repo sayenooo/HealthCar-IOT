@@ -30,3 +30,8 @@ Outputs: new source-scoped `inverter_new_input_results.jsonl` with two normalize
 The source is published **preprocessed capture features** with retrospective waveform QC. Neither command reconstructs high-frequency raw `.mat` captures, and the source's voltage scale and physics cannot be treated as a validated road EV inverter sensor. A monitoring review notification is **not a physical failure event**. The nominal +60-second voltage indicator is a source-defined regression target, not time-to-failure, and forecast uncertainty is source-calibrated with unverified deployment coverage.
 
 `tests/test_g5_inverter_new_input.py` exercises both tasks, initial forecast warmup, strict source/fold, target exclusion, and invalid source/member/model SHA handling with synthetic fixtures. This is not a replacement for a real original ZIP execution and independent archived reference comparison. Even after a full original-source replay, `g5_full_acceptance=false` and `g6_independent_ev_acceptance=false` until separate five-component integration and independent field fault/control validation.
+
+
+## Verified original source — seven-session checkpoint (13 Nov 2026)
+
+[Original IGBT new-input full session audit](../reports/g5_inverter_new_input_20261113/README.md) now records **actual new source/model CLI execution on the exact original ZIP**, not only synthetic CI. All **7/7 original sessions**, **622** historical completed captures and **1,244 / 1,244** normalized two-task results were checked against immutable archived events with zero discrepancies. **1,196 available, 48 explicit unavailable, 16 bounded research notices**. This is **historical source-feature reproducibility**, not raw waveform extraction or independent EV fault validation.
