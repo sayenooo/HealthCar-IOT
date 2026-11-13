@@ -1,0 +1,45 @@
+# Charging B original frozen historical-source replay — 2026-11-13
+
+## Executed original data and measured result
+
+**PASS — 155,841 / 155,841 original archived normalized test events reproduced exactly** for all **92 / 92 charging posts** from the real Figshare 28182251 version 3 source, without refitting, PyArrow, or a Parquet-features cache. Frozen estimator: `hist_gradient_boosting`, with its archived frozen calibrator. **14,785** reproduced notification flags. This is one component B study, **NOT** the 12/12 complete G5 source scenario or real EV fault diagnosis.
+
+The source archive and both nested members were SHA-256 checked **before unpickling the model**:
+
+| Scope | SHA-256 |
+|---|---|
+| Original Charging research ZIP | `9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160` |
+| Original Figshare nested `Dataset.zip` | `a97a1e13c0ab0b1dc5533266290b7fe557a563c28db3b53afc9f240f4d369181` |
+| Frozen Charging B joblib model | `e059fa5cfb79db8d3535e37a2e5dab5cf8d0cced32bf88ec901b5ec5b79504a5` |
+
+The original raw source contains **441,077 completed-session rows**, of which five had invalid/nonpositive durations under the frozen source preparation contract. The source history is rebuilt separately for each reported station. Original results were converted with the unchanged `adapt_result`, and their canonical JSON fingerprints were compared **exactly**, including float values and notification flags, to newly emitted `ChargingSessionRiskRuntime.step_many` events. No individual session events or station-level predictions were published.
+
+### Bounded performance optimization (not a model change)
+
+The old session history calculation rescanned every completed session for every issued forecast, producing a long-running 92-post replay. The new prefix path applies **only when every historical completion's report timestamp equals the session's recorded end**, the specific assumption of the original retrospective dataset.
+
+For that case, it uses `np.searchsorted(..., side='left')` on strictly earlier source end times, 7-/30-day lower bounds and **integer** cumulative totals for technical and 30-minute target-coded completed outcomes. The prior-event feature and all other calendar/history features remain unchanged. If reports arrive late, `_history_fast` remains unset and the **original two-clock availability filter** runs unchanged; no future labels are made available.
+
+3 new synthetic tests compare feature values exactly against an independent implementation of the original slow two-clock logic, including tied end times, strict exclusion at the start instant, delayed-report fallback, 7-/30-day boundaries, and cache invalidation when new sessions are recorded.
+
+## Local audit reproduction
+
+Run in the project root against your own locally approved research archive:
+
+```bash
+python scripts/audit_charging_risk_original_frozen.py \
+  --archive "/private/HealthCar_Charging_Research_Experiments_Package(2).zip" \
+  --output "/private/new_charging_risk_audit.json"
+```
+
+The original source/model/result file stays private. The command writes only a **new aggregate JSON** outside the source ZIP directory. Only successful complete 92-post replay produces an output. If any model/canonical event differs, or source hash fails, it refuses success. It is separate from the current Charging-A controlled power-quality laboratory model and separate from EV health monitoring.
+
+## Still OPEN
+
+- The Python environment used for this full Charging B historical replay was **Python 3.13.5**, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, joblib 1.5.3. This is **not** the canonical G5 3.12 acceptance environment.
+- Charging-A original 100ms current-response validation still requires the independently verified original model path; this audit did not replay it.
+- G5 12/12, independently compared two full five-component G5 runs, G6 complete robustness and independent physical EV failure/control validity are **not** accepted.
+- GitHub CI currently cannot allocate working runners, with job steps/logs unavailable. Local tests and source replay do not substitute for a green CI.
+- The source has completed-only session reporting and unknown true outcome-report latency. Station technical termination risk is not physical battery, EV or charger-failure probability.
+
+Keep this PR **Draft** pending current PR #14 integration compatibility review and CI recovery.
