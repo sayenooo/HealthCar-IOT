@@ -25,7 +25,7 @@ def make_row(number=1, t='17.09.2015 19:51:22'):
 def synthetic_bundle(*args):
     return ({
         'roles':motor.CARDS[0]['split'][0], 'branch':'fusion',
-        'bundle':{'name':'majority','constant':1,'features':motor.A_FEATURES},
+        'bundle':{'name':'majority','model':None,'constant':1,'features':motor.A_FEATURES},
         'threshold':0.5,
     },'f'*64)
 
