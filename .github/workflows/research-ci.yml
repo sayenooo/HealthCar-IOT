@@ -50,6 +50,20 @@ jobs:
             components/motor/EVIDENCE_SHA256.json
             components/research_packages.json
             src/healthcar/*.py
+      - name: Export source-only Inverter G5 execution kit
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: g5-inverter-source-only
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            scripts/run_inverter_new_input.py
+            scripts/prepare_inverter_verified_input.py
+            components/inverter/scripts/*.py
+            components/inverter/reference/runtime_sources.json
+            components/research_packages.json
+            src/healthcar/*.py
   battery-checkpoint:
     runs-on: ubuntu-latest
     defaults:
