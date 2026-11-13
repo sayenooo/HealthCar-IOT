@@ -526,7 +526,7 @@ def test_missing_dependency_version_cannot_yield_replay_matched(
     from healthcar.runtime_inventory import sha256_file
     original_hash = sha256_file(old_runner)
     inventory_path = second / "runtime_report" / "summary.json"
-    inventory = json.loads(inventory_path.read_text())
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     inventory["source_runner_summary_sha256"] = original_hash
     inventory_path.write_text(json.dumps(inventory))
     top_path = second / "summary.json"
