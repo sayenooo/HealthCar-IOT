@@ -73,10 +73,16 @@ def profile_run(manifest, packages_dir, output_dir, timeout, interval, *, psutil
             child = subprocess.Popen(command, cwd=ROOT, stdout=log,
                                      stderr=subprocess.STDOUT)
             try:
-                root = psutil_module.Process(child.pid)
+                # A very short-lived child can exit before psutil resolves its
+                # PID. That means no memory evidence, not a Python crash.
+                try:
+                    root = psutil_module.Process(child.pid)
+                except psutil_module.Error:
+                    root = None
                 peak = 0
                 while True:
-                    rss, count = sample_rss(root, psutil_module)
+                    rss, count = (sample_rss(root, psutil_module)
+                                  if root is not None else (0, 0))
                     if count:
                         report["sample_count"] += 1
                         peak = max(peak, rss)
