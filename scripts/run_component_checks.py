@@ -12,6 +12,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import time
 import zipfile
 
 
@@ -112,6 +113,7 @@ def run_step(name, script, args, cwd, logs, timeout):
     command = [sys.executable, str(script), *map(str, args)]
     print('Running ' + name, flush=True)
     log = logs / (name + '.log')
+    started = time.perf_counter()
     with log.open('w', encoding='utf-8') as output:
         try:
             result = subprocess.run(command, cwd=cwd, stdout=output, stderr=subprocess.STDOUT,
@@ -128,7 +130,9 @@ def run_step(name, script, args, cwd, logs, timeout):
             print(f'Verifier launch error ({type(exc).__name__}): {exc}',
                   file=output, flush=True)
     print(name + ': ' + status, flush=True)
-    return dict(name=name, status=status, exit_code=code, log=str(log), command=command)
+    elapsed = round(time.perf_counter() - started, 6)
+    return dict(name=name, status=status, exit_code=code, log=str(log),
+                command=command, wall_seconds=elapsed)
 
 
 def main():
