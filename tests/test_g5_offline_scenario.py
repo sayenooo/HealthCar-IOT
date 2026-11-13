@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import run_g5_offline_scenario as scenario
+from run_component_checks import bind_runtime_result_streams
 from healthcar.component_results import adapt_result
 from healthcar.runtime_inventory import RUNTIME_FILES, REQUIRED_STEPS
 
@@ -64,6 +65,11 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
         (work / filename).write_text(
             "".join(json.dumps(r) + "\n" for r in normalized)
         )
+    # Synthetically model the NEW original runner's own file attestation.
+    # The PR's production runner computes this only after all 12 checks.
+    summary["runtime_stream_binding_version"] = 1
+    summary["runtime_streams"] = bind_runtime_result_streams(work)
+    (work / "summary.json").write_text(json.dumps(summary))
     if mutation:
         mutation(work)
 
@@ -173,7 +179,7 @@ def test_one_command_runs_existing_verifier_then_source_aware_report(monkeypatch
         scenario.run_scenario(MANIFEST, tmp_path / "original", out)
 
 
-@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete","runner_hash_mismatch"])
+@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete","runner_hash_mismatch","silent_valid_row_deleted","silent_valid_row_changed","unbound_legacy_output"])
 def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,failure):
     def mutation(work):
         if failure == "runtime_tamper":
@@ -181,6 +187,22 @@ def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,f
             p.write_text('{"faked":"EV healthy"}\n')
         elif failure == "missing_stream":
             (work / RUNTIME_FILES["charging"]).unlink()
+        elif failure == "silent_valid_row_deleted":
+            p = work / RUNTIME_FILES["battery"]
+            lines = p.read_text().splitlines(keepends=True)
+            assert len(lines) >= 3
+            p.write_text("".join(lines[1:]))
+        elif failure == "silent_valid_row_changed":
+            p = work / RUNTIME_FILES["battery"]
+            lines = [json.loads(x) for x in p.read_text().splitlines()]
+            lines[0]["identity"]["source_id"] = "synthetic_changed_but_still_valid"
+            p.write_text("".join(json.dumps(x) + "\n" for x in lines))
+        elif failure == "unbound_legacy_output":
+            p = work / "summary.json"
+            x = json.loads(p.read_text())
+            del x["runtime_streams"]
+            del x["runtime_stream_binding_version"]
+            p.write_text(json.dumps(x))
         elif failure in {"runner_incomplete", "runner_hash_mismatch"}:
             p = work / "summary.json"
             x = json.loads(p.read_text())
