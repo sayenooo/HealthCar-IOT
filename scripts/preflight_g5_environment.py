@@ -95,6 +95,9 @@ def main(argv=None):
     result = evaluate(args.packages_dir)
     payload = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.report is not None:
+        # Reject a pre-existing or dangling report link before path resolution.
+        if args.report.is_symlink():
+            parser.error("--report cannot be a symlink")
         output = args.report.resolve()
         source_dir = args.packages_dir.resolve()
         if (output.exists() or output.is_relative_to(source_dir)
