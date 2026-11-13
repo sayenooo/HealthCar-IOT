@@ -49,7 +49,7 @@ def main():
     expected = {}
     def key(result):
         return (result['task'], result['identity']['asset_id'], result['identity']['source_id'], result['timing']['as_of'])
-    for line in (package / 'results/models/inverter_events.jsonl').read_text().splitlines():
+    for line in (package / 'results/models/inverter_events.jsonl').read_text(encoding='utf-8').splitlines():
         result = adapt_result(json.loads(line))
         if key(result) in expected:
             raise ValueError('Duplicate reference event')
