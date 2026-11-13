@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import run_thermal_new_input as thermal
 import prepare_thermal_verified_input as producer
+from thermal_runtime import FEATURES  # Frozen model feature schema, not a CLI export
 
 ASSET='CUP2'
 SESSION='CUP2_00000'
@@ -38,7 +39,7 @@ def models(_,asset):
     bundles={}
     for h in thermal.HORIZONS:
         bundles[h]=dict(
-            test_asset=asset,horizon_s=h,features=thermal.FEATURES,
+            test_asset=asset,horizon_s=h,features=list(FEATURES),
             name='persistence',model_version='thermal-v1',
             source_commit=thermal.CFG['commit'],
             domain='TUM_CUPRA_Born_observed_coolant_inverter_inlet',
@@ -47,6 +48,19 @@ def models(_,asset):
         if h==10:bundles[h]['threshold']=2.0
     return bundles,{str(h):thermal.SOURCES['files_sha256'][
         f'results/models/{asset}_h{h}.joblib'] for h in thermal.HORIZONS}
+
+
+
+def test_synthetic_model_bundle_uses_original_frozen_features_when_runtime_mocked(monkeypatch):
+    """Replacing the runtime class must not change the frozen feature schema."""
+    expected = ['temp', 'slope', 'stator', 'speed', 'ambient',
+                'aux', 'air_delta', 'motor_delta']
+    assert FEATURES == expected
+    monkeypatch.setattr(thermal, 'ThermalSessionRuntime', object)
+    bundles, hashes = models(None, ASSET)
+    assert set(bundles) == set(thermal.HORIZONS)
+    assert all(bundle['features'] == expected for bundle in bundles.values())
+    assert set(hashes) == {str(h) for h in thermal.HORIZONS}
 
 
 def prepare(tmp_path, monkeypatch, *, n=5):
