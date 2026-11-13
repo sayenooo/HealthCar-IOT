@@ -50,6 +50,19 @@ def models(_,asset):
         f'results/models/{asset}_h{h}.joblib'] for h in thermal.HORIZONS}
 
 
+
+def test_synthetic_model_bundle_uses_original_frozen_features_when_runtime_mocked(monkeypatch):
+    """Replacing the runtime class must not change the frozen feature schema."""
+    expected = ['temp', 'slope', 'stator', 'speed', 'ambient',
+                'aux', 'air_delta', 'motor_delta']
+    assert FEATURES == expected
+    monkeypatch.setattr(thermal, 'ThermalSessionRuntime', object)
+    bundles, hashes = models(None, ASSET)
+    assert set(bundles) == set(thermal.HORIZONS)
+    assert all(bundle['features'] == expected for bundle in bundles.values())
+    assert set(hashes) == {str(h) for h in thermal.HORIZONS}
+
+
 def prepare(tmp_path, monkeypatch, *, n=5):
     frame=original_grid(n)
     monkeypatch.setattr(thermal,'verified_grid',lambda x:(frame,'a'*64))
