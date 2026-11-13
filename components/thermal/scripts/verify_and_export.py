@@ -24,7 +24,7 @@ def main():
  required=json.loads((R/'reference/healthcar_contract_keys.json').read_text())
  episodes=pd.read_csv(O/'episodes.csv');opened={(r.asset_id,pd.Timestamp(r.time)) for r in episodes.itertuples()}
  notifications=0;n=0;task_counts={};records=[]
- with (O/'healthcar_common_results.jsonl').open('w',encoding='utf8') as f:
+ with (O/'healthcar_common_results.jsonl').open('w',encoding='utf8',newline='\n') as f:
   for row in p[p.selected].itertuples():
    monitoring=row.horizon_s==10;role=next(a for a in roles if a['test_asset']==row.asset_id and a['horizon_s']==row.horizon_s)
    notification=monitoring and (row.asset_id,row.target_time) in opened
