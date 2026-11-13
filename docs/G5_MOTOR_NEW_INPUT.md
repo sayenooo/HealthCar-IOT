@@ -32,3 +32,8 @@ Only Paderborn \`bearing_condition_monitoring\` is supported by this first Motor
 A successful output means **laboratory bearing classification**, never a road EV traction-motor condition or independently validated future fault probability. The original analysis found source-specific fusion classifier metrics that must not be rewritten as EV diagnostic performance. All G5/G6 acceptance flags remain false until their separate original-source and independent validation criteria are met.
 
 Original five-package 12/12 G5 and true independent physical EV Battery/Motor validation remain **open**. Keep PR #14 Draft.
+
+
+## Real original-package checkpoint (13 November 2026)
+
+[The real Paderborn Motor-A original ZIP report](../reports/g5_motor_paderborn_new_input_20261113/README.md) documents execution of **both actual branch CLIs** on all **12 frozen held-out laboratory bearings**. For all original records, the newly computed normalized result was compared against the original archived Motor event by exact source member, asset and clock: **952/952 records matched**, including **371 review flags and 80 research notifications**, with zero unmatched historical events. The multi-bearing private run was resumed after an external execution timeout rather than claimed as one uninterrupted process. This is the historical source-feature-level Motor-A engineering checkpoint, not new independent fault evidence, raw MAT waveform preprocessing or Motor-B.
