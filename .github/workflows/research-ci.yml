@@ -44,6 +44,7 @@ jobs:
             scripts/run_motor_new_input.py
             scripts/prepare_pronostia_verified_input.py
             scripts/run_pronostia_new_input.py
+            scripts/audit_pronostia_new_input_existing.py
             components/motor/scripts/*.py
             components/motor/results/motor_task_cards.json
             components/motor/EVIDENCE_SHA256.json
