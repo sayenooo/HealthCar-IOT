@@ -172,6 +172,10 @@ def test_one_command_runs_existing_verifier_then_source_aware_report(monkeypatch
     assert result["g5_full_acceptance"] is False
     assert result["g6_independent_ev_acceptance"] is False
     assert result["new_scientific_model_metrics"] is False
+    assert result["execution_wall_seconds_excluding_archive_preflight"] >= 0
+    assert result["execution_environment"]["python_version"]
+    assert result["execution_environment"]["os"]
+    assert result["execution_environment"]["architecture"] is not None
     assert set(result["runtime_result_record_counts"]) == set(RUNTIME_FILES)
     assert sum(result["runtime_result_record_counts"].values()) == 15
     assert (out / "component_run" / "summary.json").is_file()
@@ -335,6 +339,7 @@ def test_individual_verifier_process_launch_error_is_recorded_not_raised(
     assert result["name"] == "motor"
     assert result["status"] == "failed"
     assert result["exit_code"] is None
+    assert result["wall_seconds"] >= 0
     assert result["command"][0] == sys.executable
     assert "Verifier launch error (OSError)" in (
         tmp_path / "motor.log"
@@ -356,6 +361,7 @@ def test_individual_verifier_timeout_is_recorded_with_step_deadline(
     assert result["name"] == "thermal"
     assert result["status"] == "timeout"
     assert result["exit_code"] is None
+    assert result["wall_seconds"] >= 0
     assert "Verifier exceeded 7s time limit" in (
         tmp_path / "thermal.log"
     ).read_text()
