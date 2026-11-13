@@ -12,24 +12,21 @@ permissions:
 
 jobs:
   public-dependencies:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install uv
-        uses: astral-sh/setup-uv@v6
-      - name: Install portable Python 3.12
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export portable interpreter and exact public binary dependencies
         shell: bash
         run: |
           set -euo pipefail
-          export UV_PYTHON_INSTALL_DIR="$RUNNER_TEMP/portable-python"
-          uv python install 3.12.12
-          find "$UV_PYTHON_INSTALL_DIR" -maxdepth 4 -type f -name 'python3.12' -print
-          tar -C "$UV_PYTHON_INSTALL_DIR" -czf "$RUNNER_TEMP/healthcar-python312.tar.gz" .
-      - name: Obtain the exact publicly distributed scientific wheel files
-        shell: bash
-        run: |
-          set -euo pipefail
+          python --version
+          prefix="$(python -c 'import sys; print(sys.prefix)')"
+          tar -C "$prefix" -czf "$RUNNER_TEMP/healthcar-python312.tar.gz" .
           mkdir -p "$RUNNER_TEMP/wheels"
           python -m pip download --only-binary=:all: -d "$RUNNER_TEMP/wheels" \
             numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 \
@@ -39,10 +36,10 @@ jobs:
           p=pathlib.Path(os.environ['RUNNER_TEMP'])/'wheels'
           result={x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in sorted(p.iterdir())}
           (p/'SHA256.json').write_text(json.dumps(result, indent=2,sort_keys=True))
-          print(f"Obtained {len(result)} independent publicly distributed packages.")
+          print(f"Obtained {len(result)} public wheel files for offline verification.")
           PY
           tar -C "$RUNNER_TEMP/wheels" -czf "$RUNNER_TEMP/healthcar-pinned-wheels.tar.gz" .
-      - name: Publish only interpreter and public wheel packages
+      - name: Publish only interpreter and public package wheels
         uses: actions/upload-artifact@v4
         with:
           name: healthcar-g5-public-runtime
