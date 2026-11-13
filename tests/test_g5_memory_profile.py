@@ -260,6 +260,6 @@ def test_successful_exit_and_forged_status_without_five_streams_fails_profile(
     assert report["sample_count"] == 1
     assert report["status"] == "failed"
     assert report["do_not_consume"] is True
-    assert "original runner summary" in report["error"]
+    assert "G5 summary does not represent a completed source-separated offline run" in report["error"]
     assert "attested_components" not in report
     assert json.loads((tmp_path / "unattested.profile.json").read_text()) == report
