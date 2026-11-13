@@ -1,0 +1,68 @@
+name: One-time TUM 2025 all VW CUPRA source coverage
+on:
+  push:
+    branches:
+      - feat/g6-tum-field-provenance-20261113
+    paths:
+      - .github/workflows/tum-all-coverage-once.yml
+permissions:
+  contents: read
+jobs:
+  inspect-all-published-reference-recordings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install recorded Feather source reading dependencies
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5 pandas==2.2.3 pyarrow==26.0.0
+      - name: Download only open original mediaTUM public archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/tum_screen"
+          cd "$RUNNER_TEMP/tum_screen"
+          curl -fsSL --retry 2 --connect-timeout 25 --max-time 100 \
+            --cookie-jar public_cookies.txt \
+            'https://dataserv.ub.tum.de/index.php/s/m1765567' \
+            -o landing.html
+          curl -fLSs --retry 2 --retry-delay 5 --connect-timeout 25 --max-time 900 \
+            --cookie public_cookies.txt --cookie-jar public_cookies.txt \
+            'https://dataserv.ub.tum.de/index.php/s/m1765567/download' \
+            -o release.zip
+          python - <<'PY'
+          import os,zipfile
+          p=os.environ['RUNNER_TEMP']+'/tum_screen/release.zip'
+          assert 250_000_000 <= os.path.getsize(p) <= 360_000_000
+          assert zipfile.is_zipfile(p)
+          print('Public TUM source ZIP obtained:', os.path.getsize(p),'bytes')
+          PY
+      - name: Verify 29 source member hashes and screen every predeclared candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/screen_tum2025_multi_ev_coverage.py \
+            --archive "$RUNNER_TEMP/tum_screen/release.zip" \
+            --output "$RUNNER_TEMP/tum_screen/all_candidate_coverage_aggregate.json"
+          python - "$RUNNER_TEMP/tum_screen/all_candidate_coverage_aggregate.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['source_integrity']['publisher_member_sha512_verified']==29
+          assert r['candidate_recordings_examined']==10
+          assert r['model_scored'] is False and r['battery_g6_accepted'] is False
+          for c in r['candidates']:
+              print(c['source_alias'],c['status'],
+                    'soc-temp',c.get('soc_temperature_cells_min30_each'),
+                    'soc-temp-current',c.get('soc_temperature_current_cells_min30_each'),
+                    'time-thinned',c.get('soc_temperature_current_cells_300s_min5_each'))
+          print('COVERAGE_ONLY',r['candidate_recording_pass_all_conditions_including_300s'])
+          PY
+      - name: Store aggregate-only nonidentifying report for one day
+        uses: actions/upload-artifact@v4
+        with:
+          name: tum-2025-all-vw-cupra-coverage-only
+          path: ${{ runner.temp }}/tum_screen/all_candidate_coverage_aggregate.json
+          retention-days: 1
+          if-no-files-found: error
