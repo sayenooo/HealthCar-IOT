@@ -32,9 +32,14 @@ def test_real_ready_preflight_dispatches_verified_scenario(tmp_path):
         calls.append((manifest,packages,output,step_timeout))
         return dict(status="passed",stage="complete_source_separated_offline_verification",
                     pinned_original_component_verifiers_completed=True,
-                    post_run_inventory_completed=True)
+                    post_run_inventory_completed=True,
+                    runtime_result_sha256_as_consumed={str(i): 'a'*64 for i in range(5)},
+                    runtime_result_record_counts={str(i): 1 for i in range(5)})
     result=execute("scenario.json","/private/originals",tmp_path/"new",timeout=1800,
-                   checker=lambda _:ok(),runner=runner)
+                   checker=lambda _:ok(),runner=runner,
+                   attestor=lambda _: {
+                       "streams": {str(i): 'a'*64 for i in range(5)},
+                       "record_counts": {str(i): 1 for i in range(5)}})
     assert len(calls)==1 and calls[0][-1]==1800
     assert result["status"]=="passed" and result["do_not_consume"] is False
     assert result["g5_full_acceptance"] is False and result["g6_engineering_accepted"] is False
@@ -82,3 +87,34 @@ def test_preexisting_output_never_overwritten(tmp_path):
     else:
         raise AssertionError("preexisting output accepted")
     assert file.read_text()=='important previous experiment'
+
+
+def test_forged_success_without_persisted_evidence_rejected(tmp_path):
+    from run_g5_canonical import execute
+    result=execute("scenario.json", "/private/originals", tmp_path/"never_created",
+                   checker=lambda _:ok(),
+                   runner=lambda *_a, **_kw: dict(
+                       status="passed", stage="complete_source_separated_offline_verification",
+                       pinned_original_component_verifiers_completed=True,
+                       post_run_inventory_completed=True,
+                       runtime_result_sha256_as_consumed={str(i): "a"*64 for i in range(5)},
+                       runtime_result_record_counts={str(i): 1 for i in range(5)}))
+    assert result["status"]=="failed" and result["do_not_consume"]
+    assert result["stage"]=="post_run_evidence_attestation_failed"
+    assert result["post_run_evidence_verified"] is False
+
+
+def test_runner_and_independent_stream_proof_must_agree(tmp_path):
+    from run_g5_canonical import execute
+    def fake(*_a,**_kw):
+        return dict(status="passed", pinned_original_component_verifiers_completed=True,
+                    post_run_inventory_completed=True,
+                    runtime_result_sha256_as_consumed={str(i): "a"*64 for i in range(5)},
+                    runtime_result_record_counts={str(i): 1 for i in range(5)})
+    def fake_wrong(_path):
+        return {"streams": {str(i): "b"*64 for i in range(5)},
+                "record_counts": {str(i): 1 for i in range(5)}}
+    result=execute("scenario.json", "/private/originals", tmp_path/"new",
+                   checker=lambda _:ok(), runner=fake, attestor=fake_wrong)
+    assert result["status"]=="failed" and result["do_not_consume"]
+    assert result["post_run_evidence_verified"] is False
