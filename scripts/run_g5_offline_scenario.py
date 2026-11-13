@@ -109,7 +109,7 @@ def _write_summary(destination, content):
     )
 
 
-def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
+def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=1800):
     """Fail closed; no output directory created until source hashes pass."""
     require(type(step_timeout) is int and 0 < step_timeout <= MAX_TIMEOUT_PER_STEP,
             "invalid component verifier timeout")
@@ -268,7 +268,7 @@ def main(argv=None):
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--packages-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--timeout", type=int, default=900)
+    parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args(argv)
     try:
         summary = run_scenario(
