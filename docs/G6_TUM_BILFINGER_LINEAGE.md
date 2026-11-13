@@ -81,6 +81,15 @@ Inside that temperature range, the fault-labelled ID.3 has **19,931 source rows 
 
 This is a critical *common-support failure*: the previously observed unadjusted +24 mV cell-spread difference at low SoC **cannot be called temperature-matched or temperature-controlled evidence**. It does not prove the fault-related signal false — it means the paired source cannot answer the temperature-controlled question. **No model result, early warning, healthy negative or external Battery G6 acceptance is established.**
 
+## Full TUM 2025 VW/CUPRA source-coverage screen (13 November)
+
+All **10 preregistered additional VW ID.3 (five repeated recordings of one physical EV) and CUPRA Born (five other physical EVs) records** were inspected for SoC, 0.5°C pack-temperature and fixed charging-current source coverage, after **29/29 original publisher SHA-512 verification**. [Protocol](../plans/G6_TUM_2025_MULTI_EV_COVERAGE_PROTOCOL_20261113.md) and [real aggregate report](../reports/tum_2025_multi_ev_coverage_20261113/README.md).
+
+- Two earlier VW FTM recordings lack matching named pack-temperature channels; three other VW FTM recordings and four CUPRA recordings have no sufficient matched joint SoC–temperature/current cells against the paper-defect ID.3.
+- **Exactly one shared-support candidate: CUPRA Born 349**, in BMS SoC **0–10%**, median pack-probe temperature **21.5–22.0°C**, and charging current **0–5 A**. Source counts: **1,265** defective ID.3 rows versus **6,691** CUPRA 349 rows; after one original row per 300-second block: **11 vs 45 blocks**.
+- This is only a **measured-support eligibility** fact. CUPRA 349 is **not independently confirmed fault-free**, and its independence from previously accessed HealthCar UDS Thermal CUP2–CUP5 remains **UNVERIFIED**. No voltage-spread difference or HealthCar detector was scored in this screening.
+- The complete list of passed/failed sources is retained; five FTM sessions still count as *one* physical VW reference, not five separate controls. **Battery G6 acceptance remains false.**
+
 ## 4. Scientific decisions and next actions
 
 | Path | Current action | Status |
