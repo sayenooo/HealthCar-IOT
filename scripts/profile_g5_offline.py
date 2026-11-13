@@ -103,11 +103,20 @@ def profile_run(manifest, packages_dir, output_dir, timeout, interval, *, psutil
                 summary = json.loads(summary_path.read_text(encoding="utf-8"))
                 if (isinstance(summary, dict) and
                     summary.get("status") == "passed" and
+                    summary.get("stage") == "complete_source_separated_offline_verification" and
+                    summary.get("pinned_original_component_verifiers_completed") is True and
                     summary.get("post_run_inventory_completed") is True and
-                    summary.get("g5_full_acceptance") is False):
+                    summary.get("fully_integrated") is False and
+                    summary.get("g5_full_acceptance") is False and
+                    summary.get("g6_independent_ev_acceptance") is False and
+                    report["sample_count"] > 0):
                     report["status"] = "g5_offline_passed"
         if report["status"] != "g5_offline_passed":
-            report["error"] = "G5 did not produce a verified successful report"
+            report["error"] = (
+                "no readable process-tree RSS samples were collected"
+                if report["sample_count"] == 0 else
+                "G5 did not produce a verified successful report"
+            )
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
         report["error"] = "profiler or child failed: " + str(exc)
     finally:
