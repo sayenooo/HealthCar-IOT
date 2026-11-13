@@ -21,3 +21,36 @@ The decoder now calls `original_source_timestamp(column, values)`: identical ori
 A fresh local complete original four-CUPRA stateful verifier has **PASSED** all **362,316/362,316 output events**, including original **169,208/169,208** available archived predictions and **all 36,185 archived source-quality status records**. **Source SHA-256 original ZIP + 25 SHA-pinned required members matched**, and the exact full 521,412,724-byte output stream's SHA-256 was independently recalculated and agreed with the written verifier summary: `d74d92472a8cf3de563d034f65596ec879c98de0d7799529975320c1bf0799dc`. Records: 214,891 available, 147,425 unavailable, 206 monitoring notifications and 45,683 causal forecasts without source-future evaluation labels. Every original eligible prediction matched with numerical tolerance 1e-9. All source-specific expected source-quality labels matched. The verifier independently compares original 10-second source quality labels and each archived available frozen-model result. This work is on current host Python 3.13.5 and the one-SHA decoder; it is **NOT** the Python 3.12 + PyArrow canonical full G5 12/12 or independent scientifically diagnosed EV cooling failure validation.
 
 GitHub Actions currently cannot allocate even a zero-dependency hosted runner (`runner_id=0`, no steps, for Ubuntu 22.04/24.04); CI is separately blocked in [Issue #18](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system/issues/18).
+
+
+## Independent second full stateful replay — scoped G6 reproducibility PASS
+
+A **second newly started** execution from the same exact SHA-256-authenticated
+original Thermal ZIP decoded all 90,579 source snapshots and re-ran all four
+original frozen-model vehicle streams and source-quality checks. Both runs:
+
+- Completed **362,316 / 362,316** normalized stateful events, 169,208 exact
+  archived available reference matches and 36,185 original source-quality
+  reference matches.
+- Wrote complete files of exactly **521,412,724 bytes** each; neither left a
+  partially written final stream.
+- Independently verified exactly the same ordered, line-delimited SHA-256:
+
+`d74d92472a8cf3de563d034f65596ec879c98de0d7799529975320c1bf0799dc`
+
+- Independently computed identical *aggregate summary JSON SHA-256*:
+
+`a0086300bab838c0d911526df8903f1d9d3b06812e4823bb27f8aea499affcdb`
+
+Additional local source-only unit tests, including four timestamp precision and
+chronology regression tests: **52 / 52 PASS** on Python 3.13.5.
+
+**Scope:** two completed deterministic original **Thermal-only** executions,
+not two complete all-five original G5 runs. CI has not started due to
+GitHub-hosted runner allocation failure. The canonical 3.12 pinned dependency
+G5 and real EV external fault/control validation remain open.
+
+The current upstream PR #14 also already has the narrow pinned-grid fallback
+inside its original Thermal stateful verifier; this PR corrects the underlying
+decoded source-time precision so that fallback can successfully execute the
+full original stateful source rather than failing on the second snapshot.
