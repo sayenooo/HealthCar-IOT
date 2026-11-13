@@ -54,7 +54,13 @@ def checked_member(zipfile, name, hashes):
 
 
 def audit(archive, report):
-    archive,report=Path(archive).resolve(),Path(report).resolve()
+    archive_input = Path(archive)
+    report_input = Path(report)
+    # IMPORTANT: verify link status BEFORE resolve(); resolve() erases it.
+    # Neither original archives nor diagnostic output may be symlinks.
+    if archive_input.is_symlink() or report_input.is_symlink():
+        raise ValueError('Original ZIP/output symlinks are forbidden')
+    archive,report=archive_input.resolve(),report_input.resolve()
     if (not archive.is_file() or archive.is_symlink() or report.exists()
             or report.is_relative_to(archive.parent) or not report.parent.is_dir()):
         raise ValueError('Supply original regular source ZIP and new report outside source directory')
@@ -97,6 +103,7 @@ def audit(archive, report):
                 references[row_id]=(post,digest_record(adapt_result(e)))
                 reference_post_counts[post]+=1
     matched,notified,per_post=0,0,{}
+    canonical_stream = hashlib.sha256()
     # A post's history must NEVER be pooled with another charging post or EV.
     for post,group in raw.groupby(CAT[0],sort=True):
         if post not in SOURCES['session_source']['posts']:
@@ -120,6 +127,10 @@ def audit(archive, report):
             expected=references.pop(row['row_id'],None)
             if expected is None or expected!=(post,digest_record(event)):
                 raise ValueError('Mismatch with original frozen charging B event')
+            # Include post-group ordering, canonical event contents and exact
+            # per-source boundary in a stable byte-stream fingerprint.
+            canonical_stream.update((json.dumps(event, ensure_ascii=False,
+                allow_nan=False, sort_keys=True, separators=(',',':'))+'\n').encode('utf-8'))
             matched+=1
             notified+=int(event['decision']['notification'])
         per_post[post]=len(predicted)
@@ -135,6 +146,7 @@ def audit(archive, report):
         post_groups=len(per_post),matched_frozen_events=matched,
         reference_events_matched=matched,notified_events=notified,
         model_family=frozen['selected'],
+        normalized_event_stream_sha256=canonical_stream.hexdigest(),
         canonical_normalized_event_bytes_identical=True,
         source_separated=True,fully_integrated=False,
         g5_full_acceptance=False,g6_independent_ev_acceptance=False,
