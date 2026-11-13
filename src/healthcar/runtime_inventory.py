@@ -143,8 +143,10 @@ def legacy_from_normalized(record):
     }
     if risk is not None:
         event["probability_definition"] = risk["definition"]
-    for name in ("forecast_issued_at", "expected_snapshot_at",
-                 "history_latest_end"):
+    # An explicitly unknown issue clock is different from an omitted field:
+    # the adapter otherwise defaults it to as_of. Preserve the exact source.
+    event["forecast_issued_at"] = timing["forecast_issued_at"]
+    for name in ("expected_snapshot_at", "history_latest_end"):
         if timing[name] is not None:
             event[name] = timing[name]
     try:
