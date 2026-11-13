@@ -141,11 +141,17 @@ def extract_package(archive, destination, expected_root):
     with zipfile.ZipFile(archive) as source:
         # Validate all entries before writing any bytes.
         for info in source.infolist():
+            # CPython's ZipInfo may normalize backslashes into '/' in
+            # info.filename on Windows. orig_filename retains the unmodified
+            # member name. Check BOTH before extracting approved model bytes.
+            original_name = info.orig_filename
             path = PurePosixPath(info.filename)
-            if (path.is_absolute() or '..' in path.parts or '\\' in info.filename
+            if (path.is_absolute() or '..' in path.parts
+                    or '\\' in original_name or '\\' in info.filename
+                    or '\x00' in original_name
                     or not path.parts or path.parts[0] != expected_root
                     or stat.S_ISLNK(info.external_attr >> 16)):
-                raise ValueError('Unsafe archive member: ' + info.filename)
+                raise ValueError('Unsafe archive member: ' + original_name)
         source.extractall(destination)
     return destination / expected_root
 
