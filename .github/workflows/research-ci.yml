@@ -64,6 +64,27 @@ jobs:
             components/inverter/reference/runtime_sources.json
             components/research_packages.json
             src/healthcar/*.py
+      - name: Download optional PyArrow CPython 3.13 wheel for offline local original-ZIP check
+        if: matrix.python-version == '3.12'
+        continue-on-error: true
+        run: |
+          python -m pip download pyarrow==26.0.0 --no-deps --only-binary=:all: --platform manylinux_2_28_x86_64 --python-version 3.13 --implementation cp --abi cp313 --dest thermal-offline-wheel
+      - name: Export source-only Thermal G5 kit and optional local Parquet reader
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: g5-thermal-source-only
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            scripts/run_thermal_new_input.py
+            scripts/prepare_thermal_verified_input.py
+            components/thermal/scripts/*.py
+            components/thermal/protocol.json
+            components/thermal/reference/runtime_sources.json
+            components/research_packages.json
+            src/healthcar/*.py
+            thermal-offline-wheel/*.whl
   battery-checkpoint:
     runs-on: ubuntu-latest
     defaults:
