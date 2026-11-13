@@ -1,0 +1,49 @@
+{
+  "schema": "healthcar.g6.source_identity.v1",
+  "date": "2026-11-13",
+  "candidate": "TUM Bilfinger 2025 CUPRA Born 349",
+  "published_primary_source": "https://mediatum.ub.tum.de/1765567",
+  "prior_healthcar_source": "https://github.com/TUMFTM/electric-vehicle-uds-dataset",
+  "prior_inspected_aliases": [
+    "CUP2",
+    "CUP3",
+    "CUP4",
+    "CUP5"
+  ],
+  "published_measurement_coverage": {
+    "status": "ONE_MATCHING_MEASUREMENT_SUPPORT_BIN_ONLY",
+    "bms_soc_percent": [
+      0,
+      10
+    ],
+    "median_pack_probe_temperature_c": [
+      21.5,
+      22
+    ],
+    "charging_current_a": [
+      0,
+      5
+    ],
+    "id3_original_rows": 1265,
+    "cupra349_original_rows": 6691,
+    "id3_fixed_300s_blocks": 11,
+    "cupra349_fixed_300s_blocks": 45
+  },
+  "physical_vehicle_overlap": "UNKNOWN",
+  "physical_battery_pack_overlap": "UNKNOWN",
+  "independent_confirmed_fault_free_control": false,
+  "dated_physical_fault_onset_available": false,
+  "proof_of_independent_holdout": false,
+  "source_author_crosswalk_received": false,
+  "source_author_contact_sent": false,
+  "source_author_reply_published_with_permission": false,
+  "original_healthcar_battery_a_model_scored": false,
+  "battery_g6_accepted": false,
+  "decision": "EXCLUDE_FROM_INDEPENDENT_EV_CLAIMS_PENDING_AUTHOR_IDENTITY_AND_HEALTH_EVIDENCE",
+  "notes": [
+    "Both TUM groups use five CUPRA Born and related researchers, but physical overlap is not confirmed or excluded.",
+    "CUPRA 349 is a published partial plate-related designation; UDS CUP2-CUP5 are a different opaque alias system.",
+    "The public dictionaries describe non-equivalent temperature and voltage aggregations; apparent signal similarity is not physical identity proof.",
+    "The matched source bin establishes measurement availability only, never a verified healthy vehicle, model score or a new independent test."
+  ]
+}
