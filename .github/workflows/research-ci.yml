@@ -73,6 +73,7 @@ jobs:
           if-no-files-found: error
           path: |
             scripts/run_thermal_new_input.py
+            scripts/read_pinned_thermal_grid.py
             scripts/prepare_thermal_verified_input.py
             scripts/preflight_thermal_original_archive.py
             scripts/preflight_thermal_frozen_models.py
