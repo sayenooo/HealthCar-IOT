@@ -7,9 +7,12 @@ remain independent and G5/G6 scientific acceptance stays unchanged.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+import platform
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -157,6 +160,13 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
         "g5_full_acceptance": False,
         "g6_independent_ev_acceptance": False,
         "new_scientific_model_metrics": False,
+        "execution_environment": {
+            "python_version": platform.python_version(),
+            "os": platform.system(),
+            "os_release": platform.release(),
+            "architecture": platform.machine(),
+            "logical_cpu_count": os.cpu_count(),
+        },
     }
     _write_summary(output_dir, result)
     work = output_dir / "component_run"
@@ -167,6 +177,7 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
         "--timeout", str(step_timeout),
     ]
 
+    execution_start = time.perf_counter()
     try:
         with log_file.open("w", encoding="utf8") as log:
             try:
@@ -239,6 +250,12 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
         result["error"] = "fail-closed source/model orchestration: " + str(exc)
         return result
     finally:
+        # Monotonic offline wall time: runner + inventory; excludes the preflight
+        # archive hashing that occurs before creating this output directory.
+        # Not live EV inference latency or a peak-memory measurement.
+        result["execution_wall_seconds_excluding_archive_preflight"] = round(
+            time.perf_counter() - execution_start, 6
+        )
         # A failed manifest never becomes a successful combined report.
         # On any failure the old files remain local diagnostics only.
         if result["status"] != "passed":
