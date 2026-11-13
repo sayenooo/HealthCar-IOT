@@ -30,19 +30,21 @@ if (Test-Path -LiteralPath $OutputRoot) {
 }
 $resolvedSource = (Resolve-Path -LiteralPath $PackagesDir).Path
 
-$pyLauncher = Get-Command "py.exe" -ErrorAction SilentlyContinue
-if ($null -eq $pyLauncher) {
-    throw "Python Windows launcher py.exe was not found. Install official Python 3.12 with py launcher."
-}
-& $pyLauncher.Source -3.12 -c "import sys; assert sys.version_info[:2] == (3,12)"
-if ($LASTEXITCODE -ne 0) {
-    throw "Python 3.12 is required. Install it from python.org and rerun."
-}
-
-# Separate venv avoids changing the user's default Python packages.
+# Reuse the existing approved Python 3.12 environment when it is present.
+# py.exe is needed only to create a missing environment: the Windows launcher
+# may have no registered 3.12 installation even when the pinned venv works.
+# Preflight below still checks exact interpreter, dependencies and five ZIP SHAs.
 $venv = Join-Path $env:LOCALAPPDATA "HealthCar-g5-pinned-python312"
 $python = Join-Path $venv "Scripts/python.exe"
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
+    $pyLauncher = Get-Command "py.exe" -ErrorAction SilentlyContinue
+    if ($null -eq $pyLauncher) {
+        throw "Pinned Python 3.12 venv missing and py.exe unavailable. Install Python 3.12 to create the pinned environment."
+    }
+    & $pyLauncher.Source -3.12 -c "import sys; assert sys.version_info[:2] == (3,12)"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Pinned Python 3.12 venv missing; registered Python 3.12 required to create it."
+    }
     & $pyLauncher.Source -3.12 -m venv $venv
     if ($LASTEXITCODE -ne 0) { throw "Could not create Python 3.12 virtual environment." }
 }
