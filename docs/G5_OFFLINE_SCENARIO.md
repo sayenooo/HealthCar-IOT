@@ -129,3 +129,39 @@ SHA-256 preflight**, so it is not total preparation-to-finish time.
 It does **not** measure peak RAM of child model processes or live throughput.
 Those G6 measurements remain open until observed in a controlled
 five-original-package run. Keep detailed environment and raw source logs local.
+
+
+## 7. Optional G6 sampled process-tree RAM profile
+
+To collect a measured **sampled** memory trace when the five original archives
+are available, first install the optional dependency:
+
+```bash
+python -m pip install -r requirements-profiling.txt
+python scripts/profile_g5_offline.py \
+  --manifest examples/g5_offline/scenario.json \
+  --packages-dir /path/to/five-original-zips \
+  --output-dir /path/to/brand-new-profiled-g5-run \
+  --timeout 900 --sample-interval 0.1
+```
+
+This wrapper runs **exactly the existing G5 launcher** with unchanged original
+source/package checks, while sampling the launcher and its visible descendant
+processes using psutil. It writes the ordinary G5 result directory plus two
+sibling **local/private** files, `<output-dir>.profile.json` (small
+sanitized measurements) and `<output-dir>.profile.log` (potentially
+sensitive original-run output, **never publish**). All three destinations must
+be new. The profile includes the wall time **including original archive
+preflight**, RSS sample interval, sample count, maximum simultaneous visible
+process count, and **peak RSS across sampled process-tree snapshots**.
+A G5 failure leaves `status=failed` and `do_not_consume=true`.
+
+**Accuracy limits:** RSS is sampled, not a precise operating-system maximum:
+short-lived subprocesses and peaks between samples may be missed, and shared
+memory may be counted more than once across processes. This is **not** live EV
+latency, per-record throughput, physical failure validation, or a measured
+result from GitHub CI. Automated unit tests use fake process trees and mocked
+G5 completion; they do not run the original five ZIP packages. To close the
+performance checkpoint, capture at least one genuine five-package run on
+documented hardware and record the observed results without publishing
+original source data.
