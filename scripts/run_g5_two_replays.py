@@ -17,8 +17,14 @@ from healthcar.g5_reproducibility import compare
 
 def run_twice(manifest, packages_dir, output_root, *, timeout=1800,
               checker=evaluate, single_run=execute, comparator=compare):
-    sources = Path(packages_dir).resolve()
-    out = Path(output_root).resolve()
+    # Resolve only AFTER detecting aliases: a dangling output symlink can
+    # otherwise appear to be a fresh, safe output directory.
+    raw_source = Path(packages_dir)
+    raw_out = Path(output_root)
+    if raw_source.is_symlink() or raw_out.is_symlink():
+        raise ValueError('G5 source and output symlinks are forbidden')
+    sources = raw_source.resolve()
+    out = raw_out.resolve()
     if (out.exists() or not out.parent.is_dir() or out == sources
             or out.is_relative_to(sources) or sources.is_relative_to(out)
             or out.is_relative_to(ROOT)):
