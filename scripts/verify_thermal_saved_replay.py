@@ -73,7 +73,7 @@ def main():
     expected = {}; legacy_quality_count = 0
     def key(r):
         return (r['identity']['asset_id'], r['identity']['source_id'], r['task'], r['timing']['as_of'], r['prediction']['horizon'])
-    for line in (package/'results/healthcar_common_results.jsonl').open():
+    for line in (package/'results/healthcar_common_results.jsonl').open(encoding='utf-8'):
         event = json.loads(line)
         if event['asset_id'] not in selected_assets:
             continue
