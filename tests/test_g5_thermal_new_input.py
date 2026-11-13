@@ -148,3 +148,46 @@ def test_unsafe_zip_does_not_deserialize_joblib(tmp_path):
     bad=tmp_path/'untrusted.zip';bad.write_bytes(b'not an original source archive')
     with pytest.raises(thermal.ThermalInputError,match='unapproved original Thermal archive'):
         thermal.original_models(bad,'CUP2')
+
+
+def test_interrupted_thermal_model_never_promotes_partial_as_pass(monkeypatch,tmp_path):
+    folder=prepare(tmp_path,monkeypatch)
+    actual_runtime=thermal.ThermalSessionRuntime
+
+    class FailingAfterFirstSnapshot:
+        def __init__(self, **kwargs):
+            self.original=actual_runtime(**kwargs)
+            self.steps=0
+
+        def step(self,row):
+            self.steps+=1
+            if self.steps==2:
+                raise RuntimeError('injected frozen model failure')
+            return self.original.step(row)
+
+    monkeypatch.setattr(thermal,'ThermalSessionRuntime',FailingAfterFirstSnapshot)
+    destination=tmp_path/'cut_short'
+    with pytest.raises(thermal.ThermalInputError,match='no accepted summary'):
+        thermal.run(folder/'manifest.json',
+                    folder/'completed_snapshots.csv',tmp_path/'unused.zip',
+                    destination,model_loader=models)
+    assert (destination/'thermal_new_input_results.jsonl.partial').exists()
+    assert not (destination/'thermal_new_input_results.jsonl').exists()
+    assert not (destination/'summary.json').exists()
+    failure=json.loads((destination/'failure.json').read_text())
+    assert failure['status']=='failed' and failure['do_not_consume'] is True
+
+
+def test_stream_length_and_byte_count_attested(monkeypatch,tmp_path):
+    folder=prepare(tmp_path,monkeypatch,n=8)
+    destination=tmp_path/'full'
+    report=thermal.run(folder/'manifest.json',
+                       folder/'completed_snapshots.csv',tmp_path/'unused.zip',
+                       destination,model_loader=models)
+    full=destination/'thermal_new_input_results.jsonl'
+    assert report['normalized_results']==32
+    assert len(full.read_bytes().splitlines())==32
+    assert report['result_jsonl_sha256']==thermal.sha_file(full)
+    assert report['result_jsonl_bytes']==full.stat().st_size
+    assert report['output_streamed_atomically_after_full_count_verified'] is True
+    assert not (destination/'thermal_new_input_results.jsonl.partial').exists()
