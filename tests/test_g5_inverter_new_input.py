@@ -121,8 +121,8 @@ def test_rehashed_changed_feature_is_still_blocked(monkeypatch,tmp_path):
 @pytest.mark.parametrize('edit,match',[
     (lambda c,r:(c+['future_vce_target'],[{**x,'future_vce_target':'0'} for x in r]),
      'exactly approved'),
-    (lambda c,r:(c,r[1:]),'original IGBT source session'),
-    (lambda c,r:(c,list(reversed(r))),'original IGBT source session'),
+    (lambda c,r:(c,r[1:]),'modified historical IGBT feature/clock'),
+    (lambda c,r:(c,list(reversed(r))),'modified historical IGBT feature/clock'),
     (lambda c,r:(c,[{**r[0],'switching_capture':'False'}]+r[1:]),'switching-capture'),
 ])
 def test_no_future_targets_or_cherry_picked_source(monkeypatch,tmp_path,edit,match):
