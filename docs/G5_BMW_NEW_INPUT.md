@@ -107,6 +107,39 @@ research-only notifications. Do **not publish** raw rows or identifiable
 measurements. A model exception or invalid declaration aborts the run and does
 not create a completed output directory.
 
+## Reproducible original-source preparation (recommended)
+
+You can generate the exact versioned CSV and JSON manifest directly from the
+pinned original BMW research archive, without editing a SHA-256 manually:
+
+```bash
+python scripts/prepare_bmw_verified_input.py \
+  --original-battery-zip "/path/to/HealthCar_Battery_Completed_Research_Package(2).zip" \
+  --trip TripA01 \
+  --output-dir /path/to/brand-new-prepared-bmw-input
+
+python scripts/run_bmw_new_input.py \
+  --manifest /path/to/brand-new-prepared-bmw-input/manifest.json \
+  --input /path/to/brand-new-prepared-bmw-input/completed_windows.csv \
+  --original-battery-zip "/path/to/HealthCar_Battery_Completed_Research_Package(2).zip" \
+  --verify-original-raw-windows \
+  --output-dir /path/to/brand-new-bmw-results
+```
+
+The preparation step verifies whole-ZIP SHA-256, the original trip's Git-blob
+hash, source dimensions and sample clock, checks the original model file against
+the original package's evidence SHA, computes the **100-sample means using the
+original research binning**, and independently rechecks every exported window.
+It discards incomplete end-of-trip bins. Outputs are local/private:
+`completed_windows.csv`, `manifest.json`, and
+`input_generation_summary.json`. The second command **rechecks** the source
+ZIP and recalculates each submitted mean before running the original frozen
+model; preparation alone is not inference.
+
+This is a reproduction of **historical source inputs**, not a new independently
+collected EV dataset. The actual vehicle VIN remains unverified; no physical
+fault labels or independent scientific acceptance are obtained.
+
 ## Optional original BMW raw-source attestation
 
 The adapter now supports a stricter run mode:
@@ -150,7 +183,11 @@ four components remains unimplemented.
 
 ## What is tested and what is not
 
-The unit tests are explicitly **synthetic**. The raw source reconstruction
+The unit tests are explicitly **synthetic**. The source-preparation
+end-to-end regression builds an artificial original-style ZIP, generates
+completed windows plus a versioned manifest, then passes the CSV through the
+actual BMW runtime with a **mocked frozen model**; it does not load the private
+original model in CI. The raw source reconstruction
 tests use generated 0.1-second CSVs and deliberately corrupt the input mean,
 raw Git blob, clock, source length, or completeness; they do not stand in for
 an original privately held BMW source package.  They verify a real invocation
