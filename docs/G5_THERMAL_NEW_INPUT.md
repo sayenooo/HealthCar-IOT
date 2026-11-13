@@ -7,7 +7,7 @@
 ```bash
 python scripts/prepare_thermal_verified_input.py \
   --original-thermal-zip "/private/HealthCar_Thermal_Research_Package(2).zip" \
-  --asset CUP2 --session CUP2_00000 --limit 5 \
+  --asset CUP2 --session CUP2_00343 --limit 20 \
   --output-dir /private/thermal_cup2_source
 
 python scripts/run_thermal_new_input.py \
