@@ -52,7 +52,7 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
         "code_sha256": {"tests/synthetic_fixture.py": "b" * 64},
         "dependency_versions": {
             package: "0.0.0-synthetic"
-            for package in REPRODUCIBILITY_DISTRIBUTIONS
+            for package in sorted(REPRODUCIBILITY_DISTRIBUTIONS)
         },
         "fully_integrated": False,
         "ev_component_acceptance_changed": False,
