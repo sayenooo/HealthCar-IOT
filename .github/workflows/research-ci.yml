@@ -82,6 +82,23 @@ jobs:
             components/thermal/reference/runtime_sources.json
             components/research_packages.json
             src/healthcar/*.py
+      - name: Export source-only Charging G5 new-input kit
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: g5-charging-source-only
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            scripts/read_pinned_charging_grid.py
+            scripts/charging_current_source.py
+            scripts/prepare_charging_current_verified_input.py
+            scripts/run_charging_current_new_input.py
+            components/charging/scripts/*.py
+            components/charging/reference/runtime_sources.json
+            components/charging/monitoring_protocol.json
+            components/charging/session_risk_protocol.json
+            src/healthcar/*.py
   battery-checkpoint:
     runs-on: ubuntu-latest
     defaults:
