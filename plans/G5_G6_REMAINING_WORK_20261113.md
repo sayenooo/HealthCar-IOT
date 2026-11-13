@@ -1,0 +1,45 @@
+# HealthCar — evidence-first remaining work tracker (13 Nov 2026)
+
+**Owner policy:** Keep PR #14 **Draft** and main unchanged. Model/device claims must not exceed source provenance. This is an execution checkpoint, not a declaration that the product is finished.
+
+## Verified vs not yet accepted
+
+| Workstream | Actual established evidence | Next required acceptance | Status |
+|---|---|---|---|
+| Five original packages | All five ZIP identities and source scopes documented; earlier full 12-step runner passed on an older checkpoint | New latest-PR 12/12 original source run, exact stream SHA/counts and post-run inventory; current most relevant real re-run **failed due to Thermal 900s timeout**, default now increased to 1800 but not yet proven | **OPEN / P0** |
+| Battery historical BMW new-input | Eight real original BMW trips, 555 completed windows, 547 exact frozen reference matches, original raw 0.1s source audit | Controlled canonical 3.12 environment; true new independent physical EV with known outcomes | **Historical engineering path PASS; independent science OPEN** |
+| Motor-A Paderborn | Twelve original laboratory held-out bearings, 952/952 exact normalized event matches; 371 reviews, 80 bounded notifications | Original raw MAT waveform preprocessing provenance; new independent physical motor/domain | **Historical feature replay PASS; raw/science OPEN** |
+| Motor-B PRONOSTIA | Six original held-out bearings, 7532 source records, 7497/7497 exact source-reference forecast event matches, 35 causal unavailables | Recheck raw waveform extraction; canonical 3.12 full original replay; prospective target validation | **Historical feature replay PASS; raw/science OPEN** |
+| Inverter source-aware input | Two-task IGBT session adapter + producer + synthetic tamper/clock tests submitted in Draft PR | Confirm CI on exact head; run original seven IGBT sessions (622 captures, 1244 normalized outputs), verify against immutable archived events | **IN PROGRESS / P0** |
+| Thermal source-aware new input | Existing frozen CUPRA monitoring + 30/60/120 s runtimes and source verification | Complete source-bound input/manifest, original test, optimize/measure large 362316-record runtime; 1800s restart-safe full runner | **OPEN / P0** |
+| Charging source-aware new input | Existing original charging-current and station-event research runtimes | Separate source/task/clock/entity-adapters, original source/model replay; preserve station vs vehicle identity | **OPEN / P0** |
+| Multi-source routing | Common normalized result schema, strict offline runner, source inventory and 5-ZIP checksum manifest | One configuration that routes supported **new source inputs to frozen model**, not merely stored results, across all five source-specific components | **OPEN / P0** |
+| G6 robustness | Fail-closed source, SHA, clock and model error tests on several individual runtimes; two-run comparator and optional RSS profiler authored | Two physically separate **successful** latest-branch 5-ZIP runs; compare exact streams; measured RAM/time, recovery/partial-run tests on declared hardware | **OPEN / P0** |
+| Independent physical EV science | Historical BMW voltage/source replay and laboratory Motor, IGBT, Thermal, Charging sources; no accepted external EV fault/control benchmark | New **independent** EV cohort with failure/service labels and normal controls; blind holdout metrics, confidence intervals and leakage audit | **BLOCKED ON EXTERNAL DATA / SCIENTIFIC P0** |
+
+## Exact next engineering tasks
+
+1. Finish Inverter adapter CI, run against **all seven original sessions** with frozen held-out device folds, verify each result and notification against archived event reference. Do not confuse 622 captures with 622 independent physical devices.
+2. Implement Thermal new input from **source-bound completed CUPRA observations** (four cars) and preserve three future horizons. Profile, reduce expensive per-record work without changing predictions, and prevent accepting partial Thermal streams.
+3. Implement separate Charging current and technical station-session entry points. A station termination classifier does **not** diagnose an EV battery fault.
+4. Rerun **all five original pinned packages** with a new output directory and 1800 s maximum stage time. Require 12/12 status, complete five-stream hash attestations, exact task coverage, source-aware inventory; no partial PASS.
+5. Execute a *second independent* five-package run in the **same documented Python/dependency/hardware environment**, then check with `scripts/compare_g5_runs.py` and log actual peak sampled memory/offline wall clock. Only then claim engineering reproducibility.
+6. Produce end-to-end example reports for normal, review/notification, missing/broken/out-of-order source records with strict source separation. Cross-component outputs should be **grouped, never merged into one fictitious EV health score**.
+
+## Scientific risk before any final defense
+
+- Historical source replay results are **numerical equivalence** checks, not evidence of external accuracy, real fault recall or deployment suitability.
+- Battery selected voltage estimator did not uniformly improve over its own Ridge baseline (reported 1.420 V vs 1.143 V MAE). It must be reported rather than hidden.
+- Paderborn selected fusion branch underperformed vibration-only in reported Macro F1 (0.619 vs 0.748). A stronger vibration-only branch is not interchangeable with the frozen fusion runtime.
+- Inverter monitoring gain (1.9%), Thermal monitoring gain (2.1%) and Charging current gain (1.54%) each fall below the stated 5% practically useful threshold in their respective source experiments.
+- Lab vibration forecasts, IGBT Vce trajectories, CUPRA coolant-temperature forecasts, charging technical termination and BMW pack voltage are **different physical targets/clock domains**, not ten validated fault-diagnosis capabilities.
+
+## One user/professor dependency — do not ask for account access or payment
+
+**Needed to close independent EV validation:** a legally usable dataset (or controlled evaluation by the data holder) containing vehicle pseudonym, timestamped and calibrated pack/thermal/charging operating telemetry, objectively confirmed diagnostic/failure or service-repair incident time and category, comparable *unfailed* matched control vehicles, plus data collection/sampling/unit metadata and documentation of which vehicles/trips were used for model development.
+
+Request **authorization and data contract first**; do not request or share passwords, Chinese phone verification codes, driver names, VINs or other personal identifiers. If raw sharing is restricted, a professor/company can run a frozen signed model and return aggregate confusion counts and subgroup evaluations on their premises. Record train/test independence and event adjudication before reporting accuracy.
+
+This external data is the single item that cannot be reconstructed from the project's original ZIP files or generated synthetically. The assistant can handle code, verification, experiment design, baseline comparisons and documentation with already-approved sources.
+
+**Next honest milestone:** original seven-session Inverter new-input PASS (not yet established at this checkpoint); then Thermal and Charging source adapters; then a fresh true 12/12 G5 run.
