@@ -69,8 +69,8 @@ def execute(manifest, packages_dir, output_dir, *, timeout=1800,
         "post_run_evidence_verified": verified,
         "g5_full_acceptance": False,
         "g6_engineering_accepted": False,
-        "original_five_verifiers_completed": result.get("pinned_original_component_verifiers_completed") is True,
-        "post_run_inventory_completed": result.get("post_run_inventory_completed") is True,
+        "original_five_verifiers_completed": passed and verified,
+        "post_run_inventory_completed": passed and verified,
     }
 
 
