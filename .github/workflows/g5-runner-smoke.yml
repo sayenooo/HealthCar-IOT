@@ -1,0 +1,23 @@
+name: HealthCar runner-allocation diagnostic
+
+on:
+  push:
+    branches:
+      - feat/g5-original-archive-verification-20261113
+    paths:
+      - .github/workflows/g5-runner-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm hosted runner assigned
+        shell: bash
+        run: |
+          echo "HealthCar diagnostic: hosted runner allocated."
+          echo "No checkout, downloads, packages, data or models."
