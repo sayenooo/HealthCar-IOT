@@ -52,8 +52,13 @@ def fake_launcher(monkeypatch, *, exit_code, create_success_report):
             out = Path(command[command.index("--output-dir") + 1])
             out.mkdir()
             (out / "summary.json").write_text(json.dumps({
-                "status": "passed", "post_run_inventory_completed": True,
+                "status": "passed",
+                "stage": "complete_source_separated_offline_verification",
+                "pinned_original_component_verifiers_completed": True,
+                "post_run_inventory_completed": True,
+                "fully_integrated": False,
                 "g5_full_acceptance": False,
+                "g6_independent_ev_acceptance": False,
             }))
         return FakeChild()
 
@@ -117,3 +122,55 @@ def test_invalid_profiling_settings_create_no_files(tmp_path, interval, timeout)
         )
     assert not out.exists()
     assert not (tmp_path / "blocked.profile.json").exists()
+
+
+
+def test_profile_without_any_readable_rss_sample_does_not_claim_success(
+    monkeypatch, tmp_path
+):
+    """Successful synthetic G5 execution alone does not prove RAM was sampled."""
+    fake_launcher(monkeypatch, exit_code=0, create_success_report=True)
+
+    class UnreadablePsutil(FakePsutil):
+        def Process(self, pid):
+            class NoRss(FakeProcess):
+                def memory_info(self):
+                    raise RuntimeError("process disappeared before RSS sampling")
+            return NoRss(pid, 0)
+
+    out = tmp_path / "no_samples"
+    report = profiling.profile_run(
+        "fixed-manifest.json", "sources", out, 900, 0.1,
+        psutil_module=UnreadablePsutil(),
+    )
+    assert report["child_exit_code"] == 0
+    assert report["sample_count"] == 0
+    assert report["sampled_peak_process_tree_rss_bytes"] is None
+    assert report["status"] == "failed"
+    assert report["do_not_consume"] is True
+    assert "no readable process-tree RSS samples" in report["error"]
+    assert json.loads((tmp_path / "no_samples.profile.json").read_text()) == report
+
+
+def test_profile_refuses_incomplete_success_summary_even_with_rss(monkeypatch, tmp_path):
+    """Exit zero with only a partial status report is not a verified scenario."""
+    fake_launcher(monkeypatch, exit_code=0, create_success_report=True)
+    original = profiling.subprocess.Popen
+
+    def partial_child(command, **kwargs):
+        child = original(command, **kwargs)
+        path = Path(command[command.index("--output-dir") + 1]) / "summary.json"
+        summary = json.loads(path.read_text())
+        summary["pinned_original_component_verifiers_completed"] = False
+        path.write_text(json.dumps(summary))
+        return child
+
+    monkeypatch.setattr(profiling.subprocess, "Popen", partial_child)
+    report = profiling.profile_run(
+        "fixed-manifest.json", "sources", tmp_path / "partial", 900, 0.1,
+        psutil_module=FakePsutil(),
+    )
+    assert report["child_exit_code"] == 0
+    assert report["sample_count"] == 1
+    assert report["status"] == "failed"
+    assert report["do_not_consume"] is True
