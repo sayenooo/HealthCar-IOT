@@ -63,6 +63,26 @@ def fake_launcher(monkeypatch, *, exit_code, create_success_report):
         return FakeChild()
 
     monkeypatch.setattr(profiling.subprocess, "Popen", fake_popen)
+
+    def synthetic_evidence(run):
+        # Fixture stub only: production uses the real five-stream SHA-256
+        # cross-check of runner, inventory and top-level G5 attestations.
+        summary = json.loads((Path(run) / "summary.json").read_text())
+        if not (
+            summary.get("status") == "passed"
+            and summary.get("stage") == "complete_source_separated_offline_verification"
+            and summary.get("pinned_original_component_verifiers_completed") is True
+            and summary.get("post_run_inventory_completed") is True
+            and summary.get("fully_integrated") is False
+            and summary.get("g5_full_acceptance") is False
+            and summary.get("g6_independent_ev_acceptance") is False
+        ):
+            raise ValueError("synthetic G5 summary incomplete")
+        return {"streams": {name: "a" * 64 for name in (
+            "battery", "motor", "inverter", "thermal", "charging"
+        )}}
+
+    monkeypatch.setattr(profiling, "inspect_completed_g5", synthetic_evidence)
     return observed
 
 
@@ -80,6 +100,9 @@ def test_profile_success_records_sampled_not_exact_memory(monkeypatch, tmp_path)
     )
     assert len(commands) == 1
     assert report["status"] == "g5_offline_passed"
+    assert report["attested_components"] == sorted([
+        "battery", "motor", "inverter", "thermal", "charging"
+    ])
     assert report["sample_count"] == 1
     assert report["sampled_peak_process_tree_rss_bytes"] == 323
     assert report["max_visible_processes"] == 2
@@ -217,3 +240,26 @@ def test_profiler_cli_default_matches_real_thermal_timeout_fix(
     timeout = commands[0][commands[0].index("--timeout") + 1]
     assert timeout == "1800"
     assert '"g5_offline_passed"' in capsys.readouterr().out
+
+
+
+def test_successful_exit_and_forged_status_without_five_streams_fails_profile(
+    monkeypatch, tmp_path
+):
+    """A plausible G5 summary alone is NOT five-model completion evidence."""
+    fake_launcher(monkeypatch, exit_code=0, create_success_report=True)
+    from healthcar.g5_reproducibility import evidence as actual_evidence
+    monkeypatch.setattr(profiling, "inspect_completed_g5", actual_evidence)
+
+    out = tmp_path / "unattested"
+    report = profiling.profile_run(
+        "synthetic_manifest", "synthetic_sources", out, 1800, 0.1,
+        psutil_module=FakePsutil(),
+    )
+    assert report["child_exit_code"] == 0
+    assert report["sample_count"] == 1
+    assert report["status"] == "failed"
+    assert report["do_not_consume"] is True
+    assert "original runner summary" in report["error"]
+    assert "attested_components" not in report
+    assert json.loads((tmp_path / "unattested.profile.json").read_text()) == report
