@@ -240,3 +240,71 @@ def test_timeout_is_validated_before_any_source_or_output(tmp_path):
     assert not (tmp_path/"run").exists()
     with pytest.raises(scenario.ScenarioError, match="timeout"):
         scenario.run_scenario(MANIFEST, folder, tmp_path/"run", step_timeout=100000)
+
+
+
+def test_overall_runner_timeout_fails_closed_and_retry_uses_fresh_directory(
+    monkeypatch, tmp_path
+):
+    """A hung child must never report success; a fresh retry can recover."""
+    source = source_folder(tmp_path)
+    observed = []
+
+    def fake_archives(packages_dir, registry):
+        return {name: packages_dir / entry["file"]
+                for name, entry in registry.items()}
+
+    def timeout_runner(cmd, *, cwd, stdout, stderr, timeout, check):
+        observed.append(("timeout", timeout))
+        raise subprocess.TimeoutExpired(cmd=cmd, timeout=timeout)
+
+    monkeypatch.setattr(scenario, "resolve_archives", fake_archives)
+    monkeypatch.setattr(scenario.subprocess, "run", timeout_runner)
+    failed_dir = tmp_path / "failed_attempt"
+    failed = scenario.run_scenario(MANIFEST, source, failed_dir, step_timeout=1)
+
+    assert observed == [("timeout", len(REQUIRED_STEPS) + 301)]
+    assert failed["status"] == "failed"
+    assert failed["stage"] == "component_timeout"
+    assert failed["do_not_consume"] is True
+    assert failed["pinned_original_component_verifiers_completed"] is False
+    assert not (failed_dir / "runtime_report" / "report.md").exists()
+    assert json.loads((failed_dir / "summary.json").read_text())["status"] == "failed"
+
+    # Failed attempt is immutable by default; never recycle its directory.
+    with pytest.raises(scenario.ScenarioError, match="already exists"):
+        scenario.run_scenario(MANIFEST, source, failed_dir)
+
+    # A new run directory allows recovery; fixture runner is NOT real inference.
+    patch_source_and_runner(monkeypatch)
+    recovered_dir = tmp_path / "recovered_attempt"
+    recovered = scenario.run_scenario(MANIFEST, source, recovered_dir)
+    assert recovered["status"] == "passed"
+    assert recovered["post_run_inventory_completed"] is True
+    assert recovered["g5_full_acceptance"] is False
+    assert recovered["g6_independent_ev_acceptance"] is False
+    assert json.loads((failed_dir / "summary.json").read_text())["status"] == "failed"
+
+
+def test_runner_os_error_keeps_failure_summary_and_blocks_reuse(
+    monkeypatch, tmp_path
+):
+    """Process launch errors are diagnostic, never treated as a completed run."""
+    source = source_folder(tmp_path)
+
+    def fake_archives(packages_dir, registry):
+        return {name: packages_dir / entry["file"]
+                for name, entry in registry.items()}
+
+    def broken_runner(cmd, *, cwd, stdout, stderr, timeout, check):
+        raise OSError("synthetic process start failure")
+
+    monkeypatch.setattr(scenario, "resolve_archives", fake_archives)
+    monkeypatch.setattr(scenario.subprocess, "run", broken_runner)
+    out = tmp_path / "launch_error"
+    result = scenario.run_scenario(MANIFEST, source, out)
+    assert result["status"] == "failed"
+    assert result["do_not_consume"] is True
+    assert "synthetic process start failure" in result["error"]
+    assert json.loads((out / "summary.json").read_text())["status"] == "failed"
+    assert not (out / "runtime_report" / "report.md").exists()
