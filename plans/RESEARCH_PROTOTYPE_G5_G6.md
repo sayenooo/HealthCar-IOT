@@ -8,7 +8,7 @@ The [full verification](../reports/full_component_check_20261113/README.md) comp
 
 ## Next bounded deliverable: G5 replay orchestration
 
-Status: **planned**, not implemented by this documentation update.
+Status: **in progress**. The first [saved-result playback increment](../docs/RESEARCH_REPLAY.md) provides a source manifest, checked playback and a readable report across all five components. It does not yet route raw/source inputs through models; full G5 acceptance remains open.
 
 1. Inspect the existing runner, component runtime APIs and result adapter; reuse their validation and source boundaries.
 2. Define a versioned scenario manifest listing source/package identity, physical asset, clock domain, task, input path and model reference. Separate replay order from source time. Reject incompatible sources and ambiguous identity.

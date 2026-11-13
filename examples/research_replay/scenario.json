@@ -1,0 +1,169 @@
+{
+  "schema_version": "healthcar.saved_replay.v1",
+  "mode": "saved_result_playback",
+  "streams": [
+    {
+      "id": "battery_01",
+      "path": "battery_01.jsonl",
+      "sha256": "ed6ec9d07c1c0ecd5a9747f54fd60f7900641b8deb7f537d5b26a5cdeda73794",
+      "identity": {
+        "asset_id": "BMW_I3_SOURCE_VEHICLE_UNVERIFIED_ID",
+        "asset_type": "road_ev",
+        "component": "battery",
+        "evidence_domain": "retrospective_8_trip_voltage_pattern_screening",
+        "source_id": "BMW_PRIMARY_TripA01"
+      },
+      "time_basis": "trip_elapsed_seconds",
+      "tasks": [
+        "voltage_monitoring"
+      ]
+    },
+    {
+      "id": "battery_02",
+      "path": "battery_02.jsonl",
+      "sha256": "ade9e6e0e0cf58f3d0aca80a4a69fdfc6061d2dc0b78d64fbd6bad552bfe744b",
+      "identity": {
+        "asset_id": "NASA_LAB_B0005",
+        "asset_type": "laboratory_cell",
+        "component": "battery",
+        "evidence_domain": "heldout_laboratory_capacity_research",
+        "source_id": "NASA_SECONDARY_CAPACITY"
+      },
+      "time_basis": "recorded_discharge_cycle",
+      "tasks": [
+        "lab_soh_forecast"
+      ]
+    },
+    {
+      "id": "charging_03",
+      "path": "charging_03.jsonl",
+      "sha256": "7e5ec4d6cf0c8130e5a9dee8f82fb0f80890df3109a7891be90d4180f0ede467",
+      "identity": {
+        "asset_id": "OSF94gkc_trial_00341f8fda126945",
+        "asset_type": "controlled_charging_test_recording",
+        "component": "charging",
+        "evidence_domain": "controlled_PQ_charging_response",
+        "source_id": "OSF94gkc:664e1b3f6465499c02c34e6c974bf6fdfb7b797c6a0839813e425bc85e03e74d"
+      },
+      "time_basis": "seconds_since_individual_recording_start",
+      "tasks": [
+        "charging_current_response_monitoring"
+      ]
+    },
+    {
+      "id": "charging_04",
+      "path": "charging_04.jsonl",
+      "sha256": "071f275ba9424bad8475bd6437ec162a010f2227f506f9c8e73a263d38800420",
+      "identity": {
+        "asset_id": "OSF94gkc_trial_00341f8fda126945",
+        "asset_type": "controlled_charging_test_recording",
+        "component": "charging",
+        "evidence_domain": "controlled_PQ_charging_response_main_subset_no_physical_EV_holdout",
+        "source_id": "OSF94gkc:664e1b3f6465499c02c34e6c974bf6fdfb7b797c6a0839813e425bc85e03e74d"
+      },
+      "time_basis": "seconds_since_individual_recording_start",
+      "tasks": [
+        "charging_current_response_expectation",
+        "charging_current_response_monitoring"
+      ]
+    },
+    {
+      "id": "charging_05",
+      "path": "charging_05.jsonl",
+      "sha256": "76bbf676c3a215aaa0193349564a228e177095d1160b4f0f6a81d5e6cabfb09d",
+      "identity": {
+        "asset_id": "CN_figshare28182251_post_81",
+        "asset_type": "reported_charging_post_identifier",
+        "component": "charging",
+        "evidence_domain": "China_released_completed_sessions_temporal_test_known_charging_posts",
+        "source_id": "Figshare28182251v3:row_392845"
+      },
+      "time_basis": "source_local_timestamp_timezone_unconfirmed",
+      "tasks": [
+        "session_technical_termination_risk"
+      ]
+    },
+    {
+      "id": "inverter_06",
+      "path": "inverter_06.jsonl",
+      "sha256": "584d5c242cfef0e97d7d4abc78812c2ad37d53d0ae0dc2b1e9c337d3cbc19d8b",
+      "identity": {
+        "asset_id": "NASA_IGBT_Device2",
+        "asset_type": "laboratory_power_semiconductor",
+        "component": "inverter",
+        "evidence_domain": "NASA accelerated thermally overstressed IGBT; not EV inverter validation",
+        "source_id": "IGBTAgingData_04022009/Data/Thermal Overstress Aging with Square Signal at gate and SMU data/Aging Data/Device 2/Device2  1.mat"
+      },
+      "time_basis": "session_elapsed_seconds",
+      "tasks": [
+        "conditional_vce_monitoring",
+        "future_vce_indicator"
+      ]
+    },
+    {
+      "id": "motor_07",
+      "path": "motor_07.jsonl",
+      "sha256": "33e43b6df7beec9e9e097e419142149e186ddcb61caa2cddbcbb0d367d46045a",
+      "identity": {
+        "asset_id": "PADERBORN_K001",
+        "asset_type": "laboratory_drive_bearing",
+        "component": "motor",
+        "evidence_domain": "Paderborn laboratory drive-bearing condition",
+        "source_id": "K001/N15_M07_F10_K001_1.mat"
+      },
+      "time_basis": "source_measurement_datetime",
+      "tasks": [
+        "bearing_condition_monitoring"
+      ]
+    },
+    {
+      "id": "motor_08",
+      "path": "motor_08.jsonl",
+      "sha256": "ab012690e086aaf6fdc85714cc1c800fbfa1db88713d8ff9aa63033612c43f51",
+      "identity": {
+        "asset_id": "PRONOSTIA_Bearing1_1",
+        "asset_type": "laboratory_drive_bearing",
+        "component": "motor",
+        "evidence_domain": "PRONOSTIA laboratory future vibration indicator",
+        "source_id": "acc_00006.csv"
+      },
+      "time_basis": "test_elapsed_seconds",
+      "tasks": [
+        "future_vibration_indicator"
+      ]
+    },
+    {
+      "id": "thermal_09",
+      "path": "thermal_09.jsonl",
+      "sha256": "23dcbbcf915184bc96b9efa018afac787a46b918bae1dce6cb748b8e2b2d6faa",
+      "identity": {
+        "asset_id": "CUP5",
+        "asset_type": "road_ev",
+        "component": "thermal",
+        "evidence_domain": "TUM_CUPRA_Born_4_vehicle_temperature_research",
+        "source_id": "TUM_UDS_CUP5_00000"
+      },
+      "time_basis": "source_timestamp_timezone_unspecified",
+      "tasks": [
+        "coolant_inlet_temperature_monitoring"
+      ]
+    },
+    {
+      "id": "thermal_10",
+      "path": "thermal_10.jsonl",
+      "sha256": "6ea67e88fe116c675ac412c1f8d01de01aec720d72e23ed5dc663e4a9ae0c361",
+      "identity": {
+        "asset_id": "CUP5",
+        "asset_type": "road_ev",
+        "component": "thermal",
+        "evidence_domain": "TUM_CUPRA_Born_4_vehicle_temperature_research",
+        "source_id": "TUM_UDS_CUP5_00001"
+      },
+      "time_basis": "source_timestamp_timezone_unspecified",
+      "tasks": [
+        "coolant_inlet_temperature_forecast",
+        "coolant_inlet_temperature_monitoring"
+      ]
+    }
+  ]
+}

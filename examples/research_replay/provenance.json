@@ -1,0 +1,141 @@
+{
+  "description": "Unmodified representative source events from tests/fixtures/component_events.json; sparse examples, not continuous traces.",
+  "sources": [
+    {
+      "file": "healthcar_battery_events.jsonl",
+      "sha256": "156fa85f494a4208fc4c729429b54e22c66d8e084d886e604cb8465cf41c2a1d"
+    },
+    {
+      "file": "healthcar_charging_results.jsonl",
+      "sha256": "8c7d45fb81d825a46981caf98a0658b3ffc5926d51640c700f6d31ba40558632"
+    },
+    {
+      "file": "healthcar_session_risk_results.jsonl",
+      "sha256": "bca2a17b5405ba7911c61b1a573565e03dbd7b8530b82f7fc6f62edbe00535a7"
+    },
+    {
+      "file": "inverter_events.jsonl",
+      "sha256": "6b395a07d2b12e44fad2139a447a6ff7c07d297b2f1a1be67ac39b8e0fb33fa1"
+    },
+    {
+      "file": "motor_events.jsonl",
+      "sha256": "dbbf7a1ef8ed4900aeafbc1e3df2255a8819d3bd62bd71252041d7d006a9bb25"
+    },
+    {
+      "file": "healthcar_common_results.jsonl",
+      "sha256": "ee108549a37e64b6ca341def83eb3e34a12527ff1cdbf18b9c33cf925da2d622"
+    }
+  ],
+  "streams": [
+    {
+      "stream": "battery_01",
+      "original_rows": [
+        {
+          "source_file": "healthcar_battery_events.jsonl",
+          "line_number": 1
+        },
+        {
+          "source_file": "healthcar_battery_events.jsonl",
+          "line_number": 2
+        }
+      ]
+    },
+    {
+      "stream": "battery_02",
+      "original_rows": [
+        {
+          "source_file": "healthcar_battery_events.jsonl",
+          "line_number": 556
+        }
+      ]
+    },
+    {
+      "stream": "charging_03",
+      "original_rows": [
+        {
+          "source_file": "healthcar_charging_results.jsonl",
+          "line_number": 1
+        }
+      ]
+    },
+    {
+      "stream": "charging_04",
+      "original_rows": [
+        {
+          "source_file": "healthcar_charging_results.jsonl",
+          "line_number": 6
+        },
+        {
+          "source_file": "healthcar_charging_results.jsonl",
+          "line_number": 8
+        }
+      ]
+    },
+    {
+      "stream": "charging_05",
+      "original_rows": [
+        {
+          "source_file": "healthcar_session_risk_results.jsonl",
+          "line_number": 1
+        }
+      ]
+    },
+    {
+      "stream": "inverter_06",
+      "original_rows": [
+        {
+          "source_file": "inverter_events.jsonl",
+          "line_number": 1
+        },
+        {
+          "source_file": "inverter_events.jsonl",
+          "line_number": 2
+        },
+        {
+          "source_file": "inverter_events.jsonl",
+          "line_number": 6
+        }
+      ]
+    },
+    {
+      "stream": "motor_07",
+      "original_rows": [
+        {
+          "source_file": "motor_events.jsonl",
+          "line_number": 1
+        }
+      ]
+    },
+    {
+      "stream": "motor_08",
+      "original_rows": [
+        {
+          "source_file": "motor_events.jsonl",
+          "line_number": 953
+        }
+      ]
+    },
+    {
+      "stream": "thermal_09",
+      "original_rows": [
+        {
+          "source_file": "healthcar_common_results.jsonl",
+          "line_number": 1
+        }
+      ]
+    },
+    {
+      "stream": "thermal_10",
+      "original_rows": [
+        {
+          "source_file": "healthcar_common_results.jsonl",
+          "line_number": 6
+        },
+        {
+          "source_file": "healthcar_common_results.jsonl",
+          "line_number": 12
+        }
+      ]
+    }
+  ]
+}
