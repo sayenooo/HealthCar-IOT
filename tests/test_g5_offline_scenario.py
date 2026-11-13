@@ -21,6 +21,8 @@ import run_g5_offline_scenario as scenario
 from run_component_checks import bind_runtime_result_streams, run_step
 from healthcar.component_results import adapt_result
 from healthcar.runtime_inventory import RUNTIME_FILES, REQUIRED_STEPS
+from healthcar.g5_reproducibility import compare as compare_g5_runs, ComparisonError
+from compare_g5_runs import main as compare_g5_main
 
 MANIFEST = ROOT / "examples" / "g5_offline" / "scenario.json"
 EVENTS = [
@@ -357,3 +359,104 @@ def test_individual_verifier_timeout_is_recorded_with_step_deadline(
     assert "Verifier exceeded 7s time limit" in (
         tmp_path / "thermal.log"
     ).read_text()
+
+
+
+def test_two_independent_fixture_runs_have_identical_byte_replay(monkeypatch, tmp_path, capsys):
+    """Identical synthetic replays match; this does NOT validate five original ZIPs."""
+    patch_source_and_runner(monkeypatch)
+    source = source_folder(tmp_path)
+    first, second = tmp_path / "first", tmp_path / "second"
+    assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
+    assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
+    result = compare_g5_runs(first, second)
+    assert result["status"] == "matched"
+    assert result["stream_mismatches"] == []
+    assert result["provenance_mismatches"] == []
+    assert result["g6_independent_ev_acceptance"] is False
+    assert compare_g5_main(["--first", str(first), "--second", str(second)]) == 0
+    assert '"matched"' in capsys.readouterr().out
+
+
+def test_different_valid_source_stream_is_reported_not_silently_accepted(
+    monkeypatch, tmp_path
+):
+    """Each original-runner attestation is valid, but replay bytes differ."""
+    patch_source_and_runner(monkeypatch)
+    source = source_folder(tmp_path)
+    first = tmp_path / "first"
+    assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
+
+    def different_valid_runner(cmd, *, cwd, stdout, stderr, timeout, check):
+        work = Path(cmd[cmd.index("--work-dir") + 1])
+        make_fake_original_runner(work)
+        stream = work / RUNTIME_FILES["battery"]
+        records = [json.loads(line) for line in stream.read_text().splitlines()]
+        records[0]["identity"]["source_id"] += "_independent_synthetic_run"
+        stream.write_text("".join(json.dumps(x) + "\\n" for x in records))
+        summary_path = work / "summary.json"
+        summary = json.loads(summary_path.read_text())
+        summary["runtime_streams"] = bind_runtime_result_streams(work)
+        summary_path.write_text(json.dumps(summary))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(scenario.subprocess, "run", different_valid_runner)
+    second = tmp_path / "second"
+    assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
+    result = compare_g5_runs(first, second)
+    assert result["status"] == "different"
+    assert result["stream_mismatches"] == ["battery"]
+    assert result["record_count_mismatches"] == []
+    assert compare_g5_main(["--first", str(first), "--second", str(second)]) == 1
+
+
+def test_changed_code_provenance_means_incomparable_not_reproducibility_failure(
+    monkeypatch, tmp_path
+):
+    """Differences in source/code versions must not be called model nondeterminism."""
+    patch_source_and_runner(monkeypatch)
+    source = source_folder(tmp_path)
+    first = tmp_path / "first"
+    assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
+
+    def different_code_runner(cmd, *, cwd, stdout, stderr, timeout, check):
+        work = Path(cmd[cmd.index("--work-dir") + 1])
+        make_fake_original_runner(work)
+        path = work / "summary.json"
+        summary = json.loads(path.read_text())
+        summary["code_sha256"]["tests/synthetic_fixture.py"] = "c" * 64
+        path.write_text(json.dumps(summary))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(scenario.subprocess, "run", different_code_runner)
+    second = tmp_path / "second"
+    assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
+    result = compare_g5_runs(first, second)
+    assert result["status"] == "incomparable"
+    assert result["provenance_mismatches"] == ["code_sha256"]
+    assert result["stream_mismatches"] == []
+
+
+def test_replay_comparison_rejects_post_run_stream_tamper_and_same_dir(
+    monkeypatch, tmp_path
+):
+    patch_source_and_runner(monkeypatch)
+    source = source_folder(tmp_path)
+    first, second = tmp_path / "first", tmp_path / "second"
+    assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
+    assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
+    assert compare_g5_main(["--first", str(first), "--second", str(first)]) == 2
+    stream = second / "component_run" / RUNTIME_FILES["thermal"]
+    stream.write_bytes(stream.read_bytes() + b"\\n")
+    with pytest.raises(ComparisonError, match="stream changed"):
+        compare_g5_runs(first, second)
+    assert compare_g5_main(["--first", str(first), "--second", str(second)]) == 2
+
+
+def test_replay_comparison_rejects_failed_or_missing_run(monkeypatch, tmp_path):
+    patch_source_and_runner(monkeypatch, exit_code=1)
+    source = source_folder(tmp_path)
+    failed = tmp_path / "failed"
+    assert scenario.run_scenario(MANIFEST, source, failed)["status"] == "failed"
+    with pytest.raises(ComparisonError, match="does not represent"):
+        compare_g5_runs(failed, tmp_path / "does_not_exist")
