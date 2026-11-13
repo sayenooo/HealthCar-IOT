@@ -6,6 +6,7 @@ untouched. Use a fresh work directory and the integration dependency file.
 """
 import argparse
 import hashlib
+from importlib import metadata
 import json
 from pathlib import Path, PurePosixPath
 import shutil
@@ -17,6 +18,24 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Declared reproducibility environment, not merely requirements.txt contents.
+# These installed distribution versions affect serialized model compatibility,
+# pre-processing and numerical reproducibility.
+REPRODUCIBILITY_DISTRIBUTIONS = (
+    'numpy', 'pandas', 'scipy', 'scikit-learn',
+    'joblib', 'pyarrow', 'threadpoolctl',
+)
+
+
+def installed_dependency_versions():
+    versions = {}
+    for distribution in REPRODUCIBILITY_DISTRIBUTIONS:
+        try:
+            versions[distribution] = metadata.version(distribution)
+        except metadata.PackageNotFoundError:
+            versions[distribution] = None
+    return versions
 
 
 def sha256(path):
@@ -229,6 +248,7 @@ def main():
             integrity_error = str(exc)
     report = dict(status='passed' if passed else 'failed', scope='Separate research component verification only',
                   ev_component_acceptance_changed=False, fully_integrated=False, python=sys.version,
+                  dependency_versions=installed_dependency_versions(),
                   packages={c: dict(file=p.name, sha256=registry[c]['sha256']) for c, p in archives.items()},
                   code_sha256=code_hashes, steps=steps,
                   runtime_stream_binding_version=1 if passed else None,
