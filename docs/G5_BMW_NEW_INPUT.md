@@ -1,0 +1,127 @@
+# G5 increment — first new-input BMW completed-window adapter (research only)
+
+**New command:** `scripts/run_bmw_new_input.py`. This differs from
+`run_g5_offline_scenario.py`: it accepts a **new user-supplied CSV of
+completed 10-second window means**, runs the **existing frozen BMW voltage
+model** for exactly one permitted historical trip identity, and emits newly
+computed normalized `healthcar.component_result.v1` results. It does not
+compare/copy saved results and does not fit or retune any model.
+
+**Important provenance distinction:** although the **original source/model ZIP**
+is verified against the repository's exact original Battery SHA-256, a
+caller-supplied CSV is **not authenticated as a faithful aggregation of the
+original BMW 10 Hz source data**. Its bytes and schema are verified, but the
+declared `source_git_blob_sha`, trip and `source_window_sample_count=100`
+are still caller assertions. Therefore this command is a **source-scoped
+engineering demonstration**, not a fresh physical-EV field transfer, a
+scientifically new evaluation cohort or an EV health diagnosis. The output
+contains `input_means_raw_sample_provenance_verified=false` and
+`g5_full_acceptance=false`.
+
+## Supported exact input
+
+Only Battery `voltage_monitoring` for one of the eight pinned BMW source
+trip identifiers (`TripA01`, `TripA03`, `TripA04`, `TripA13`,
+`TripA14`, `TripA17`, `TripA18`, `TripA24`) is allowed. The original
+asset identity remains `BMW_I3_SOURCE_VEHICLE_UNVERIFIED_ID`: **no VIN is
+known**. Do not reuse this source ID for a new vehicle.
+
+The UTF-8 CSV header **in this exact order** is:
+
+```csv
+asset_id,trip_id,window_end_s,source_window_sample_count,current_a,soc_pct,battery_temp_c,ambient_temp_c,speed_kmh,accel_mps2,voltage_v
+```
+
+Every row declares 100 raw samples aggregated into a completed 10-second mean.
+The adapter **does not prove** this aggregation; that requires a separate
+hash-verified 10 Hz source-to-window preprocessing stage. The original elapsed
+clock is seconds after trip start, aligned to completed 10-second windows.
+The battery runtime handles valid warmup, missing measurements, invalid/duplicate
+source clocks and original notification cooldown. No global clock conversion,
+future target, caller-supplied lags, or battery-failure probability is accepted.
+Blank/non-numeric sensor fields produce `unavailable` from the existing
+runtime, never a zero-risk diagnosis. Wrong source identity, invalid CSV shape,
+wrong sample-count assertion, unknown schema/units and unauthorized trip/model
+stop the batch before any output is allocated.
+
+Field units: `current_a=A`, `soc_pct=percent`, `battery_temp_c=degC`,
+`ambient_temp_c=degC`, `speed_kmh=km/h`, `accel_mps2=m/s2`,
+`voltage_v=V`. `window_end_s` uses `trip_elapsed_seconds`.
+
+## Versioned manifest
+
+Create a JSON manifest with **exactly**:
+
+```json
+{
+  "schema_version": "healthcar.g5_bmw_completed_window_input.v1",
+  "component": "battery",
+  "task": "voltage_monitoring",
+  "asset_id": "BMW_I3_SOURCE_VEHICLE_UNVERIFIED_ID",
+  "trip_id": "TripA01",
+  "time_basis": "trip_elapsed_seconds",
+  "source_git_blob_sha": "f03f283b51ab4bbdf6980f2d27eebd8251b0ed54",
+  "source_window_representation": "caller_submitted_completed_10s_means",
+  "input_sha256": "REPLACE_WITH_ACTUAL_64_CHARACTER_LOWERCASE_SHA256_OF_CSV_BYTES",
+  "original_package_sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+  "units": {
+    "window_end_s": "trip_elapsed_seconds",
+    "current_a": "A",
+    "soc_pct": "percent",
+    "battery_temp_c": "degC",
+    "ambient_temp_c": "degC",
+    "speed_kmh": "km/h",
+    "accel_mps2": "m/s2",
+    "voltage_v": "V"
+  }
+}
+```
+
+The shown manifest is a **template**, not a valid executable SHA until
+`input_sha256` is replaced with the actual digest. The only supported model
+ZIP is the exact original
+`HealthCar_Battery_Completed_Research_Package(2).zip` (the basename itself
+may differ if **the bytes match**). No untrusted `joblib` is loaded: the
+adapter first hashes the **whole original ZIP**, checks the exact
+`results/models/<trip>.joblib` entry against the archived
+`EVIDENCE_SHA256.json` and then deserializes it. Use only project-owned,
+approved packages; joblib objects are executable Python serialization, so a
+caller-controlled model archive is unsafe.
+
+## Execute
+
+```bash
+python -m pip install -r requirements-integration.txt
+python scripts/run_bmw_new_input.py \
+  --manifest /path/to/new_input_manifest.json \
+  --input /path/to/new_completed_windows.csv \
+  --original-battery-zip "/path/to/HealthCar_Battery_Completed_Research_Package(2).zip" \
+  --output-dir /path/to/new_bmw_input_run
+```
+
+`--output-dir` must be new. All input/manifest/model prechecks and inference
+complete **before** it is created. The output is a local/private
+`battery_new_input_results.jsonl` plus a bounded aggregate `summary.json`
+with source/package/model/stream digests, available/unavailable counts and
+research-only notifications. Do **not publish** raw rows or identifiable
+measurements. A model exception or invalid declaration aborts the run and does
+not create a completed output directory.
+
+## What is tested and what is not
+
+The unit tests are explicitly **synthetic**. They verify a real invocation
+of `BMWVoltageRuntime` with a frozen persistence stub, warmup, available
+result, bounded research notification, missing-sensor recovery, duplicate and
+reversed clock behavior, exact task/asset/source/unit restrictions, CSV SHA,
+fresh output, model exception fail-closed, and a separately generated
+**synthetic ZIP** to exercise whole-package/model-evidence checks. They do
+**not** claim the original Battery ZIP was executed in CI or that the
+synthetic windows came from an EV.
+
+**G5 still open:** valid real caller-supplied windows must be derived from the
+pinned primary-source raw data by a trusted preprocessing pipeline before
+claiming input-source provenance. Then extend the same source-aware
+design to Motor, Inverter, Thermal and Charging, preserving their different
+asset/session histories and feature/input boundaries. Finally complete
+full original five-package G5 12/12 and G6 replay/performance demonstration.
+Independent physical EV validation remains separate.
