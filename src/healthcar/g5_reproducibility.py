@@ -14,7 +14,7 @@ from healthcar.runtime_inventory import (
 SCENARIO_SCHEMA = "healthcar.g5_pinned_offline_scenario.v1"
 REPRODUCIBILITY_DISTRIBUTIONS = frozenset((
     "numpy", "pandas", "scipy", "scikit-learn",
-    "joblib", "pyarrow", "threadpoolctl",
+    "joblib", "pyarrow", "xlrd", "threadpoolctl",
 ))
 MAX_SUMMARY_BYTES = 10 * 1024 * 1024
 
