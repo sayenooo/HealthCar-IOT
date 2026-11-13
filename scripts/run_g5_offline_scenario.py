@@ -117,8 +117,13 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=1800):
     """Fail closed; no output directory created until source hashes pass."""
     require(type(step_timeout) is int and 0 < step_timeout <= MAX_TIMEOUT_PER_STEP,
             "invalid component verifier timeout")
-    manifest = Path(manifest).resolve()
-    packages_dir, output_dir = Path(packages_dir).resolve(), Path(output_dir).resolve()
+    # Do not hide symlink aliases through resolve(), including broken output
+    # links that could otherwise cause files to be created at a different path.
+    raw_manifest, raw_source, raw_output = Path(manifest), Path(packages_dir), Path(output_dir)
+    require(not any(p.is_symlink() for p in (raw_manifest, raw_source, raw_output)),
+            "G5 manifest, original source directory and output aliases are forbidden")
+    manifest = raw_manifest.resolve()
+    packages_dir, output_dir = raw_source.resolve(), raw_output.resolve()
     require(packages_dir.is_dir() and not packages_dir.is_symlink(),
             "original package directory must exist")
     require(output_dir != packages_dir and
