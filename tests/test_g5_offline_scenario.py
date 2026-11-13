@@ -179,7 +179,7 @@ def test_one_command_runs_existing_verifier_then_source_aware_report(monkeypatch
         scenario.run_scenario(MANIFEST, tmp_path / "original", out)
 
 
-@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete","runner_hash_mismatch","silent_valid_row_deleted","silent_valid_row_changed","unbound_legacy_output"])
+@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete","runner_hash_mismatch","runner_summary_missing","runner_summary_corrupt","silent_valid_row_deleted","silent_valid_row_changed","unbound_legacy_output"])
 def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,failure):
     def mutation(work):
         if failure == "runtime_tamper":
@@ -197,6 +197,10 @@ def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,f
             lines = [json.loads(x) for x in p.read_text().splitlines()]
             lines[0]["identity"]["source_id"] = "synthetic_changed_but_still_valid"
             p.write_text("".join(json.dumps(x) + "\n" for x in lines))
+        elif failure == "runner_summary_missing":
+            (work / "summary.json").unlink()
+        elif failure == "runner_summary_corrupt":
+            (work / "summary.json").write_text('{"status":')
         elif failure == "unbound_legacy_output":
             p = work / "summary.json"
             x = json.loads(p.read_text())
@@ -222,6 +226,8 @@ def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,f
     assert result["g5_full_acceptance"] is False
     assert result["g6_independent_ev_acceptance"] is False
     assert "error" in result
+    if failure in {"runner_summary_missing", "runner_summary_corrupt"}:
+        assert result["stage"] == "runner_summary_validation"
     assert not (out / "runtime_report" / "report.md").exists()
     assert json.loads((out/"summary.json").read_text())["status"] == "failed"
 
