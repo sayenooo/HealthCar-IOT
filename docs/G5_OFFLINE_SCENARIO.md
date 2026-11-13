@@ -44,7 +44,9 @@ separate post-run source-aware inventory of five real runtime JSONL streams
 summary.json, runtime_report/summary.json, runtime_report/report.md
 ```
 
-The manifest names each of five components, source package SHA-256, expected runtime-output filename, supported task list, physical asset types and **original clock bases** (lab discharge cycles, trip elapsed seconds, source event timestamps, etc.). It cannot instruct the launcher to score new external cars, merge identities, choose different hyperparameters or run shell commands.
+The manifest names each of five components, source package SHA-256, expected runtime-output filename, research-supported task list, physical asset types and **original clock bases** (lab discharge cycles, trip elapsed seconds, source event timestamps, etc.). It cannot instruct the launcher to score new external cars, merge identities, choose different hyperparameters or run shell commands.
+
+**Task execution scope matters:** the task registry and strict manifest recognize `lab_soh_forecast` as valid Battery laboratory research, but the original twelve-step runtime stream executes only BMW `voltage_monitoring` for Battery. The strict G5 scenario therefore reports `tasks_not_executed_by_scenario.battery=["lab_soh_forecast"]` and requires exact observed task coverage for the other source-bound runtime tasks. A missing required task or an injected laboratory SOH record now invalidates the overall run, even if the stream itself is correctly hashed. This is five component **research paths**, not eleven independent executed runtime pathways.
 
 A failed, missing, changed or reordered source component declaration blocks the run. **Every emitted runtime JSONL stream must match the original runner's self-recorded SHA-256, exact byte size and result count**; missing, altered, silently deleted or reordered valid records fail the new strict G5 scenario. A legacy runner without all five stream attestations is rejected, even if its twelve steps declare PASS. Every downstream normalized event must agree with `healthcar.component_result.v1`. It preserves source-local elapsed/time/cycle and original available/unavailable/notification semantics. BMW trips, NASA laboratory cells, Paderborn bearings, IGBT devices, CUPRA observations and charging stations **remain distinct**. Grouping by component is a presentation convenience, not one physical EV.
 
@@ -89,7 +91,7 @@ source-separated post-run inventories. It rehashes **all five actual emitted
 JSONL streams** and checks their exact record counts and byte sizes against
 the original runner bindings, inventory and top-level G5 report. It also
 checks the frozen five source package checksums against the repository
-registry and the original code SHA-256 map and Python version. It does not
+registry and the original code SHA-256 map, exact Python version **and the actually installed versions** of NumPy, pandas, SciPy, scikit-learn, joblib, PyArrow and threadpoolctl. If the old runner lacks dependency-version evidence, the comparison fails closed, even when streams match. It does not
 compare absolute log paths or the runner summary byte hash between distinct
 runs (those can differ because paths differ).
 
@@ -101,8 +103,8 @@ Results and command exit codes:
 - `different` (exit **1**): same provenance, but one or more source-separated
   streams differ. Names of affected components are reported; no raw source
   records are printed. Investigate model stochasticity/hardware/runtime.
-- `incomparable` (exit **1**): source packages, manifest, code or Python
-  version differ, so output differences cannot be attributed to same-source
+- `incomparable` (exit **1**): source packages, manifest, code, Python
+  or installed ML dependency versions differ, so output differences cannot be attributed to same-source
   reproducibility.
 - **Blocked** (exit **2**): invalid, incomplete, tampered or missing evidence,
   or the same directory given twice. Do not treat it as a replay PASS.
