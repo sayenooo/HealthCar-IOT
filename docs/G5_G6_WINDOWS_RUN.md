@@ -17,6 +17,29 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run_g5_g6_windows.ps1 `
   -OutputRoot "C:\HealthCar\g5_two_runs_001"
 ```
 
+## Before the long original-model run
+
+You can check the **actual five original ZIP SHA-256 digests**, Python 3.12
+interpreter and exact pinned scientific packages **without running any frozen
+models or tests**:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\run_g5_g6_windows.ps1 `
+  -PackagesDir "C:\HealthCar\original_zips" `
+  -OutputRoot "C:\HealthCar\g5_two_runs_001" -PreflightOnly
+```
+
+After this check succeeds, run the same command **without** `-PreflightOnly`.
+The full launcher now runs the complete root `python -m pytest -q` suite
+first. Any test failure **blocks** the expensive original five-source runs.
+This provides a local source-only test gate while GitHub-hosted runners remain
+unavailable; it does **not** make GitHub CI green.
+
+You must use the **exact real five original ZIPs** under `PackagesDir`; the
+repository does not contain the private ZIPs. Do not unpack or rename their
+contents, disable package SHA verification, relax required package versions,
+publish source/model bytes, or label an incomplete run PASS.
+
 The script creates a separate Python 3.12 environment under LOCALAPPDATA;
 it does **not** upgrade your existing system Python. It installs the **exact**
 `requirements-integration.txt` packages, runs the content-hash and environment
