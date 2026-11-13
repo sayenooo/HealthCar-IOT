@@ -69,8 +69,16 @@ def test_incomplete_or_forged_source_refused(tmp_path):
 
 def test_same_file_or_symlink_alias_refused(tmp_path):
     a=save(tmp_path/'a.json',report())
-    alias=tmp_path/'alias.json';alias.symlink_to(a)
     with pytest.raises(ValueError): compare(a,a)
+    alias=tmp_path/'alias.json'
+    try:
+        alias.symlink_to(a)
+    except OSError as exc:
+        if getattr(exc, 'winerror', None) == 1314:
+            pytest.skip('Windows requires symlink privilege; same-path guard checked')
+        raise
+    except NotImplementedError:
+        pytest.skip('Host does not support symlink creation')
     with pytest.raises(ValueError): compare(a,alias)
 
 

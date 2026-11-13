@@ -38,7 +38,7 @@ def models(_,asset):
     bundles={}
     for h in thermal.HORIZONS:
         bundles[h]=dict(
-            test_asset=asset,horizon_s=h,features=thermal.ThermalSessionRuntime.__init__.__globals__['FEATURES'],
+            test_asset=asset,horizon_s=h,features=thermal.FEATURES,
             name='persistence',model_version='thermal-v1',
             source_commit=thermal.CFG['commit'],
             domain='TUM_CUPRA_Born_observed_coolant_inverter_inlet',

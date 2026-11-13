@@ -24,6 +24,15 @@ def synthetic_source(n=40):
     return pd.DataFrame(rows)
 
 
+def test_original_frozen_horizon_counts_remain_exact():
+    # Synthetic overrides of expected counts must never change the real
+    # archived reference inventory required for original source acceptance.
+    assert check.EXPECTED_HORIZON_COUNTS == {
+        10: 51709, 30: 46704, 60: 40227, 120: 30568
+    }
+    assert sum(check.EXPECTED_HORIZON_COUNTS.values()) == 169208
+
+
 def test_history_features_and_horizon_eligibility_exclude_future_labels(monkeypatch):
     monkeypatch.setattr(check,'EXPECTED_HORIZON_COUNTS',
                         {10:36,30:34,60:31,120:25})

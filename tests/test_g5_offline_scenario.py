@@ -21,7 +21,9 @@ import run_g5_offline_scenario as scenario
 from run_component_checks import bind_runtime_result_streams, run_step
 from healthcar.component_results import adapt_result
 from healthcar.runtime_inventory import RUNTIME_FILES, REQUIRED_STEPS
-from healthcar.g5_reproducibility import compare as compare_g5_runs, ComparisonError
+from healthcar.g5_reproducibility import (
+    compare as compare_g5_runs, ComparisonError, REPRODUCIBILITY_DISTRIBUTIONS
+)
 from compare_g5_runs import main as compare_g5_main
 
 MANIFEST = ROOT / "examples" / "g5_offline" / "scenario.json"
@@ -50,10 +52,7 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
         "code_sha256": {"tests/synthetic_fixture.py": "b" * 64},
         "dependency_versions": {
             package: "0.0.0-synthetic"
-            for package in (
-                "numpy", "pandas", "scipy", "scikit-learn",
-                "joblib", "pyarrow", "xlrd", "threadpoolctl",
-            )
+            for package in sorted(REPRODUCIBILITY_DISTRIBUTIONS)
         },
         "fully_integrated": False,
         "ev_component_acceptance_changed": False,
@@ -527,14 +526,14 @@ def test_missing_dependency_version_cannot_yield_replay_matched(
     from healthcar.runtime_inventory import sha256_file
     original_hash = sha256_file(old_runner)
     inventory_path = second / "runtime_report" / "summary.json"
-    inventory = json.loads(inventory_path.read_text())
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     inventory["source_runner_summary_sha256"] = original_hash
-    inventory_path.write_text(json.dumps(inventory))
+    inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
     top_path = second / "summary.json"
-    top = json.loads(top_path.read_text())
+    top = json.loads(top_path.read_text(encoding="utf-8"))
     top["runner_summary_sha256"] = original_hash
     top["inventory_summary_sha256"] = sha256_file(inventory_path)
-    top_path.write_text(json.dumps(top))
+    top_path.write_text(json.dumps(top), encoding="utf-8")
 
     with pytest.raises(ComparisonError, match="dependency provenance"):
         compare_g5_runs(first, second)

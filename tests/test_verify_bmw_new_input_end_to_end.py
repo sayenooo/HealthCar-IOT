@@ -99,7 +99,8 @@ def test_all_eight_original_trip_dispatch_and_success_receipt(monkeypatch, tmp_p
         trip = target.name.split("_")[0]
         record = sample_result(trip=trip, scored=False)
         encoded = json.dumps(record) + "\n"
-        (target / "battery_new_input_results.jsonl").write_text(encoded)
+        # Hash exact emitted JSONL bytes, independent of Windows CRLF defaults.
+        (target / "battery_new_input_results.jsonl").write_bytes(encoded.encode("utf-8"))
         (target / "summary.json").write_text(json.dumps({
             "status": "passed", "input_means_raw_sample_provenance_verified": True,
             "raw_source_window_audit": {"matched_submitted_windows": 1},
