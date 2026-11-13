@@ -536,3 +536,15 @@ def test_missing_dependency_version_cannot_yield_replay_matched(
 
     with pytest.raises(ComparisonError, match="dependency provenance"):
         compare_g5_runs(first, second)
+
+
+def test_default_offline_timeout_is_1800_for_heavy_real_thermal_replay(monkeypatch, tmp_path):
+    # The actual 90,579-snapshot / 362,316-result thermal source replay
+    # exceeded the old 900s default. This validates only CLI dispatch timing,
+    # not real five-package model throughput.
+    commands = patch_source_and_runner(monkeypatch)
+    report = scenario.run_scenario(MANIFEST, source_folder(tmp_path), tmp_path/"out")
+    assert report["status"] == "passed"
+    assert "--timeout" in commands[0]
+    idx = commands[0].index("--timeout")
+    assert commands[0][idx+1] == "1800"
