@@ -174,8 +174,14 @@ def decode_and_verify(raw, manifest, cohort):
                 value=float(item[field]); target=float(reference[field])
             except (TypeError,ValueError) as exc:
                 raise InverterNewInputError('non-numeric IGBT feature: '+field) from exc
+            # Epoch values are ~3.3e9 in source scale. A relative tolerance
+            # here would admit millisecond-scale forged source clocks.
+            clock_field = field in ('epoch', 'setting_epoch', 'capture_index')
+            abs_tolerance = 0 if field == 'capture_index' else (1e-6 if clock_field else 1e-9)
             require(math.isfinite(value) and math.isfinite(target) and
-                    math.isclose(value,target,rel_tol=1e-12,abs_tol=1e-9),
+                    math.isclose(value,target,
+                                 rel_tol=0 if clock_field else 1e-12,
+                                 abs_tol=abs_tolerance),
                     'modified historical IGBT feature/clock: '+field)
             if field == 'capture_index':
                 require(value.is_integer() and value >= 0,
