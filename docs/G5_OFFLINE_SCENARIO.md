@@ -113,3 +113,19 @@ They do not establish two original-five-ZIP reproducible runs. To close
 G6 engineering reproducibility, execute two original-package runs on known
 hardware, archive local logs/hardware versions privately, and record this
 comparison result. This does **not** close G6 independent EV fault validation.
+
+
+## 6. G6 offline timing metadata (new)
+
+Each original verifier step records `wall_seconds` using a monotonic clock in
+`component_run/summary.json`. The top-level `summary.json` records
+`execution_wall_seconds_excluding_archive_preflight` (original runner,
+post-run inventory and summary creation) and `execution_environment`
+(Python version, OS/release, machine architecture and logical CPU count).
+
+These are **offline execution durations**, not individual EV request latency.
+The top-level duration deliberately **excludes the initial five-archive
+SHA-256 preflight**, so it is not total preparation-to-finish time.
+It does **not** measure peak RAM of child model processes or live throughput.
+Those G6 measurements remain open until observed in a controlled
+five-original-package run. Keep detailed environment and raw source logs local.
