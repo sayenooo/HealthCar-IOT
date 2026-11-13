@@ -61,3 +61,25 @@ multi-thread fallback; tested locally together with 15 launcher tests:
 
 The speedup reduces the **likely** Thermal bottleneck, but the **full**
 original-archive 12/12 must be measured rather than estimated from this sample.
+
+## Four physical source vehicles: independent end-to-end serialization checks
+
+Performed four additional source-session-clock exercises with the original
+**immutable frozen models** and 180 chronological valid synthetic as-of
+snapshots per real historical session. Original and optimized runtime events
+were compared **byte-for-byte** after canonical JSON serialization (720 output
+events per vehicle, including the initial unavailable/warmup stages):
+
+| Original vehicle | Session | Events | Old time (s) | Optimized time (s) | SHA comparison |
+|---|---|---:|---:|---:|---|
+| CUP2 | CUP2_00343 | 720 | 2.771 | 0.730 | Identical |
+| CUP3 | CUP3_00028 | 720 | 2.867 | 0.773 | Identical |
+| CUP4 | CUP4_00551 | 720 | 2.124 | 0.585 | Identical |
+| CUP5 | CUP5_00345 | 720 | 2.036 | 0.557 | Identical |
+
+Combined **2,880/2,880 events byte-identical** in these replay exercises.
+The exercises do not independently validate actual measured vehicle traces,
+physical fault labels or performance across all 90,579 archived snapshots.
+
+No official full G5 12/12 acceptance is claimed until the complete canonical
+source execution is rerun with the required pinned environment.
