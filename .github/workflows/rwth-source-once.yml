@@ -30,6 +30,10 @@ jobs:
           import os, zipfile
           path = os.environ['RUNNER_TEMP']+'/rwth/public_rwth_original.zip'
           print('Publisher source ZIP bytes:', os.path.getsize(path))
+          if os.path.getsize(path) < 2048:
+              raw=open(path,'rb').read()
+              print('Small public HTTP response (not ZIP):',repr(raw[:1000]))
+              raise RuntimeError('The public publisher endpoint returned an invalid source response')
           assert 10_000 < os.path.getsize(path) < 150*1024*1024
           assert zipfile.is_zipfile(path)
           PY
