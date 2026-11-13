@@ -75,3 +75,30 @@ def test_preexisting_output_overlap_and_invalid_timeout_blocked(tmp_path):
         try:run_twice('manifest',source,tmp_path/'new',timeout=timeout)
         except ValueError:pass
         else:raise AssertionError('bad timeout accepted')
+
+
+def test_blocked_run_reports_only_safe_environment_issues(tmp_path):
+    """Engineering operator sees missing package, not private file paths."""
+    def blocked(_):
+        return dict(status='blocked', do_not_consume=True, issues=[
+            'dependency_mismatch:pyarrow', 'unsupported_python_version',
+            '/private/car_001/diagnostic_events.jsonl',
+            'dependency_mismatch:pyarrow'])
+    result=run_twice('manifest',tmp_path/'sources',tmp_path/'new',checker=blocked,
+                     single_run=lambda *_a,**_kw: (_ for _ in ()).throw(
+                         AssertionError('frozen models must not execute')))
+    assert result['status']=='blocked'
+    assert result['issues']==['dependency_mismatch:pyarrow',
+                              'unsupported_python_version']
+    assert result['g5_full_acceptance'] is False
+    assert not (tmp_path/'new').exists()
+
+
+def test_invalid_preflight_attestation_is_not_treated_as_ready(tmp_path):
+    report=run_twice('manifest',tmp_path/'sources',tmp_path/'new',
+                     checker=lambda _:{'status':'ready', 'issues': []},
+                     single_run=lambda *_a,**_kw: (_ for _ in ()).throw(
+                         AssertionError('no source execution')))
+    assert report['status']=='blocked'
+    assert report['issues']==['invalid_preflight_attestation']
+    assert not (tmp_path/'new').exists()
