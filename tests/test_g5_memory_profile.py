@@ -197,3 +197,23 @@ def test_exited_child_before_pid_lookup_is_fully_reported_not_raised(
     assert report["status"] == "failed"
     assert report["do_not_consume"] is True
     assert json.loads((tmp_path / "very_short_child.profile.json").read_text()) == report
+
+
+
+def test_profiler_cli_default_matches_real_thermal_timeout_fix(
+    monkeypatch, tmp_path, capsys
+):
+    """The CLI must not silently repeat the observed 900s Thermal timeout."""
+    commands = fake_launcher(monkeypatch, exit_code=0, create_success_report=True)
+    monkeypatch.setitem(sys.modules, "psutil", FakePsutil())
+    out = tmp_path / "default_limit"
+    exit_code = profiling.main([
+        "--manifest", "synthetic.json",
+        "--packages-dir", "synthetic_sources",
+        "--output-dir", str(out),
+    ])
+    assert exit_code == 0
+    assert len(commands) == 1
+    timeout = commands[0][commands[0].index("--timeout") + 1]
+    assert timeout == "1800"
+    assert '"g5_offline_passed"' in capsys.readouterr().out
