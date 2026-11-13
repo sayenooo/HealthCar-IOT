@@ -90,6 +90,16 @@ All **10 preregistered additional VW ID.3 (five repeated recordings of one physi
 - This is only a **measured-support eligibility** fact. CUPRA 349 is **not independently confirmed fault-free**, and its independence from previously accessed HealthCar UDS Thermal CUP2–CUP5 remains **UNVERIFIED**. No voltage-spread difference or HealthCar detector was scored in this screening.
 - The complete list of passed/failed sources is retained; five FTM sessions still count as *one* physical VW reference, not five separate controls. **Battery G6 acceptance remains false.**
 
+## Verified first-party metadata; identity still unresolved (13 November)
+
+We examined the original [TUM UDS author README](https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/main/README.MD) and [public measured-signal dictionary](https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/main/data/value_overview.csv), together with the [Bilfinger 2025 article](https://doi.org/10.1038/s44406-025-00010-8) and author [nature_soh README](https://github.com/TUMFTM/nature_soh). Both research datasets contain five CUPRA Born (58 kWh, 108s2p); the same researchers contributed. This **increases possible duplicate-vehicle exposure but does not prove overlap**. The Bilfinger paper's published `349` identifier is associated with part of a registration plate, not a translation of `CUP3` or the UDS vehicle ID.
+
+The UDS value dictionary publishes `hv_soc`, `hv_battery_voltage`, `hv_temp_min/hv_temp_max`, `cell_voltage_min/max` and `cell_c_rate`, whereas the low-power Bilfinger Feather has `SOC`, `U`, 19 `pack_temp_N` probes, a 108-position voltage vector and `I`. Similar or different signals/usage histories are **not sufficient to identify a physical car or pack**.
+
+We created the [evidence register](G6_TUM_CUPRA349_IDENTITY_EVIDENCE.md), a [machine-readable fail-closed unresolved identity record](../reports/tum_cupra349_identity_gate_20261113/summary.json), regression tests and an [UNSENT first-party request](G6_TUM_AUTHORS_UNSENT_REQUEST.md) addressed only to contacts whose emails are in the authors' READMEs. **No email was sent; no author answer or source crosswalk has been received.**
+
+**CUPRA 349 remains EXCLUDED from claimed independent Battery G6 evaluation**, despite its one usable SoC/temperature/current measurement band, until the original authors can confirm physical source non-overlap and independent battery health/outcome evidence becomes available.
+
 ## 4. Scientific decisions and next actions
 
 | Path | Current action | Status |
