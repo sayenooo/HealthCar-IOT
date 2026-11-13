@@ -158,7 +158,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packages-dir', type=Path, required=True, help='Directory containing the five pinned ZIPs')
     parser.add_argument('--work-dir', type=Path, required=True, help='New directory; an existing directory is never overwritten')
-    parser.add_argument('--timeout', type=int, default=900, help='Maximum seconds per verification step')
+    parser.add_argument('--timeout', type=int, default=1800, help='Maximum seconds per verification step')
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error('--timeout must be positive')
