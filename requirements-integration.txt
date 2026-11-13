@@ -8,3 +8,5 @@ scikit-learn==1.8.0
 joblib==1.5.3
 pyarrow==26.0.0
 xlrd==2.0.1
+# Required by imported SHA-pinned Thermal/Charging reader modules on Windows.
+thrift==0.25.0
