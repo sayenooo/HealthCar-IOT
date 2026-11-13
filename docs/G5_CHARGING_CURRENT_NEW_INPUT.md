@@ -41,3 +41,18 @@ python scripts/run_charging_current_new_input.py \
 **Acceptance boundary:** both commands have been committed, but **the actual new frozen model command has NOT yet run on original source in the exact GitHub branch**. Original archive source/codec and CSV input counts were independently checked locally. GitHub Actions CI remains blocked before job steps in the current PR. No engineering or scientific G5/G6 full acceptance is justified yet.
 
 **Next:** exact current-branch original first-trial producer→frozen runtime→reference equality, then all 238 trials; separate station session-risk adapter with explicit outcome-availability history/watermark to avoid future outcome leakage. The shared full five-original-package G5 12/12 run and independent physical EV fault/control validation remain OPEN.
+
+
+## Read-only original result acceptance, after a real new-input run
+
+The new `scripts/audit_charging_current_new_input_existing.py` independently reopens the immutable original Charging ZIP, verifies all source/input/model/result SHA-256 bindings and compares every **available** newly issued normalized monitoring or +100ms expectation event in the submitted input prefix against the archived original frozen event for the same trial, task and timestamp. It rejects missing/wrong-source events, edited results even when summary SHA is rewritten, and any unexpected available event not documented by the research archive. Correctly unavailable current/expectation states remain explicit and must never be treated as confirmed healthy observations.
+
+```bash
+python scripts/audit_charging_current_new_input_existing.py \\
+  --original-charging-zip /private/original_charging.zip \\
+  --prepared /private/new_current_input \\
+  --scored /private/new_current_scored \\
+  --audit-output /private/brand_new_current_audit.json
+```
+
+**This auditor is implemented but has NOT YET PASSED using newly generated actual branch model results.** It is a numerical source-replay engineering gate, not independent road-EV fault validation. Reference event ZIP streaming is deliberately hash checked; running once for each of 238 trials would repeatedly scan the ~440 MB decompressed archived monitoring result and should be optimized/benchmarked before a full fleet sweep.
