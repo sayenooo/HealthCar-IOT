@@ -21,6 +21,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'components/thermal/scripts')]
 from thermal_runtime import ThermalSessionRuntime, SOURCES, CFG, HORIZONS, SIGNALS
+from healthcar.g5_streaming import JsonlStream, StreamIntegrityError
 
 SCHEMA = 'healthcar.g5_thermal_cupra_completed_snapshots.v1'
 ARCHIVE_SHA = '6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4'
@@ -238,56 +239,81 @@ def run(manifest_path,input_path,original_zip,output_dir,*,model_loader=original
     bundles,hashes=model_loader(original_zip,declaration['asset_id'])
     require(hashes==declaration['frozen_horizon_model_sha256'],
             'frozen horizon model evidence mismatch')
+    # Stream one record at a time instead of holding four results per
+    # original completed snapshot in memory. Partial output is never final.
+    output.mkdir(parents=False, exist_ok=False)
+    quality = {}
+    counts = {'available': 0, 'unavailable': 0, 'notifications': 0}
     try:
-        runtime=ThermalSessionRuntime(
+        runtime = ThermalSessionRuntime(
             asset_id=declaration['asset_id'],
             session_id=declaration['session_id'],
             bundles=bundles)
-        events=[];quality={}
-        for row in inputs:
-            result=runtime.step(row)
-            quality[result['input_quality']]=quality.get(result['input_quality'],0)+1
-            events.extend([result['monitoring'],*(result['forecasts'][h] for h in (30,60,120))])
+        with JsonlStream(output/'thermal_new_input_results.jsonl') as stream:
+            for row in inputs:
+                result = runtime.step(row)
+                quality[result['input_quality']] = quality.get(result['input_quality'],0)+1
+                snapshots = [
+                    result['monitoring'],
+                    result['forecasts'][30],
+                    result['forecasts'][60],
+                    result['forecasts'][120],
+                ]
+                for event in snapshots:
+                    require(
+                        event['identity']['asset_id']==declaration['asset_id']
+                        and event['identity']['source_id']==declaration['source_id']
+                        and event['scope']['fully_integrated'] is False
+                        and event['physical_failure_probability'] is None,
+                        'Thermal output source separation/physical scope invalid')
+                    require(event['status'] in ('available','unavailable'),
+                            'Thermal model result missing availability state')
+                    counts[event['status']] += 1
+                    counts['notifications'] += int(event['decision']['notification'])
+                    stream.write(event)
+            output_attestation = stream.finish(4*len(inputs))
     except Exception as exc:
-        raise ThermalInputError('Thermal frozen inference failed before output was accepted') from exc
-    require(len(events)==4*len(inputs) and
-            all(e['identity']['asset_id']==declaration['asset_id']
-                and e['identity']['source_id']==declaration['source_id']
-                and e['scope']['fully_integrated'] is False
-                and e['physical_failure_probability'] is None
-                for e in events),
-            'Thermal output source separation/physical scope invalid')
-    encoded=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True,allow_nan=False)+'\n'
-                    for x in events).encode('utf-8')
-    summary={
+        (output/'failure.json').write_text(
+            json.dumps({
+                'status':'failed',
+                'do_not_consume':True,
+                'reason':'Thermal output not accepted: '+str(exc),
+                'g5_full_acceptance':False,
+            })+'\n', encoding='utf-8')
+        raise ThermalInputError('Thermal input/model/output failed; no accepted summary') from exc
+    summary = {
         'schema_version':'healthcar.g5_thermal_new_input_result.v1',
-        'status':'passed','asset_id':declaration['asset_id'],
+        'status':'passed',
+        'asset_id':declaration['asset_id'],
         'session_id':declaration['session_id'],
-        'completed_snapshots':len(inputs),'normalized_results':len(events),
-        'available':sum(x['status']=='available' for x in events),
-        'unavailable':sum(x['status']=='unavailable' for x in events),
-        'research_notifications':sum(int(x['decision']['notification']) for x in events),
+        'completed_snapshots':len(inputs),
+        'normalized_results':output_attestation['count'],
+        'available':counts['available'],
+        'unavailable':counts['unavailable'],
+        'research_notifications':counts['notifications'],
         'input_quality_states':quality,
         'source_grid_sha256_verified':grid_sha,
         'input_csv_sha256_verified':declaration['input_sha256'],
         'original_package_sha256_verified':ARCHIVE_SHA,
         'frozen_horizon_model_sha256_verified':hashes,
-        'result_jsonl_sha256':sha(encoded),
+        'result_jsonl_sha256':output_attestation['sha256'],
+        'result_jsonl_bytes':output_attestation['bytes'],
+        'output_streamed_atomically_after_full_count_verified':True,
         'raw_source_waveforms_or_original_parquet_rebuilt':False,
         'physical_EV_cooling_faults_validated':False,
-        'g5_full_acceptance':False,'g6_independent_ev_acceptance':False,
+        'g5_full_acceptance':False,
+        'g6_independent_ev_acceptance':False,
     }
-    output.mkdir(parents=False,exist_ok=False)
     try:
-        with (output/'thermal_new_input_results.jsonl').open('xb') as f:f.write(encoded)
-        (output/'summary.json').write_text(
-            json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+        with (output/'summary.json').open('x',encoding='utf-8') as handle:
+            json.dump(summary,handle,indent=2,allow_nan=False)
+            handle.write('\n')
     except OSError:
-        (output/'summary.json').write_text(
-            json.dumps({'status':'failed','do_not_consume':True})+'\n',encoding='utf-8')
+        (output/'failure.json').write_text(
+            json.dumps({'status':'failed','do_not_consume':True})+'\n',
+            encoding='utf-8')
         raise
     return summary
-
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
