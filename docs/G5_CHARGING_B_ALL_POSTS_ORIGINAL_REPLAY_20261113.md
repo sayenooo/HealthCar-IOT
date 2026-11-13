@@ -43,3 +43,26 @@ The original source/model/result file stays private. The command writes only a *
 - The source has completed-only session reporting and unknown true outcome-report latency. Station technical termination risk is not physical battery, EV or charger-failure probability.
 
 Keep this PR **Draft** pending current PR #14 integration compatibility review and CI recovery.
+
+
+## Second fully independent complete run (scoped G6 reproducibility)
+
+A second local execution of the original Charging B audit from the complete
+original source ZIP independently read all 441,077 raw sessions, verified the
+model and nested source ZIP hashes and reproduced all 155,841 test results
+across 92 charging posts, with 14,785 notifications.
+
+**Both persisted aggregate JSON reports were byte-for-byte identical** with
+SHA-256:
+
+7f524f51bd69ef264ee0ddba5bb92e357cc792ee27ecf4af7345345bf39336da
+
+The second full run completed in **33.11 seconds** wall time, using **536,444 KB
+maximum RSS** as reported by /usr/bin/time (~524 MiB). These are offline
+measurements on one host and are not latency or RAM targets for a live EV.
+
+The identity of two aggregate reports is **not** by itself proof of equality
+of raw intermediate event stream order, but every one of 155,841 events was
+individually matched to its own SHA-pinned original archived reference in
+each run. This is limited to Charging B and does not establish G5/G6 five-source
+acceptance or independent physical EV scientific validation.
