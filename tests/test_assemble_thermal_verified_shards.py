@@ -19,6 +19,8 @@ def four_source_shards(monkeypatch,tmp_path):
     monkeypatch.setattr(mod,'TOTAL_RECORDS',24)
     monkeypatch.setattr(mod,'EXPECTED_REFERENCES',4)
     monkeypatch.setattr(mod,'EXPECTED_QUALITY',2)
+    monkeypatch.setattr(mod,'REFERENCE_BY_ASSET',{c:1 for c in sizes})
+    monkeypatch.setattr(mod,'QUALITY_BY_ASSET',{c:int(c in ('CUP2','CUP3')) for c in sizes})
     root=tmp_path/'shards'
     root.mkdir()
     for asset,(n,sessions) in sizes.items():
