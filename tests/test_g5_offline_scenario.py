@@ -48,6 +48,13 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
         "status": status,
         "python": sys.version,
         "code_sha256": {"tests/synthetic_fixture.py": "b" * 64},
+        "dependency_versions": {
+            package: "0.0.0-synthetic"
+            for package in (
+                "numpy", "pandas", "scipy", "scikit-learn",
+                "joblib", "pyarrow", "threadpoolctl",
+            )
+        },
         "fully_integrated": False,
         "ev_component_acceptance_changed": False,
         "packages": {
@@ -466,3 +473,63 @@ def test_replay_comparison_rejects_failed_or_missing_run(monkeypatch, tmp_path):
     assert scenario.run_scenario(MANIFEST, source, failed)["status"] == "failed"
     with pytest.raises(ComparisonError, match="does not represent"):
         compare_g5_runs(failed, tmp_path / "does_not_exist")
+
+
+
+def test_different_installed_dependency_versions_are_incomparable(
+    monkeypatch, tmp_path
+):
+    """An identical input/code hash is not sufficient if installed ML libs differ."""
+    patch_source_and_runner(monkeypatch)
+    source = source_folder(tmp_path)
+    first = tmp_path / "dependency_first"
+    assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
+
+    def different_dependencies(cmd, *, cwd, stdout, stderr, timeout, check):
+        work = Path(cmd[cmd.index("--work-dir") + 1])
+        make_fake_original_runner(work)
+        path = work / "summary.json"
+        runner = json.loads(path.read_text())
+        runner["dependency_versions"]["scikit-learn"] = "99.0.0-synthetic"
+        path.write_text(json.dumps(runner))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(scenario.subprocess, "run", different_dependencies)
+    second = tmp_path / "dependency_second"
+    assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
+    result = compare_g5_runs(first, second)
+    assert result["status"] == "incomparable"
+    assert result["provenance_mismatches"] == ["dependency_versions"]
+    assert result["stream_mismatches"] == []
+
+
+def test_missing_dependency_version_cannot_yield_replay_matched(
+    monkeypatch, tmp_path
+):
+    """Old runner with unknown installed library versions fails closed."""
+    patch_source_and_runner(monkeypatch)
+    source = source_folder(tmp_path)
+    first, second = tmp_path / "old_env_first", tmp_path / "old_env_second"
+    assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
+    assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
+
+    old_runner = second / "component_run" / "summary.json"
+    report = json.loads(old_runner.read_text())
+    del report["dependency_versions"]
+    old_runner.write_text(json.dumps(report))
+    # Update the top and inventory summary hash bindings to represent a
+    # self-consistent legacy format without dependency provenance.
+    from healthcar.runtime_inventory import sha256_file
+    original_hash = sha256_file(old_runner)
+    inventory_path = second / "runtime_report" / "summary.json"
+    inventory = json.loads(inventory_path.read_text())
+    inventory["source_runner_summary_sha256"] = original_hash
+    inventory_path.write_text(json.dumps(inventory))
+    top_path = second / "summary.json"
+    top = json.loads(top_path.read_text())
+    top["runner_summary_sha256"] = original_hash
+    top["inventory_summary_sha256"] = sha256_file(inventory_path)
+    top_path.write_text(json.dumps(top))
+
+    with pytest.raises(ComparisonError, match="dependency provenance"):
+        compare_g5_runs(first, second)
