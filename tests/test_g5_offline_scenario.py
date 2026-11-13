@@ -393,7 +393,7 @@ def test_different_valid_source_stream_is_reported_not_silently_accepted(
         stream = work / RUNTIME_FILES["battery"]
         records = [json.loads(line) for line in stream.read_text().splitlines()]
         records[0]["identity"]["source_id"] += "_independent_synthetic_run"
-        stream.write_text("".join(json.dumps(x) + "\\n" for x in records))
+        stream.write_text("".join(json.dumps(x) + "\n" for x in records))
         summary_path = work / "summary.json"
         summary = json.loads(summary_path.read_text())
         summary["runtime_streams"] = bind_runtime_result_streams(work)
@@ -447,7 +447,7 @@ def test_replay_comparison_rejects_post_run_stream_tamper_and_same_dir(
     assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
     assert compare_g5_main(["--first", str(first), "--second", str(first)]) == 2
     stream = second / "component_run" / RUNTIME_FILES["thermal"]
-    stream.write_bytes(stream.read_bytes() + b"\\n")
+    stream.write_bytes(stream.read_bytes() + b"\n")
     with pytest.raises(ComparisonError, match="stream changed"):
         compare_g5_runs(first, second)
     assert compare_g5_main(["--first", str(first), "--second", str(second)]) == 2
