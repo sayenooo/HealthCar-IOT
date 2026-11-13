@@ -1,5 +1,13 @@
 # HealthCar
 
+> **Development update — 13 November 2026:** New original-source G5
+> orchestration, source-aware verification, and Thermal full stateful
+> replay tooling are available. See
+> [G5/G6 integration status](docs/G5_G6_MAIN_INTEGRATION_STATUS_20261113.md).
+> **Full canonical G5 12/12, GitHub Actions CI and independent physical-EV
+> failure validation are still OPEN.** Merging code does not change these
+> acceptance gates.
+
 **EV Health Monitoring and Predictive Maintenance · research project**
 
 HealthCar studies five EV components through **A — Health Monitoring** and **B — Predictive Maintenance**. It describes current measured behavior and forecasts specific measurable targets. The driver makes maintenance decisions.
