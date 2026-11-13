@@ -192,6 +192,7 @@ class ChargingSessionRiskRuntime:
         self.post_id = post_id
         self.asset_id = 'CN_figshare28182251_post_' + post_id
         self._completed, self._arrays, self._watermark, self._last_start, self._issued = {}, None, None, None, set()
+        self._history_fast = None
 
     def _identity(self, row):
         if (not isinstance(row, Mapping) or not isinstance(row.get(CAT[0]), str) or row[CAT[0]] != self.post_id
@@ -227,21 +228,50 @@ class ChargingSessionRiskRuntime:
         target = int(technical and (end-start).total_seconds() <= 1800)
         self._completed[row_id] = (end.value, available.value, technical, target)
         self._arrays = None
+        self._history_fast = None
 
     def _features_at(self, t, row):
         if self._arrays is None:
             self._arrays = np.asarray(sorted((end, i, available, tech, target)
                 for i, (end, available, tech, target) in self._completed.items()), dtype=np.int64).reshape(-1, 5)
+            # In the pinned retrospective dataset, reports are assumed available
+            # at their recorded end. In that specific case the two-clock causal
+            # constraint collapses to a strict sorted end-time comparison.
+            # Use binary search and integer prefix sums for O(log N) history
+            # queries; different report latencies keep the original generic
+            # two-clock filter unchanged.
+            a = self._arrays
+            self._history_fast = None
+            if len(a) and np.array_equal(a[:, 0], a[:, 2]):
+                self._history_fast = (
+                    a[:, 0],
+                    np.concatenate(([0], np.cumsum(a[:, 3], dtype=np.int64))),
+                    np.concatenate(([0], np.cumsum(a[:, 4], dtype=np.int64))),
+                )
         a = self._arrays
-        known = a[(a[:, 0] < t.value) & (a[:, 2] < t.value)]
         f = {k:row[k] for k in CAT}
-        for w in (7, 30):
-            history = known[known[:, 0] >= t.value-w*86400*10**9]
-            n = len(history)
-            f['log_completed_'+str(w)+'d'] = float(np.log1p(n))
-            f['technical_rate_'+str(w)+'d'] = float((history[:, 3].sum()+1)/(n+10))
-            f['target30_rate_'+str(w)+'d'] = float((history[:, 4].sum()+1)/(n+10))
-        prior = known[-1] if len(known) else None
+        if self._history_fast is not None:
+            ends, technical_prefix, target_prefix = self._history_fast
+            upper = int(np.searchsorted(ends, t.value, side='left'))
+            for w in (7, 30):
+                lower = int(np.searchsorted(
+                    ends, t.value-w*86400*10**9, side='left'))
+                n = upper - lower
+                tech = int(technical_prefix[upper] - technical_prefix[lower])
+                target = int(target_prefix[upper] - target_prefix[lower])
+                f['log_completed_'+str(w)+'d'] = float(np.log1p(n))
+                f['technical_rate_'+str(w)+'d'] = float((tech+1)/(n+10))
+                f['target30_rate_'+str(w)+'d'] = float((target+1)/(n+10))
+            prior = a[upper-1] if upper else None
+        else:
+            known = a[(a[:, 0] < t.value) & (a[:, 2] < t.value)]
+            for w in (7, 30):
+                history = known[known[:, 0] >= t.value-w*86400*10**9]
+                n = len(history)
+                f['log_completed_'+str(w)+'d'] = float(np.log1p(n))
+                f['technical_rate_'+str(w)+'d'] = float((history[:, 3].sum()+1)/(n+10))
+                f['target30_rate_'+str(w)+'d'] = float((history[:, 4].sum()+1)/(n+10))
+            prior = known[-1] if len(known) else None
         f['has_history'] = int(prior is not None)
         f['previous_session_technical'] = int(prior[3]) if prior is not None else 0
         f['hours_since_previous_end'] = min((t.value-int(prior[0]))/3.6e12, 720.) if prior is not None else 720.
