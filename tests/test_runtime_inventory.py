@@ -198,3 +198,15 @@ def test_synthetic_positive_notification_is_preserved_not_recalibrated(tmp_path)
     assert example["physical_failure_probability"] is None
     assert example["review"] is True
     assert result["battery_external_ev_validation"] is False
+
+
+def test_explicit_unknown_issue_time_remains_unknown_not_invented(tmp_path):
+    work = build_synthetic_runner(tmp_path)
+    source = work / RUNTIME_FILES["battery"]
+    rows = [json.loads(x) for x in source.read_text().splitlines()]
+    assert rows[1]["status"] == "available"
+    rows[1]["timing"]["forecast_issued_at"] = None
+    source.write_text("".join(json.dumps(r)+"\n" for r in rows))
+    result = run(work, tmp_path/"out")
+    assert result["status"] == "passed"
+    assert result["physical_failure_probability_produced"] is False
