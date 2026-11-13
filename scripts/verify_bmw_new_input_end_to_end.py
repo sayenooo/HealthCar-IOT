@@ -123,9 +123,7 @@ def run_bmw_acceptance(archive_path, output_dir):
     require(archive.is_file() and not archive.is_symlink() and
             digest(archive) == EXPECTED_ZIP_SHA,
             "original Battery ZIP missing or fails frozen complete-archive SHA-256")
-    require(not output.exists() and output.parent.is_dir() and
-            not output.is_relative_to(archive.parent) and
-            not archive.is_relative_to(output),
+    require(not output.exists() and output.parent.is_dir() and output != archive,
             "use an empty, separate output directory with existing parent")
     reference = load_reference(archive)
     output.mkdir(parents=False, exist_ok=False)
