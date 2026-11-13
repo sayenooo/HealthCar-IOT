@@ -1,0 +1,217 @@
+"""Tests for the one-command five-source scenario.
+
+Heavy original ZIP/model work is NEVER faked as scientific evidence: here the
+runner process is explicitly mocked. The production implementation invokes the
+unmodified real runner and checks the five original package SHA-256 files.
+"""
+from copy import deepcopy
+import json
+from pathlib import Path
+import subprocess
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
+
+import run_g5_offline_scenario as scenario
+from healthcar.component_results import adapt_result
+from healthcar.runtime_inventory import RUNTIME_FILES, REQUIRED_STEPS
+
+MANIFEST = ROOT / "examples" / "g5_offline" / "scenario.json"
+EVENTS = [
+    r["event"] for r in json.loads(
+        (ROOT / "tests" / "fixtures" / "component_events.json").read_text()
+    )["records"]
+]
+
+
+def source_folder(tmp_path):
+    p = tmp_path / "original"
+    p.mkdir()
+    return p
+
+
+def make_fake_original_runner(work, *, mutation=None, status="passed"):
+    """Synthetic completed-runner wrapper using recorded source-event examples."""
+    work.mkdir(parents=True)
+    registry = json.loads(
+        (ROOT / "components" / "research_packages.json").read_text()
+    )["packages"]
+    summary = {
+        "status": status,
+        "fully_integrated": False,
+        "ev_component_acceptance_changed": False,
+        "packages": {
+            name: {"file": item["file"], "sha256": item["sha256"]}
+            for name, item in registry.items()
+        },
+        "steps": [
+            {"name": k, "status": "passed", "exit_code": 0}
+            for k in REQUIRED_STEPS
+        ],
+    }
+    (work / "summary.json").write_text(json.dumps(summary))
+    for component, filename in RUNTIME_FILES.items():
+        normalized = [
+            adapt_result(deepcopy(e)) for e in EVENTS
+            if e["component"] == component
+        ]
+        assert normalized
+        (work / filename).write_text(
+            "".join(json.dumps(r) + "\n" for r in normalized)
+        )
+    if mutation:
+        mutation(work)
+
+
+def patch_source_and_runner(monkeypatch, *, mutation=None, exit_code=0):
+    observed_commands = []
+    def pretend_archives(packages_dir, registry):
+        assert set(registry) == set(RUNTIME_FILES)
+        return {c: packages_dir / registry[c]["file"] for c in registry}
+    def pretend_runner(cmd, *, cwd, stdout, stderr, timeout, check):
+        observed_commands.append(cmd)
+        assert cmd[0] == sys.executable
+        assert cmd[1] == str(ROOT / "scripts" / "run_component_checks.py")
+        assert "--packages-dir" in cmd
+        assert "--work-dir" in cmd
+        assert "--timeout" in cmd
+        if exit_code == 0:
+            wd = Path(cmd[cmd.index("--work-dir") + 1])
+            make_fake_original_runner(wd, mutation=mutation)
+        return SimpleNamespace(returncode=exit_code)
+    monkeypatch.setattr(scenario, "resolve_archives", pretend_archives)
+    monkeypatch.setattr(scenario.subprocess, "run", pretend_runner)
+    return observed_commands
+
+
+def test_manifest_is_exact_five_original_package_task_asset_and_clock_contract():
+    registry = json.loads(
+        (ROOT / "components" / "research_packages.json").read_text()
+    )["packages"]
+    m, sha = scenario.load_scenario(MANIFEST, registry)
+    assert len(m["components"]) == 5
+    assert len(sha) == 64
+    assert {
+        c["component"] for c in m["components"]
+    } == {"battery", "motor", "inverter", "thermal", "charging"}
+    assert {
+        t for c in m["components"] for t in c["supported_tasks"]
+    } == set(scenario.TASKS)
+    assert all(c["source_package_sha256"] == registry[c["component"]]["sha256"]
+               for c in m["components"])
+
+
+@pytest.mark.parametrize("violation", [
+    "source_digest", "extra_source", "component_missing",
+    "duplicate_component", "unexpected_task", "asset_type",
+    "clock_basis", "runtime_filename", "wrong_mode", "unknown_key",
+])
+def test_incompatible_scenario_rejected_before_outputs(tmp_path, violation):
+    data = json.loads(MANIFEST.read_text())
+    first = data["components"][0]
+    if violation == "source_digest":
+        first["source_package_sha256"] = "0" * 64
+    elif violation == "extra_source":
+        data["components"].append(deepcopy(first))
+    elif violation == "component_missing":
+        data["components"].pop()
+    elif violation == "duplicate_component":
+        data["components"][1] = deepcopy(first)
+    elif violation == "unexpected_task":
+        first["supported_tasks"].append("real_car_fatal_failure_probability")
+    elif violation == "asset_type":
+        first["physical_asset_types"] = ["road_ev"]
+    elif violation == "clock_basis":
+        first["time_bases"] = ["UTC"]
+    elif violation == "runtime_filename":
+        first["runtime_results_filename"] = "../outside.jsonl"
+    elif violation == "wrong_mode":
+        data["mode"] = "live_diagnosis"
+    elif violation == "unknown_key":
+        data["exec"] = "arbitrary command"
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(data))
+    with pytest.raises(scenario.ScenarioError):
+        scenario.run_scenario(path, source_folder(tmp_path), tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+
+
+def test_bad_original_archive_hashes_never_create_a_run(tmp_path):
+    source = source_folder(tmp_path)  # no original trusted ZIPs
+    with pytest.raises(scenario.ScenarioError, match="not verified"):
+        scenario.run_scenario(MANIFEST, source, tmp_path/"out")
+    assert not (tmp_path / "out").exists()
+
+
+def test_one_command_runs_existing_verifier_then_source_aware_report(monkeypatch,tmp_path):
+    cmds = patch_source_and_runner(monkeypatch)
+    out = tmp_path / "scenario_out"
+    result = scenario.run_scenario(MANIFEST, source_folder(tmp_path), out)
+    assert len(cmds) == 1
+    assert result["status"] == "passed"
+    assert result["stage"] == "complete_source_separated_offline_verification"
+    assert result["pinned_original_component_verifiers_completed"] is True
+    assert result["post_run_inventory_completed"] is True
+    assert result["one_physical_ev_across_sources"] is False
+    assert result["fully_integrated"] is False
+    assert result["g5_full_acceptance"] is False
+    assert result["g6_independent_ev_acceptance"] is False
+    assert result["new_scientific_model_metrics"] is False
+    assert set(result["runtime_result_record_counts"]) == set(RUNTIME_FILES)
+    assert sum(result["runtime_result_record_counts"].values()) == 15
+    assert (out / "component_run" / "summary.json").is_file()
+    assert (out / "runtime_report" / "summary.json").is_file()
+    assert (out / "runtime_report" / "report.md").is_file()
+    assert (out / "summary.json").is_file()
+    assert json.loads((out / "summary.json").read_text())["status"] == "passed"
+    with pytest.raises(scenario.ScenarioError,match="already exists"):
+        scenario.run_scenario(MANIFEST, tmp_path / "original", out)
+
+
+@pytest.mark.parametrize("failure",["runner_nonzero","runtime_tamper","missing_stream","runner_incomplete"])
+def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,failure):
+    def mutation(work):
+        if failure == "runtime_tamper":
+            p = work / RUNTIME_FILES["motor"]
+            p.write_text('{"faked":"EV healthy"}\n')
+        elif failure == "missing_stream":
+            (work / RUNTIME_FILES["charging"]).unlink()
+        elif failure == "runner_incomplete":
+            p = work / "summary.json"
+            x = json.loads(p.read_text())
+            x["steps"][0]["status"] = "failed"
+            p.write_text(json.dumps(x))
+    patch_source_and_runner(
+        monkeypatch, mutation=mutation,
+        exit_code=1 if failure=="runner_nonzero" else 0,
+    )
+    out = tmp_path / "out"
+    result = scenario.run_scenario(MANIFEST, source_folder(tmp_path), out)
+    assert result["status"] == "failed"
+    assert result["do_not_consume"] is True
+    assert result["g5_full_acceptance"] is False
+    assert result["g6_independent_ev_acceptance"] is False
+    assert "error" in result
+    assert not (out / "runtime_report" / "report.md").exists()
+    assert json.loads((out/"summary.json").read_text())["status"] == "failed"
+
+
+def test_original_source_package_dir_is_not_a_write_target(tmp_path):
+    folder = source_folder(tmp_path)
+    with pytest.raises(scenario.ScenarioError, match="separate"):
+        scenario.run_scenario(MANIFEST, folder, folder / "derived")
+    assert not (folder / "derived").exists()
+
+
+def test_timeout_is_validated_before_any_source_or_output(tmp_path):
+    folder = source_folder(tmp_path)
+    with pytest.raises(scenario.ScenarioError, match="timeout"):
+        scenario.run_scenario(MANIFEST, folder, tmp_path/"run", step_timeout=0)
+    assert not (tmp_path/"run").exists()
+    with pytest.raises(scenario.ScenarioError, match="timeout"):
+        scenario.run_scenario(MANIFEST, folder, tmp_path/"run", step_timeout=100000)
