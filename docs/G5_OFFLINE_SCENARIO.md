@@ -66,7 +66,7 @@ The command does not send any telemetry to an external host. It operates on loca
 ## 4. Evidence and limitations
 
 - The earlier full **twelve-step original-source verification** was documented separately in [the previous checkpoint](../reports/full_component_check_20261113/README.md).
-- This PR's GitHub CI uses the existing **15 recorded representative source-event examples** wrapped inside **synthetic 12-step runner results** to test the launcher and downstream report. Unit tests explicitly mock the heavy full runner; **CI passing does not prove a new full five-package inference run**.
+- This PR's GitHub CI uses the existing **15 recorded representative source-event examples** (of which **14** are emitted by the synthetic G5 fixture runner; the laboratory SOH record is deliberately excluded) wrapped inside **synthetic 12-step runner results** to test the launcher and downstream report. Unit tests explicitly mock the heavy full runner; **CI passing does not prove a new full five-package inference run**.
 - The launcher uses the original runner rather than yet implementing an arbitrary per-source live input/router abstraction. It therefore demonstrates a one-command **pinned offline research execution path**, not a deployment-grade streaming inference service.
 - The Battery reference SOH remains a **laboratory cell** task; charging risk is a **coded technical-termination event**, not physical EV failure. Source-state and model-provenance limitations of the original components remain.
 
@@ -110,7 +110,7 @@ Results and command exit codes:
   or the same directory given twice. Do not treat it as a replay PASS.
 
 The PR's tests exercise this new comparison using independent **synthetic
-runner wrappers and the existing 15 representative source-event fixtures**.
+runner wrappers and the existing 14 task-compatible emitted records from 15 representative source-event fixtures**.
 They do not establish two original-five-ZIP reproducible runs. To close
 G6 engineering reproducibility, execute two original-package runs on known
 hardware, archive local logs/hardware versions privately, and record this
@@ -144,7 +144,7 @@ python scripts/profile_g5_offline.py \
   --manifest examples/g5_offline/scenario.json \
   --packages-dir /path/to/five-original-zips \
   --output-dir /path/to/brand-new-profiled-g5-run \
-  --timeout 900 --sample-interval 0.1
+  --timeout 1800 --sample-interval 0.1
 ```
 
 This wrapper runs **exactly the existing G5 launcher** with unchanged original
