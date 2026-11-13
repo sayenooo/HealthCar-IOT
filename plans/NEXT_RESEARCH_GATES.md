@@ -1,6 +1,6 @@
 # Next research gates
 
-**5 November 2026 — current work: Battery EV Validation.**
+**13 November 2026 — next: G5/G6 research prototype; Battery external validation remains a separate open workstream.**
 
 The [brand2 full-history comparison](../components/battery/ev_validation/reports/experiments/20261105_brand2_full_history/REPORT.md) is complete. The fixed ExtraTrees model detected 11/16 anomalies with the cleaned reservoir and 9/16 with all clean fragments, at 2/33 false alerts in both arms. All five shared misses persisted. Close this sampling experiment and prioritize dated fault/service evidence with aligned telemetry and comparable controls. Full battery acceptance remains open.
 
@@ -8,9 +8,9 @@ The [brand2 full-history comparison](../components/battery/ev_validation/reports
 
 [v11 feature augmentation results](../components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/REPORT.md) remain unchanged. Primary policy meets gates only for brand1; the combined representation meets brand1/brand3 gates but fails brand2. No per-profile outer winner selection; independent physical-EV validation remains required.
 
-Previous v10 checkpoint:
+Historical v10 checkpoint (its proposed follow-up has since been completed by v11 and the audits above):
 
-The conditional-response v10 experiment below is now executed: [results](../components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md). No variant passes all three profiles. Next, compare v10/v9 misses in brand2/brand3, establish a supported error hypothesis, and freeze any new experiment before evaluation. Do not choose per-profile winners using these outer results. Compatible independent physical-EV evidence is still required.
+The conditional-response v10 experiment below is now executed: [results](../components/battery/ev_validation/reports/experiments/20261104_conditional_v10/REPORT.md). No variant passes all three profiles. The subsequent v11 and full-history studies above supersede this checkpoint's next-action wording. Do not choose per-profile winners using these outer results. Compatible independent physical-EV evidence is still required.
 
 Initial selected A/B studies have been executed for all five components. Follow the [current milestones](../docs/COMPONENT_MILESTONES.md), not the historical progress wording in the v2.0 planning PDFs.
 
@@ -47,9 +47,11 @@ The retained schema check concerns EV 0 tensors, not model performance. Before s
 - Completed 11 November: [Inverter runtime](../docs/INVERTER_RUNTIME.md) connects frozen conditional Vce monitoring and 60-second forecasting to the common result API. All archived capture results are reproduced; each source session owns its history and failed inference rolls back both tasks.
 - Completed 12 November: [Thermal runtime](../docs/THERMAL_RUNTIME.md) connects delayed temperature monitoring and 30/60/120-second forecasts to the common result API. History is isolated by recording segment; all archived available results and feature-quality states are verified separately.
 - Completed 12 November: [Charging runtimes](../docs/CHARGING_RUNTIME.md) connect signed-current expectation/monitoring and technical session termination-code risk to the shared result API. Source identity, strict outcome/report availability and an explicit history-completeness assertion protect the separate histories.
+- Completed 13 November: [full offline verification](../reports/full_component_check_20261113/README.md) passed all twelve configured steps; 500 root tests passed and the shared adapter checked 776,301 saved records. This is recorded archive-dependent verification, not a new independent EV evaluation.
 - Next engineering work: build source-aware orchestration and a research demo using these runtime results, preserving separate physical assets, clocks and unavailable states. Battery lab SOH and NC2023 validation remain separate; final vehicle integration is still open.
 - Keep the ten-task [capability registry](capability_registry.csv) current.
-- After component acceptance, test the common result contract, causal sequential replay, missing inputs and owner explanations on one genuine vehicle.
+- Execute the [G5/G6 research prototype checklist](RESEARCH_PROTOTYPE_G5_G6.md) now, with explicit source boundaries and unavailable results. Independent EV acceptance is not a prerequisite for this research demo.
+- Separately, validate supported claims and owner-facing decisions on compatible genuine EV data before claiming deployment readiness.
 
 A completed research experiment does not automatically set `ev_component_validated` or `fully_integrated` to true.
 
