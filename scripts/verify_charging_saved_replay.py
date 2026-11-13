@@ -98,7 +98,7 @@ def replay(package, emit):
     raw = raw[raw.start.notna() & raw.end.notna() & raw.end.gt(raw.start)]
     features = pd.read_parquet(package / 'results/session_risk/session_features.parquet')
     references = {}
-    with (package / 'results/session_risk/healthcar_session_risk_results.jsonl').open() as stream:
+    with (package / 'results/session_risk/healthcar_session_risk_results.jsonl').open(encoding='utf-8') as stream:
         for line in stream:
             event = json.loads(line)
             key = int(event['source_id'].split('row_')[1])
