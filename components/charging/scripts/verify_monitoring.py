@@ -54,7 +54,7 @@ def main():
  ck('issued expectations independent of future observations',len(issued)==len(pd.read_parquet(O/'replay_features.parquet')) and not any(c in issued for c in ['truth','observed']))
  required=json.loads((R/'reference/healthcar_contract_keys.json').read_text())
  notifications=0;count=0;pending=0
- with (O/'healthcar_charging_results.jsonl').open('w',encoding='utf8') as writer:
+ with (O/'healthcar_charging_results.jsonl').open('w',encoding='utf8',newline='\n') as writer:
   # Clock origin differs per recording; records are ordered inside their own source, never treated as a single physical EV.
   for trial,d in sel.groupby('trial_id',sort=True):
    expected=[];threshold=roles[int(d.fold.iloc[0])]['episode_threshold_a']
