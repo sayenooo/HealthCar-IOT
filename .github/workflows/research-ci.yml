@@ -32,6 +32,21 @@ jobs:
             src/healthcar/*.py
             components/battery/scripts/*.py
             components/research_packages.json
+      - name: Export source-only Motor G5 execution kit
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: g5-motor-source-only
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            scripts/prepare_motor_verified_input.py
+            scripts/run_motor_new_input.py
+            components/motor/scripts/*.py
+            components/motor/results/motor_task_cards.json
+            components/motor/EVIDENCE_SHA256.json
+            components/research_packages.json
+            src/healthcar/*.py
   battery-checkpoint:
     runs-on: ubuntu-latest
     defaults:
