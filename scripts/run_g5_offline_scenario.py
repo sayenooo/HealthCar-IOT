@@ -273,6 +273,10 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=1800):
         # On any failure the old files remain local diagnostics only.
         if result["status"] != "passed":
             result["do_not_consume"] = True
+            # The inventory may have written a plausible-looking report before
+            # the stricter cross-component task-coverage gate rejected the run.
+            # Never leave this report behind as seemingly accepted evidence.
+            (output_dir / "runtime_report" / "report.md").unlink(missing_ok=True)
         _write_summary(output_dir, result)
 
 
