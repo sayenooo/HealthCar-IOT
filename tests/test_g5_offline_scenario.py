@@ -533,7 +533,7 @@ def test_missing_dependency_version_cannot_yield_replay_matched(
     top = json.loads(top_path.read_text(encoding="utf-8"))
     top["runner_summary_sha256"] = original_hash
     top["inventory_summary_sha256"] = sha256_file(inventory_path)
-    top_path.write_text(json.dumps(top))
+    top_path.write_text(json.dumps(top), encoding="utf-8")
 
     with pytest.raises(ComparisonError, match="dependency provenance"):
         compare_g5_runs(first, second)
