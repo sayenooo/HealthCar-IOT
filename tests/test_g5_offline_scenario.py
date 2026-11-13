@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import run_g5_offline_scenario as scenario
-from run_component_checks import bind_runtime_result_streams
+from run_component_checks import bind_runtime_result_streams, run_step
 from healthcar.component_results import adapt_result
 from healthcar.runtime_inventory import RUNTIME_FILES, REQUIRED_STEPS
 
@@ -308,3 +308,44 @@ def test_runner_os_error_keeps_failure_summary_and_blocks_reuse(
     assert "synthetic process start failure" in result["error"]
     assert json.loads((out / "summary.json").read_text())["status"] == "failed"
     assert not (out / "runtime_report" / "report.md").exists()
+
+
+
+def test_individual_verifier_process_launch_error_is_recorded_not_raised(
+    monkeypatch, tmp_path
+):
+    """An OSError from the child launcher produces a failed, logged step."""
+    def broken_run(*args, **kwargs):
+        raise OSError("synthetic missing verifier executable")
+
+    monkeypatch.setattr(subprocess, "run", broken_run)
+    result = run_step(
+        "motor", tmp_path / "absent_verifier.py", [], tmp_path, tmp_path, 3
+    )
+    assert result["name"] == "motor"
+    assert result["status"] == "failed"
+    assert result["exit_code"] is None
+    assert result["command"][0] == sys.executable
+    assert "Verifier launch error (OSError)" in (
+        tmp_path / "motor.log"
+    ).read_text()
+    assert "synthetic missing verifier" in (tmp_path / "motor.log").read_text()
+
+
+def test_individual_verifier_timeout_is_recorded_with_step_deadline(
+    monkeypatch, tmp_path
+):
+    """An expired per-stage verifier cannot be counted as a successful step."""
+    def hung_run(cmd, **kwargs):
+        raise subprocess.TimeoutExpired(cmd=cmd, timeout=kwargs["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", hung_run)
+    result = run_step(
+        "thermal", tmp_path / "verifier.py", ["--check"], tmp_path, tmp_path, 7
+    )
+    assert result["name"] == "thermal"
+    assert result["status"] == "timeout"
+    assert result["exit_code"] is None
+    assert "Verifier exceeded 7s time limit" in (
+        tmp_path / "thermal.log"
+    ).read_text()
