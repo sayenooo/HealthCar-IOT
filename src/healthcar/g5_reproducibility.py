@@ -151,7 +151,9 @@ def evidence(run_dir):
 
 
 def compare(first, second):
-    """Only identical provenance allows a determinism PASS or mismatch finding."""
+    """Only two distinct completed runs can establish a replay match."""
+    require(Path(first).resolve() != Path(second).resolve(),
+            "two independent G5 run directories are required")
     left, right = evidence(first), evidence(second)
     provenance = (
         "manifest_sha256", "source_package_sha256", "code_sha256",
