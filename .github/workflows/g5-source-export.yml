@@ -1,0 +1,46 @@
+name: G5 source-only execution bundle
+on:
+  push:
+    branches:
+      - feat/g5-original-archive-verification-20261113
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export reviewed source code without data or models
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import subprocess, json, hashlib
+          tracked = subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0')
+          allow = {'.py', '.json', '.txt', '.toml', '.yml', '.yaml', '.md'}
+          chosen = []
+          for raw in tracked:
+              if not raw: continue
+              path = Path(raw.decode())
+              if path.parts[0] not in {'scripts', 'src', 'components', 'examples'} and path.name not in {'requirements.txt','requirements-integration.txt','pyproject.toml'}: continue
+              if path.suffix.lower() not in allow: continue
+              if any(x in path.parts for x in ('reports','notebooks','data','models','processed','source_audit')): continue
+              if path.stat().st_size > 250000: continue
+              chosen.append(path)
+          output = Path('/tmp/healthcar_g5_source_only.zip')
+          with ZipFile(output, 'w', ZIP_DEFLATED, compresslevel=6) as archive:
+              for path in chosen:
+                  archive.write(path, str(path))
+          digest = hashlib.sha256(output.read_bytes()).hexdigest()
+          print(json.dumps({'source_files':len(chosen), 'archive_sha256':digest,'git_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: healthcar-g5-source-only
+          path: /tmp/healthcar_g5_source_only.zip
+          retention-days: 1
+          if-no-files-found: error
