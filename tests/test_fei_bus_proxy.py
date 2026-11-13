@@ -78,7 +78,7 @@ def test_no_false_validation_from_tampered_proxy_target(tmp_path):
     folder, meta = synthetic_sources(tmp_path)
     file = folder / FILES[3]
     file.write_text("SOH,SOH(OCV),mileage\n" + "1.0,1.3,0\n" * 12)
-    with pytest.raises(ValueError, match="SHA-256"):
+    with pytest.raises(ValueError, match="byte size mismatch|SHA-256"):
         run_study(folder, meta)
 
 
@@ -97,14 +97,15 @@ def test_unknown_publisher_schema_blocked(tmp_path):
 def test_nonfinite_labels_excluded_not_replaced(tmp_path):
     folder, meta = synthetic_sources(tmp_path)
     path = folder / FILES[1]
-    src = path.read_text().replace("0.909", "nan", 1)
-    path.write_text(src)
+    original = path.read_text().splitlines()
+    original[1] = "nan,1.2,5000"
+    path.write_text("\n".join(original) + "\n")
     raw = path.read_bytes()
     meta["files"][FILES[1]] = {
         "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
     }
     result = run_study(folder, meta)
-    assert result["source_summary"]["vin5"]["excluded_rows"] in (0,1)
+    assert result["source_summary"]["vin5"]["excluded_rows"] == 1
     assert result["battery_g6_accepted"] is False
 
 
