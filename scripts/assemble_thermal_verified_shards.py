@@ -16,6 +16,9 @@ TOTAL_RECORDS=362316
 EXPECTED_REFERENCES=169208
 EXPECTED_QUALITY=36185
 GRID_SHA='a32702992e8bdb967323e3a2dc97dc1e5aef52d6950921bc09162c0483961bbe'
+# Independently calculated from SHA-pinned original archived references.
+REFERENCE_BY_ASSET={'CUP2':43906,'CUP3':12043,'CUP4':64693,'CUP5':48566}
+QUALITY_BY_ASSET={'CUP2':12743,'CUP3':3051,'CUP4':14229,'CUP5':6162}
 
 
 class AssemblyError(ValueError):
@@ -70,6 +73,9 @@ def assemble(source_dir,output_path,summary_path):
                     counts.get('records')==4*n_snapshots and
                     report.get('numeric_atol')==1e-9,
                     'source shard failed scoped acceptance for '+vehicle)
+            require(report['available_reference_records']==REFERENCE_BY_ASSET[vehicle]
+                    and report['legacy_input_quality_records']==QUALITY_BY_ASSET[vehicle],
+                    'per-asset original Thermal reference/quality coverage mismatch: '+vehicle)
             require(report.get('legacy_input_quality_records')==
                     sum(v for k,v in counts.items() if k.startswith('input_'))-
                     counts.get('input_ok',0),
