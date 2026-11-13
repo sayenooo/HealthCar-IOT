@@ -120,6 +120,13 @@ def run_step(name, script, args, cwd, logs, timeout):
             status = 'passed' if code == 0 else 'failed'
         except subprocess.TimeoutExpired:
             code, status = None, 'timeout'
+            print(f'Verifier exceeded {timeout}s time limit', file=output, flush=True)
+        except OSError as exc:
+            # A missing interpreter/working directory or process launch failure
+            # is a failed verifier, not an unreported crash. Preserve diagnostics.
+            code, status = None, 'failed'
+            print(f'Verifier launch error ({type(exc).__name__}): {exc}',
+                  file=output, flush=True)
     print(name + ': ' + status, flush=True)
     return dict(name=name, status=status, exit_code=code, log=str(log), command=command)
 
