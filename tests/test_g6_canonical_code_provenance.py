@@ -52,7 +52,10 @@ def test_missing_or_symlinked_canonical_file_fails_closed(tmp_path):
         runner.canonical_g5_code_hashes(tmp_path)
     actual=tmp_path/'trusted_original.py'
     actual.write_text('same source')
-    target.symlink_to(actual)
+    try:
+        target.symlink_to(actual)
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip('Windows user cannot create symlinks: '+str(exc))
     with pytest.raises(ValueError,match='Missing or unsafe'):
         runner.canonical_g5_code_hashes(tmp_path)
 
