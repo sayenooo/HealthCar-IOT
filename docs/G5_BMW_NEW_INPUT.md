@@ -242,3 +242,21 @@ research notifications. That direct original-code/model test is NOT the same
 as a run of this new orchestration command. The new command has synthetic CI
 orchestration tests. Its first genuine full eight-trip execution using the
 new CLI remains to be recorded separately.
+
+
+## Latest original ZIP execution checkpoint — actual branch CLIs (13 November)
+
+[Full eight-trip original-source execution and independent audit](../reports/g5_bmw_original_new_input_e2e_20261113/README.md) supersedes the older statements above that the new CLIs had not yet been executed on the original private archive. Exact source-only code from GitHub commit \`27b9adbc\` was run against the immutable original Battery ZIP, with original raw-window attestation enabled.
+
+**Confirmed:** all eight historic trips completed **both** new-input producer and model runtime commands; 555 windows were verified against the actual 0.1s source, 547/547 available original frozen predictions and all status/notification decisions matched immutable reference; six research notifications. A separate source/model/file-hash re-audit of those eight actual outputs **PASSED**.
+
+**Operational limitation:** the single initial all-eight parent command was interrupted after seven source/model pairs due to the local tool wall-time limit. The final trip was run separately with the same branch commands. A local read-only audit established complete eight-trip evidence; **no uninterrupted original parent-command PASS** is claimed. The new read-only \`scripts/audit_bmw_new_input_existing.py\` can verify existing per-trip outputs and fail closed on modified CSVs or prediction streams:
+
+\`\`\`bash
+python scripts/audit_bmw_new_input_existing.py \
+  --original-battery-zip /path/to/original-battery.zip \
+  --existing-run-dir /path/to/previous-eight-trip-run \
+  --audit-output /path/to/new-audit-summary.json
+\`\`\`
+
+The observed run used Python **3.13.5** and frozen original scientific package versions; the canonical documented Python 3.11/3.12 runner environment still needs its own acceptance check. Neither original historical replay nor the new audit is an independent real-EV fault dataset, a full multi-component G5 integration, or G6 scientific acceptance.
