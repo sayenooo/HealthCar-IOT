@@ -78,7 +78,7 @@ def test_source_feature_prefix_through_real_stateful_pronostia_runtime(monkeypat
     assert all(r['prediction']['value']>0 for r in results[5:])
     assert all(r['physical_failure_probability'] is None for r in results)
     assert all(r['task']=='future_vibration_indicator' for r in results)
-    assert all(r['timing']['horizon']==300 for r in results)
+    assert all(r['prediction']['horizon']==300 for r in results)
     with pytest.raises(new.MotorNewInputError,match='fresh directory'):
         new.run(original/'manifest.json',original/'completed_features.csv',
                 tmp_path/'ignored_original.zip',tmp_path/'scored',model_loader=artifact)
