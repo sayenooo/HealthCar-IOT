@@ -13,7 +13,7 @@ python scripts/run_component_checks.py \
   --work-dir /path/to/new-healthcar-check
 ```
 
-`--work-dir` must not already exist. The command makes isolated working copies and leaves the ZIPs unchanged. Allow disk space for the extracted data/models and regenerated result files. The default timeout is 900 seconds per verifier; change it with `--timeout SECONDS`. Dependency installation may need a network connection; the verification command uses local files only.
+`--work-dir` must not already exist. The command makes isolated working copies and leaves the ZIPs unchanged. Allow disk space for the extracted data/models and regenerated result files. The default timeout is **1800 seconds per verifier** after a real complete 90,579-snapshot Thermal source replay exceeded 900 seconds on a portable Python 3.12 environment. Change it with `--timeout SECONDS`. This is an **offline** verifier timeout, not a vehicle inference latency target. Dependency installation may need a network connection; the verification command uses local files only.
 
 Put these five **original** packages directly in `--packages-dir`:
 
