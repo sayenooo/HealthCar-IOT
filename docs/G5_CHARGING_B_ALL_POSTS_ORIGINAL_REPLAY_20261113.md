@@ -99,3 +99,37 @@ GitHub hosted CI jobs remain red/unavailable, so merged CI acceptance is open.
 
 No live EV fault incidence, charger hardware failure diagnosis, five-source
 G5 12/12 or full G6 product acceptance is inferred.
+
+
+## One-command fail-closed two-run G6 comparison
+
+A separate read-only verifier now checks **two distinct independently
+persisted** whole-source Charging B audit reports. It requires exact original
+source and frozen-model digests, 92 posts, 441,077 source rows, 155,841 matched
+normalized events in **each** run, 14,785 notification decisions, explicit
+non-EV scope flags, and identical 64-character SHA-256 of both *ordered*
+complete normalized event streams. It rejects incomplete reports, symlinks,
+same-file aliases, forged source/model identity and changed counts.
+
+```bash
+python scripts/compare_charging_b_replays.py \
+  --first /private/charging_b_original_run_1.json \
+  --second /private/charging_b_original_run_2.json
+```
+
+**Actual check performed** on two newly generated full original-source
+audits in the local environment: `status=matched`,
+`events_compared_per_run=155841`, `charging_posts=92`,
+`report_sha256_identical=true`, exact same ordered stream digest
+`610177f7efbcfb34a0dc62ac3edd98b5d27fd045c4b44e218845b01e0fd25b8c`.
+
+Latest local regression test scope: **33/33 PASS** — 23 earlier
+Thermal/G5/G6/Charging tests, five newly added audit integrity tests,
+five two-run comparison tests. CI has **not** passed because Actions
+runner execution is still failing independently of local pytest.
+
+**Acceptance distinction:** this comparer's success is *only* two complete
+repetitions of the historical Charging B task on the *same* frozen original
+dataset and model. It is not a complete two-run five-component G5/G6
+integration, prospectively labeled charger failures, or physical EV fault
+detection.
