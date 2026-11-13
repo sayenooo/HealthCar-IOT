@@ -22,6 +22,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "components/battery/scripts")]
 from battery_runtime import BMWVoltageRuntime, BatteryInferenceError, ASSET_ID
 from run_battery import BMW, ALL
 from healthcar.component_results import TASKS
+from healthcar.bmw_raw_windows import audit_original_bmw_zip, RawWindowError
 
 SCHEMA = "healthcar.g5_bmw_completed_window_input.v1"
 MAX_MANIFEST = 32 * 1024
@@ -163,7 +164,8 @@ def decode_measurements(source, manifest):
 
 
 def run_batch(manifest_path, input_path, model_zip, output_dir, *,
-              loader=load_trusted_model):
+              loader=load_trusted_model, verify_raw_windows=False,
+              raw_verifier=audit_original_bmw_zip):
     """Run the real frozen BMWVoltageRuntime on new, user-declared source windows.
 
     The caller must independently establish that submitted means truly belong
@@ -179,6 +181,25 @@ def run_batch(manifest_path, input_path, model_zip, output_dir, *,
     registry = json.loads((ROOT / "components/research_packages.json").read_text())["packages"]
     declaration = load_manifest(manifest_path, registry)
     rows = decode_measurements(input_path, declaration)
+    # Optional raw-data-backed mode proves every completed-window mean matches
+    # original 0.1s BMW source samples. Failure never reaches model inference.
+    source_audit = None
+    if verify_raw_windows:
+        try:
+            source_audit = raw_verifier(
+                model_zip, declaration["trip_id"], rows,
+                registry["battery"]["sha256"],
+                BMW[declaration["trip_id"]][0],
+                BMW[declaration["trip_id"]][1],
+            )
+        except RawWindowError as exc:
+            raise InputRouterError("BMW primary-source window verification failed: " +
+                                   str(exc)) from exc
+        require(isinstance(source_audit, dict) and
+                source_audit.get("input_means_raw_sample_provenance_verified") is True and
+                source_audit.get("matched_submitted_windows") == len(rows),
+                "raw-backed input verification did not attest all submitted windows")
+
     # Model SHA of the *entire original trusted archive* is verified before joblib.
     artifact, model_sha = loader(
         model_zip, declaration["trip_id"], registry["battery"]["sha256"]
@@ -202,8 +223,9 @@ def run_batch(manifest_path, input_path, model_zip, output_dir, *,
         "component": "battery", "task": "voltage_monitoring",
         "trip_id": declaration["trip_id"],
         "source_asset_id_unverified": True,
-        "input_means_raw_sample_provenance_verified": False,
+        "input_means_raw_sample_provenance_verified": bool(source_audit),
         "source_input_bytes_sha256_verified": declaration["input_sha256"],
+        "raw_source_window_audit": source_audit,
         "original_model_package_sha256_verified": registry["battery"]["sha256"],
         "frozen_model_artifact_sha256": model_sha,
         "model_version": "battery_execution_v1",
@@ -242,10 +264,14 @@ def main(argv=None):
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--original-battery-zip", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--verify-original-raw-windows", action="store_true",
+                        help="Reconstruct original BMW source 0.1s windows and"
+                             " verify each submitted mean before inference")
     args = parser.parse_args(argv)
     try:
         report = run_batch(args.manifest, args.input, args.original_battery_zip,
-                           args.output_dir)
+                           args.output_dir,
+                           verify_raw_windows=args.verify_original_raw_windows)
     except (InputRouterError, OSError, ValueError, TypeError) as exc:
         print("G5 BMW NEW INPUT BLOCKED: " + str(exc), file=sys.stderr)
         return 2
