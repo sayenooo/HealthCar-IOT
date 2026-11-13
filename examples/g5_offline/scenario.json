@@ -1,0 +1,87 @@
+{
+  "schema_version": "healthcar.g5_pinned_offline_scenario.v1",
+  "mode": "pinned_five_component_source_bound_verification",
+  "components": [
+    {
+      "component": "battery",
+      "source_package_sha256": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+      "runtime_results_filename": "battery_runtime_results.jsonl",
+      "supported_tasks": [
+        "lab_soh_forecast",
+        "voltage_monitoring"
+      ],
+      "physical_asset_types": [
+        "laboratory_cell",
+        "road_ev"
+      ],
+      "time_bases": [
+        "recorded_discharge_cycle",
+        "trip_elapsed_seconds"
+      ]
+    },
+    {
+      "component": "motor",
+      "source_package_sha256": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+      "runtime_results_filename": "motor_runtime_results.jsonl",
+      "supported_tasks": [
+        "bearing_condition_monitoring",
+        "future_vibration_indicator"
+      ],
+      "physical_asset_types": [
+        "laboratory_drive_bearing"
+      ],
+      "time_bases": [
+        "source_measurement_datetime",
+        "test_elapsed_seconds"
+      ]
+    },
+    {
+      "component": "inverter",
+      "source_package_sha256": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+      "runtime_results_filename": "inverter_runtime_results.jsonl",
+      "supported_tasks": [
+        "conditional_vce_monitoring",
+        "future_vce_indicator"
+      ],
+      "physical_asset_types": [
+        "laboratory_power_semiconductor"
+      ],
+      "time_bases": [
+        "session_elapsed_seconds"
+      ]
+    },
+    {
+      "component": "thermal",
+      "source_package_sha256": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+      "runtime_results_filename": "thermal_runtime_results.jsonl",
+      "supported_tasks": [
+        "coolant_inlet_temperature_forecast",
+        "coolant_inlet_temperature_monitoring"
+      ],
+      "physical_asset_types": [
+        "road_ev"
+      ],
+      "time_bases": [
+        "source_timestamp_timezone_unspecified"
+      ]
+    },
+    {
+      "component": "charging",
+      "source_package_sha256": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+      "runtime_results_filename": "charging_runtime_results.jsonl",
+      "supported_tasks": [
+        "charging_current_response_expectation",
+        "charging_current_response_monitoring",
+        "session_technical_termination_risk"
+      ],
+      "physical_asset_types": [
+        "controlled_charging_test_recording",
+        "reported_charging_post_identifier"
+      ],
+      "time_bases": [
+        "seconds_since_individual_recording_start",
+        "source_local_timestamp_timezone_unconfirmed"
+      ]
+    }
+  ]
+}

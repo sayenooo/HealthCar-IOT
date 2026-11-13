@@ -1,0 +1,3 @@
+# Optional G6 offline process-tree RSS profiler only.
+# Not required for the original research models or regular G5 runner.
+psutil>=7,<8

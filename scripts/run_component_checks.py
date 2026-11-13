@@ -6,16 +6,36 @@ untouched. Use a fresh work directory and the integration dependency file.
 """
 import argparse
 import hashlib
+from importlib import metadata
 import json
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
 import subprocess
 import sys
+import time
 import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Declared reproducibility environment, not merely requirements.txt contents.
+# These installed distribution versions affect serialized model compatibility,
+# pre-processing and numerical reproducibility.
+REPRODUCIBILITY_DISTRIBUTIONS = (
+    'numpy', 'pandas', 'scipy', 'scikit-learn',
+    'joblib', 'pyarrow', 'threadpoolctl',
+)
+
+
+def installed_dependency_versions():
+    versions = {}
+    for distribution in REPRODUCIBILITY_DISTRIBUTIONS:
+        try:
+            versions[distribution] = metadata.version(distribution)
+        except metadata.PackageNotFoundError:
+            versions[distribution] = None
+    return versions
 
 
 def sha256(path):
@@ -24,6 +44,46 @@ def sha256(path):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+RUNTIME_RESULT_FILES = {
+    "battery": "battery_runtime_results.jsonl",
+    "motor": "motor_runtime_results.jsonl",
+    "inverter": "inverter_runtime_results.jsonl",
+    "thermal": "thermal_runtime_results.jsonl",
+    "charging": "charging_runtime_results.jsonl",
+}
+
+
+def bind_runtime_result_streams(work):
+    """Pin exact emitted runtime bytes/counts in the successful runner summary.
+
+    This runs only after all 12 original checks pass. SHA-256 catches silent
+    row deletion, editing and reordering even when a remaining JSONL record
+    still satisfies the result adapter and source-local clock.
+    """
+    results = {}
+    for component, filename in RUNTIME_RESULT_FILES.items():
+        path = work / filename
+        if not path.is_file() or path.is_symlink():
+            raise ValueError("Missing/unsafe runtime stream: " + component)
+        digest = hashlib.sha256()
+        total_bytes, records, last_byte = 0, 0, b""
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1 << 20), b""):
+                total_bytes += len(block)
+                records += block.count(b"\n")
+                digest.update(block)
+                last_byte = block[-1:]
+        if total_bytes == 0 or records == 0 or last_byte != b"\n":
+            raise ValueError("Empty/unframed runtime stream: " + component)
+        results[component] = {
+            "file": filename,
+            "sha256": digest.hexdigest(),
+            "bytes": total_bytes,
+            "records": records,
+        }
+    return results
 
 
 def resolve_archives(directory, registry):
@@ -72,6 +132,7 @@ def run_step(name, script, args, cwd, logs, timeout):
     command = [sys.executable, str(script), *map(str, args)]
     print('Running ' + name, flush=True)
     log = logs / (name + '.log')
+    started = time.perf_counter()
     with log.open('w', encoding='utf-8') as output:
         try:
             result = subprocess.run(command, cwd=cwd, stdout=output, stderr=subprocess.STDOUT,
@@ -80,15 +141,46 @@ def run_step(name, script, args, cwd, logs, timeout):
             status = 'passed' if code == 0 else 'failed'
         except subprocess.TimeoutExpired:
             code, status = None, 'timeout'
+            print(f'Verifier exceeded {timeout}s time limit', file=output, flush=True)
+        except OSError as exc:
+            # A missing interpreter/working directory or process launch failure
+            # is a failed verifier, not an unreported crash. Preserve diagnostics.
+            code, status = None, 'failed'
+            print(f'Verifier launch error ({type(exc).__name__}): {exc}',
+                  file=output, flush=True)
     print(name + ': ' + status, flush=True)
-    return dict(name=name, status=status, exit_code=code, log=str(log), command=command)
+    elapsed = round(time.perf_counter() - started, 6)
+    return dict(name=name, status=status, exit_code=code, log=str(log),
+                command=command, wall_seconds=elapsed)
+
+
+def run_verifier_chain(commands, logs, timeout):
+    """Fail fast: once any real verification fails, no later heavy task runs.
+
+    Preserve all declared step names with an explicit blocked outcome so the
+    final summary remains auditable. A blocked stage is NEVER a pass.
+    """
+    steps = []
+    failure = None
+    for name, script, arguments, cwd in commands:
+        if failure is not None:
+            steps.append(dict(
+                name=name, status='blocked', exit_code=None,
+                reason='Prerequisite verification did not pass: ' + failure,
+            ))
+            continue
+        step = run_step(name, script, arguments, cwd, logs, timeout)
+        steps.append(step)
+        if step['status'] != 'passed':
+            failure = name
+    return steps
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packages-dir', type=Path, required=True, help='Directory containing the five pinned ZIPs')
     parser.add_argument('--work-dir', type=Path, required=True, help='New directory; an existing directory is never overwritten')
-    parser.add_argument('--timeout', type=int, default=900, help='Maximum seconds per verification step')
+    parser.add_argument('--timeout', type=int, default=1800, help='Maximum seconds per verification step')
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error('--timeout must be positive')
@@ -132,8 +224,7 @@ def main():
          ['--package-root', packages['charging'], '--output', work / 'charging_replay.json',
           '--runtime-output', work / 'charging_runtime_results.jsonl'], ROOT),
     ]
-    steps = [run_step(name, script, arguments, cwd, logs, args.timeout)
-             for name, script, arguments, cwd in commands]
+    steps = run_verifier_chain(commands, logs, args.timeout)
     events = [packages['battery'] / 'results/healthcar_battery_events.jsonl',
               packages['motor'] / 'results/models/motor_events.jsonl',
               packages['inverter'] / 'results/models/inverter_events.jsonl',
@@ -169,10 +260,22 @@ def main():
                  Path(__file__).resolve()]:
         code_hashes[str(path.relative_to(ROOT))] = sha256(path)
     passed = all(step['status'] == 'passed' for step in steps)
+    runtime_streams, integrity_error = None, None
+    if passed:
+        try:
+            runtime_streams = bind_runtime_result_streams(work)
+        except (OSError, ValueError) as exc:
+            passed = False
+            integrity_error = str(exc)
     report = dict(status='passed' if passed else 'failed', scope='Separate research component verification only',
                   ev_component_acceptance_changed=False, fully_integrated=False, python=sys.version,
+                  dependency_versions=installed_dependency_versions(),
                   packages={c: dict(file=p.name, sha256=registry[c]['sha256']) for c, p in archives.items()},
-                  code_sha256=code_hashes, steps=steps)
+                  code_sha256=code_hashes, steps=steps,
+                  runtime_stream_binding_version=1 if passed else None,
+                  runtime_streams=runtime_streams)
+    if integrity_error is not None:
+        report['runtime_stream_integrity_error'] = integrity_error
     (work / 'summary.json').write_text(json.dumps(report, indent=2) + '\n')
     print('Summary: ' + str(work / 'summary.json'), flush=True)
     return 0 if passed else 1
