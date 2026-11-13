@@ -66,3 +66,36 @@ of raw intermediate event stream order, but every one of 155,841 events was
 individually matched to its own SHA-pinned original archived reference in
 each run. This is limited to Charging B and does not establish G5/G6 five-source
 acceptance or independent physical EV scientific validation.
+
+
+## Full canonical event-stream attestation (subsequent hardening)
+
+A follow-up independent **two-run original-source audit** checked the
+source-derived, canonical, **ordered** stream of all **155,841 normalized
+Charging B predictions**, not merely aggregate JSON reports. Each run:
+- Started from the exact SHA-256-pinned **original 441,077-row source archive**
+  and SHA-attested frozen model, executed all **92 source charging posts**,
+  and individually matched all 155,841 records against source-archived
+  normalized original references.
+- Produced **the same ordered canonical normalized-event stream SHA-256**
+  (UTF-8, JSON sort_keys, compact separators, one newline per event):
+
+`610177f7efbcfb34a0dc62ac3edd98b5d27fd045c4b44e218845b01e0fd25b8c`
+
+The two aggregate reports were also **byte identical**:
+SHA-256 `5a31d9fd9d462a9a452eec4ba4e0e14e722ce15c2cf522a9b7e19e290849277d`.
+One newer local run used approximately **36.63 s** wall / **540,968 KB** RSS,
+the other **35.07 s** / **540,888 KB** (different from the earlier ~33s
+run). Performance is local offline batch work, not on-board EV latency.
+
+**New PR code guardrails:** input/output symlinks are rejected before
+`Path.resolve()` (the old order could erase an input symlink); the audit now
+emits `normalized_event_stream_sha256`, calculated from the same canonical
+event bytes used in each archived-reference comparison. Added five additional
+unit checks for symlinks, source tampering, precise float changes and stream
+order; locally **28/28 PASS** including existing G5/G6/Thermal tests.
+These observations concern the local original-source audit pipeline; the
+GitHub hosted CI jobs remain red/unavailable, so merged CI acceptance is open.
+
+No live EV fault incidence, charger hardware failure diagnosis, five-source
+G5 12/12 or full G6 product acceptance is inferred.
