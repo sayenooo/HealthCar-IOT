@@ -11,9 +11,10 @@ import sys
 
 from preflight_g5_environment import evaluate
 from run_g5_offline_scenario import run_scenario
+from healthcar.g5_reproducibility import evidence
 
 def execute(manifest, packages_dir, output_dir, *, timeout=1800,
-            checker=evaluate, runner=run_scenario):
+            checker=evaluate, runner=run_scenario, attestor=evidence):
     """Return a small, source-redacted status without model-level details."""
     if type(timeout) is not int or not 0 < timeout <= 1800:
         raise ValueError("timeout must be a positive integer <= 1800")
@@ -43,10 +44,29 @@ def execute(manifest, packages_dir, output_dir, *, timeout=1800,
     passed = (result.get("status") == "passed"
               and result.get("pinned_original_component_verifiers_completed") is True
               and result.get("post_run_inventory_completed") is True)
+    verified = False
+    if passed:
+        try:
+            # Never trust only the in-memory runner status. The independent
+            # read-only attestor reopens the persisted original twelve-step
+            # summary, all five source-bound streams, their runtime inventory,
+            # model/code/dependency identity and source registry hashes.
+            proof = attestor(destination)
+            verified = (isinstance(proof, dict)
+                        and proof.get("streams") == result.get("runtime_result_sha256_as_consumed")
+                        and proof.get("record_counts") == result.get("runtime_result_record_counts")
+                        and isinstance(proof.get("streams"), dict)
+                        and len(proof["streams"]) == 5
+                        and isinstance(proof.get("record_counts"), dict)
+                        and len(proof["record_counts"]) == 5)
+        except (ValueError, TypeError, KeyError, OSError):
+            verified = False
     return {
-        "status": "passed" if passed else "failed",
-        "do_not_consume": not passed,
-        "stage": result.get("stage", "unknown"),
+        "status": "passed" if passed and verified else "failed",
+        "do_not_consume": not (passed and verified),
+        "stage": (result.get("stage", "unknown") if not passed or verified
+                  else "post_run_evidence_attestation_failed"),
+        "post_run_evidence_verified": verified,
         "g5_full_acceptance": False,
         "g6_engineering_accepted": False,
         "original_five_verifiers_completed": result.get("pinned_original_component_verifiers_completed") is True,
