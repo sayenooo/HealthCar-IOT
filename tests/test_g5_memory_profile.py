@@ -174,3 +174,26 @@ def test_profile_refuses_incomplete_success_summary_even_with_rss(monkeypatch, t
     assert report["sample_count"] == 1
     assert report["status"] == "failed"
     assert report["do_not_consume"] is True
+
+
+
+def test_exited_child_before_pid_lookup_is_fully_reported_not_raised(
+    monkeypatch, tmp_path
+):
+    """Very short subprocesses may disappear before the first psutil lookup."""
+    fake_launcher(monkeypatch, exit_code=0, create_success_report=True)
+
+    class MissingProcessPsutil(FakePsutil):
+        def Process(self, pid):
+            raise self.Error("synthetic process already exited")
+
+    out = tmp_path / "very_short_child"
+    report = profiling.profile_run(
+        "fixed-manifest.json", "sources", out, 900, 0.1,
+        psutil_module=MissingProcessPsutil(),
+    )
+    assert report["child_exit_code"] == 0
+    assert report["sample_count"] == 0
+    assert report["status"] == "failed"
+    assert report["do_not_consume"] is True
+    assert json.loads((tmp_path / "very_short_child.profile.json").read_text()) == report
