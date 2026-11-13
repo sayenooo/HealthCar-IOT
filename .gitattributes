@@ -5,7 +5,7 @@
 *.toml text eol=lf
 *.json text eol=lf
 # SHA-pinned JSONL records must preserve their exact LF bytes across OSes.
-*.jsonl text eol=lf
+examples/research_replay/*.jsonl text eol=lf
 *.csv text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
