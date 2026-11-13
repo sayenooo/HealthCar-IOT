@@ -190,6 +190,7 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
         # Defend against stale/swapped runner summaries even after the
         # authoritative preflight: the original runner must attest exactly
         # those same five package digests, not merely well-formed hashes.
+        result["stage"] = "runner_summary_validation"
         attested = json.loads((work / "summary.json").read_text())
         require(
             isinstance(attested, dict) and
