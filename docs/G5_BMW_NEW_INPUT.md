@@ -107,9 +107,53 @@ research-only notifications. Do **not publish** raw rows or identifiable
 measurements. A model exception or invalid declaration aborts the run and does
 not create a completed output directory.
 
+## Optional original BMW raw-source attestation
+
+The adapter now supports a stricter run mode:
+
+```bash
+python scripts/run_bmw_new_input.py \
+  --manifest /path/to/new_input_manifest.json \
+  --input /path/to/new_completed_windows.csv \
+  --original-battery-zip "/path/to/HealthCar_Battery_Completed_Research_Package(2).zip" \
+  --verify-original-raw-windows \
+  --output-dir /path/to/brand-new-source-verified-bmw-run
+```
+
+This flag **reconstructs source windows from the original raw BMW trip CSV
+inside the same SHA-256-pinned Battery ZIP**. It verifies the raw member's
+original Git blob SHA-1 and recorded raw row count; the required source
+columns; complete finite numeric measurements; 0.1-second unique sample
+clock starting at zero; original 10-second `floor((t+1e-6)/10)` binning;
+exactly **100 raw samples for every accepted completed window**; and the
+current CSV's submitted means for **all seven signals**, their source clock
+and strictly increasing window order. Submitted values must match independently
+recalculated source means within **absolute 1e-9 / relative 1e-12**. A gap
+is allowed if the original runtime treats it as a new warmup episode.
+
+The source audit runs **before deserializing the frozen model**. Any absent,
+altered, re-ordered, incomplete or mismatched window aborts without creating an
+accepted output. With this flag and successful verification, the result reports
+`input_means_raw_sample_provenance_verified=true` and a separate
+`raw_source_window_audit` with counts and tolerances. Without the flag, the
+original field is **false** and raw audit is null: the submitted CSV's own
+SHA-256 is not a proof of its sensor lineage.
+
+**Critical scope boundary:** this checks exact **historical BMW** measurements,
+not a new physical EV, external independent test, or current vehicle telemetry.
+Source trip identity is verified against its approved recording bytes, but the
+real vehicle VIN and independence from training are not thereby established.
+The model's evaluation can still be in-sample for the selected trip: do not
+interpret source verification as model predictive accuracy, anomaly-fault
+recall, or `g5_full_acceptance`. The general source router for the other
+four components remains unimplemented.
+
 ## What is tested and what is not
 
-The unit tests are explicitly **synthetic**. They verify a real invocation
+The unit tests are explicitly **synthetic**. The raw source reconstruction
+tests use generated 0.1-second CSVs and deliberately corrupt the input mean,
+raw Git blob, clock, source length, or completeness; they do not stand in for
+an original privately held BMW source package.  They verify a real invocation
 of `BMWVoltageRuntime` with a frozen persistence stub, warmup, available
 result, bounded research notification, missing-sensor recovery, duplicate and
 reversed clock behavior, exact task/asset/source/unit restrictions, CSV SHA,
