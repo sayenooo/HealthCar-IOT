@@ -187,8 +187,20 @@ def run_scenario(manifest, packages_dir, output_dir, *, step_timeout=900):
             result["error"] = "original five-component verifier returned nonzero; see local log"
             return result
 
-        # Independently verify the genuine runner's declared successful
-        # twelve-step status and every task result through the existing API.
+        # Defend against stale/swapped runner summaries even after the
+        # authoritative preflight: the original runner must attest exactly
+        # those same five package digests, not merely well-formed hashes.
+        attested = json.loads((work / "summary.json").read_text())
+        require(
+            isinstance(attested, dict) and
+            isinstance(attested.get("packages"), dict) and
+            {name: entry.get("sha256") for name, entry
+             in attested["packages"].items() if isinstance(entry, dict)}
+            == {name: registry[name]["sha256"] for name in registry},
+            "original verifier package hashes differ from scenario preflight",
+        )
+        # Independently verify successful twelve-step runner status and every
+        # task result through the existing API.
         result["stage"] = "runtime_output_validation"
         inventory = inspect_runtime_outputs(work, output_dir / "runtime_report")
         if inventory["status"] != "passed":
