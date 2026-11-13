@@ -206,3 +206,39 @@ design to Motor, Inverter, Thermal and Charging, preserving their different
 asset/session histories and feature/input boundaries. Finally complete
 full original five-package G5 12/12 and G6 replay/performance demonstration.
 Independent physical EV validation remains separate.
+
+
+## Complete original-source Battery acceptance: all eight trips
+
+A separate bounded command now connects **both** new CLIs on **all eight**
+original research trips, then checks the emitted new-result JSONL against the
+original saved `battery_monitoring_replay.csv` reference:
+
+```bash
+python scripts/verify_bmw_new_input_end_to_end.py \
+  --original-battery-zip "/path/to/HealthCar_Battery_Completed_Research_Package(2).zip" \
+  --output-dir /path/to/brand-new-bmw-acceptance-directory
+```
+
+For each original trip this script executes the *actual* source CSV producer,
+the new input adapter **with `--verify-original-raw-windows` enabled**,
+compares original-source attestations and output-file SHA-256, then requires
+exact warmup/available statuses and notification/review decisions plus
+prediction and observed voltage agreement at absolute tolerance `1e-9 V`.
+The loop refuses to report overall PASS if **any** of the eight originals
+fails. The report is an aggregate local `summary.json`, and private
+per-trip inputs/results/logs stay in the fresh output folder: **do not upload
+that folder to GitHub**.
+
+This verifies end-to-end *historical-source engineering reproducibility*, not
+new independent cars or verified faults. Do not confuse the eight original
+source trip identifiers with eight distinct VINs.
+
+**Evidence boundary as of 13 Nov 2026:** A private local test independently
+reconstructed all eight original CSVs (55,843 raw rows, 555 complete 10s
+windows), loaded their exact frozen model artifacts and compared 547 scored
+predictions with archived reference to `1e-9 V`, including six matching
+research notifications. That direct original-code/model test is NOT the same
+as a run of this new orchestration command. The new command has synthetic CI
+orchestration tests. Its first genuine full eight-trip execution using the
+new CLI remains to be recorded separately.
