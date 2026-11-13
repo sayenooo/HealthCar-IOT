@@ -600,3 +600,46 @@ def test_lab_soh_injection_cannot_claim_original_battery_g5_runtime(
     assert result["do_not_consume"] is True
     assert "task coverage missing/extra: battery" in result["error"]
     assert not (out / "runtime_report" / "report.md").exists()
+
+
+@pytest.mark.parametrize("stop_status", ["failed", "timeout"])
+def test_main_source_runner_blocks_expensive_following_steps_after_error(monkeypatch, stop_status):
+    import run_component_checks as original_runner
+    invoked = []
+
+    def synthetic_step(name, script, args, cwd, logs, timeout):
+        invoked.append(name)
+        return {"name": name, "status": stop_status if name == "thermal_runtime" else "passed",
+                "exit_code": None if stop_status == "timeout" else (1 if name == "thermal_runtime" else 0)}
+
+    monkeypatch.setattr(original_runner, "run_step", synthetic_step)
+    declarations = [
+        (name, Path("/synthetic") / (name + ".py"), [], ROOT)
+        for name in ["battery", "motor", "thermal_runtime", "charging_monitoring", "charging_runtime"]
+    ]
+    steps = original_runner.run_verifier_chain(declarations, Path("/synthetic"), 1800)
+    assert invoked == ["battery", "motor", "thermal_runtime"]
+    assert [s["status"] for s in steps] == [
+        "passed", "passed", stop_status, "blocked", "blocked"
+    ]
+    assert all(s["exit_code"] is None and "thermal_runtime" in s["reason"]
+               for s in steps[3:])
+
+
+def test_main_source_runner_runs_every_step_if_everything_passes(monkeypatch):
+    import run_component_checks as original_runner
+    called = []
+
+    def synthetic_step(name, script, args, cwd, logs, timeout):
+        called.append(name)
+        return {"name": name, "status": "passed", "exit_code": 0}
+
+    monkeypatch.setattr(original_runner, "run_step", synthetic_step)
+    declarations = [
+        (name, Path("/synthetic") / (name + ".py"), [], ROOT)
+        for name in ["battery", "motor_runtime", "thermal_runtime", "charging_runtime"]
+    ]
+    steps = original_runner.run_verifier_chain(declarations, Path("/synthetic"), 1800)
+    assert called == ["battery", "motor_runtime", "thermal_runtime", "charging_runtime"]
+    assert len(steps) == 4
+    assert all(x["status"] == "passed" for x in steps)
