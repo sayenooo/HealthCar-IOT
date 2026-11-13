@@ -548,3 +548,53 @@ def test_default_offline_timeout_is_1800_for_heavy_real_thermal_replay(monkeypat
     assert "--timeout" in commands[0]
     idx = commands[0].index("--timeout")
     assert commands[0][idx+1] == "1800"
+
+
+
+def test_self_attested_output_missing_a_required_task_fails_full_g5_gate(
+    monkeypatch, tmp_path
+):
+    """A well-hashed JSONL cannot quietly omit a declared runtime task."""
+    def omit_charging_task_and_rebind(work):
+        p = work / RUNTIME_FILES["charging"]
+        events = [json.loads(line) for line in p.read_text().splitlines()]
+        kept = [item for item in events
+                if item["task"] != "session_technical_termination_risk"]
+        assert len(kept) < len(events)
+        p.write_text("".join(json.dumps(item) + "\n" for item in kept))
+        path = work / "summary.json"
+        runner = json.loads(path.read_text())
+        runner["runtime_streams"] = bind_runtime_result_streams(work)
+        path.write_text(json.dumps(runner))
+
+    patch_source_and_runner(monkeypatch, mutation=omit_charging_task_and_rebind)
+    out = tmp_path / "missing_required_task"
+    result = scenario.run_scenario(MANIFEST, source_folder(tmp_path), out)
+    assert result["status"] == "failed"
+    assert result["stage"] == "runtime_output_validation"
+    assert result["do_not_consume"] is True
+    assert "task coverage missing/extra: charging" in result["error"]
+    assert not (out / "runtime_report" / "report.md").exists()
+
+
+def test_lab_soh_injection_cannot_claim_original_battery_g5_runtime(
+    monkeypatch, tmp_path
+):
+    """The historical NASA SOH task is valid research but not this BMW runtime."""
+    def append_lab_soh_as_if_it_ran(work):
+        p = work / RUNTIME_FILES["battery"]
+        lab = next(e for e in EVENTS if e["task"] == "lab_soh_forecast")
+        with p.open("a") as stream:
+            stream.write(json.dumps(adapt_result(deepcopy(lab))) + "\n")
+        path = work / "summary.json"
+        runner = json.loads(path.read_text())
+        runner["runtime_streams"] = bind_runtime_result_streams(work)
+        path.write_text(json.dumps(runner))
+
+    patch_source_and_runner(monkeypatch, mutation=append_lab_soh_as_if_it_ran)
+    out = tmp_path / "extra_battery_task"
+    result = scenario.run_scenario(MANIFEST, source_folder(tmp_path), out)
+    assert result["status"] == "failed"
+    assert result["do_not_consume"] is True
+    assert "task coverage missing/extra: battery" in result["error"]
+    assert not (out / "runtime_report" / "report.md").exists()
