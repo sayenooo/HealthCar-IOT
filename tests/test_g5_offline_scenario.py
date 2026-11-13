@@ -71,6 +71,7 @@ def make_fake_original_runner(work, *, mutation=None, status="passed"):
         normalized = [
             adapt_result(deepcopy(e)) for e in EVENTS
             if e["component"] == component
+            and e["task"] not in scenario.NOT_EXECUTED_IN_OFFLINE_SCENARIO
         ]
         assert normalized
         (work / filename).write_text(
@@ -184,7 +185,9 @@ def test_one_command_runs_existing_verifier_then_source_aware_report(monkeypatch
     assert result["execution_environment"]["os"]
     assert result["execution_environment"]["architecture"] is not None
     assert set(result["runtime_result_record_counts"]) == set(RUNTIME_FILES)
-    assert sum(result["runtime_result_record_counts"].values()) == 15
+    assert sum(result["runtime_result_record_counts"].values()) == 14
+    assert result["tasks_not_executed_by_scenario"]["battery"] == ["lab_soh_forecast"]
+    assert "lab_soh_forecast" not in result["observed_tasks_by_component"]["battery"]
     assert (out / "component_run" / "summary.json").is_file()
     assert (out / "runtime_report" / "summary.json").is_file()
     assert (out / "runtime_report" / "report.md").is_file()
@@ -205,7 +208,7 @@ def test_failed_runner_or_inventory_never_reports_success(monkeypatch,tmp_path,f
         elif failure == "silent_valid_row_deleted":
             p = work / RUNTIME_FILES["battery"]
             lines = p.read_text().splitlines(keepends=True)
-            assert len(lines) >= 3
+            assert len(lines) >= 2
             p.write_text("".join(lines[1:]))
         elif failure == "silent_valid_row_changed":
             p = work / RUNTIME_FILES["battery"]
