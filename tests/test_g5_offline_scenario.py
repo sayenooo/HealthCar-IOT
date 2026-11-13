@@ -462,6 +462,8 @@ def test_replay_comparison_rejects_post_run_stream_tamper_and_same_dir(
     assert scenario.run_scenario(MANIFEST, source, first)["status"] == "passed"
     assert scenario.run_scenario(MANIFEST, source, second)["status"] == "passed"
     assert compare_g5_main(["--first", str(first), "--second", str(first)]) == 2
+    with pytest.raises(ComparisonError, match="independent G5 run directories"):
+        compare_g5_runs(first, first)
     stream = second / "component_run" / RUNTIME_FILES["thermal"]
     stream.write_bytes(stream.read_bytes() + b"\n")
     with pytest.raises(ComparisonError, match="stream changed"):
