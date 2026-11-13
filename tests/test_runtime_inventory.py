@@ -15,6 +15,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from healthcar.component_results import adapt_result
+sys.path.insert(0, str(ROOT / "scripts"))
+from run_component_checks import bind_runtime_result_streams
 from healthcar.runtime_inventory import (
     RUNTIME_FILES, REQUIRED_STEPS, run, InventoryError,
 )
@@ -210,3 +212,64 @@ def test_explicit_unknown_issue_time_remains_unknown_not_invented(tmp_path):
     result = run(work, tmp_path/"out")
     assert result["status"] == "passed"
     assert result["physical_failure_probability_produced"] is False
+
+
+def pin_synthetic_original_runtime_files(work):
+    """A synthetic success manifest with the same byte attestation as new runner."""
+    summary_path = work / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    summary["runtime_stream_binding_version"] = 1
+    summary["runtime_streams"] = bind_runtime_result_streams(work)
+    summary_path.write_text(json.dumps(summary))
+
+
+def test_original_runner_stream_binding_passes_strict_inventory(tmp_path):
+    work = build_synthetic_runner(tmp_path)
+    pin_synthetic_original_runtime_files(work)
+    report = run(work, tmp_path/"out", require_stream_binding=True)
+    assert report["status"] == "passed"
+    assert report["runtime_streams_bound_to_original_runner"] is True
+    assert report["total_records"] == 15
+
+
+@pytest.mark.parametrize("tamper", ["silent_delete", "silent_replace", "reorder", "append"])
+def test_post_runner_byte_edits_always_fail_original_stream_binding(tmp_path, tamper):
+    work = build_synthetic_runner(tmp_path)
+    pin_synthetic_original_runtime_files(work)
+    file = work / RUNTIME_FILES["motor"]
+    rows = file.read_text().splitlines(keepends=True)
+    assert len(rows) > 1
+    if tamper == "silent_delete":
+        file.write_text("".join(rows[:-1]))
+    elif tamper == "silent_replace":
+        records = [json.loads(row) for row in rows]
+        records[0]["identity"]["source_id"] = "valid_but_modified_source"
+        file.write_text("".join(json.dumps(r)+"\n" for r in records))
+    elif tamper == "reorder":
+        file.write_text("".join(reversed(rows)))
+    else:
+        file.write_text("".join(rows + [rows[-1]]))
+    report = run(work, tmp_path/"out", require_stream_binding=True)
+    assert report["status"] == "failed"
+    assert report["do_not_consume"] is True
+    assert "error" in report
+    assert not (tmp_path/"out"/"report.md").exists()
+
+
+def test_legacy_post_runner_summary_not_accepted_in_strict_scenario(tmp_path):
+    work = build_synthetic_runner(tmp_path)
+    with pytest.raises(InventoryError, match="did not bind"):
+        run(work, tmp_path/"strict", require_stream_binding=True)
+    assert not (tmp_path/"strict").exists()
+    legacy = run(work, tmp_path/"legacy")
+    assert legacy["status"] == "passed"
+    assert legacy["runtime_streams_bound_to_original_runner"] is False
+    assert "NO original output-stream binding" in legacy["integrity_limit"]
+
+
+def test_original_runner_stream_fingerprint_rejects_incomplete_frame(tmp_path):
+    work = build_synthetic_runner(tmp_path)
+    file = work / RUNTIME_FILES["charging"]
+    file.write_bytes(file.read_bytes().rstrip(b"\n"))
+    with pytest.raises(ValueError, match="Unframed|unframed"):
+        bind_runtime_result_streams(work)
