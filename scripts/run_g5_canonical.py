@@ -1,0 +1,74 @@
+"""Canonical, fail-closed one-command G5 original-source research verification.
+
+Preflight runs first and rejects wrong interpreter, missing scientific packages,
+or any source archive hash mismatch BEFORE output allocation or model loading.
+No scientific acceptance is inferred from engineering completion.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from preflight_g5_environment import evaluate
+from run_g5_offline_scenario import run_scenario
+
+def execute(manifest, packages_dir, output_dir, *, timeout=1800,
+            checker=evaluate, runner=run_scenario):
+    """Return a small, source-redacted status without model-level details."""
+    if type(timeout) is not int or not 0 < timeout <= 1800:
+        raise ValueError("timeout must be a positive integer <= 1800")
+    destination = Path(output_dir).resolve()
+    if destination.exists():
+        raise ValueError("output directory already exists; no overwrite")
+    preflight = checker(packages_dir)
+    if (not isinstance(preflight, dict)
+            or preflight.get("status") != "ready"
+            or preflight.get("original_sources_verified") is not True
+            or preflight.get("verified_original_package_count") != 5
+            or preflight.get("python_supported") is not True
+            or preflight.get("issues") != []
+            or preflight.get("do_not_consume") is not False):
+        return {
+            "status": "blocked",
+            "do_not_consume": True,
+            "stage": "canonical_environment_or_original_source_preflight",
+            "issues": preflight.get("issues", ["invalid_preflight_attestation"])
+                       if isinstance(preflight, dict) else ["invalid_preflight_attestation"],
+            "g5_full_acceptance": False,
+            "g6_engineering_accepted": False,
+        }
+    result = runner(manifest, packages_dir, output_dir, step_timeout=timeout)
+    if not isinstance(result, dict):
+        raise ValueError("G5 original-source runner returned invalid status")
+    passed = (result.get("status") == "passed"
+              and result.get("pinned_original_component_verifiers_completed") is True
+              and result.get("post_run_inventory_completed") is True)
+    return {
+        "status": "passed" if passed else "failed",
+        "do_not_consume": not passed,
+        "stage": result.get("stage", "unknown"),
+        "g5_full_acceptance": False,
+        "g6_engineering_accepted": False,
+        "original_five_verifiers_completed": result.get("pinned_original_component_verifiers_completed") is True,
+        "post_run_inventory_completed": result.get("post_run_inventory_completed") is True,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--packages-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--timeout", type=int, default=1800)
+    args = parser.parse_args(argv)
+    try:
+        answer = execute(args.manifest, args.packages_dir, args.output_dir, timeout=args.timeout)
+    except (ValueError, OSError, TypeError) as exc:
+        print("G5 CANONICAL VERIFICATION BLOCKED: " + str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(answer, sort_keys=True, indent=2))
+    return 0 if answer["status"] == "passed" else 2 if answer["status"] == "blocked" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
