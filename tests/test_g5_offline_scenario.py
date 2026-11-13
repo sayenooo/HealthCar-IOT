@@ -528,7 +528,7 @@ def test_missing_dependency_version_cannot_yield_replay_matched(
     inventory_path = second / "runtime_report" / "summary.json"
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     inventory["source_runner_summary_sha256"] = original_hash
-    inventory_path.write_text(json.dumps(inventory))
+    inventory_path.write_text(json.dumps(inventory), encoding="utf-8")
     top_path = second / "summary.json"
     top = json.loads(top_path.read_text())
     top["runner_summary_sha256"] = original_hash
