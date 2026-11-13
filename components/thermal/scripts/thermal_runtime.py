@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
 
 from run_thermal import StreamFeatures, CFG, FEATURES
 from healthcar.component_results import adapt_result, unavailable_result
@@ -33,6 +34,30 @@ def timestamp(value):
         raise ValueError('Missing or timezone-converted source timestamp')
     return t
 
+
+def predict_frozen_single_row(model, vector):
+    """Equivalent fast one-row prediction for frozen, single-thread RF regressors.
+
+    Tree predictors receive the same float32 feature representation used by
+    scikit-learn's forest.predict; the trees are accumulated in the same fixed
+    order into float64. The state/feature/clock checks remain in the caller.
+    Other estimator types always retain their original predict method.
+    """
+    if type(model) is not RandomForestRegressor or model.n_jobs != 1:
+        return model.predict(vector)
+    if vector.shape != (1, model.n_features_in_) or not np.isfinite(vector).all():
+        raise ValueError('Invalid frozen forest feature matrix')
+    with np.errstate(over="ignore", invalid="ignore"):
+        features32 = np.asarray(vector, dtype=np.float32)
+    if not np.isfinite(features32).all():
+        raise ValueError('Feature overflow in frozen forest float32 conversion')
+    total = np.zeros(1, dtype=np.float64)
+    estimators = model.estimators_
+    if not estimators:
+        raise ValueError('Missing frozen forest trees')
+    for tree in estimators:
+        total += tree.predict(features32, check_input=False)
+    return total / len(estimators)
 
 class ThermalInferenceError(RuntimeError):
     """No assessment, forecast or stream state was committed after a model fault."""
@@ -93,7 +118,7 @@ class ThermalSessionRuntime:
             vector = np.array([[f[k] for k in FEATURES]], dtype=float)
             if not np.isfinite(vector).all():
                 raise ValueError('Nonfinite derived features')
-            prediction = np.asarray(b['model'].predict(vector), dtype=float)
+            prediction = np.asarray(predict_frozen_single_row(b['model'], vector), dtype=float)
             if prediction.shape != (1,) or not np.isfinite(prediction).all():
                 raise ValueError('Invalid regression output')
             estimate = float(f['temp'] + prediction[0])
