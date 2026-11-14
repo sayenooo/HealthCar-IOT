@@ -220,3 +220,18 @@ def test_midstream_failure_keeps_precisely_written_part_and_can_resume(tmp_path)
     result=dl.fetch_to_directory(dest,records,opener=resume)
     assert result[0]['status']=='RESUMED_AND_VERIFIED'
     assert (dest/first['name']).read_bytes()==payload
+
+
+def test_blocked_cli_explains_exact_technical_failure_without_claiming_pass(
+    tmp_path, monkeypatch, capsys
+):
+    monkeypatch.setattr(dl, 'pinned_manifest', lambda: [])
+    def fail_download(target, records):
+        raise dl.SourceDownloadError('server did not honor exact safe HTTP Range resume')
+    monkeypatch.setattr(dl, 'fetch_to_directory', fail_download)
+    assert dl.main(['--dest',str(tmp_path/'out')]) == 2
+    record=json.loads(capsys.readouterr().out)
+    assert record['status']=='BLOCKED'
+    assert 'safe HTTP Range' in record['reason']
+    assert record['original_archives_verified'] is False
+    assert record['external_ev_validation'] is False
