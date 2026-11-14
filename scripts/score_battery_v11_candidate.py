@@ -223,3 +223,24 @@ def score_research_candidate(payload, *, old_features, snippets=None):
             'score_label_is_physical_fault_probability':False,
             'original_feature_provenance_independently_verified':False,
             'independent_ev_fault_validation_passed':False}
+
+
+def score_source_vehicle_from_raw(payload, *, snippets, member_names=None):
+    """Label-free end-to-end research score from a QC-valid vehicle history.
+
+    The caller is responsible for a trusted model and complete source
+    history; this method neither infers fleet profiles nor certifies
+    external provenance or physical fault risk.
+    """
+    require(isinstance(payload,dict) and payload.get('method') in
+            SUPPORTED_METHODS,'unrecognized saved source-specific model')
+    group=payload['method'].split('__')[0]
+    original=(frozen_old_features_from_snippets(
+        snippets,payload.get('old_feature_names'),member_names=member_names)
+        if group in ('old','combined') else None)
+    result=score_research_candidate(
+        payload,old_features=original,
+        snippets=snippets if group in ('response','combined') else None)
+    result['source_raw_feature_calculation']='FROZEN_NC2023_ALGORITHM_ONLY'
+    result['complete_source_history_independently_verified']=False
+    return result
