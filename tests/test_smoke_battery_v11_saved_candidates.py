@@ -138,3 +138,24 @@ def test_direct_response_from_verified_cache_matches_formula(tmp_path):
         values=r[:,j]
         expect.extend([np.median(values),np.quantile(values,.9),np.sort(values)[-max(1,int(np.ceil(len(values)*.1))):].mean()])
     np.testing.assert_allclose(got,expect,rtol=1e-12,atol=1e-12)
+
+
+def test_smoke_cli_reports_own_safe_reason_not_independent_pass(tmp_path, monkeypatch, capsys):
+    def fail(*a,**kw):
+        raise smoke.SmokeError("saved original model changed after verification\nretry")
+    monkeypatch.setattr(smoke,"smoke",fail)
+    assert smoke.main(["--out",str(tmp_path),"--allow-trusted-local-joblib"])==2
+    report=json.loads(capsys.readouterr().out)
+    assert report["status"]=="BLOCKED_NOT_EXECUTED_OR_INCOMPLETE"
+    assert report["reason"]=="saved original model changed after verification retry"
+    assert report["independent_battery_ev_validation"] is False
+
+
+def test_smoke_cli_untrusted_library_error_message_is_not_disclosed(tmp_path,monkeypatch,capsys):
+    def fail(*a,**kw):
+        raise ValueError("PRIVATE_NPZ_DATA_SHOULD_NOT_BE_EXPOSED")
+    monkeypatch.setattr(smoke,"smoke",fail)
+    assert smoke.main(["--out",str(tmp_path),"--allow-trusted-local-joblib"])==2
+    report=json.loads(capsys.readouterr().out)
+    assert report["reason"] is None
+    assert "PRIVATE_NPZ_DATA_SHOULD_NOT_BE_EXPOSED" not in json.dumps(report)
