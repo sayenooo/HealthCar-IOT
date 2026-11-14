@@ -17,6 +17,7 @@ from zipfile import ZipFile
 import joblib
 import numpy as np
 import pandas as pd
+from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "components/charging/scripts"),
@@ -99,7 +100,8 @@ def diagnose(package, row_id):
     if not any(item["row_id"] == row_id for item in starts):
         raise ValueError("Target source row absent from runtime test batch")
 
-    actual_results = runtime.step_many(starts)
+    with threadpool_limits(limits=2):
+        actual_results = runtime.step_many(starts)
     matches = [(row, result) for row, result in zip(starts, actual_results)
                if row["row_id"] == row_id]
     if len(matches) != 1:
@@ -120,9 +122,11 @@ def diagnose(package, row_id):
         if d is None or d != 0:
             fields[key] = {"abs_delta": d,
                            "same_type": type(x).__name__ == type(y).__name__}
-    saved_probability = float(runtime._probabilities(pd.DataFrame([stored]))[0])
-    reconstructed_probability = float(
-        runtime._probabilities(pd.DataFrame([reconstructed]))[0])
+    with threadpool_limits(limits=2):
+        saved_probability = float(
+            runtime._probabilities(pd.DataFrame([stored]))[0])
+        reconstructed_probability = float(
+            runtime._probabilities(pd.DataFrame([reconstructed]))[0])
     observed_probability = float(runtime_value)
     report = {
         "status": "diagnosed",
