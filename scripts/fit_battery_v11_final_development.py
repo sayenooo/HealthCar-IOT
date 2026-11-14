@@ -319,6 +319,15 @@ def fit_profile(source, selected, spec, raw_dir, cache, out):
         "model_sha256": sha256_file(destination),
         "calibration_score_sha256": hashlib.sha256(
             np.asarray(calibration_scores, dtype="<f8").tobytes()).hexdigest(),
+        # Bind the exact raw-source response cache used at fitting to the
+        # final manifest. Previous receipts hashed saved models but NOT
+        # these intermediate NPZ/JSON bytes used by the post-fit smoke.
+        "response_cache_sha256": (
+            sha256_file(cache / (source + ".npz"))
+            if transformer is not None else None),
+        "response_cache_metadata_sha256": (
+            sha256_file(cache / (source + ".json"))
+            if transformer is not None else None),
         "method_source": "frozen_inner_only_plurality_vote",
         "inner_selection_vote_counts": selected["inner_selection_vote_counts"],
         "scientific_ev_acceptance": False,
