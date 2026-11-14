@@ -35,6 +35,10 @@ def saved_root(tmp_path, changes=None):
     receipt.update(changes or {})
     (path / "two_run_summary.json").write_text(
         json.dumps(receipt), encoding="utf-8")
+    for index in (1, 2):
+        run_dir = path / f"original_run_{index}"
+        (run_dir / "component_run").mkdir(parents=True)
+        (run_dir / "runtime_report").mkdir()
     return path
 
 
@@ -56,7 +60,8 @@ def test_frozen_saved_receipt_passes_scoped_reverification_without_writes(tmp_pa
     assert status["independent_physical_ev_fault_validation"] is False
     assert called == [(root / "original_run_1", root / "original_run_2")]
     assert (root / "two_run_summary.json").read_bytes() == original
-    assert sorted(p.name for p in root.iterdir()) == ["two_run_summary.json"]
+    assert sorted(p.name for p in root.iterdir()) == [
+        "original_run_1", "original_run_2", "two_run_summary.json"]
 
 
 @pytest.mark.parametrize("change", [
@@ -138,3 +143,38 @@ def test_cli_failure_redacts_paths_and_does_not_run_models(tmp_path, capsys):
     assert result["do_not_consume"] is True
     assert str(missing) not in out
     assert "saved_evidence_not_verified" in out
+
+
+@pytest.mark.parametrize("dirname", [
+    "original_run_1",
+    "original_run_1/component_run",
+    "original_run_2/runtime_report",
+])
+def test_missing_nested_evidence_directory_fails_before_comparison(tmp_path, dirname):
+    root = saved_root(tmp_path)
+    target = root / dirname
+    if dirname.count("/") == 0:
+        (target / "component_run").rmdir()
+        (target / "runtime_report").rmdir()
+    target.rmdir()
+    with pytest.raises(module.ComparisonError, match="unsafe saved evidence"):
+        module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
+
+
+@pytest.mark.parametrize("dirname", [
+    "original_run_1/component_run",
+    "original_run_2/runtime_report",
+])
+def test_symlinked_nested_evidence_directory_is_rejected(tmp_path, dirname):
+    root = saved_root(tmp_path)
+    target = root / dirname
+    alternate = root / "original_run_1" / "runtime_report"
+    if target == alternate:
+        alternate = root / "original_run_2" / "component_run"
+    target.rmdir()
+    try:
+        target.symlink_to(alternate, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("platform does not allow creating directory symlinks")
+    with pytest.raises(module.ComparisonError, match="unsafe saved evidence"):
+        module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
