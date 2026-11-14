@@ -175,8 +175,10 @@ def reattest(output_root, *, project=ROOT, raw_dir=None):
             table = csv.DictReader(handle)
             need({"car", "label"} <= set(table.fieldnames or ()),
                  "frozen development labels missing")
-            source_labels = {int(row["car"]): int(row["label"]) for row in table}
-        need(len(source_labels) == origin_count
+            rows = [(int(row["car"]), int(row["label"])) for row in table]
+            source_labels = dict(rows)
+        need(len(rows) == origin_count
+             and len(source_labels) == len(rows)
              and set(source_labels.values()) == {0, 1},
              "frozen vehicle identities or binary labels changed")
         trained = rec.get("training_car_ids")
