@@ -1,8 +1,10 @@
 import hashlib
+import importlib.util
 import json
 import sys
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 import joblib
 import numpy as np
@@ -11,9 +13,9 @@ import pytest
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import StandardScaler
 
-# Test replica's verifier stub limits scope to this NEW smoke module. The
-# repository's real verifier performs the frozen source/member SHA reattest.
-verified = types.ModuleType('verify_battery_v11_final_candidate')
+# Isolate fake verifier ONLY during the loading of a private smoke module;
+# never contaminate sys.modules for the other Battery pytest suites.
+verified=types.ModuleType('verify_battery_v11_final_candidate')
 class CandidateError(ValueError): pass
 def file_sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def read_json(path):return json.loads(Path(path).read_text())
@@ -21,12 +23,14 @@ verified.reattest=lambda output,project: {'status':'READ_ONLY_CANDIDATE_BYTES_RE
 verified.CandidateError=CandidateError
 verified.sha=file_sha
 verified.read_json=read_json
-sys.modules['verify_battery_v11_final_candidate']=verified
 scorer=types.ModuleType('score_battery_v11_candidate')
 scorer.RESPONSE_NAMES=[f'{t}_{p}' for t in ['voltage_delta','temperature_delta','voltage_spread','temperature_spread'] for p in ['median','q90','tail10']]
-sys.modules['score_battery_v11_candidate']=scorer
-sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'scripts'))
-import smoke_battery_v11_saved_candidates as smoke
+script=Path(__file__).resolve().parents[1]/'scripts/smoke_battery_v11_saved_candidates.py'
+spec=importlib.util.spec_from_file_location('isolated_battery_v11_smoke_test_module',script)
+smoke=importlib.util.module_from_spec(spec)
+with patch.dict(sys.modules,{'verify_battery_v11_final_candidate':verified,
+                             'score_battery_v11_candidate':scorer}):
+    spec.loader.exec_module(smoke)
 
 
 def make_fixture(tmp_path):
