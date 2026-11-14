@@ -43,8 +43,8 @@ for the real byte-level replay verifier.
 
 ## Approval boundaries
 
-**Passed when actually attested**: five source-separated deterministic
-engineering replays; source identity, saved stream bytes, counts, model/code/
+**Passed when actually attested**: two complete, independently saved five-source engineering replays;
+source identity, saved stream bytes, counts, model/code/
 dependency provenance consistent across the two saved runs.
 
 **Still open**: broad G5 integration/full acceptance, independent external
