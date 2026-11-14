@@ -286,3 +286,30 @@ the historical experiment receipt before this rerun. **Do not confuse
 these 41 local cases with tests of the full new training script,
 the complete updated verifier module, Windows launcher or the
 unavailable private NC2023 original archives.**
+
+
+## New scoring contract and local test evidence
+
+A pure source-profile research-scoring interface is now committed as
+`scripts/score_battery_v11_candidate.py`. It reconstructs the exact
+v10 9-dimensional response design and frozen-v11 12-value residual
+aggregation, validates raw `(N,128,8)` sensor order/time/extrema and
+original 324-feature mapping, and explicitly refuses to label its
+output as a probability of physical EV failure. It does not deserialize
+model files, re-fit transformers, select source profiles automatically
+or assert external-feature provenance.
+
+The fit bundle now also includes the explicit source profile and a
+separate original 324-feature-name list, required by the scorer; no
+original source data, prior experiment, or `main` change.
+
+**Real locally executed scoring tests:** 33/33 PASS, including three
+trusted local joblib round-trip score-preservation tests. The
+committed source/test Git blobs were checked against the exact
+locally executed bytes. See
+`docs/BATTERY_V11_RESEARCH_SCORING_CONTRACT_20261114.md`
+for both SHA-1 blob identities and the strict scientific limitations.
+
+The Windows `-TestOnly` wrapper now includes this third test module
+in addition to fit and source-receipt tests. Full Windows tests and
+original three-archive fitting are still **not executed** here.
