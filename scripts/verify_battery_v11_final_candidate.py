@@ -302,7 +302,7 @@ def main(argv=None):
     try:
         result = reattest(args.out, project=args.project_root, raw_dir=args.raw_dir)
     except (CandidateError, ValueError, TypeError, OSError, KeyError, UnicodeError) as exc:
-        reason = (str(exc).replace("\\r", " ").replace("\\n", " ")[:240]
+        reason = (str(exc).replace("\r", " ").replace("\n", " ")[:240]
                   if type(exc) is CandidateError else None)
         result = {"status": "FAILED_CLOSED", "do_not_consume": True,
                   "error_type": type(exc).__name__, "reason": reason,
