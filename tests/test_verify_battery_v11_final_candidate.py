@@ -279,3 +279,97 @@ def test_duplicate_original_ev_rows_are_rejected_even_when_sha_manifest_matches(
         original_v11_freeze_sha256=check.sha(freeze)))
     with pytest.raises(check.CandidateError, match="identities or binary labels"):
         check.reattest(out, project=project)
+
+
+def fixture_with_bound_response_cache(tmp_path):
+    """Modify one synthetic old-only profile into a response+old candidate.
+
+    Exercise original-v11 choice binding and the independent read-only
+    artifact attestor; no model binaries are ever loaded.
+    """
+    project,out=build_fixture(tmp_path)
+    base=(project/"components/battery/ev_validation")
+    selection=base/"reports/experiments/20261105_feature_augmentation_v11/selection.csv"
+    with selection.open(newline="",encoding="utf-8") as stream:
+        rows=list(csv.DictReader(stream))
+    for row in rows:
+        if row["source"]=="brand1" and row["policy"]=="all":
+            row["method"]="combined__et"
+    with selection.open("w",newline="",encoding="utf-8") as stream:
+        writer=csv.DictWriter(stream,fieldnames=["source","fold","policy","method"])
+        writer.writeheader();writer.writerows(rows)
+    (selection.parent/"EVIDENCE_SHA256.json").write_text(
+        json.dumps({"selection.csv":check.sha(selection)}))
+    freeze=base/"protocols/feature_augmentation_v11_freeze.json"
+    frozen=json.loads(freeze.read_text())
+    frozen["hashes"]["scripts/conditional_response_v10.py"]="f"*64
+    freeze.write_text(json.dumps(frozen))
+    cache=out/"_private_raw_feature_cache"
+    cache.mkdir()
+    npz=cache/"brand1.npz";npz.write_bytes(b"synthetic_raw_response_arrays_not_unpickled")
+    manifest_path=out/"manifest.json"
+    manifest=json.loads(manifest_path.read_text())
+    metadata=cache/"brand1.json"
+    metadata.write_text(json.dumps({
+        "source":"brand1",
+        "cache_sha256":check.sha(npz),
+        "extractor_sha256":"f"*64,
+        "archive_sha256":manifest["original_archives_sha256_verified"]["brand1"]["sha256"]
+    }))
+    rec=manifest["fitted_profiles"][0]
+    rec.update(method="combined__et",fitted_input_features=336,
+               inner_selection_vote_counts={"combined__et":5},
+               response_cache_sha256=check.sha(npz),
+               response_cache_metadata_sha256=check.sha(metadata))
+    manifest["source_inner_selection_sha256"]=check.sha(selection)
+    manifest["original_v11_freeze_sha256"]=check.sha(freeze)
+    manifest_path.write_text(json.dumps(manifest))
+    return project,out,rec
+
+
+def test_response_cache_bytes_and_frozen_lineage_reattest_without_unpickling(tmp_path):
+    project,out,_=fixture_with_bound_response_cache(tmp_path)
+    result=check.reattest(out,project=project)
+    assert result["profile_candidates_rehashed"]==3
+    assert result["joblib_loaded"] is False
+    assert result["independent_ev_validation"] is False
+
+
+@pytest.mark.parametrize("change",[
+    "npz_bytes","metadata_bytes","missing_npz","missing_meta",
+    "missing_manifest_npz_sha","missing_manifest_meta_sha",
+    "alter_extractor","alter_archive","alter_source"
+])
+def test_response_cache_mutations_fail_byte_attestation(tmp_path,change):
+    project,out,rec=fixture_with_bound_response_cache(tmp_path)
+    cache=out/"_private_raw_feature_cache"
+    npz=cache/"brand1.npz"
+    metadata=cache/"brand1.json"
+    if change=="npz_bytes":
+        with npz.open("ab") as stream:stream.write(b"tampered")
+    elif change=="metadata_bytes":
+        with metadata.open("ab") as stream:stream.write(b"tampered")
+    elif change=="missing_npz":npz.unlink()
+    elif change=="missing_meta":metadata.unlink()
+    elif change=="missing_manifest_npz_sha":
+        edit_manifest(out,lambda m:m["fitted_profiles"][0].pop("response_cache_sha256"))
+    elif change=="missing_manifest_meta_sha":
+        edit_manifest(out,lambda m:m["fitted_profiles"][0].pop("response_cache_metadata_sha256"))
+    else:
+        data=json.loads(metadata.read_text())
+        if change=="alter_extractor":data["extractor_sha256"]="0"*64
+        if change=="alter_archive":data["archive_sha256"]="0"*64
+        if change=="alter_source":data["source"]="brand2"
+        metadata.write_text(json.dumps(data))
+        edit_manifest(out,lambda m:m["fitted_profiles"][0].update(
+            response_cache_metadata_sha256=check.sha(metadata)))
+    with pytest.raises(check.CandidateError,match="response cache"):
+        check.reattest(out,project=project)
+
+
+def test_old_only_models_must_not_claim_any_raw_response_cache(tmp_path):
+    project,out=build_fixture(tmp_path)
+    edit_manifest(out,lambda m:m["fitted_profiles"][0].update(
+        response_cache_sha256="a"*64))
+    with pytest.raises(check.CandidateError,match="old-only"):
+        check.reattest(out,project=project)
