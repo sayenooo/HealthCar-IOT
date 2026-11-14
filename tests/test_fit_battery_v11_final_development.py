@@ -116,6 +116,12 @@ def test_profile_fit_uses_disjoint_normal_calibration_and_never_claims_pass(tmp_
     assert result["normal_calibration_evs"] >= 9
     assert result["training_evs"] + result["normal_calibration_evs"] == num
     assert result["fitted_input_features"] == 2
+    assert len(result["normal_calibration_scores"]) == result["normal_calibration_evs"]
+    assert hashlib.sha256(
+        np.asarray(result["normal_calibration_scores"], dtype="<f8").tobytes()
+    ).hexdigest() == result["calibration_score_sha256"]
+    assert result["threshold"] == sorted(result["normal_calibration_scores"])[
+        int(np.ceil((result["normal_calibration_evs"]+1)*.9))-1]
     assert result["scientific_ev_acceptance"] is False
     assert (output / "brand1_development_candidate.joblib").exists()
     assert fit.sha256_file(output / result["model_filename"]) == result["model_sha256"]
@@ -238,6 +244,8 @@ def test_new_final_fit_receipt_pins_both_response_cache_files(tmp_path,monkeypat
          "inner_selection_vote_counts":{"combined__et":5}},
         fake_profile_spec(n),tmp_path,cache,out)
     assert rec["fitted_input_features"]==14
+    assert len(rec["normal_calibration_scores"])==rec["normal_calibration_evs"]
+    assert hashlib.sha256(np.asarray(rec["normal_calibration_scores"],dtype="<f8").tobytes()).hexdigest()==rec["calibration_score_sha256"]
     assert rec["response_cache_sha256"]==fit.sha256_file(cache/"brand1.npz")
     assert rec["response_cache_metadata_sha256"]==fit.sha256_file(cache/"brand1.json")
     assert rec["response_cache_sha256"] != rec["response_cache_metadata_sha256"]
