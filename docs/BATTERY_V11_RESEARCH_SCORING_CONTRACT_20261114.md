@@ -113,3 +113,67 @@ The Windows command additionally checks frozen v11 evidence and the
 two fitting/verifier modules. Its full execution has not yet been
 verified by the current session. Do not merge this Draft to `main`
 or report a G5/G6 full acceptance based only on scoring unit tests.
+
+## New: source snippets to all 324 original features
+
+The pure `frozen_old_features_from_snippets(snippets, feature_names,
+member_names=None)` function reconstructs the original
+`prepare_external.py` feature space from a *trusted complete* vehicle
+history, under strict input QC:
+
+1. Per 128-row snippet, compute nine signals: the seven ordered
+   `volt, current, soc, max_single_volt, min_single_volt,
+   max_temp, min_temp` plus cell-voltage spread and temperature
+   spread.
+2. For each signal compute the **unchanged twelve** per-snippet
+   statistics: mean, std, min, max, q25, median, q75, first, last,
+   delta, mean_abs_diff, std_diff.
+3. Aggregate 108 snippet statistics by **median, interquartile range,
+   and q90**, yielding precisely 324 source features.
+4. Use the exact frozen `vehicle_feature_names.json` ordering.
+   A complete named history longer than 256 snippets uses the
+   original deterministic **SHA256-lowest 256 member-name sampling**
+   rule; histories with more than 256 unnamed snippets are refused,
+   rather than silently taking an arbitrary subset. Duplicate source
+   member names are refused.
+5. For the unified label-free research path use
+   `score_source_vehicle_from_raw(payload, snippets=...,
+   member_names=...)`. It computes old features when needed and
+   applies the existing frozen response transform and source-specific
+   threshold; it never chooses profiles or scores an external fault
+   label. An empty, malformed, inverted-extrema or nonfinite history
+   is refused.
+
+**Differential verification:** the 324 names were independently
+regenerated and compared to **all 324 positions** in GitHub's
+unchanged original `vehicle_feature_names.json`: exact match.
+The original `prepare_external.py` 108-feature per-snippet and
+3-pool aggregation formulas were separately copied as a test oracle.
+Original SHA256 member ranking, order-invariance and refusal of
+incomplete named history were tested.
+
+Local reproducible execution, exact Git file blobs:
+
+```text
+$ python -m pytest -q tests/test_frozen_324_extractor.py tests/test_score_battery_v11_candidate.py
+.....................................................                    [100%]
+53 passed in 1.49s
+```
+
+Git blob SHA-1 identities checked against the files actually executed:
+- scoring + 324 extraction:
+  `63ddf27ba6609ce9829b38d83af70bd484fcb7a3`
+- 20 differential/end-to-end tests:
+  `4cf9183173287a56cf3025213b73b2e3826d6707`
+- existing 33 scoring tests:
+  `6bd08c056bfcc402970ae1b0992db27b6aa67936`
+
+**Limits are unchanged.** The source extractor does not establish
+that a named raw history is physically complete, deduplicate signals
+across different EVs, prove fleet/VIN independence, select a model
+for an unknown EV, validate charge/failure chronology, or certify
+parity with original historical **inverted-extrema records** that
+this new source QC intentionally rejects. Tests use synthetic snippets.
+No new patient/driver-safe or production safety claim follows.
+The original NC2023 archives and newly trained final-profile models
+were not available for an actual raw-to-real-model benchmark.
