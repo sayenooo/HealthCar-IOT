@@ -418,7 +418,7 @@ def main(argv=None):
         # Only our explicitly curated protocol exceptions have safe,
         # actionable messages. Never echo unknown library exceptions:
         # they may embed private paths, vehicle identifiers or data.
-        reason = (str(exc).replace("\\r", " ").replace("\\n", " ")[:240]
+        reason = (str(exc).replace("\r", " ").replace("\n", " ")[:240]
                   if type(exc) is FinalFitError else None)
         result = {"status": "BLOCKED", "do_not_consume": True,
                   "error_type": type(exc).__name__, "reason": reason,
