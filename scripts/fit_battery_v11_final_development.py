@@ -317,8 +317,15 @@ def run(*, raw_dir, out_dir):
     out = Path(out_dir)
     require(not out.exists() and not out.is_symlink(),
             "candidate output already exists; do not overwrite")
-    require(out.resolve() != Path(raw_dir).resolve(),
-            "output cannot be research archive directory")
+    output_path = out.resolve()
+    source_path = Path(raw_dir).resolve()
+    project_path = PROJECT.resolve()
+    require(output_path != source_path
+            and not output_path.is_relative_to(source_path)
+            and not source_path.is_relative_to(output_path),
+            "output must be separate from original archive tree")
+    require(not output_path.is_relative_to(project_path),
+            "fitted model binaries must be outside Git repository")
     out.mkdir(parents=True, exist_ok=False)
     cache = out / "_private_raw_feature_cache"
     cache.mkdir()
