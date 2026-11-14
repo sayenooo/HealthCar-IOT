@@ -83,12 +83,12 @@ def test_same_size_corruption_refused_before_download(tmp_path):
         dl.fetch_to_directory(dest,records,opener=lambda _:pytest.fail('network used'))
 
 
-def test_partial_file_blocks_without_overwrite(tmp_path):
+def test_oversized_partial_file_blocks_before_network(tmp_path):
     origin,path,freeze,files=fixture(tmp_path)
     records=original_records(path,freeze,origin)
     dest=tmp_path/'sources';dest.mkdir()
-    (dest/(records[0]['name']+'.part')).write_bytes(b'forensic_partial')
-    with pytest.raises(dl.SourceDownloadError,match='incomplete'):
+    (dest/(records[0]['name']+'.part')).write_bytes(b'X'*(records[0]['size']+1))
+    with pytest.raises(dl.SourceDownloadError,match='existing partial'):
         dl.fetch_to_directory(dest,records,opener=lambda _:pytest.fail('network used'))
 
 
@@ -109,3 +109,114 @@ def test_bad_frozen_manifest_hash_fails_closed(tmp_path):
     path.write_text(path.read_text()+' ')
     with pytest.raises(dl.SourceDownloadError,match='frozen SHA256'):
         original_records(path,freeze,origin)
+
+
+class FakeRange(io.BytesIO):
+    def __init__(self, data, *, offset, size, url, status=206, content_range=None):
+        super().__init__(data)
+        self.status=status
+        self.headers={'Content-Range': content_range if content_range is not None
+                      else f'bytes {offset}-{size-1}/{size}'}
+        self.url=url
+    def geturl(self): return self.url
+
+
+def test_resume_valid_http_206_range_and_complete_original_md5(tmp_path):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    dest=tmp_path/'sources';dest.mkdir()
+    first=records[0];source=files[first['name']]
+    prefix=len(source)//3
+    (dest/(first['name']+'.part')).write_bytes(source[:prefix])
+    observed=[]
+    def opener(request):
+        if isinstance(request,str):
+            name=next(n for n,file_id in dl.ALLOWED.items() if request.endswith(str(file_id)))
+            return io.BytesIO(files[name])
+        assert isinstance(request,dl.urllib.request.Request)
+        assert request.headers['Range']==f'bytes={prefix}-'
+        assert request.headers['Accept-encoding']=='identity'
+        observed.append(request)
+        return FakeRange(source[prefix:],offset=prefix,size=len(source),url=first['url'])
+    result=dl.fetch_to_directory(dest,records,opener=opener)
+    assert len(observed)==1
+    assert result[0]['status']=='RESUMED_AND_VERIFIED'
+    assert (dest/first['name']).read_bytes()==source
+    assert not (dest/(first['name']+'.part')).exists()
+    assert dl.fetch_to_directory(dest,records,opener=lambda _:pytest.fail('network call'))[0]['status']=='PRESENT_AND_VERIFIED'
+
+
+@pytest.mark.parametrize('status,content_range',[
+    (200,None),
+    (206,'bytes 0-5/100'),
+    (206,'bytes 0-999/999'),
+])
+def test_resume_refuses_server_that_ignores_or_forges_ranges(tmp_path,status,content_range):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    first=records[0];payload=files[first['name']];prefix=len(payload)//4
+    dest=tmp_path/'sources';dest.mkdir()
+    part=dest/(first['name']+'.part');part.write_bytes(payload[:prefix])
+    def wrong(_):
+        return FakeRange(payload[prefix:],offset=prefix,size=len(payload),
+                         url=first['url'],status=status,content_range=content_range)
+    with pytest.raises(dl.SourceDownloadError,match='safe HTTP Range'):
+        dl.fetch_to_directory(dest,records,opener=wrong)
+    assert part.read_bytes()==payload[:prefix]
+    assert not (dest/first['name']).exists()
+
+
+def test_resume_detects_tampered_partial_even_if_remainder_is_correct(tmp_path):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    first=records[0];payload=files[first['name']];prefix=len(payload)//2
+    dest=tmp_path/'sources';dest.mkdir()
+    part=dest/(first['name']+'.part');part.write_bytes(b'Z'*prefix)
+    def opener(request):
+        if isinstance(request,str):
+            name=next(n for n,ident in dl.ALLOWED.items() if request.endswith(str(ident)))
+            return io.BytesIO(files[name])
+        return FakeRange(payload[prefix:],offset=prefix,size=len(payload),url=first['url'])
+    with pytest.raises(dl.SourceDownloadError,match='size/MD5 mismatch'):
+        dl.fetch_to_directory(dest,records,opener=opener)
+    assert part.stat().st_size==len(payload)
+    assert not (dest/first['name']).exists()
+
+
+def test_completed_partial_verified_without_any_network(tmp_path):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    dest=tmp_path/'sources';dest.mkdir()
+    for rec in records:
+        (dest/(rec['name']+'.part')).write_bytes(files[rec['name']])
+    results=dl.fetch_to_directory(dest,records,
+                                  opener=lambda _:pytest.fail('network used'))
+    assert len(results)==3
+    assert all(x['status']=='RESUMED_AND_VERIFIED' for x in results)
+    assert all((dest/r['name']).read_bytes()==files[r['name']] for r in records)
+
+
+def test_midstream_failure_keeps_precisely_written_part_and_can_resume(tmp_path):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    first=records[0];payload=files[first['name']]
+    dest=tmp_path/'sources'
+    class Interrupted(io.BytesIO):
+        def __init__(self,data):super().__init__(data);self.invocations=0
+        def read(self,size):
+            self.invocations+=1
+            if self.invocations>1:raise ConnectionError('network interrupted')
+            return super().read(7)
+    with pytest.raises(ConnectionError,match='interrupted'):
+        dl.fetch_to_directory(dest,records,opener=lambda _:Interrupted(payload))
+    part=dest/(first['name']+'.part')
+    assert part.read_bytes()==payload[:7]
+    def resume(request):
+        if isinstance(request,str):
+            name=next(n for n,ident in dl.ALLOWED.items() if request.endswith(str(ident)))
+            return io.BytesIO(files[name])
+        assert request.headers['Range']=='bytes=7-'
+        return FakeRange(payload[7:],offset=7,size=len(payload),url=first['url'])
+    result=dl.fetch_to_directory(dest,records,opener=resume)
+    assert result[0]['status']=='RESUMED_AND_VERIFIED'
+    assert (dest/first['name']).read_bytes()==payload
