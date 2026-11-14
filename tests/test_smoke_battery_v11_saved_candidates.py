@@ -48,6 +48,8 @@ def make_fixture(tmp_path):
         old=r.normal(size=(n,324))
         df=pd.DataFrame(old,columns=names);df.insert(0,'car',ids)
         df.to_csv(processed/(profile+'_vehicle_features.csv'),index=False)
+        # Match the real fitter, which trains from the original CSV bytes.
+        old=pd.read_csv(processed/(profile+'_vehicle_features.csv'))[names].to_numpy(dtype=float)
         train_ids=list(map(int,ids[:10]));cal_ids=list(map(int,ids[10:]))
         dim={'old':324,'response':12,'combined':336}[group]
         tr=r.normal(size=(40,dim));y=np.arange(40)%2
@@ -63,10 +65,24 @@ def make_fixture(tmp_path):
             with (cache/(profile+'.npz')).open('wb') as stream:
                 np.savez_compressed(stream,car=np.repeat(ids,4),X=rawx,Y=rawy,rank=np.arange(num))
             (cache/(profile+'.json')).write_text(json.dumps({'source':profile,'cache_sha256':file_sha(cache/(profile+'.npz'))}))
-        method=group+'__logistic';threshold=.45
+        method=group+'__logistic'
+        # Original normal-only score vector and finite-sample strict cutoff.
+        # These are synthetic fixture values, never physical EV validation.
+        cs=[]
+        for idx,car in enumerate(cal_ids,start=10):
+            old_row=old[idx]
+            if group=='old':vector=old_row
+            else:
+                ix=np.flatnonzero(np.repeat(ids,4)==car)
+                response=smoke.response_from_verified_cache(normal_response,rawx[ix],rawy[ix])
+                vector=response if group=='response' else np.r_[old_row,response]
+            cs.append(float(model.predict_proba(vector.reshape(1,-1))[0,1]))
+        cs=np.asarray(cs,dtype='<f8')
+        threshold=float(np.sort(cs)[int(np.ceil((len(cs)+1)*.9))-1])
+        receipt_sha=hashlib.sha256(cs.tobytes()).hexdigest()
         payload=dict(source_profile=profile,method=method,scope='source_profile_development_only_not_external_ev_validated',decision='strict_gt',old_feature_names=names,input_feature_names={'old':names,'response':scorer.RESPONSE_NAMES,'combined':names+scorer.RESPONSE_NAMES}[group],threshold=threshold,model=model,normal_response=normal_response)
         path=output/(profile+'_development_candidate.joblib');joblib.dump(payload,path)
-        records.append(dict(profile=profile,method=method,model_filename=path.name,model_sha256=file_sha(path),training_car_ids=train_ids,normal_calibration_car_ids=cal_ids,threshold=threshold))
+        records.append(dict(profile=profile,method=method,model_filename=path.name,model_sha256=file_sha(path),training_car_ids=train_ids,normal_calibration_car_ids=cal_ids,threshold=threshold,calibration_score_sha256=receipt_sha,normal_calibration_scores=list(map(float,cs))))
     (output/'manifest.json').write_text(json.dumps({'fitted_profiles':records}))
     return output,project,records
 
@@ -76,6 +92,8 @@ def test_all_three_models_execute_6_known_cohort_probes(tmp_path):
     result=smoke.smoke(out,project=project,explicit_trusted_local_models=True)
     assert result['model_count_executed']==3
     assert result['known_development_vehicle_probes']==6
+    assert all(x['normal_calibration_scores_recomputed']==10 for x in result['profiles'])
+    assert all(x['normal_only_threshold_recomputed'] for x in result['profiles'])
     assert result['physical_ev_fault_validation_passed'] is False
     assert result['independent_evs_scored']==0
     assert sum(len(x['probed_known_development_vehicles']) for x in result['profiles'])==6
@@ -159,3 +177,33 @@ def test_smoke_cli_untrusted_library_error_message_is_not_disclosed(tmp_path,mon
     report=json.loads(capsys.readouterr().out)
     assert report["reason"] is None
     assert "PRIVATE_NPZ_DATA_SHOULD_NOT_BE_EXPOSED" not in json.dumps(report)
+
+
+
+def test_calibration_digest_tampering_fails_closed(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    records[1]['calibration_score_sha256']='0'*64
+    with pytest.raises(smoke.SmokeError,match='stored calibration score SHA'):
+        smoke.probe_profile(out,project,records[1])
+
+
+def test_recalibration_threshold_change_is_detected(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    record=records[0]
+    path=out/record['model_filename']
+    payload=joblib.load(path)
+    payload['threshold']+=.05
+    record['threshold']=payload['threshold']
+    joblib.dump(payload,path)
+    record['model_sha256']=file_sha(path)
+    with pytest.raises(smoke.SmokeError,match='decision threshold differs'):
+        smoke.probe_profile(out,project,record)
+
+
+def test_calibration_score_proof_is_required_for_all_three_methods(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    for rec in records:
+        edited=dict(rec)
+        edited.pop('calibration_score_sha256')
+        with pytest.raises(smoke.SmokeError,match='stored calibration score SHA'):
+            smoke.probe_profile(out,project,edited)
