@@ -1,0 +1,172 @@
+# HealthCar Battery EV Validation — Independent External Dataset Triage (2026-11-15)
+
+## Status and decision
+
+**NO EXTERNAL BATTERY FAULT DATASET APPROVED FOR A SCIENTIFIC PASS.**
+
+The 347 original NC2023 vehicles (brand1/brand2/brand3) have already
+been exposed in historical model development. A fresh original-source
+final-development fit and subsequent smoke check are useful, but
+**not** independent incident-level vehicle validation. No public
+external dataset may be quietly converted into an independent
+PASS unless the data and outcome provenance have been audited.
+
+This investigation uses current **public dataset papers and publisher
+catalogues**, not downloaded raw source archives. Statements about
+individual columns, vehicles or labels that require reading those
+archives are marked unverified.
+
+## Candidate priority and incompatible alternatives
+
+### P1 — Cao et al., 2025, real-world online EV safety diagnosis
+
+- Original peer-reviewed paper:
+  https://www.nature.com/articles/s41467-025-56832-8
+- Original public archive:
+  https://zenodo.org/records/10656500
+- Author statement: approximately **18.2 million frames from 515
+  vehicles**, 30-second sampling; manufacturer groups DTI/QAS/GIS;
+  four safety fault classes **thermal runaway, electrolyte leakage,
+  internal short circuit, excessive aging**. Authors say fault-case
+  labels were assigned retrospectively by product engineers following
+  disassembly/characterization. **Publisher archive is ~38.1 GB.**
+- Metadata caveat: the independent public-field-data catalogue counts
+  **514 released passenger EVs**, whereas the paper states 515. Do
+  not silently select one count: reconcile identifiable released EV
+  IDs, duplicate IDs and sample eligibility from the actual archives.
+  Catalogue: https://astrolabe-analytics.github.io/public-battery-field-data/dashboard/
+- Candidate because actual on-board BMS measurements, cell-related
+  data and incident labels appear closer to the NC2023 source setting
+  than charging-station-only curves.
+- **NOT APPROVED YET:** Must audit exact column units, timestamp
+  continuity, 128x8 snippet construction, vehicle-level fault/normal
+  adjudication and number of physically distinct vehicles. Check
+  positive AND negative cases per source profile and verify there is
+  no NC2023 source overlap. Confirm 30-second samples can be
+  represented without interpolation or inventing min/max cell voltage
+  and temperature. Any new sensor schema or adapted feature extractor
+  creates a **separate transfer experiment**, not automatic v11
+  acceptance.
+- Low-volume first step: inspect publisher metadata and smallest
+  reported GIS.zip archive (~389 MB), **without fitting** on labels,
+  and compare the eight required channels and known vehicle IDs.
+  Presence of both classes and correct channels must be checked
+  before considering full ~38GB transfer.
+- Historical original feature names: volt, current, soc,
+  max_single_volt, min_single_volt, max_temp, min_temp, timestamp.
+  Do **not** confuse pack voltage and single-cell voltage or
+  substitute unsupported temperatures.
+
+### P2 — Xie et al., 2026, light-electric-vehicle battery faults
+
+- Public field catalogue:
+  https://astrolabe-analytics.github.io/public-battery-field-data/dashboard/
+- Catalogue reports **271 light-electric-vehicle battery packs**
+  (LFP), **116 reported/labeled faults**, with files on Zenodo.
+- Different vehicle category and battery chemistry; independently
+  scored diagnostic transfer is possible only after raw-schema and
+  label checks. It cannot be treated as direct same-domain
+  passenger-EV v11 validation. **NOT APPROVED.**
+
+### P3 — Shenzhen charging-station fault warning
+
+- Paper: https://www.nature.com/articles/s41467-025-67703-7
+- Authors report 21,175 charge sequences covering 10,154 EVs,
+  acquired at 30 stations, with fault/normal examples. Their
+  observations are at charging-station level. **They explicitly say
+  cell voltages are absent**; rare per-vehicle historical traces
+  are also limited. Published count is not interchangeable with
+  the public-field-data catalogue's processed session count.
+- **INCOMPATIBLE WITH FROZEN 324-FEATURE SOURCE PROFILE**, as its
+  core max_single_volt and min_single_volt channels are missing.
+  No fabricated or pack-voltage substitutions permitted. Dataset
+  may be considered separately for the Charging component with
+  a newly preregistered input contract, not as a v11 EV Pass.
+
+### P4 — EVBattery, 2026
+
+- Public catalogue:
+  https://github.com/Astrolabe-Analytics/public-battery-field-data
+- The catalogue explicitly provides a **Zhang2023-vs-EVBattery
+  cross-dataset overlap scan** requiring all six original
+  battery-brand/dataset archives. Therefore, do not presume these
+  are independent unseen vehicles. The degree and identity of
+  overlap cannot be asserted without actual six-archive scan.
+- **BLOCKED ON OVERLAP AUDIT**; never use all EVBattery units as a
+  clean external EV cohort by filename or publication alone.
+
+### Other context — CATARC overheating event record
+
+The user's CATARC alarm context involves a short pre/post
+overheating window. Verified **matched normal controls, vehicle-level
+IDs, incident adjudication, complete history and nonoverlap** have
+not been demonstrated. This can support illustrative incident
+review but not ROC-AUC, FPR, or vehicle-level recall gates.
+**NOT APPROVED AS A FULL NEGATIVE/POSITIVE EV TEST.**
+
+## Non-negotiable external-source admission checklist
+
+1. **Immutable source:** publisher data/version, license,
+   original archive SHA256, extraction script/code SHA and data
+   custodianship are recorded. No unsourced copies.
+2. **Vehicle identity + disjointness:** unique real EV grouping,
+   complete source development IDs/fingerprints, snippet-level
+   exact/near-duplicate checks, and explicit exclusion of known
+   NC2023 development vehicles. Any unresolved overlap => STOP.
+3. **Exact source-signal contract:** seven physical battery channels
+   plus strictly increasing timestamps in (128,8) time-series
+   snippets. Units, sensor scale and pack/cell semantics are
+   verified against native metadata. Do not invent sensors,
+   duplicate signals, relabel columns or silently interpolate.
+4. **Label adjudication:** real physical fault, label timing, and
+   verified normal/no-incident controls are available per vehicle.
+   A charge-session flag is not automatically a physical-failure
+   label. Unknown outcomes are unsupported, not negatives.
+5. **Frozen trained model:** NC2023-derived trained model, scaler,
+   thresholds and source-specific profile are frozen **before**
+   opening external fault labels. Profile adaptation, new
+   feature extraction or any threshold retuning is logged as
+   a **separate transfer method**, not the frozen v11 pass.
+6. **Independent scoring:** no test labels used for feature/threshold
+   selection; full cohort denominator and abstentions retained.
+   Required metrics computed at the appropriate **vehicle** level:
+   ROC-AUC >= 0.75, fault recall >= 70%, FPR <= 10%,
+   AP > fault prevalence, with explicit coverage/unsupported
+   counts, and uncertainty intervals.
+7. **Audit receipt:** provenance, model hashes, source mapping,
+   event counts and fully qualified limitations saved in a
+   separate, immutable research output. Model smoke on training
+   and calibration EVs must never be rebranded as this receipt.
+
+## Current blocker and proposed sequencing
+
+A. Finish the **three-source original NC2023 development fit**
+   and SHA + trusted-local saved-model smoke on user's Windows.
+   This is separate from independent EV Validation.
+
+B. Audit Cao **GIS smallest archive** source metadata and columns,
+   fault case labels and per-vehicle grouping. Do not use labels
+   for tuning. Reconcile 514/515 count and evaluate disjointness.
+
+C. Only after a dataset passes every admission criterion, freeze
+   the external evaluation protocol and score the candidate.
+   If it is not compatible with v11 without reengineering,
+   report **blocked transfer** and create a separate model/
+   target specification; do not invent source-compatible data.
+
+### Confirmed public sources
+
+1. Cao et al., *Model-constrained deep learning for online fault
+   diagnosis in Li-ion batteries over stochastic conditions*,
+   Nature Communications 2025:
+   https://www.nature.com/articles/s41467-025-56832-8
+2. Cao Zenodo source files (38.1 GB):
+   https://zenodo.org/records/10656500
+3. Yang et al., *Privacy-preserving collaborative battery fault
+   warning for massive electric vehicles by heterogeneous data
+   from charging stations*, Nature Communications 2025/2026:
+   https://www.nature.com/articles/s41467-025-67703-7
+4. Public Battery Field Data catalogue (Masse, updated 2026):
+   https://astrolabe-analytics.github.io/public-battery-field-data/dashboard/
+5. Public source loaders and Zhang-vs-EVBattery overlap procedure:
+   https://github.com/Astrolabe-Analytics/public-battery-field-data
