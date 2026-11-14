@@ -184,7 +184,11 @@ def main(argv=None):
                           'research_data_only':True,'battery_ev_validation':False,
                           'archives':result},indent=2))
     except (SourceDownloadError,ValueError,OSError,urllib.error.URLError) as exc:
+        # Show the real blocker (size/MD5, Range support, HTTP 403, etc.),
+        # never an unsupported model/EV acceptance claim. Limit output size.
+        cause=str(exc).replace('\r',' ').replace('\n',' ')[:240]
         print(json.dumps({'status':'BLOCKED','error_type':type(exc).__name__,
+                          'reason':cause,
                           'original_archives_verified':False,
                           'external_ev_validation':False},indent=2))
         return 2
