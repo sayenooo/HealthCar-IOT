@@ -1,0 +1,238 @@
+"""Read-only manifest and byte attestor for Battery v11 development candidates.
+
+Never loads/unpickles joblib; never executes models or reports fault validation.
+The original fitting environment and private archives are optional for a
+saved-bundle hash audit, mandatory for an original-source reattestation.
+"""
+from __future__ import annotations
+import argparse
+import collections
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BATTERY = ROOT / "components" / "battery" / "ev_validation"
+PROFILES = ("brand1", "brand2", "brand3")
+POLICIES = ("all", "old", "response", "combined")
+METHODS = {f"{v}__{a}" for v in ("old", "response", "combined")
+           for a in ("et", "logistic")}
+BASE = BATTERY / "reports" / "experiments" / "20261105_feature_augmentation_v11"
+PROTOCOL = ROOT / "docs" / "battery_v11_final_development_fit_protocol_20261114.json"
+MAX_JSON = 4 * 1024 * 1024
+
+
+class CandidateError(ValueError):
+    pass
+
+
+def need(condition, reason):
+    if not condition:
+        raise CandidateError(reason)
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as file:
+        for chunk in iter(lambda: file.read(1048576), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read_json(path):
+    path = Path(path)
+    need(path.is_file() and not path.is_symlink()
+         and 0 < path.stat().st_size <= MAX_JSON,
+         "missing unsafe or oversized JSON")
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    need(isinstance(obj, dict), "unexpected JSON shape")
+    return obj
+
+
+def clean_sha(value):
+    return isinstance(value, str) and len(value) == 64 and all(
+        x in "0123456789abcdef" for x in value)
+
+
+def expected_methods_from_saved(battery=BATTERY):
+    root = Path(battery)
+    where = root / "reports" / "experiments" / "20261105_feature_augmentation_v11"
+    hashes = read_json(where / "EVIDENCE_SHA256.json")
+    choices = where / "selection.csv"
+    need(choices.is_file() and not choices.is_symlink() and
+         sha(choices) == hashes.get("selection.csv"),
+         "unverified frozen inner choices")
+    buckets = {p: collections.Counter() for p in PROFILES}
+    seen = set()
+    with choices.open(newline="", encoding="utf-8") as fp:
+        reader = csv.DictReader(fp)
+        need(reader.fieldnames == ["source", "fold", "policy", "method"],
+             "invalid original choice columns")
+        for row in reader:
+            try:
+                fold = int(row["fold"])
+            except (ValueError, TypeError) as exc:
+                raise CandidateError("invalid fold") from exc
+            p, pol, method = row["source"], row["policy"], row["method"]
+            need(p in PROFILES and pol in POLICIES and method in METHODS
+                 and fold in range(5), "unknown frozen choice")
+            need(pol == "all" or method.startswith(pol + "__"),
+                 "invalid frozen policy family")
+            key = (p, pol, fold)
+            need(key not in seen, "duplicate frozen choice")
+            seen.add(key)
+            if pol == "all":
+                buckets[p][method] += 1
+    need(seen == {(p, pol, fold) for p in PROFILES
+                 for pol in POLICIES for fold in range(5)},
+         "incomplete frozen choices")
+    return {
+        p: {"method": sorted(buckets[p], key=lambda m: (-buckets[p][m], m))[0],
+            "inner_selection_vote_counts": dict(sorted(buckets[p].items()))}
+        for p in PROFILES
+    }
+
+
+def reattest(output_root, *, project=ROOT, raw_dir=None):
+    root = Path(output_root)
+    need(root.is_dir() and not root.is_symlink(),
+         "missing or unsafe final candidate directory")
+    need(not (root / "_private_raw_feature_cache").is_symlink(),
+         "unsafe fitting cache")
+    manifest = read_json(root / "manifest.json")
+    need(manifest.get("schema_version") ==
+         "healthcar.battery.v11.final_development_candidate.v1"
+         and manifest.get("status") ==
+         "FITTED_DEVELOPMENT_CANDIDATES_NOT_EXTERNALLY_VALIDATED"
+         and manifest.get("original_development_evs") == 347
+         and manifest.get("independent_physical_ev_fault_validation") is False
+         and manifest.get("external_vehicles_scored") == 0
+         and manifest.get("production_enabled") is False
+         and manifest.get("g5_full_acceptance") is False
+         and manifest.get("g6_independent_ev_acceptance") is False,
+         "candidate receipt not a complete development-only fit")
+    project = Path(project)
+    battery = project / "components" / "battery" / "ev_validation"
+    proto = project / "docs" / "battery_v11_final_development_fit_protocol_20261114.json"
+    original = battery / "protocols" / "feature_augmentation_v11_freeze.json"
+    selection = (battery / "reports" / "experiments" /
+                 "20261105_feature_augmentation_v11" / "selection.csv")
+    for filename, manifest_key in (
+        (proto, "protocol_sha256"),
+        (original, "original_v11_freeze_sha256"),
+        (selection, "source_inner_selection_sha256"),
+    ):
+        need(filename.is_file() and not filename.is_symlink()
+             and clean_sha(manifest.get(manifest_key))
+             and sha(filename) == manifest[manifest_key],
+             "candidate provenance not bound to frozen sources")
+    expected = expected_methods_from_saved(battery)
+    records = manifest.get("fitted_profiles")
+    need(isinstance(records, list) and len(records) == 3,
+         "three completed source-specific candidates required")
+    seen = set()
+    for rec in records:
+        need(isinstance(rec, dict) and rec.get("profile") in PROFILES
+             and rec["profile"] not in seen, "duplicate or invalid candidate")
+        p = rec["profile"]
+        seen.add(p)
+        method = rec.get("method")
+        need(method == expected[p]["method"]
+             and rec.get("inner_selection_vote_counts") ==
+             expected[p]["inner_selection_vote_counts"]
+             and rec.get("method_source") == "frozen_inner_only_plurality_vote",
+             "candidate chosen using wrong source method")
+        origin_count = {"brand1": 198, "brand2": 49, "brand3": 100}[p]
+        feature_dim = 324 if method.startswith("old__") else (
+            12 if method.startswith("response__") else 336)
+        need(type(rec.get("labeled_development_evs")) is int
+             and rec["labeled_development_evs"] == origin_count
+             and type(rec.get("training_evs")) is int
+             and type(rec.get("normal_calibration_evs")) is int
+             and rec["training_evs"] >= 2 and
+             rec["normal_calibration_evs"] >= 9
+             and rec["training_evs"] + rec["normal_calibration_evs"] ==
+             origin_count
+             and rec.get("fitted_input_features") == feature_dim
+             and rec.get("scientific_ev_acceptance") is False,
+             "inconsistent candidate training/calibration counts")
+        value = rec.get("threshold")
+        need(type(value) is float and math.isfinite(value) and 0 <= value <= 1,
+             "invalid candidate normal threshold")
+        expected_name = p + "_development_candidate.joblib"
+        name = rec.get("model_filename")
+        need(name == expected_name
+             and clean_sha(rec.get("model_sha256"))
+             and clean_sha(rec.get("calibration_score_sha256")),
+             "candidate binary or calibration digest missing")
+        data = root / name
+        need(data.is_file() and not data.is_symlink()
+             and 0 < data.stat().st_size < 512 * 1024 * 1024
+             and sha(data) == rec["model_sha256"],
+             "candidate model binary missing, unsafe or modified")
+    need(seen == set(PROFILES), "incomplete candidate set")
+    original_sources = manifest.get("original_archives_sha256_verified")
+    need(isinstance(original_sources, dict)
+         and set(original_sources) == set(PROFILES),
+         "source archive evidence incomplete")
+    for p, meta in original_sources.items():
+        need(isinstance(meta, dict)
+             and meta.get("filename") == "battery_" + p + ".tar.gz"
+             and type(meta.get("bytes")) is int and meta["bytes"] > 0
+             and clean_sha(meta.get("sha256"))
+             and meta.get("source_manifest_md5_verified") is True,
+             "source archive attestation incomplete")
+    source_rechecked = False
+    if raw_dir is not None:
+        directory = Path(raw_dir)
+        need(directory.is_dir() and not directory.is_symlink(),
+             "original archives missing")
+        manifest_sources = read_json(battery / "data" / "source_audit" / "fault_metadata.json")
+        records = {x["name"]: x for x in manifest_sources["files"]}
+        for meta in original_sources.values():
+            file = directory / meta["filename"]
+            need(file.is_file() and not file.is_symlink()
+                 and file.stat().st_size == meta["bytes"],
+                 "original archive missing or changed")
+            md5, s = hashlib.md5(), hashlib.sha256()
+            with file.open("rb") as source:
+                for buf in iter(lambda: source.read(1048576), b""):
+                    md5.update(buf)
+                    s.update(buf)
+            need(s.hexdigest() == meta["sha256"]
+                 and md5.hexdigest() == records[meta["filename"]]["computed_md5"],
+                 "original archive content does not match source manifest")
+        source_rechecked = True
+    return {
+        "status": "READ_ONLY_CANDIDATE_BYTES_REATTESTED_NOT_EXTERNAL_VALIDATION",
+        "profile_candidates_rehashed": 3,
+        "archived_sources_rehashed": source_rechecked,
+        "joblib_loaded": False,
+        "models_executed": False,
+        "external_evs_scored": 0,
+        "independent_ev_validation": False,
+        "g5_full_acceptance": False,
+        "g6_independent_ev_acceptance": False,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--project-root", type=Path, default=ROOT)
+    parser.add_argument("--raw-dir", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        result = reattest(args.out, project=args.project_root, raw_dir=args.raw_dir)
+    except (CandidateError, ValueError, TypeError, OSError, KeyError, UnicodeError) as exc:
+        result = {"status": "FAILED_CLOSED", "do_not_consume": True,
+                  "error_type": type(exc).__name__,
+                  "independent_ev_validation": False}
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["status"].startswith("READ_ONLY_CANDIDATE_BYTES") else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
