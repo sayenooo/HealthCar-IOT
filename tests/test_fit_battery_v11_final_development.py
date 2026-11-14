@@ -180,3 +180,24 @@ def test_candidate_binary_output_cannot_be_inside_git_or_source_archive(tmp_path
         with pytest.raises(fit.FinalFitError, match="outside Git|separate"):
             fit.run(raw_dir=archive, out_dir=target)
         assert not target.exists()
+
+
+
+def test_committed_frozen_v11_inner_choices_are_deterministically_source_scoped():
+    """One real saved development fixture; never looks at outer predictions."""
+    import csv
+
+    saved = (fit.BATTERY / "reports" / "experiments"
+             / "20261105_feature_augmentation_v11" / "selection.csv")
+    original_hashes = json.loads(
+        (saved.parent / "EVIDENCE_SHA256.json").read_text(encoding="utf-8"))
+    assert fit.sha256_file(saved) == original_hashes["selection.csv"]
+    with saved.open(newline="", encoding="utf-8") as stream:
+        chosen = fit.choose_methods(list(csv.DictReader(stream)))
+    assert {profile: x["method"] for profile, x in chosen.items()} == {
+        "brand1": "combined__et",
+        "brand2": "old__et",
+        "brand3": "combined__logistic",
+    }
+    assert all(sum(x["inner_selection_vote_counts"].values()) == 5
+               for x in chosen.values())
