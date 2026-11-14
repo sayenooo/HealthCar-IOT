@@ -71,7 +71,7 @@ def pinned_manifest(frozen=FROZEN, source=SOURCE, battery=BATTERY):
     require(set(result)==set(ALLOWED), 'source originals incomplete')
     return [result[name] for name in ALLOWED]
 
-def fetch_to_directory(target, records, *, opener=urllib.request.urlopen):
+def fetch_to_directory(target, records, *, opener=None):
     """Fetch/RESUME original archives; publish only frozen size+MD5 matches.
 
     Retry of an interrupted .part requires HTTP 206 and an exact matching
@@ -79,6 +79,10 @@ def fetch_to_directory(target, records, *, opener=urllib.request.urlopen):
     original MD5 is rechecked after every resumed transfer. No existing
     complete original archive is overwritten.
     """
+    # An idle connection must not hang a 1.2 GB transfer forever. The
+    # partial file remains reusable if a timeout interrupts a read.
+    if opener is None:
+        opener=lambda request: urllib.request.urlopen(request,timeout=90)
     target=Path(target)
     require(not target.is_symlink(), 'unsafe output directory symlink')
     require(not target.resolve().is_relative_to(PROJECT.resolve()),
