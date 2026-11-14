@@ -88,3 +88,34 @@ Actions as of this checkpoint because jobs could not acquire runners.
    violations and per-profile fixed gates, including failures.
 
 Until all five are fulfilled: **Battery EV Validation = ACTIVE/OPEN.**
+
+## Concrete public overlap crosswalk reverified against HealthCar frozen IDs
+
+In addition to reading a secondary loader's overlap conclusion, retrieved the
+underlying [published 49-pair correspondence](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/reports/facts/_cache/zhang2023_evbattery_pairs.json)
+and the [public overlap report](https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/reports/facts/_cache/zhang2023_evbattery_overlap.json).
+The third-party report counts **49 confirmed one-to-one EV matches** using
+exact/fingerprint and tolerated storage-resolution alignment; source IDs are
+reassigned across releases, so comparing only the displayed integer IDs is
+insufficient.
+
+I then independently compared **all 49 keys** of that public crosswalk to
+the `car` column of HealthCar's *actual* saved, 49-row
+`data/processed/brand2_vehicle_features.csv`: **49/49 exact ID-set match**,
+all 49 target EVBattery IDs distinct, **0 unaccounted-for development
+vehicles**. Frozen `feature_augmentation_v11_freeze.json` already pins the
+entire brand2 CSV digest. This is a proof of matching published anonymized
+identities in this *known overlapped subgroup*; it is **not** proof that the
+other EVBattery groups are unseen, fault-dated or representative.
+
+Saved explicit source-attributed, dataset-derived, noncommercial-use overlap
+crosswalk to
+`docs/battery_brand2_evbattery3_public_overlap_20261114.json`.
+The source-only guard `scripts/audit_battery_external_schema.py` now checks
+this one-to-one mapping **against the exact SHA-256 frozen 49-vehicle
+development CSV**. It refuses deletion, aliasing, reassignment or a false
+zero-overlap claim for the shared group, before any new external scoring.
+
+`python scripts/audit_battery_external_schema.py` is **metadata/saved-contract
+triage only**. Even a complete 49/49 correspondence does not grant a
+scientific or independent Battery EV Validation PASS.
