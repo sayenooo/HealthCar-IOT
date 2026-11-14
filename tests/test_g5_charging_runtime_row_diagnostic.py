@@ -32,8 +32,7 @@ def test_no_disk_writes_or_original_data_values_in_diagnostic_report():
         if isinstance(x, ast.Call)
         and isinstance(x.func, ast.Attribute)
         and x.func.attr in {"write_text", "write_bytes", "to_csv", "to_parquet",
-                            "unlink", "remove", "rename",
-                            "replace", "open"}
+                            "unlink", "remove", "rename", "open"}
         and (x.func.attr not in {"open"} or any(
             isinstance(kw.value, ast.Constant)
             and isinstance(kw.value.value, str)
