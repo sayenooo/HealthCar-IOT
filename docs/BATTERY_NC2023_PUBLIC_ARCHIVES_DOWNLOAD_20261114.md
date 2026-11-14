@@ -311,3 +311,57 @@ The space guard is a conservative minimum for the public source files,
 **not** a complete guarantee of enough free disk space for the later
 models, extracted intermediate features, Windows Python environment
 or operating-system files. Those require additional free space.
+
+## 15 November — Windows bootstrap v3: safely reuse the existing checkout
+
+The earlier user-visible Windows `.cmd` bootstrap always generated a
+fresh numbered `HealthCar_Battery_PR33_N` checkout on every retry.
+This wasted disk space and obscured which branch copy was current,
+especially when Figshare downloads required retries.
+
+The committed updated
+`scripts/bootstrap_battery_v11_from_any_folder.cmd` now:
+
+1. Finds a prior `%USERPROFILE%\\Documents\\HealthCar_Battery_PR33`
+   checkout, verifies it is Git-managed, on the **exact**
+   `research/battery-v11-final-fit-20261114` branch, with the exact
+   private repository URL and a completely **clean** working tree,
+   including untracked files.
+2. If all checks pass, fetches the named branch and permits only a
+   **fast-forward-only** merge from FETCH_HEAD. It does **not** reset,
+   forcibly checkout, delete local changes, or touch the original
+   `HealthCar_G5_fix_20261114` directory.
+3. If the existing folder is missing, foreign, on the wrong branch
+   or has local edits, creates a **fresh, unused numbered checkout**
+   rather than modifying it.
+4. If the remote is unreachable or the existing clean branch cannot
+   fast-forward, stops closed with a visible error; no model fitting
+   is misreported as complete.
+5. Verifies the required Battery PowerShell script and branch before
+   continuing to the original source checks, tests, downloads,
+   fitting, immutable read-only receipt audit and trusted-local
+   post-fit execution smoke.
+
+A standalone user-downloadable **v3 ZIP** containing the updated
+Windows CMD and a Russian README was built. CRLF-to-LF-normalized
+content matches the actual committed Git blob exactly:
+`b637e2d916368554e8215cb4d7bd6e9a79c0b215`.
+
+**Test evidence:** The eight bootstrap source-only regression
+checks passed on Python 3.13.5, including three new tests for
+safe reuse, repo/branch/dirty-tree verification and no destructive
+recovery. These were executed together with 79 previous
+synthetic downloader, feature-extractor, scoring and post-fit
+checks: **87/87 local tests PASS**.
+A small local Git experiment also showed that
+`git fetch --no-tags origin branch` followed by
+`git merge --ff-only FETCH_HEAD` can fast-forward a
+shallow single-branch clone. Neither result proves the exact CMD
+control flow was executed under Windows PowerShell 5.1.
+
+**Limitations:** No actual Windows execution, original NC2023
+archive transfer, full source-specific real-model fitting, or
+new independent EV label validation was performed in this
+environment. GitHub-hosted tests have previously stopped before
+getting a runner; do not convert this local result into a hosted
+CI PASS. Keep Battery scientific status OPEN.
