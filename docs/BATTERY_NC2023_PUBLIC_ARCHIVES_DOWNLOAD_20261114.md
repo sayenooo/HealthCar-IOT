@@ -204,3 +204,57 @@ research/battery-v11-final-fit-20261114` obtains the **latest
 committed branch files** each time it is launched into a new checkout.
 The bootstrap `.cmd` itself does not need a reinstall for this
 PowerShell runner improvement.
+
+## 15 November — safe interrupted-download resume (NEW)
+
+The first downloader used exclusive `.part` files and correctly refused
+to overwrite incomplete data. That exposed a real usability defect:
+once a large (brand1 ~1.2 GB) archive transfer was interrupted, the
+next run would stop on the old partial file and could not proceed.
+
+Now `scripts/fetch_battery_nc2023_originals.py` **resumes instead of
+discarding a partial archive**:
+
+- Re-hashes the existing partial bytes and checks its size is no
+  larger than the original source size.
+- Asks the server for precisely `Range: bytes=<existing_size>-`.
+  **Requires HTTP 206 and the exact matching
+  `Content-Range: bytes start-end/total` response** before appending
+  any bytes. If Figshare/CDN ignores Range and answers 200, this
+  remains BLOCKED with the existing `.part` intact, never appends
+  a full download over a partial prefix.
+- Writes continuation bytes with periodic 64 MiB progress messages.
+  A completed partial file can be validated without any network call.
+- Always verifies **full original byte size and original MD5**, and
+  additionally records SHA256, before promoting the file to its
+  complete `.tar.gz` name. An altered prefix fails MD5 even when a
+  server provides the correct remainder.
+- Reuses fully verified original archives with zero network I/O.
+  Distinct failure causes such as HTTP 403, malformed Range,
+  corrupted source MD5 or unavailable network are included in a
+  bounded `BLOCKED.reason` so they are actionable without
+  claiming models were trained.
+
+**Actual local pytest (Python 3.13.5, synthetic bytes only):**
+
+```text
+python -m pytest -q tests/test_fetch_battery_nc2023_originals.py tests/test_frozen_324_extractor.py tests/test_score_battery_v11_candidate.py tests/test_bootstrap_battery_v11_windows_source.py
+76 passed
+```
+
+18 download tests cover valid 206, ignored/misreported Range,
+damaged prefix, complete partial, simulated connection reset and
+retry, archive already present, metadata tampering and explicit
+failure reporting. The other 58 tests cover extraction/scoring
+and Windows bootstrap **source checks**.
+
+Exact Git blob SHA-1 identities for locally executed downloader source
+and tests, confirmed against connected GitHub:
+- downloader: `3239d79fb4daa56f2be7283895c480f13f74ccbd`
+- downloader tests: `e10995bab5600872845eeff1b8878b6c6170198c`
+
+The earlier docs stating `.part` always blocks a retry are
+superseded by this section. **No live Figshare 206 response has
+been verified in this environment.** If the server does not honor
+Range, the source remains incomplete and the launcher stops safely;
+no model or independent EV validation claim is made.
