@@ -59,3 +59,29 @@ def test_launcher_calls_explicit_original_source_download_only_after_checkout():
     assert checkout < run
     assert '"scripts\\run_battery_v11_final_windows.ps1" -DownloadPublicOriginals' in s
     assert "This is NOT independent EV battery failure validation" in s
+
+
+
+def test_battery_runner_bootstraps_separate_python312_without_touching_g5():
+    runner = (ROOT / "scripts/run_battery_v11_final_windows.ps1").read_text(
+        encoding="utf-8")
+    assert "HealthCar-battery-pinned-python312" in runner
+    assert "HealthCar-g5-pinned-python312" not in runner
+    assert "components\\battery\\ev_validation\\requirements.txt" in runner
+    assert "& $python -m pip install --disable-pip-version-check -r $requirements" in runner
+    assert "py.exe" in runner
+    assert "venv $venv" in runner
+    assert "Python 3.12 is not installed/registered" in runner
+
+
+def test_original_software_pin_gate_precedes_original_model_run():
+    runner = (ROOT / "scripts/run_battery_v11_final_windows.ps1").read_text(
+        encoding="utf-8")
+    pin_gate = runner.index("exp={'numpy':'2.3.5'")
+    frozen = runner.index("& $python $fit --plan-only")
+    tests = runner.index("& $python -m pytest -q")
+    train = runner.index("& $python $fit --raw-dir $found --out $out")
+    assert pin_gate < frozen < tests < train
+    assert "'scikit-learn':'1.8.0'" in runner
+    assert "'scipy':'1.17.0'" in runner
+    assert "'joblib':'1.5.3'" in runner
