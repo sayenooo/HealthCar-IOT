@@ -52,3 +52,22 @@ https://data.mendeley.com/datasets/c7gg94tmvz/3
 6. Keep live-SOH, fault-onset prognosis and all-EV integration as separate OPEN goals until compatible ground truth.
 
 Current next action: obtain candidate schema + a small deidentified file/sample and execute source/label/identity feasibility audit. There is **no** new physical-EV model evaluation or complete Battery EV Validation PASS in this package.
+
+## 14 November metadata verification — Autosun Mendeley v3 (eligibility NOT established)
+
+Authoritative source: https://data.mendeley.com/datasets/c7gg94tmvz/3 (Mendeley Data v3, DOI 10.17632/c7gg94tmvz.3; published 8 October 2024). It describes 30 Shenzhen charging stations, eight owner groups, October 2020–October 2023, 21,175 charging sequences, 1,547,432 sampled points and a reported 10,154 EVs. Two listed processed workbooks: processed_data.xlsx and processed_data_longer_than_30.xlsx. **The actual workbooks have NOT been downloaded or parsed** as part of this checkpoint.
+
+**Critical published identity limitation:**
+- id = one data point, not a physical EV ID.
+- transaction_id = one charging sequence, not a physical EV ID.
+- class_judge = one data owner/partition index, not a physical EV ID.
+- The publicly displayed field dictionary does **not** list a persistent anonymized physical-EV ID or a sequence-to-EV mapping. The paper's aggregate statement of 10,154 EVs does NOT prove that this public release supports truly independent whole-EV splitting. The actual files may have additional columns; no claims about their contents beyond the published dictionary are made here.
+
+**Critical feature mismatch:** charger-side chargingv, charginga, power, SOC and charging-gun temperatures cannot stand in for NC2023 average/min/max CELL voltage and cell temperature. Current v11 NC2023 anomaly classifier must NOT be evaluated using silently substituted charger-side fields. A charger-side task would be a separate preregistered representation/model; old NC2023 development EVs cannot count as an unseen test.
+
+**Critical label timing:** the description groups engineer-reported thermal runaway, cell imbalance and short circuit with station-initiated high-temperature disconnection. Binary label scope (vehicle/sequence/sample), source fault-onset timestamps and engineering adjudication were not demonstrated. Retrospective detection cannot be called early warning or failure prognosis.
+
+**Scientific status:** SCHEMA_METADATA_REVIEWED; VEHICLE_IDENTITY_BLOCKED; CELL_FEATURE_COMPATIBILITY_BLOCKED; LABEL_TIMING_UNVERIFIED; NO_MODEL_SCORED; NO_INDEPENDENT_EV_PASS.
+
+**Next unblock inputs:** original archive hashes and sheet schema; privacy-safe persistent vehicle identifiers and crosswalk from transaction ID; verified label scope/type/timestamps; precise units/channel mapping; nonoverlap with all 347 exposed NC2023 EVs; timestamp and group split protocol fixed before outcomes opened. No global model threshold or acceptance change.
+
