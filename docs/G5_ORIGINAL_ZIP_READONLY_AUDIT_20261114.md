@@ -45,3 +45,16 @@ A standalone stdlib-only verifier was added as `scripts/audit_g5_archive_anchors
 **Observed in the local research environment** with the original five private library ZIPs: `status=passed`, `verified_original_archives=5`, 3/3 reference streams matching, and 0 original CRLF pairs. Also ran the new standalone synthetic unit tests: `6 passed` using Python 3.13.5, without model libraries. These checks are source-only and not the canonical Windows G5 or two-run G6 acceptance.
 
 The script deliberately returns `canonical_g5_12_of_12=false` and `g6_reproducibility=false`, even on passing source evidence. The exact previous `_007` emitted file hash remains unavailable here; do not label the historical failed run as repaired without verifying its bytes.
+
+## Additional byte-serialization spot check
+
+From the **same immutable original ZIP members**, sampled the first record and every 256th record plus each final record, then parsed and re-encoded using `json.dumps(..., ensure_ascii=False, allow_nan=False) + "\\n"` and UTF-8. This is **not** frozen model execution; it checks representation only.
+
+| Original member | Total original records | Byte-identical reserialization samples | Mismatches |
+| --- | ---: | ---: | ---: |
+| Charging monitoring | 402,971 | 1,576 | 0 |
+| Charging session risk | 155,841 | 610 | 0 |
+| Thermal | 205,393 | 804 | 0 |
+| **Total** | **764,205** | **2,990** | **0** |
+
+This strengthens the archived LF/UTF-8 explanation, but is *not* proof the failed original Windows `_007` output differs only by newlines; that specific generated file was not available to compare.
