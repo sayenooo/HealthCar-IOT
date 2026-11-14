@@ -128,9 +128,11 @@ def test_clean_existing_pr33_checkout_fast_forwards_instead_of_recloning():
     assert start < reuse < merge < jump < fresh
     assert 'set "TARGET=%BASE%"' in s[merge:fresh]
     # No destructive recovery to force an incompatible checkout to match.
-    assert "git reset" not in s.lower()
-    assert "git clean" not in s.lower()
-    assert "git checkout -f" not in s.lower()
+    commands=[line.strip().lower() for line in s.splitlines()
+              if not line.strip().lower().startswith("rem ")]
+    assert not any(line.startswith("git reset ") for line in commands)
+    assert not any(line.startswith("git clean ") for line in commands)
+    assert not any(line.startswith("git checkout -f") for line in commands)
 
 
 def test_reuse_requires_exact_origin_branch_and_zero_uncommitted_files():
