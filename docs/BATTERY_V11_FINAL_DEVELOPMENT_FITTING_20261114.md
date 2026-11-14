@@ -414,3 +414,47 @@ fetched in the assistant's environment, thus no genuine new
 trained candidates or Windows end-to-end smoke receipt exists
 yet. GitHub Actions cannot substitute for local original-source
 execution while jobs fail before getting a runner.
+
+## 2026-11-15: actionable, privacy-aware error receipts (CLI)
+
+A practical blocker in the user's repeated Windows attempts was that
+the source fitter, independent SHA verifier and post-fit smoke printed
+only `BLOCKED` / `FAILED_CLOSED` plus an exception class. This
+prevented distinguishing a missing original source archive,
+frozen-input mismatch, incorrect development split, altered response
+cache or saved-model execution failure.
+
+The three Python CLIs now include a **bounded `reason` field**,
+but only for **their own, explicitly curated exception classes**:
+
+- fitter: `FinalFitError`;
+- independent, no-joblib verifier: `CandidateError`;
+- trusted-local saved-model smoke: `SmokeError`.
+
+CR/LF are stripped from the curated reason and the output is capped
+at 240 characters. Unknown errors from pandas, scikit-learn,
+filesystems or pickle/joblib receive **`reason: null`**, rather than
+echoing a potentially private path, source row or vehicle ID. All
+failure statuses and non-PASS scientific flags remain unchanged.
+
+Added six new regression tests: a safe, actionable protocol failure
+and an unknown-library error with a private sentinel for each of
+the three CLIs. They are committed in
+`tests/test_fit_battery_v11_final_development.py`,
+`tests/test_verify_battery_v11_final_candidate.py` and
+`tests/test_smoke_battery_v11_saved_candidates.py`.
+
+**Actual local execution evidence:** pre-existing offline suites
+for downloader, source scorer, bootstrap, saved-model synthetic
+smoke and Cao GIS zip inventory were re-run:
+**93/93 PASS** on Python 3.13.5 (2.11 s).
+The **six new CLI regression tests, fit/verify suite and user's
+pinned Windows Python 3.12 runner have NOT been executed** in
+this runtime, so they are not counted as passed.
+
+The GitHub Actions job remains a distinct infrastructure block.
+Earlier explicit retry of run 43619042367 attempt 2 again returned
+no assigned runner and zero steps; GitHub job logs returned
+BlobNotFound. Code correctness cannot be inferred from that failure.
+Do not claim original NC2023 development fitting or independent
+EV validation succeeded.
