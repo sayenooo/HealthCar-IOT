@@ -287,3 +287,27 @@ the Git blob hashes calculated from tested local files:
 A live Figshare download, subsequent training of the three
 development models, and independent adjudicated EV Battery Validation
 remain **unexecuted and OPEN**, regardless of these synthetic tests.
+
+## 2026-11-15: disk-space preflight for public source downloads
+
+Before any network connection, the downloader now calculates the number
+of original source bytes **still missing**, subtracting existing
+verified complete `.tar.gz` archives and the existing byte counts
+of resumable `.part` files. It checks available free space on the
+destination filesystem against this remainder plus a **512 MiB
+reserve**. If there is insufficient space, it raises an actionable
+BLOCKED condition before creating or appending a source archive. It
+never removes a pre-existing archive or partial to make space.
+
+Three new source tests explicitly exercise insufficient free space
+without network requests, all-complete reuse without any additional
+disk threshold, and a valid interrupted source for which only missing
+bytes count. These tests are **committed but not yet executed on the
+user's Windows environment**. The historic 77/84 local regression
+counts predate the new final source-cache/space guards; no additional
+PASS claim is inferred from committing tests.
+
+The space guard is a conservative minimum for the public source files,
+**not** a complete guarantee of enough free disk space for the later
+models, extracted intermediate features, Windows Python environment
+or operating-system files. Those require additional free space.
