@@ -158,3 +158,15 @@ def test_failed_existing_checkout_refresh_does_not_fall_back_to_destructive_rese
     assert "[BLOCKED] The existing checkout cannot be fast-forwarded" in region
     assert region.count("goto STOP_ERROR")>=2
     assert "No Battery model training has started" in s
+
+
+def test_scientific_readiness_gate_runs_before_real_archive_work():
+    runner=(ROOT/'scripts/run_battery_v11_final_windows.ps1').read_text(
+        encoding='utf-8')
+    audit=runner.index('& $python $readiness --repo $repo')
+    tests=runner.index('& $python -m pytest -q')
+    source=runner.index('& $python $fetchPublic --dest $publicDestination')
+    training=runner.index('& $python $fit --raw-dir $found --out $out')
+    assert audit < tests < source < training
+    assert "$testReadiness" in runner
+    assert "Original SHA-attested source development audit invalid" in runner
