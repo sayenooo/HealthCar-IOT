@@ -58,3 +58,12 @@ def test_strict_two_replay_acceptance_and_no_ev_science_claim():
         assert item in s
     assert s.index('& $canonical -PackagesDir') < s.index("Get-Content -LiteralPath $finalPath")
     assert 'NOT independent physical-EV failure validation' in s
+
+
+def test_error_path_emits_new_run_diagnostic_and_rethrows():
+    s = load()
+    start = s.index('try {\n    & $canonical -PackagesDir')
+    block = s[start:s.index('# A successful PowerShell exit alone', start)]
+    assert 'catch {' in block
+    assert '& $python $diagnostic --output-root $nextOutput --packages-dir $source' in block
+    assert '    throw\n' in block
