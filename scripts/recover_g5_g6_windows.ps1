@@ -25,9 +25,10 @@ if (-not (Test-Path -LiteralPath $PackagesDir -PathType Container)) {
 $source = (Resolve-Path -LiteralPath $PackagesDir).Path
 $old = $OldOutputRoot
 $diagnostic = Join-Path $repo 'scripts\diagnose_g5_windows.py'
+$contentDiagnostic = Join-Path $repo 'scripts\diagnose_g5_reference_content.py'
 $audit = Join-Path $repo 'scripts\audit_g5_archive_anchors.py'
 $canonical = Join-Path $repo 'scripts\run_g5_g6_windows.ps1'
-foreach ($required in @($diagnostic, $audit, $canonical)) {
+foreach ($required in @($diagnostic, $contentDiagnostic, $audit, $canonical)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'Missing repository script; checkout the combined-fixes PR branch before continuing.'
     }
@@ -38,6 +39,11 @@ if (Test-Path -LiteralPath $old -PathType Container) {
     & $python $diagnostic --output-root $old --packages-dir $source
     if ($LASTEXITCODE -ne 0) {
         Write-Warning 'Historical diagnostic failed. Old output remains untouched; no acceptance is inferred.'
+    }
+    Write-Host '=== READ-ONLY CHARGING CONTENT DIFFERENCE (NO MODELS) ==='
+    & $python $contentDiagnostic --output-root $old --packages-dir $source
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning 'Charging content diagnostic failed. No source/output bytes were changed.'
     }
 } else {
     Write-Host 'Previous _007 run not found; skipping historical read-only diagnostic.'
@@ -76,6 +82,7 @@ try {
     Write-Warning 'Canonical run failed. Collecting read-only diagnostics for the fresh output.'
     if (Test-Path -LiteralPath $nextOutput -PathType Container) {
         & $python $diagnostic --output-root $nextOutput --packages-dir $source
+        & $python $contentDiagnostic --output-root $nextOutput --packages-dir $source
     }
     throw
 }
