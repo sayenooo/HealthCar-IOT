@@ -227,3 +227,39 @@ stored directly in Windows `Documents`.
 Windows run or pytest result. The original NC2023 archives and the user's
 Windows interpreter have not been accessible to this session; no fit or
 source-only pytest PASS is claimed for this latest PR revision.
+
+## Local focused Python smoke and duplicate-identity bug fix (14 November)
+
+A manual, source-matched reconstruction of the **`choose_methods`** and
+**`response_bundle`** functions from this branch and the **source-CSV
+membership validation block** from the read-only verifier was tested
+with local Python 3.13, NumPy 2.3.5, sklearn 1.8.0, pytest 9.0.2:
+
+- **27/27 focused tests PASS** on synthetic fixtures. Checks cover exact
+  response-feature numerical parity over four seeded synthetic trials,
+  invalid choice schemas/duplicates, absent response snippets,
+  model fit/calibration disjointness, positive-label calibration leakage,
+  forged vehicle IDs and counts, changed original feature hashes and
+  duplicated source EV rows.
+- The original 60-row v11 `selection.csv` was reconstructed independently
+  from the live GitHub file; local SHA-256 **`660588f1f1fd9c029a3d1de082480298a2350c3c2afb1a11b36ccd47e21692a0`**
+  matches the original experiment `EVIDENCE_SHA256.json` exactly.
+  Running the reconstructed `choose_methods` returned brand1
+  `combined__et`, brand2 `old__et`, brand3 `combined__logistic`.
+- **Bug actually found during focused tests:** the first implementation
+  converted vehicle rows to a dict without verifying the row count; a
+  duplicated source EV ID could silently overwrite an earlier row.
+  The verifier now checks both total rows and unique identities against
+  the original profile count. Added a regression test where a duplicate
+  is introduced, row count preserved, and hash metadata recomputed.
+
+**Scope:** These are executable local tests of *extracted matching
+functions and verifier blocks*, not an execution of the whole GitHub
+PR #33 pytest modules or the Windows script. Original three ~GB-scale
+NC2023 archives were not on this connected computer or the user's Drive
+search, so no real final fit, no full pipeline comparison, no model
+serialized from original sources and no independent physical EV
+validation can be claimed. Python 3.13/scikit-learn 1.8 is not the
+intended pinned Windows Python 3.12 environment. CI runner assignment
+remains unavailable. Preserve Draft and all external acceptance flags
+as false.
