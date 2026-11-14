@@ -415,8 +415,13 @@ def main(argv=None):
         # If fitting started, a partial model/cache can remain on disk,
         # but there is no complete manifest and it must not be consumed.
         fit_attempted = args.raw_dir is not None and args.out is not None
+        # Only our explicitly curated protocol exceptions have safe,
+        # actionable messages. Never echo unknown library exceptions:
+        # they may embed private paths, vehicle identifiers or data.
+        reason = (str(exc).replace("\\r", " ").replace("\\n", " ")[:240]
+                  if type(exc) is FinalFitError else None)
         result = {"status": "BLOCKED", "do_not_consume": True,
-                  "error_type": type(exc).__name__,
+                  "error_type": type(exc).__name__, "reason": reason,
                   "independent_ev_validation": False,
                   "models_trained": None if fit_attempted else False,
                   "complete_manifest_created": False,
