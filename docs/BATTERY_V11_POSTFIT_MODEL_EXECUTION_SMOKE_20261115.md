@@ -152,3 +152,74 @@ full Windows/CI PASS or an independently held-out EV result.
 
 No original v10/v11 source scripts or historical artifacts were
 modified, and all acceptance claims remain DEVELOPMENT ONLY.
+
+## 2026-11-15: reproducible normal-only calibration proof (post-fit)
+
+The initial post-fit smoke merely tried two known development EV
+predictions per profile. It **did not verify that the reported
+anomaly threshold originated from the saved normal-only calibration
+scores**. Worse, asking freshly recomputed `predict_proba` values
+to match the original raw 64-bit SHA byte-for-byte can produce a false
+rejection from last-bit BLAS/sklearn floating-point differences even
+though the exact original finite-sample cutoff is reproducible.
+
+The three-stage Battery contract has now been strengthened:
+
+1. **At original fitting:** each candidate manifest record retains
+   `normal_calibration_scores` as ordered Python JSON floats in
+   ascending original normal calibration EV ID order, as well as the
+   original `calibration_score_sha256` over the little-endian float64
+   score-vector bytes and its previously recorded `threshold`.
+   This is a reproducibility receipt for **known development
+   calibration vehicles only**, not independently unseen test labels.
+2. **Independent non-unpickling verifier:** without deserializing the
+   model, checks the count and finite [0,1] range of stored scores;
+   recomputes SHA256 of exactly the original float64 bytes using
+   `struct.pack` and recomputes the original **finite-sample 90th
+   order-statistic** cutoff: `ceil((n+1)*0.9)` and sorted
+   `scores[rank-1]`. An edited threshold or calibration scores
+   fail closed. The existing historical frozen develop_profiles_v7
+   `cut` code and its thresholds remain unchanged.
+3. **After byte verification and with explicit trusted-local opt-in:**
+   loads each locally created saved model, hashes each source-response
+   NPZ before use, then re-scores **all** original normal-only
+   calibration vehicles (as well as one known training probe).
+   The original read-only source cache is decompressed **once per
+   profile** rather than once per EV. The new numerical predictions
+   must match the attested original score vector at
+   `rtol=1e-12, atol=1e-12`; the original threshold must still match
+   the saved original scores **exactly**. It does not refit
+   the model or recalibrate any threshold.
+
+The postfit receipt records
+`normal_calibration_scores_recomputed`,
+`calibration_score_sha256_confirmed=true` and
+`normal_only_threshold_recomputed=true`, while all
+`independent_evs_scored=0` and EV scientific PASS flags remain false.
+
+### Executed offline regression evidence
+
+The synthetic saved-model smoke test now includes 14 cases:
+old/response/combined inference, known-EV probes and SHA gate,
+original response feature parity, missing/forged SHA, retuned
+decision cutoff, a tiny 1e-14 re-score drift that must be tolerated,
+and a material score change of 0.05 that must be rejected even if a
+manifest hash is revised. **14/14 smoke tests PASS** on the local
+Python 3.13.5 synthetic replica. Together with the previously
+executed local downloader/extractor/scorer/bootstrap/Cao/readiness
+tests, the latest composite local result is **107/107 PASS**.
+
+Three additional adversarial **verifier** cases were committed for
+tampered score bytes, retuned thresholds and missing calibration
+values. The pre-existing final fitter tests were extended with
+calibration vectors/digest assertions. Those entire fitter/verifier
+suites, the actual pinned Python 3.12 Windows runner and live original
+~1.5 GB NC2023 fitting **have NOT been executed** in the assistant
+environment: 107 local passes do not include those tests, and cannot
+be called a full-PR integration PASS.
+
+This is an improvement in known-source **model/calibration artifact
+integrity**. It is **NOT** a measurement of recall, FPR, AUC or AP on
+new independent physical EV fault outcomes. Scientific Battery
+Validation remains OPEN, with brand2 and brand3 failing their
+frozen original development recall gates as recorded separately.
