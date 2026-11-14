@@ -66,7 +66,11 @@ def test_battery_runner_bootstraps_separate_python312_without_touching_g5():
     runner = (ROOT / "scripts/run_battery_v11_final_windows.ps1").read_text(
         encoding="utf-8")
     assert "HealthCar-battery-pinned-python312" in runner
-    assert "HealthCar-g5-pinned-python312" not in runner
+    assert "HealthCar-g5-pinned-python312" in runner
+    assert "$legacyVerified = $false" in runner
+    assert "$python = $legacyPython" in runner
+    assert "no modifications were made to the historical G5 venv" in runner
+    assert runner.index("$legacyPython =") < runner.index("$venv =")
     assert "components\\battery\\ev_validation\\requirements.txt" in runner
     assert "& $python -m pip install --disable-pip-version-check -r $requirements" in runner
     assert "py.exe" in runner
@@ -85,3 +89,17 @@ def test_original_software_pin_gate_precedes_original_model_run():
     assert "'scikit-learn':'1.8.0'" in runner
     assert "'scipy':'1.17.0'" in runner
     assert "'joblib':'1.5.3'" in runner
+
+
+
+def test_existing_g5_venv_is_reattested_and_never_auto_upgraded():
+    runner = (ROOT / "scripts/run_battery_v11_final_windows.ps1").read_text(
+        encoding="utf-8")
+    legacy = runner.index("$legacyPython =")
+    probe = runner.index("& $legacyPython -c $check")
+    reuse = runner.index("$python = $legacyPython")
+    fallback = runner.index("if (-not $legacyVerified) {")
+    installer = runner.index("& $python -m pip install --disable-pip-version-check")
+    assert legacy < probe < reuse < fallback < installer
+    assert "leaving it untouched" in runner
+    assert "READ-ONLY" in runner
