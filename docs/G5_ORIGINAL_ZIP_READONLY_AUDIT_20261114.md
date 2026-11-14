@@ -58,3 +58,25 @@ From the **same immutable original ZIP members**, sampled the first record and e
 | **Total** | **764,205** | **2,990** | **0** |
 
 This strengthens the archived LF/UTF-8 explanation, but is *not* proof the failed original Windows `_007` output differs only by newlines; that specific generated file was not available to compare.
+
+
+## Complete (not sampled) JSONL byte roundtrip — additional source-only check
+
+The optional **`--full-jsonl`** mode on `scripts/audit_g5_archive_anchors.py` has now been executed on all five original immutable ZIPs. It re-opens the three pinned JSONL archive members, parses *every* archived line and re-serializes with `json.dumps(obj, ensure_ascii=False, allow_nan=False) + '\n'` encoded as UTF-8. It compares each original line byte-for-byte and checks the source/reference hash again:
+
+| Frozen original JSONL | Records fully checked | Byte mismatches |
+| --- | ---: | ---: |
+| Charging monitoring | 402,971 | 0 |
+| Charging session risk | 155,841 | 0 |
+| Thermal | 205,393 | 0 |
+| **Total** | **764,205** | **0** |
+
+Executed on Python **3.13.5** (stdlib-only) with original user-Library source archives; **5/5** archive integrity, **3/3** full JSONL byte roundtrip, and 8/8 standalone synthetic/regression tests PASS. The old 2,990 sampled-record check above is superseded by this complete reference-content check.
+
+To reproduce on the existing pinned Windows environment, run from repository root, with the correct private ZIP directory path:
+
+```powershell
+& "$env:LOCALAPPDATA\HealthCar-g5-pinned-python312\Scripts\python.exe" .\scripts\audit_g5_archive_anchors.py --packages-dir "C:\path\to\five\original_zips" --full-jsonl
+```
+
+These PASS labels apply **only to the source archive/serialization checks**. The script explicitly returns `canonical_g5_12_of_12=false` and `g6_reproducibility=false`. It does not recompute any frozen model prediction, run the canonical G5 runner, or verify the old emitted `_007` Windows file bytes; those acceptance gates remain open.
