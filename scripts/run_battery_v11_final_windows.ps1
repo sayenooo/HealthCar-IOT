@@ -4,6 +4,7 @@
 [CmdletBinding()]
 param(
     [string]$ArchivesDir = '',
+    [switch]$DownloadPublicOriginals,
     [switch]$PreflightOnly,
     [switch]$TestOnly
 )
@@ -34,7 +35,9 @@ $testFit = Join-Path $repo 'tests\test_fit_battery_v11_final_development.py'
 $testVerify = Join-Path $repo 'tests\test_verify_battery_v11_final_candidate.py'
 $testScore = Join-Path $repo 'tests\test_score_battery_v11_candidate.py'
 $testFrozen324 = Join-Path $repo 'tests\test_frozen_324_extractor.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324)) {
+$fetchPublic = Join-Path $repo 'scripts\fetch_battery_nc2023_originals.py'
+$testFetchPublic = Join-Path $repo 'tests\test_fetch_battery_nc2023_originals.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -51,7 +54,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
@@ -77,7 +80,20 @@ if ($ArchivesDir -ne '') {
     )
 }
 $found = $null
+if ($DownloadPublicOriginals) {
+    if ($ArchivesDir -ne '') {
+        throw 'Use only one original-source option: -ArchivesDir OR -DownloadPublicOriginals.'
+    }
+    $publicDestination = Join-Path $env:USERPROFILE 'Documents\HealthCar_NC2023_public_originals'
+    Write-Host ('=== PUBLIC FIGSHARE SOURCE DOWNLOAD + FROZEN MD5: ' + $publicDestination + ' ===')
+    & $python $fetchPublic --dest $publicDestination
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Original NC2023 Figshare archive download or hash audit FAILED; no model fit.'
+    }
+    $found = (Resolve-Path -LiteralPath $publicDestination).Path
+}
 foreach ($candidate in $candidates) {
+    if ($null -ne $found) { break }
     if (-not (Test-Path -LiteralPath $candidate -PathType Container)) {
         continue
     }
