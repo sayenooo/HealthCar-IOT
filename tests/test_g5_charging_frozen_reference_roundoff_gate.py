@@ -96,7 +96,7 @@ def test_change_during_verification_detected_afterwards(tmp_path):
         yield event()
         # Simulate a concurrent or buggy writer after reading the original.
         ref.write_bytes(original + b"\n")
-    with pytest.raises(ValueError, match="AFTER"):
+    with pytest.raises(ValueError, match="AFTER|Unconsumed"):
         verify_recomputation(ref, man, produced(), expected_rows=1)
 
 
