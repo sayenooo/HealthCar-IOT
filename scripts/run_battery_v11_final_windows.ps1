@@ -103,8 +103,7 @@ if (-not (Test-Path -LiteralPath $docs -PathType Container)) {
 # If all three archives are directly under Documents, a Documents output
 # would be *inside* the source tree. Keep the output a sibling instead.
 $outputParent = $docs
-if ([string]::Equals($found.TrimEnd('\\'), $docs.TrimEnd('\\'),
-                    [StringComparison]::OrdinalIgnoreCase)) {
+if ($found -ieq $docs) {
     $outputParent = $env:USERPROFILE
 }
 $out = $null
