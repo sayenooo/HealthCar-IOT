@@ -93,7 +93,9 @@ $testBootstrap = Join-Path $repo 'tests\test_bootstrap_battery_v11_windows_sourc
 $bootstrap = Join-Path $repo 'scripts\bootstrap_battery_v11_from_any_folder.cmd'
 $smoke = Join-Path $repo 'scripts\smoke_battery_v11_saved_candidates.py'
 $testSmoke = Join-Path $repo 'tests\test_smoke_battery_v11_saved_candidates.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke)) {
+$testCaoZip = Join-Path $repo 'tests\test_inspect_cao_gis_archive.py'
+$caoInventory = Join-Path $repo 'scripts\inspect_cao_gis_archive.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -110,7 +112,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
