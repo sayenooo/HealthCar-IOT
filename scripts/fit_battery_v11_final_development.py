@@ -286,6 +286,7 @@ def fit_profile(source, selected, spec, raw_dir, cache, out):
             "unusable normal-calibrated threshold")
     payload = {
         "model": model, "normal_response": transformer,
+        "source_profile": source, "old_feature_names": list(spec["old_features"]),
         "method": method, "input_feature_names": names,
         "threshold": threshold, "decision": "strict_gt",
         "scope": "source_profile_development_only_not_external_ev_validated",
