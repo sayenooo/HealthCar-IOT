@@ -119,10 +119,12 @@ def reattest(output_root, *, project=ROOT, raw_dir=None):
     original = battery / "protocols" / "feature_augmentation_v11_freeze.json"
     selection = (battery / "reports" / "experiments" /
                  "20261105_feature_augmentation_v11" / "selection.csv")
+    builder = project / "scripts" / "fit_battery_v11_final_development.py"
     for filename, manifest_key in (
         (proto, "protocol_sha256"),
         (original, "original_v11_freeze_sha256"),
         (selection, "source_inner_selection_sha256"),
+        (builder, "builder_script_sha256"),
     ):
         need(filename.is_file() and not filename.is_symlink()
              and clean_sha(manifest.get(manifest_key))
