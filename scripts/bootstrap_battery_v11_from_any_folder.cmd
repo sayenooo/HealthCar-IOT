@@ -66,7 +66,7 @@ set "TARGET=%BASE%"
 goto VERIFY_CHECKOUT
 
 :CHOOSE_NEW_DIRECTORY
-if not exist "%TARGET%\" goto CLONE_CORRECT_BRANCH
+if not exist "%TARGET%" goto CLONE_CORRECT_BRANCH
 set /a SUFFIX+=1
 if %SUFFIX% GTR 99 (
   echo [BLOCKED] No free HealthCar_Battery_PR33 folder number 0-99.
