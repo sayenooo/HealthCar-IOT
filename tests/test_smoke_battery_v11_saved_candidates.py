@@ -207,3 +207,27 @@ def test_calibration_score_proof_is_required_for_all_three_methods(tmp_path):
         edited.pop('calibration_score_sha256')
         with pytest.raises(smoke.SmokeError,match='stored calibration score SHA'):
             smoke.probe_profile(out,project,edited)
+
+
+def test_tiny_calibration_probability_float_drift_is_tolerated(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    rec=records[0]
+    values=rec['normal_calibration_scores']
+    idx=int(np.argmin(values))
+    values[idx]+=1e-14
+    rec['calibration_score_sha256']=hashlib.sha256(
+        np.asarray(values,dtype='<f8').tobytes()).hexdigest()
+    result=smoke.probe_profile(out,project,rec)
+    assert result['normal_only_threshold_recomputed'] is True
+
+
+def test_material_score_change_rejected_even_with_updated_original_sha(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    rec=records[0]
+    values=rec['normal_calibration_scores']
+    idx=int(np.argmin(values))
+    values[idx]=max(0.0,values[idx]-0.05)
+    rec['calibration_score_sha256']=hashlib.sha256(
+        np.asarray(values,dtype='<f8').tobytes()).hexdigest()
+    with pytest.raises(smoke.SmokeError,match='does not reproduce original calibration scores'):
+        smoke.probe_profile(out,project,rec)
