@@ -71,3 +71,17 @@ Authoritative source: https://data.mendeley.com/datasets/c7gg94tmvz/3 (Mendeley 
 
 **Next unblock inputs:** original archive hashes and sheet schema; privacy-safe persistent vehicle identifiers and crosswalk from transaction ID; verified label scope/type/timestamps; precise units/channel mapping; nonoverlap with all 347 exposed NC2023 EVs; timestamp and group split protocol fixed before outcomes opened. No global model threshold or acceptance change.
 
+## 14 November additional field-data registry crosscheck (NEW candidate metadata; no new evaluation)
+
+Inspected the externally maintained [Public Battery Field Data dashboard](https://astrolabe-analytics.github.io/public-battery-field-data/dashboard/) and its [open loader registry](https://github.com/Astrolabe-Analytics/public-battery-field-data). This is a **third-party catalog**, not a new split of HealthCar v11. The live dashboard currently lists 35 releases; the October 2026 paper [arXiv:2610.05811](https://arxiv.org/abs/2610.05811) initially described 22 releases. Do not mix counts across versions.
+
+| Catalog entry | Release-level metadata | HealthCar Battery v11 eligibility |
+| --- | --- | --- |
+| `cao` (Cao et al., Beihang) | Catalog reports 514 passenger EV units, 61 labeled/reported faults and a loaded sample slice with 225 columns. It explicitly labels field names/units/timestamps **inferred**, not guaranteed by the original release. Original paper mentions 515 vehicles; reconcile the registry/version/vehicle accounting before any claim. | **PROMISING FOR RESEARCH SCHEMA AUDIT, NOT ELIGIBLE YET**: original DTI/QAS/GIS source partitions, persistent pack identity, label-to-vehicle/time mapping, exact NC2023 feature compatibility, positive/normal independent controls and development overlap must all be established first. |
+| `changan` (300 EVs) | Longitudinal EV telemetry, catalog reports **0 faults**, manually downloaded split archive around 74 GB. | Potential SOH/generalization research only. **Not a supervised fault-positive validation cohort** without independent verified fault outcomes. |
+| `shenzhen_charging` | Catalog reports 31,449 charging sessions and 5,680 labeled/reported **session** faults. | Session/charger labels are **not physical EV battery failures**. No verified persistent EV ID or NC2023 cell-level input. |
+| `ku_leuven_bev` | 2 passenger EVs, catalog reports 0 faults. | Operational data exploration only, not enough to validate fault recall/FPR. |
+
+Catalog numbers are descriptive release metadata, not verified HealthCar experiments or source-file-level label proof. The separate Autosun Mendeley v3 metadata review above remains applicable. Do **not** download bulk archives without confirming size/license/use permission, and do not retrain or switch frozen thresholds after viewing external outcomes.
+
+**Recommended immediate eligibility audit for `cao`**: first obtain and inspect the small public registry schema/loader metadata without downloading ~38 GB of raw telemetry; request authoritative field names, original fault classes, a physical-EV-level non-overlap key, fault event scope/timing and label/control examples. If any are absent, mark this candidate `BLOCKED_SCHEMA_OR_LABELS` rather than pretending it closes Battery EV Validation. Dataset source: [Cao et al., Nature Communications 2025](https://www.nature.com/articles/s41467-025-56832-8).
