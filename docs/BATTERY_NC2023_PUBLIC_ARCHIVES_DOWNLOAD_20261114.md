@@ -97,3 +97,58 @@ corpus. Brand2/brand3 old recalled development failures are preserved.
 No new unseen EV physical incident dataset with independent labels
 was evaluated. G5/G6 full acceptance and production deployment
 are not implied. Keep PR #33 Draft.
+
+## One-click correction when CMD is in an old G5 folder
+
+An observed Windows error occurred in the older, separate checkout:
+
+```text
+C:\Users\sayen\Documents\HealthCar_G5_fix_20261114>
+The argument 'scripts\run_battery_v11_final_windows.ps1'
+to the -File parameter does not exist.
+```
+
+This means the **specified PowerShell file is not in that directory**.
+It is NOT a Python package failure, an archive-hash mismatch or
+an EV-model training result. The new Battery file was committed to
+Draft PR #33, not retroactively placed inside the user's previously
+downloaded G5 snapshot.
+
+To prevent repeating the CWD mistake, the new
+`scripts/bootstrap_battery_v11_from_any_folder.cmd` uses only the
+Windows home Documents directory, **never `%CD%`**, and is safe to
+start from Downloads or the old G5 console. It:
+
+1. Checks for Git for Windows; no install, resets or old G5 mutation.
+2. Creates an **unused, fresh** `HealthCar_Battery_PR33[_N]` directory.
+3. Clones the exact private repository's
+   `research/battery-v11-final-fit-20261114` branch via HTTPS,
+   allowing Git Credential Manager to request authentication.
+4. Checks both the branch name and the Battery PowerShell entrypoint
+   **before invoking any research test or source fitting**.
+5. Runs the verified `-DownloadPublicOriginals` workflow in the
+   checked-out project's root directory and preserves the console
+   output and explicit non-PASS research status.
+6. Stops closed on any network, auth, pinned Python, test, source
+   archive or model error.
+
+The repository is **private**, so unauthenticated raw GitHub downloads
+and anonymous ZIP fallbacks are not reliable. A user's authenticated
+Git session (if available) is required to clone; the script never
+asks the user to paste GitHub tokens or upload private source archives.
+
+Five source-only Python tests were added in
+`tests/test_bootstrap_battery_v11_windows_source.py`. The exact
+launcher was independently exported into the local test replica:
+`5 passed in 0.04s`, covering CWD independence, exact branch,
+no destructive operations, required file presence and fail-closed
+exit behavior. The user-facing `.cmd` CRLF artifact, normalized to LF,
+has Git blob SHA-1
+`f19e80d71fd4c9d3f877553e8f3909b33e0c1c8f`, matching the
+committed PR #33 launcher byte-for-byte after line-ending normalization.
+
+**Execution boundary:** local Linux Python can run these static
+guardrail tests but cannot execute the user's Windows 5.1 CMD
+environment, authenticate to their private GitHub session or
+train on the original 1.5 GB NC2023 tarballs. No claim of a
+successful Windows, original-source fit, or independent EV PASS.
