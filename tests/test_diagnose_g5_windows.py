@@ -39,13 +39,23 @@ def test_status_partial_not_accepted(tmp_path):
     work = root / 'original_run_1' / 'component_run'
     work.mkdir(parents=True)
     (root / 'two_run_summary.json').write_text(json.dumps({'status':'failed','runs_completed':0,'failed_run':1}))
+    (root / 'original_run_1' / 'summary.json').write_text(json.dumps({
+        'status': 'failed', 'stage': 'component_execution',
+        'error': 'original five-component verifier returned nonzero; see local log',
+        'component_runner_exit_code': 1, 'do_not_consume': True}))
     (work / 'summary.json').write_text(json.dumps({'status':'failed','steps':[
         {'name':'thermal','status':'passed','exit_code':0},
-        {'name':'thermal_runtime','status':'failed','exit_code':1},
+        {'name':'thermal_runtime','status':'failed','exit_code':1,
+         'log': 'C:/private/logs/thermal_runtime.log', 'wall_seconds': 21.5},
         {'name':'charging_monitoring','status':'blocked','exit_code':None},
     ]}))
     got = status_for(root)
     assert got['runs'][0]['component']['first_non_passed_step']['name'] == 'thermal_runtime'
+    assert got['runs'][0]['component']['first_non_passed_step']['log_file'] == 'component_run/logs/thermal_runtime.log'
+    assert got['runs'][0]['component']['steps_completed'] == 1
+    assert got['runs'][0]['component']['steps_total'] == 3
+    assert got['runs'][0]['scenario']['component_runner_exit_code'] == 1
+    assert 'verifier returned nonzero' in got['runs'][0]['scenario']['error']
     assert got['runs'][1]['status'] == 'not_found'
     assert got['g5_g6_acceptance_not_inferred']
     assert got['two_run_summary']['runs_completed'] == 0
@@ -103,3 +113,19 @@ def test_commandline_missing_output_nonzero(tmp_path,capsys):
     code = main(['--output-root',str(tmp_path/'missing')])
     assert code == 2
     assert 'diagnostic_failed' in capsys.readouterr().out
+
+
+def test_completed_steps_with_integrity_error_still_failed(tmp_path):
+    root = tmp_path / 'runs'
+    component = root / 'original_run_1' / 'component_run'
+    component.mkdir(parents=True)
+    (component / 'summary.json').write_text(json.dumps({
+        'status': 'failed',
+        'steps': [{'name': 'result_adapter', 'status': 'passed', 'exit_code': 0}],
+        'runtime_stream_integrity_error': 'result stream bytes differ'
+    }))
+    report = status_for(root)['runs'][0]['component']
+    assert report['status'] == 'failed'
+    assert report['first_non_passed_step'] is None
+    assert report['runtime_stream_integrity_error'] == 'result stream bytes differ'
+    assert report['steps_completed'] == report['steps_total'] == 1
