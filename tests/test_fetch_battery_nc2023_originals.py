@@ -248,3 +248,52 @@ def test_real_urlopen_network_timeout_is_bounded(tmp_path,monkeypatch):
     monkeypatch.setattr(dl.urllib.request,'urlopen',urlopen)
     outcome=dl.fetch_to_directory(tmp_path/'download',records)
     assert len(outcome)==3 and timeouts==[90,90,90]
+
+
+def test_insufficient_disk_blocks_before_any_public_network_request(tmp_path,monkeypatch):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    from collections import namedtuple
+    Usage=namedtuple('Usage','total used free')
+    monkeypatch.setattr(dl.shutil,'disk_usage',lambda _:Usage(10**9,10**9-1,1))
+    dest=tmp_path/'source_cache'
+    with pytest.raises(dl.SourceDownloadError,match='insufficient free space'):
+        dl.fetch_to_directory(dest,records,
+            opener=lambda _:pytest.fail('must check space before network'))
+    assert not list(dest.glob('*.part'))
+
+
+def test_verified_downloads_do_not_need_new_disk_reserve(tmp_path,monkeypatch):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    dest=tmp_path/'source_cache';dest.mkdir()
+    for item in records:
+        (dest/item['name']).write_bytes(files[item['name']])
+    monkeypatch.setattr(dl.shutil,'disk_usage',
+        lambda _:pytest.fail('no disk check needed when archives already verified'))
+    result=dl.fetch_to_directory(dest,records,
+        opener=lambda _:pytest.fail('no network for existing verified archives'))
+    assert all(entry['status']=='PRESENT_AND_VERIFIED' for entry in result)
+
+
+def test_resume_disk_check_counts_only_missing_bytes(tmp_path,monkeypatch):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    dest=tmp_path/'source_cache';dest.mkdir()
+    first=records[0];prefix=first['size']//2
+    (dest/(first['name']+'.part')).write_bytes(files[first['name']][:prefix])
+    from collections import namedtuple
+    Usage=namedtuple('Usage','total used free')
+    missing=sum(item['size'] for item in records)-prefix
+    monkeypatch.setattr(dl.shutil,'disk_usage',
+        lambda _:Usage(10**11,10**11-(missing+512*1024*1024),missing+512*1024*1024))
+    def serve(request):
+        if isinstance(request,dl.urllib.request.Request):
+            return FakeRange(files[first['name']][prefix:],
+                offset=prefix,size=first['size'],url=first['url'])
+        identity=int(request.rsplit('/',1)[1])
+        name=next(name for name,ident in dl.ALLOWED.items() if ident==identity)
+        return io.BytesIO(files[name])
+    result=dl.fetch_to_directory(dest,records,opener=serve)
+    assert result[0]['status']=='RESUMED_AND_VERIFIED'
+    assert len(result)==3
