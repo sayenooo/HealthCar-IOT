@@ -95,7 +95,9 @@ $smoke = Join-Path $repo 'scripts\smoke_battery_v11_saved_candidates.py'
 $testSmoke = Join-Path $repo 'tests\test_smoke_battery_v11_saved_candidates.py'
 $testCaoZip = Join-Path $repo 'tests\test_inspect_cao_gis_archive.py'
 $caoInventory = Join-Path $repo 'scripts\inspect_cao_gis_archive.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory)) {
+$readiness = Join-Path $repo 'scripts\audit_battery_v11_scientific_readiness.py'
+$testReadiness = Join-Path $repo 'tests\test_audit_battery_v11_scientific_readiness.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -106,13 +108,18 @@ Write-Host '=== ORIGINAL V11 DEVELOPMENT EVIDENCE / INNER CHOICES ==='
 if ($LASTEXITCODE -ne 0) {
     throw 'Frozen development evidence preflight FAILED; no model run attempted.'
 }
+Write-Host '=== ORIGINAL V11 PRIMARY DEVELOPMENT GATE AUDIT (NOT INDEPENDENT TEST) ==='
+& $python $readiness --repo $repo
+if ($LASTEXITCODE -ne 0) {
+    throw 'Original SHA-attested source development audit invalid; no model run attempted.'
+}
 if ($PreflightOnly) {
     Write-Host 'Plan only: no model fitting, no external EV scores, no new outputs.'
     return
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
