@@ -80,7 +80,7 @@ def verify_recomputation(reference_path, runtime_sources_path, events, *,
     with reference_path.open("r", encoding="utf-8", newline="") as source:
         for records, event in enumerate(events, 1):
             if records > expected_rows:
-                raise ValueError("More recomputed Charging events than expected")
+                raise ValueError("Recomputed Charging events exceed expected count")
             original_line = source.readline()
             if not original_line:
                 raise ValueError("Recomputed Charging events exceed pinned reference")
