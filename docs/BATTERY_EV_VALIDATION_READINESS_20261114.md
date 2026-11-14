@@ -1,0 +1,54 @@
+# Battery EV validation: readiness audit — 14 November 2026
+
+**Status: ACTIVE / full EV validation OPEN.** Successful G5/G6 original-source reproducibility on Windows is separate engineering evidence, NOT evidence of a correctly detected independent physical EV fault.
+
+## Independently recomputed v11 development results
+
+Inputs: battery/ev_validation v11 saved outer_selected.csv, summary.json, verification.json and the previous error-analysis/full-history reports.
+
+| Frozen primary (all-policy) profile | EVs | TP/anomalies | FP/normals | Recall | FPR | AUC | AP | Numeric gate |
+|---|---:|---|---|---:|---:|---:|---:|---|
+| brand1 | 198 | 21/30 | 13/168 | 70.00% | 7.74% | 0.8730 | 0.5734 | PASS |
+| brand2 | 49 | 9/16 | 2/33 | 56.25% | 6.06% | 0.7746 | 0.6693 | FAIL recall |
+| brand3 | 100 | 6/9 | 7/91 | 66.67% | 7.69% | 0.9426 | 0.4733 | FAIL recall |
+
+Direct read-only recomputation of all 1,388 saved rows verified **12/12** source-by-policy confusion matrices. Tied-score ROC-AUC and average precision agreed with all 12 frozen summary records to within 5e-16. All 347 source-scoped EV identities have been previously disclosed; no new independent EV cohort was tested. The original source-based v11 run reports 719 verification checks, which were not repeated by this manual arithmetic audit.
+
+Original gates are fixed: AUC >=0.75; Recall >=0.70; FPR <=0.10; AP > anomaly prevalence for **each claimed profile**. No posthoc profile-specific winner substitution.
+
+Five brand2 anomalies (215, 219, 225, 239 and 240) are missed by all six candidates. Even the descriptive union achieves only 11/16, below the required 12/16. Full-history testing of fixed ExtraTrees reduced detected anomalies from 11 to 9, so repeating the same developed EV cohort will not establish independent acceptance.
+
+## New code in this research branch
+
+- scripts/audit_battery_v11_scoped.py independently recomputes all profiles/policies from existing v11 CSV, verifies no changed/missing/duplicate EV identities, stable labels, binary decisions against raw model score thresholds, AUC/AP including ties, saved metrics and original development scope. No fitting, downloads or original source writes.
+- tests/test_audit_battery_v11_scoped.py contains 8 adversarial checks (scope spoofing, missing/duplicated EVs, changed labels, changed decisions, score NaN and saved-metric drift). All **8 local synthetic checks passed on Python 3.13**; new branch has not been fully re-executed on pinned Windows Python 3.12.
+- The script always produces independent_external_ev_test_performed=false and full_battery_ev_validation_passed=false. Passing development arithmetic is **not** full battery acceptance.
+
+From user Windows CMD, after fetching branch research/battery-independent-ev-validation-20261114 into existing G5 worktree, run:
+
+    "%LOCALAPPDATA%\HealthCar-g5-pinned-python312\Scripts\python.exe" -m pytest -q tests\test_audit_battery_v11_scoped.py
+    "%LOCALAPPDATA%\HealthCar-g5-pinned-python312\Scripts\python.exe" scripts\audit_battery_v11_scoped.py --report "%USERPROFILE%\Documents\HealthCar_battery_dev_audit_001.json"
+
+This does not re-run costly G5/G6 or change successful _009.
+
+## External data discovery — candidates only, NOT downloaded or evaluated
+
+**First candidate for schema audit:** Shenzhen Autosun / Hong Kong Polytechnic University, Mendeley v3, DOI 10.17632/c7gg94tmvz.3. The public description reports 21,175 charging sequences and 1,547,432 points covering 10,154 reported EVs, charging voltage/current, power, SOC, charger-gun temperatures and binary fault labels. Critical open issues: confirm persistent vehicle ID, class labels versus charger shutdown, fault timing, label provenance, nonoverlap with 347 known NC2023 EVs, feature/sample compatibility. This dataset lacks confirmed NC2023 cell-level channels and must **NOT** be directly fed into v11 as a supposedly compatible holdout.
+https://data.mendeley.com/datasets/c7gg94tmvz/3
+
+**Known blocked schema:** Cao et al. Zenodo 10656500 GIS 41 anonymous groups lack demonstrated fault label and event-time mapping in previously audited extract. DTI schema and preprocessing are unresolved; do not invent labels from folder numbers. https://zenodo.org/records/10656500
+
+**Restricted candidate:** Li et al. Zenodo 18505707, voltage snapshots and snapshot labels for a separate in-service study; Zenodo displays file access as restricted. Availability, verified physical independence and feature compatibility unknown. https://zenodo.org/records/18505707
+
+**Not a field EV holdout:** MATLAB-simulated fault dataset 10.17632/t42ynjk936.2. https://data.mendeley.com/datasets/t42ynjk936/2
+
+## Required frozen next-stage protocol
+
+1. Confirm original archive, license, units, actual channel list, timestamp meaning and input availability at prediction time.
+2. Verify genuine vehicle/pack identities and explicit nonoverlap with development data; do not equate additional snippets with new EVs.
+3. Verify fault adjudication, positives and controls, event timing if claiming lead time, and label scope (session failure is not necessarily battery failure).
+4. Before opening external labels, freeze a single model artifact and its model/feature/QC/scaler/calibrator/threshold hashes. Current nested-v11 fold selections are NOT an independently deployable all-profile model by themselves.
+5. Score strictly once with the original AUC/Recall/FPR/AP gates per claimed profile; include denominators, confidence intervals, abstentions and subgroup limitations. Never tune to external labels after viewing outcomes.
+6. Keep live-SOH, fault-onset prognosis and all-EV integration as separate OPEN goals until compatible ground truth.
+
+Current next action: obtain candidate schema + a small deidentified file/sample and execute source/label/identity feasibility audit. There is **no** new physical-EV model evaluation or complete Battery EV Validation PASS in this package.
