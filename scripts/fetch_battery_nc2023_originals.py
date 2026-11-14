@@ -72,13 +72,19 @@ def pinned_manifest(frozen=FROZEN, source=SOURCE, battery=BATTERY):
     return [result[name] for name in ALLOWED]
 
 def fetch_to_directory(target, records, *, opener=urllib.request.urlopen):
-    """Verify existing files or stream into fresh .part paths; never overwrite."""
+    """Fetch/RESUME original archives; publish only frozen size+MD5 matches.
+
+    Retry of an interrupted .part requires HTTP 206 and an exact matching
+    Content-Range; 200/full-body fallback must not be appended. The complete
+    original MD5 is rechecked after every resumed transfer. No existing
+    complete original archive is overwritten.
+    """
     target=Path(target)
     require(not target.is_symlink(), 'unsafe output directory symlink')
     require(not target.resolve().is_relative_to(PROJECT.resolve()),
             'original archives must not be downloaded into the Git repository')
     require(target.is_dir() or not target.exists(), 'destination not a folder')
-    # Size+MD5 checks happen for existing artifacts before any network call.
+    # Validate the *entire* plan before opening any network connection.
     plan=[]
     for record in records:
         name=record['name']
@@ -88,7 +94,8 @@ def fetch_to_directory(target, records, *, opener=urllib.request.urlopen):
         part=target/(name+'.part')
         require(not dest.is_symlink() and not part.is_symlink(),
                 'symlink to source archive refused')
-        require(not part.exists(),'incomplete previous download: inspect .part, do not overwrite')
+        require(not (dest.exists() and part.exists()),
+                'conflicting complete and partial source paths')
         if dest.exists():
             require(dest.is_file() and dest.stat().st_size==record['size'],
                     'previous archive exists but size does not match')
@@ -96,6 +103,10 @@ def fetch_to_directory(target, records, *, opener=urllib.request.urlopen):
             require(md5==record['md5'],
                     'previous archive exists but MD5 does not match')
             plan.append((record,'already_verified',sha))
+        elif part.exists():
+            require(part.is_file() and part.stat().st_size<=record['size'],
+                    'existing partial archive is not a safe regular file')
+            plan.append((record,'resume',None))
         else:
             plan.append((record,'download',None))
     target.mkdir(parents=True,exist_ok=True)
@@ -109,28 +120,57 @@ def fetch_to_directory(target, records, *, opener=urllib.request.urlopen):
         part=target/(name+'.part')
         dest=target/name
         md5,sha=hashlib.md5(),hashlib.sha256()
-        total=0
-        # Exclusive create refuses partial writes from prior interrupted runs.
-        with part.open('xb') as output:
-            with opener(record['url']) as response:
+        existing_size=0
+        if mode=='resume':
+            with part.open('rb') as initial:
+                while block:=initial.read(CHUNK):
+                    existing_size+=len(block)
+                    md5.update(block);sha.update(block)
+            require(existing_size<=record['size'],
+                    'partial size changed during verification')
+        total=existing_size
+        if total<record['size']:
+            # Require exact server acknowledgment before writing a single
+            # continuation byte to the existing, potentially large .part.
+            request=(urllib.request.Request(record['url'],headers={
+                    'Range':f'bytes={total}-','Accept-Encoding':'identity'})
+                     if total else record['url'])
+            with opener(request) as response:
                 result_url=(response.geturl() if hasattr(response,'geturl')
                             else record['url'])
                 require(result_url.startswith('https://'),
                         'insecure HTTP response for original source file')
-                while block:=response.read(CHUNK):
-                    total+=len(block)
-                    require(total<=record['size'],
-                            'downloaded archive exceeds frozen source size')
-                    md5.update(block); sha.update(block)
-                    output.write(block)
-                output.flush()
-                os.fsync(output.fileno())
+                if total:
+                    status=(getattr(response,'status',None) or
+                            (response.getcode() if hasattr(response,'getcode') else None))
+                    headers=getattr(response,'headers',{})
+                    content_range=(headers.get('Content-Range') if headers else None)
+                    require(status==206 and content_range==
+                            f'bytes {total}-{record["size"]-1}/{record["size"]}',
+                            'server did not honor exact safe HTTP Range resume')
+                # Exclusive create for fresh downloads; append only to a
+                # pre-existing partial whose byte prefix was rehashed.
+                with part.open('ab' if total else ('xb' if mode=='download' else 'wb')) as output:
+                    next_progress=((total//(64*CHUNK))+1)*(64*CHUNK)
+                    while block:=response.read(CHUNK):
+                        total+=len(block)
+                        require(total<=record['size'],
+                                'downloaded archive exceeds frozen source size')
+                        md5.update(block);sha.update(block)
+                        output.write(block)
+                        if total>=next_progress:
+                            print(f'{name}: {total:,}/{record["size"]:,} bytes downloaded',
+                                  flush=True)
+                            next_progress+=64*CHUNK
+                    output.flush()
+                    os.fsync(output.fileno())
         require(total==record['size'] and md5.hexdigest()==record['md5'],
                 'downloaded archive size/MD5 mismatch; .part retained')
         require(not dest.exists(), 'original archive appeared during download')
         os.replace(part,dest)
         outcomes.append(dict(name=name,bytes=total,sha256=sha.hexdigest(),
-                             status='DOWNLOADED_AND_VERIFIED'))
+                             status=('RESUMED_AND_VERIFIED' if existing_size else
+                                     'DOWNLOADED_AND_VERIFIED')))
     return outcomes
 
 def main(argv=None):
