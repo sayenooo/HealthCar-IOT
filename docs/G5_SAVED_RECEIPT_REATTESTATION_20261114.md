@@ -35,6 +35,20 @@ difference, record-count difference, SHA mismatch, false positive acceptance
 flag, incomplete run or unsafe top-level directory causes a **nonzero exit**
 with `do_not_consume=true`.
 
+Additional safety gate: the receipt verifier rejects missing directories and
+symbolic links at each top-level run, `component_run` and `runtime_report`
+boundary before invoking the canonical byte comparator.
+
+**Isolated source-only smoke validation (audit host, Python 3.13.5):**
+the **exact GitHub blob** of `scripts/verify_g5_saved_receipt.py` was
+reconstructed locally and its Git blob SHA matched
+`f35c507fa1cae15423be00c10bae5f14bf93d770`; **8/8 focused smoke
+cases passed** with a stubbed `healthcar.g5_reproducibility` import
+and a fake comparator. This confirms only the script's local acceptance,
+rejection and symlink guards. It is **not** a test of the original five
+datasets, canonical SHA verifier, repository's full pytest suite or
+Python 3.12 Windows runtime. GitHub Actions remain blocked at runner allocation.
+
 The report deliberately omits original ZIP paths, individual source rows,
 model bytes, detailed source identifiers and five private stream hashes.
 Nothing is uploaded, rewritten or inferred from an absent file. Unit tests
