@@ -216,6 +216,37 @@ def reattest(output_root, *, project=ROOT, raw_dir=None):
              and 0 < data.stat().st_size < 512 * 1024 * 1024
              and sha(data) == rec["model_sha256"],
              "candidate model binary missing, unsafe or modified")
+        # The post-fit smoke executes saved response transforms on this
+        # source cache. Its exact NPZ *and* JSON metadata bytes must be
+        # bound to the original final-fit receipt before any unpickling.
+        if method.startswith("old__"):
+            need(rec.get("response_cache_sha256") is None
+                 and rec.get("response_cache_metadata_sha256") is None,
+                 "old-only candidate unexpectedly names a response cache")
+        else:
+            cache = root / "_private_raw_feature_cache"
+            feature_npz = cache / (p + ".npz")
+            feature_meta = cache / (p + ".json")
+            need(cache.is_dir() and not cache.is_symlink()
+                 and feature_npz.is_file() and not feature_npz.is_symlink()
+                 and feature_meta.is_file() and not feature_meta.is_symlink(),
+                 "source response cache absent or unsafe")
+            need(clean_sha(rec.get("response_cache_sha256"))
+                 and clean_sha(rec.get("response_cache_metadata_sha256"))
+                 and sha(feature_npz) == rec["response_cache_sha256"]
+                 and sha(feature_meta) == rec["response_cache_metadata_sha256"],
+                 "response cache was changed after original fitting")
+            extracted = read_json(feature_meta)
+            archive_meta = manifest.get("original_archives_sha256_verified")
+            need(isinstance(archive_meta, dict)
+                 and isinstance(archive_meta.get(p), dict)
+                 and extracted.get("source") == p
+                 and extracted.get("cache_sha256") == rec["response_cache_sha256"]
+                 and extracted.get("extractor_sha256") ==
+                 frozen_hashes.get("scripts/conditional_response_v10.py")
+                 and extracted.get("archive_sha256") ==
+                 archive_meta[p].get("sha256"),
+                 "response cache provenance does not match frozen source")
     need(seen == set(PROFILES), "incomplete candidate set")
     original_sources = manifest.get("original_archives_sha256_verified")
     need(isinstance(original_sources, dict)
