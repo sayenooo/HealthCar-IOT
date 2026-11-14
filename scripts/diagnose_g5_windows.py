@@ -76,7 +76,7 @@ def status_for(root):
     if twos.exists():
         s = read_json(twos)
         overall["two_run_summary"] = {k: s.get(k) for k in
-            ("status", "stage", "runs_completed", "failed_run", "do_not_consume")}
+            ("status", "stage", "runs_completed", "failed_run", "do_not_consume", "error_type")}
     for index in (1, 2):
         run = root / f"original_run_{index}"
         if not run.is_dir() or run.is_symlink():
@@ -93,15 +93,26 @@ def status_for(root):
                 if key == "scenario":
                     record[key]["stage"] = report.get("stage")
                     record[key]["do_not_consume"] = report.get("do_not_consume")
+                    record[key]["error"] = report.get("error")
+                    record[key]["component_runner_exit_code"] = report.get("component_runner_exit_code")
                 if key == "component":
                     steps = report.get("steps", [])
                     if not isinstance(steps, list):
                         raise ValueError("invalid steps in component summary")
                     record[key]["steps"] = [
                         {"name": s.get("name"), "status": s.get("status"),
-                         "exit_code": s.get("exit_code")}
+                         "exit_code": s.get("exit_code"), "reason": s.get("reason"),
+                         "wall_seconds": s.get("wall_seconds"),
+                         "log_file": ("component_run/logs/" + s["name"] + ".log")
+                         if isinstance(s.get("name"), str) and
+                            s.get("log") and s.get("status") != "blocked" else None}
                         for s in steps if isinstance(s, dict)
                     ]
+                    record[key]["steps_completed"] = sum(
+                        s["status"] == "passed" for s in record[key]["steps"])
+                    record[key]["steps_total"] = len(record[key]["steps"])
+                    record[key]["runtime_stream_integrity_error"] = report.get(
+                        "runtime_stream_integrity_error")
                     incomplete = next((s for s in record[key]["steps"]
                                       if s["status"] != "passed"), None)
                     record[key]["first_non_passed_step"] = incomplete
