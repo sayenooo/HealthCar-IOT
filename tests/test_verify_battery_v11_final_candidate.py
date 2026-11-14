@@ -255,3 +255,27 @@ def test_frozen_development_binary_label_table_modified_after_fit_is_rejected(tm
     csv_file.write_bytes(csv_file.read_bytes() + b"\n")
     with pytest.raises(check.CandidateError, match="frozen development"):
         check.reattest(out, project=project)
+
+
+
+def test_duplicate_original_ev_rows_are_rejected_even_when_sha_manifest_matches(
+    tmp_path,
+):
+    project, out = build_fixture(tmp_path)
+    csv_file = (project / "components/battery/ev_validation/data/processed"
+                / "brand1_vehicle_features.csv")
+    lines = csv_file.read_text(encoding="utf-8").splitlines()
+    # Duplicate one real development EV while keeping exactly the original
+    # number of rows and independently updating the frozen SHA for this
+    # adversarial fixture. A naive dict would silently lose the first row.
+    lines[-1] = lines[-2]
+    csv_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    freeze = (project / "components/battery/ev_validation/protocols"
+              / "feature_augmentation_v11_freeze.json")
+    record = json.loads(freeze.read_text(encoding="utf-8"))
+    record["hashes"]["data/processed/brand1_vehicle_features.csv"] = check.sha(csv_file)
+    freeze.write_text(json.dumps(record), encoding="utf-8")
+    edit_manifest(out, lambda manifest: manifest.update(
+        original_v11_freeze_sha256=check.sha(freeze)))
+    with pytest.raises(check.CandidateError, match="identities or binary labels"):
+        check.reattest(out, project=project)
