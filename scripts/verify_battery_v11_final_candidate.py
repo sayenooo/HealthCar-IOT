@@ -131,6 +131,10 @@ def reattest(output_root, *, project=ROOT, raw_dir=None):
              and sha(filename) == manifest[manifest_key],
              "candidate provenance not bound to frozen sources")
     expected = expected_methods_from_saved(battery)
+    original_freeze = read_json(original)
+    frozen_hashes = original_freeze.get("hashes")
+    need(isinstance(frozen_hashes, dict),
+         "frozen v11 data hashes missing")
     records = manifest.get("fitted_profiles")
     need(isinstance(records, list) and len(records) == 3,
          "three completed source-specific candidates required")
@@ -160,6 +164,42 @@ def reattest(output_root, *, project=ROOT, raw_dir=None):
              and rec.get("fitted_input_features") == feature_dim
              and rec.get("scientific_ev_acceptance") is False,
              "inconsistent candidate training/calibration counts")
+        # Reconstruct exact cohort membership directly from the old SHA-
+        # pinned vehicle-level CSV, without executing or unpickling a model.
+        csv_rel = "data/processed/" + p + "_vehicle_features.csv"
+        original_csv = battery / csv_rel
+        need(original_csv.is_file() and not original_csv.is_symlink()
+             and sha(original_csv) == frozen_hashes.get(csv_rel),
+             "frozen development vehicle data changed")
+        with original_csv.open(newline="", encoding="utf-8") as handle:
+            table = csv.DictReader(handle)
+            need({"car", "label"} <= set(table.fieldnames or ()),
+                 "frozen development labels missing")
+            source_labels = {int(row["car"]): int(row["label"]) for row in table}
+        need(len(source_labels) == origin_count
+             and set(source_labels.values()) == {0, 1},
+             "frozen vehicle identities or binary labels changed")
+        trained = rec.get("training_car_ids")
+        calibrated = rec.get("normal_calibration_car_ids")
+        need(isinstance(trained, list) and isinstance(calibrated, list)
+             and all(type(x) is int for x in trained + calibrated)
+             and trained == sorted(set(trained))
+             and calibrated == sorted(set(calibrated))
+             and len(trained) == rec["training_evs"]
+             and len(calibrated) == rec["normal_calibration_evs"]
+             and set(trained).isdisjoint(calibrated)
+             and set(trained) | set(calibrated) == set(source_labels),
+             "candidate fit/calibration vehicle membership invalid")
+        need(all(source_labels[x] == 0 for x in calibrated),
+             "candidate normal-only calibration labels violated")
+        positives = sum(source_labels[x] == 1 for x in trained)
+        normals = sum(source_labels[x] == 0 for x in trained)
+        need(type(rec.get("training_positive_evs")) is int
+             and type(rec.get("training_normal_evs")) is int
+             and positives > 0 and normals > 0
+             and positives == rec["training_positive_evs"]
+             and normals == rec["training_normal_evs"],
+             "candidate training class balance or counts invalid")
         value = rec.get("threshold")
         need(type(value) is float and math.isfinite(value) and 0 <= value <= 1,
              "invalid candidate normal threshold")
