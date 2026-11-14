@@ -181,3 +181,33 @@ def test_symlinked_component_run_summary_rejected(tmp_path):
         pytest.skip('symlinks not supported here')
     with pytest.raises(ValueError, match='unsafe component run directory'):
         status_for(root)
+
+
+def test_007_charging_runtime_failure_is_not_masked(tmp_path):
+    """Regression fixture for the historical Windows _007 failure shape."""
+    root = tmp_path / 'HealthCar_g5_two_runs_007'
+    component = root / 'original_run_1' / 'component_run'
+    component.mkdir(parents=True)
+    passed = ['battery', 'motor', 'motor_runtime', 'inverter',
+              'inverter_runtime', 'thermal', 'thermal_runtime',
+              'charging_monitoring', 'charging_session_risk']
+    steps = [{'name': name, 'status': 'passed', 'exit_code': 0} for name in passed]
+    steps.extend([
+        {'name': 'charging_runtime', 'status': 'failed', 'exit_code': 1,
+         'log': 'private/local/path/charging_runtime.log'},
+        {'name': 'interface', 'status': 'blocked', 'exit_code': None},
+        {'name': 'result_adapter', 'status': 'blocked', 'exit_code': None},
+    ])
+    (component / 'summary.json').write_text(
+        json.dumps({'status': 'failed', 'steps': steps}))
+    (root / 'two_run_summary.json').write_text(
+        json.dumps({'status': 'failed', 'runs_completed': 0,
+                    'failed_run': 1, 'do_not_consume': True}))
+    report = status_for(root)
+    assert report['runs'][0]['component']['steps_total'] == 12
+    assert report['runs'][0]['component']['steps_completed'] == 9
+    assert report['runs'][0]['component']['first_non_passed_step']['name'] == 'charging_runtime'
+    assert report['runs'][0]['component']['first_non_passed_step']['log_file'] == (
+        'component_run/logs/charging_runtime.log')
+    assert report['two_run_summary']['runs_completed'] == 0
+    assert report['g5_g6_acceptance_not_inferred'] is True
