@@ -83,6 +83,8 @@ def status_for(root):
             overall["runs"].append({"index": index, "status": "not_found"})
             continue
         record = {"index": index, "status": "incomplete"}
+        if (run / "component_run").is_symlink():
+            raise ValueError("unsafe component run directory")
         for key, path in (
             ("scenario", run / "summary.json"),
             ("component", run / "component_run" / "summary.json"),
