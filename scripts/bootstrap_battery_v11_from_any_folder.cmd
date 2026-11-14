@@ -31,8 +31,42 @@ if errorlevel 1 (
   goto STOP_ERROR
 )
 
+:REUSE_OR_NEW
+rem Reuse ONLY a matching, clean checkout of the expected private repo.
+rem Never run git reset/clean, never overwrite edits, never update old G5.
+if not exist "%BASE%\" goto CHOOSE_NEW_DIRECTORY
+git -C "%BASE%" rev-parse --is-inside-work-tree >nul 2>&1
+if errorlevel 1 goto CHOOSE_NEW_DIRECTORY
+set "CHECKED_REMOTE="
+for /f "delims=" %%R in ('git -C "%BASE%" remote get-url origin 2^>nul') do set "CHECKED_REMOTE=%%R"
+if /I not "%CHECKED_REMOTE%"=="%REPOSITORY%" goto CHOOSE_NEW_DIRECTORY
+set "CHECKED_BRANCH="
+for /f "delims=" %%B in ('git -C "%BASE%" branch --show-current') do set "CHECKED_BRANCH=%%B"
+if /I not "%CHECKED_BRANCH%"=="%BRANCH%" goto CHOOSE_NEW_DIRECTORY
+set "DIRTY_WORKTREE="
+for /f "delims=" %%S in ('git -C "%BASE%" status --porcelain --untracked-files=all') do set "DIRTY_WORKTREE=1"
+if defined DIRTY_WORKTREE goto CHOOSE_NEW_DIRECTORY
+echo.
+echo === HEALTHCAR BATTERY PR33 - REUSE SAFE CHECKOUT ===
+echo Existing clean PR33 checkout: "%BASE%"
+echo Updating only by fast-forward; local edits and old G5 are preserved.
+git -C "%BASE%" fetch --no-tags origin "%BRANCH%"
+if errorlevel 1 (
+  echo [BLOCKED] Failed to update existing checkout; original directory unchanged.
+  echo Check GitHub private repository credentials and Internet connection.
+  goto STOP_ERROR
+)
+git -C "%BASE%" merge --ff-only FETCH_HEAD
+if errorlevel 1 (
+  echo [BLOCKED] The existing checkout cannot be fast-forwarded.
+  echo It was NOT reset or overwritten. Inspect branch history before retry.
+  goto STOP_ERROR
+)
+set "TARGET=%BASE%"
+goto VERIFY_CHECKOUT
+
 :CHOOSE_NEW_DIRECTORY
-if not exist "%TARGET%" goto CLONE_CORRECT_BRANCH
+if not exist "%TARGET%\" goto CLONE_CORRECT_BRANCH
 set /a SUFFIX+=1
 if %SUFFIX% GTR 99 (
   echo [BLOCKED] No free HealthCar_Battery_PR33 folder number 0-99.
@@ -56,6 +90,7 @@ if errorlevel 1 (
   goto STOP_ERROR
 )
 
+:VERIFY_CHECKOUT
 if not exist "%TARGET%\scripts\run_battery_v11_final_windows.ps1" (
   echo [BLOCKED] Battery entrypoint missing even after Git clone.
   echo Refusing to run the old G5 checkout or an unknown script.
