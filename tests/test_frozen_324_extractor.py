@@ -78,3 +78,34 @@ def test_true_frozen_feature_names_and_mapping_complete():
     assert list(out)[:3]==['median__volt__mean',
                           'median__volt__std','median__volt__min']
     assert 'q90__temperature_spread__std_diff' in out
+
+
+@pytest.mark.parametrize('group',['old','response','combined'])
+def test_raw_end_to_end_research_scoring_uses_frozen_324(group):
+    from score_battery_v11_candidate import score_source_vehicle_from_raw
+    from test_score_battery_v11_candidate import synthetic_bundle
+    bundle=synthetic_bundle(group)
+    bundle['old_feature_names']=NAMES
+    bundle['input_feature_names']=(list(NAMES) if group=='old' else
+                                   list(NAMES)+bundle['input_feature_names'][-12:]
+                                   if group=='combined' else bundle['input_feature_names'])
+    a=snippets(n=19)
+    result=score_source_vehicle_from_raw(bundle,snippets=a)
+    manual=score_research_candidate(bundle,
+        old_features=frozen_old_features_from_snippets(a,NAMES)
+                     if group!='response' else None,
+        snippets=a if group!='old' else None)
+    for key in manual:
+        assert result[key]==manual[key]
+    assert result['complete_source_history_independently_verified'] is False
+    assert result['independent_ev_fault_validation_passed'] is False
+
+
+def test_raw_end_to_end_rejects_incomplete_history_over256():
+    from score_battery_v11_candidate import score_source_vehicle_from_raw
+    from test_score_battery_v11_candidate import synthetic_bundle
+    bundle=synthetic_bundle('old')
+    bundle['old_feature_names']=NAMES
+    bundle['input_feature_names']=NAMES
+    with pytest.raises(SourceInputError):
+        score_source_vehicle_from_raw(bundle,snippets=snippets(n=257))
