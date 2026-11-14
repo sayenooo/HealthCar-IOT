@@ -5,6 +5,7 @@ import pandas as pd,numpy as np,joblib
 from threadpoolctl import threadpool_limits
 from sklearn.metrics import average_precision_score,roc_auc_score,brier_score_loss,log_loss
 from prepare_session_risk import load
+from session_risk_reference_gate import verify_recomputation
 R=Path(__file__).resolve().parents[1];O=R/'results/session_risk';C=json.loads((R/'session_risk_protocol.json').read_text());CHECKS=[]
 def ck(name,v):
  CHECKS.append(dict(check=name,passed=bool(v)))
@@ -77,15 +78,23 @@ def main():
  (O/'delayed_history_sensitivity.json').write_text(json.dumps(sensitivity,indent=2))
  # Export issued risk only; true outcomes remain in the separate evaluation table.
  required=json.loads((R/'reference/healthcar_contract_keys.json').read_text());notices=0
- with (O/'healthcar_session_risk_results.jsonl').open('w',encoding='utf8',newline='\n') as f:
+ def generated_events():
+  nonlocal notices
   for row,prob in zip(test.itertuples(index=False,name=None),p):
    row=dict(zip(test.columns,row));notify=bool(prob>=b['threshold']);notices+=notify
    item=dict(asset_id='CN_figshare28182251_post_'+str(row['Charging Post ID']),source_id='Figshare28182251v3:row_'+str(row['row_id']),asset_type='reported_charging_post_identifier',component='charging',task='session_technical_termination_risk',time_basis='source_local_timestamp_timezone_unconfirmed',as_of=row['start'].isoformat(),target='reported_technical_fault_coded_session_termination',horizon=30,horizon_unit='minutes',observed=None,estimate=float(prob),unit='probability',interval=None,data_quality='retrospective_asof_history_valid_end_code_latency_assumed',model=b['selected'],model_version='charging-session-risk-v1',review=notify,notification=notify,recommendation='Повышен риск зарегистрированного технического завершения сессии в ближайшие 30 минут. Проверьте статус станции и готовность автомобиля к зарядке; причина сбоя не установлена.' if notify else 'Прогноз риска сохранён; низкая оценка не гарантирует успешную зарядку.',evidence_domain='China_released_completed_sessions_temporal_test_known_charging_posts',fault_probability=float(prob),probability_definition='reported technical session termination within 30 min, not physical component failure',history_latest_end=None if row['history_max_end_ns']==-1 else pd.Timestamp(row['history_max_end_ns']).isoformat())
    assert set(required).issubset(item) and item['observed'] is None
-   f.write(json.dumps(item,ensure_ascii=False,allow_nan=False)+'\n')
- ck('export warning count matches evaluation',notices==s['alert']['alerts'])
+   yield item
+ # The archived reference is immutable: recompute independently and compare
+ # every event with the strict, SHA-bound source. No overwrite and no rounding
+ # of new predictions just to manufacture a matching hash.
+ reference_gate=verify_recomputation(
+  O/'healthcar_session_risk_results.jsonl',
+  R/'reference/runtime_sources.json',
+  generated_events(), expected_rows=len(test))
+ ck('export warning count matches evaluation',notices==s['alert']['alerts']==reference_gate['notifications'])
  ck('test chronological replay',test.start.is_monotonic_increasing)
  pd.DataFrame(CHECKS).to_csv(O/'verification_checks.csv',index=False)
- out=dict(checks=len(CHECKS),all_passed=True,independent_history_rows=len(d),test_model_replay_rows=len(test),single_record_checks=32,issued_common_results=len(test),notifications=notices,warning='source end-code timestamp availability is assumed, not independently logged; 30min-delay stress test archived')
+ out=dict(checks=len(CHECKS),all_passed=True,independent_history_rows=len(d),test_model_replay_rows=len(test),single_record_checks=32,issued_common_results=len(test),notifications=notices,frozen_reference_gate=reference_gate,warning='source end-code timestamp availability is assumed, not independently logged; 30min-delay stress test archived')
  (O/'verification_summary.json').write_text(json.dumps(out,indent=2));print(json.dumps(out,indent=2));print(json.dumps(sensitivity,indent=2))
 if __name__=='__main__':main()
