@@ -381,10 +381,15 @@ def main(argv=None):
     except (FinalFitError, ValueError, TypeError, OSError,
             KeyError, ImportError, AssertionError) as exc:
         # No private source path, labels or stack traces in public gate output.
+        # If fitting started, a partial model/cache can remain on disk,
+        # but there is no complete manifest and it must not be consumed.
+        fit_attempted = args.raw_dir is not None and args.out is not None
         result = {"status": "BLOCKED", "do_not_consume": True,
                   "error_type": type(exc).__name__,
                   "independent_ev_validation": False,
-                  "models_trained": False}
+                  "models_trained": None if fit_attempted else False,
+                  "complete_manifest_created": False,
+                  "partial_output_may_exist": fit_attempted}
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     return 0 if result["status"] in (
         "DEVELOPMENT_ONLY_INNER_SELECTION_PLAN",
