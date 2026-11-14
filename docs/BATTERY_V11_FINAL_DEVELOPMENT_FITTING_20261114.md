@@ -313,3 +313,32 @@ for both SHA-1 blob identities and the strict scientific limitations.
 The Windows `-TestOnly` wrapper now includes this third test module
 in addition to fit and source-receipt tests. Full Windows tests and
 original three-archive fitting are still **not executed** here.
+
+## Frozen 324-feature extraction and end-to-end research scorer
+
+The missing old-feature source stage is now implemented as a separate
+pure function in `scripts/score_battery_v11_candidate.py`. It recreates
+the original NC2023 per-snippet 9-signal × 12-statistic array and three
+vehicle-level pooling modes (median/IQR/q90) to produce **exactly
+324 frozen named predictors** from QC-valid raw `(N,128,8)` snippets.
+For more than 256 snippets it requires unique original member names
+to reproduce the original SHA256-lowest-256 selection, and refuses
+an unnamed large history.
+
+`score_source_vehicle_from_raw` connects this source-derived old
+feature mapping with old/response/combined source models without
+labels or retraining. The model's explicitly saved source profile
+and strict normal-only threshold are reused.
+
+**Actual local test run:** `53 passed in 1.49s` on the new 20
+differential/three-mode end-to-end cases plus 33 prior scorer tests.
+The exact Git blobs of the executed three code/test files are
+documented in
+`docs/BATTERY_V11_RESEARCH_SCORING_CONTRACT_20261114.md`.
+
+The Windows `-TestOnly` wrapper includes both test files now.
+**This is synthetic algorithm correctness, not a real new EV
+validation pass.** No original three NC2023 archive download,
+training on private raw sources, or physical-EV external result
+has been produced in this runtime; retain Draft and scientific
+acceptance false.
