@@ -100,10 +100,17 @@ $docs = Join-Path $env:USERPROFILE 'Documents'
 if (-not (Test-Path -LiteralPath $docs -PathType Container)) {
     throw 'Windows Documents directory missing. No model fitting attempted.'
 }
+# If all three archives are directly under Documents, a Documents output
+# would be *inside* the source tree. Keep the output a sibling instead.
+$outputParent = $docs
+if ([string]::Equals($found.TrimEnd('\\'), $docs.TrimEnd('\\'),
+                    [StringComparison]::OrdinalIgnoreCase)) {
+    $outputParent = $env:USERPROFILE
+}
 $out = $null
 foreach ($n in 1..99) {
     $name = ('HealthCar_battery_v11_final_candidate_{0:D3}' -f $n)
-    $attempt = Join-Path $docs $name
+    $attempt = Join-Path $outputParent $name
     if (-not (Test-Path -LiteralPath $attempt)) {
         $out = $attempt
         break
