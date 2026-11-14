@@ -91,7 +91,9 @@ $fetchPublic = Join-Path $repo 'scripts\fetch_battery_nc2023_originals.py'
 $testFetchPublic = Join-Path $repo 'tests\test_fetch_battery_nc2023_originals.py'
 $testBootstrap = Join-Path $repo 'tests\test_bootstrap_battery_v11_windows_source.py'
 $bootstrap = Join-Path $repo 'scripts\bootstrap_battery_v11_from_any_folder.cmd'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap)) {
+$smoke = Join-Path $repo 'scripts\smoke_battery_v11_saved_candidates.py'
+$testSmoke = Join-Path $repo 'tests\test_smoke_battery_v11_saved_candidates.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -108,7 +110,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
@@ -204,5 +206,16 @@ Write-Host '=== INDEPENDENT READ-ONLY MODEL AND ORIGINAL ARCHIVE SHA VERIFICATIO
 if ($LASTEXITCODE -ne 0) {
     throw 'Post-fit saved artifact verification FAILED; no verified candidate reported.'
 }
-Write-Host ('VERIFIED RESEARCH-ONLY DEVELOPMENT CANDIDATES: ' + $out)
+Write-Host '=== POST-FIT TRUSTED-LOCAL JOBLIB INFERENCE SMOKE (KNOWN DEVELOPMENT EVs ONLY) ==='
+# This is safe only for models fitted in this same local run. The previous
+# independent byte-only attestor MUST succeed before any joblib unpickling.
+& $python $smoke --out $out --allow-trusted-local-joblib
+if ($LASTEXITCODE -ne 0) {
+    throw 'Saved-model execution smoke FAILED. Development candidate not confirmed executable; never report EV PASS.'
+}
+$smokeReceipt = Join-Path $out 'postfit_scoring_smoke.json'
+if (-not (Test-Path -LiteralPath $smokeReceipt -PathType Leaf)) {
+    throw 'No post-fit score-execution receipt. Do not report complete development candidate.'
+}
+Write-Host ('VERIFIED RESEARCH-ONLY DEVELOPMENT CANDIDATES + EXECUTION SMOKE: ' + $out)
 Write-Host 'Not external independent EV fault validation, not G5/G6 full acceptance, not production.'
