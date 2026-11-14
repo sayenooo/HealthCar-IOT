@@ -1,0 +1,118 @@
+# Battery v11 — deterministic final-development fitting candidate
+
+**Protocol fixed 14 Nov 2026. Not independently EV validated. No deployment.**
+
+This adds a complete fit-and-normal-calibration **research candidate builder**,
+not a retrospective claim that new vehicles have been correctly diagnosed.
+It is stacked on PR #31 and does not alter original v11 scripts, frozen source
+tables, G5/G6 research runner or `main`.
+
+## Method-selection input and result
+
+Frozen development `20261105_feature_augmentation_v11/selection.csv`
+contains 60 previously inner-selected choices
+(3 profiles × 5 outer folds × 4 policies). The builder uses **only**
+five `policy=all` inner winners per profile, counting the most frequent
+choice. A frequency tie is broken lexicographically; no
+`outer_selected.csv`, `outer_all.csv`, outer recall, external labels or
+test scores are used in this new selection step.
+
+The resulting selection from the actual GitHub saved 60-row CSV is:
+
+| NC2023 development profile | Frozen-choice plurality | Votes among five |
+| --- | --- | --- |
+| brand1 | `combined__et` | 2/5 (other choices: old__et 1, response__et 1, response__logistic 1) |
+| brand2 | `old__et` | 2/5 (others: old__logistic 1, combined__et 1, response__et 1) |
+| brand3 | `combined__logistic` | 2/5 (others: old__et 1, combined__et 1, old__logistic 1) |
+
+**This is a newly specified development-stage rule**, based on an already
+disclosed original cohort and historic inner decisions, **not** a protocol
+that was preregistered before the Nov 5 v11 development results.
+It cannot independently validate prediction quality. The original
+primary development failures remain unchanged: brand2/brand3 recall
+below 70%. A *new external* preregistration is still mandatory.
+
+## What the builder actually does
+
+`scripts/fit_battery_v11_final_development.py`:
+
+1. Re-hashes **all original v11 frozen code/data** from the original
+   `feature_augmentation_v11_freeze.json`, plus the original selection
+   CSV and summary against `EVIDENCE_SHA256.json`. It checks the
+   original status remains development-only and 347 EVs exposed.
+2. Before writing any output, verifies that the **three original NC2023
+   compressed archives** have correct exact sizes and publisher-linked
+   MD5 from the frozen source-audit metadata; also computes SHA-256 of
+   the original archives for the research record. No new download.
+3. Separates calibration from fit for **each source profile** using
+   the unmodified `develop_profiles_v7.roles` routine with newly frozen
+   `seed = 20261114 + profile index`; only normal EVs go to
+   calibration, not the supervised model fit or response model.
+4. Uses the original v11 estimator families, ordered 324 features and
+   old/response/combined choices. Response views refit
+   **StandardScaler + Ridge(alpha=10)** on **normal training EVs only**,
+   weighting each EV equally. The generated 12 residual statistics are
+   compared numerically to the original v11 function before acceptance.
+   No fit or scaler sees calibration EVs.
+5. Trains one **profile-scoped candidate** for each of the three
+   original development profiles. Computes the original finite-sample
+   normal-only 90th-percentile threshold, stores exact model/scaler/
+   response model, feature order, threshold and strict-greater-than
+   decision in a new `joblib` bundle.
+6. Records source SHA-256, chosen methods/counts, frozen protocol SHA,
+   dependency versions, input dimensions, calibration-score SHA-256
+   and bundle SHA-256. Creates `manifest.json` **last**, only after
+   all three candidate bundles finish. Refuses overwrite.
+
+`joblib` is Python pickle-based: load **only files produced by a trusted
+local build**, never untrusted downloaded binaries. Raw private archive
+sources and intermediate cache must **not be committed to GitHub**.
+
+## Usage on the machine with original private NC2023 archives
+
+Safe plan (checks frozen v11 sources and saved decisions, **no model fitting**):
+
+```powershell
+python scripts/fit_battery_v11_final_development.py --plan-only
+```
+
+Actual new fit (requires all three original private
+`battery_brand*.tar.gz` archives and compatible pinned Python environment):
+
+```powershell
+python scripts/fit_battery_v11_final_development.py --raw-dir "%USERPROFILE%\Documents\NC2023_original_archives" --out "%USERPROFILE%\Documents\HealthCar_battery_v11_final_candidate_001"
+```
+
+The source directory above is an **example**; use the actual existing
+private original-archive directory. No files were downloaded or model
+training executed by the current GitHub connection. A successful local
+fit would return
+`FITTED_DEVELOPMENT_CANDIDATES_NOT_EXTERNALLY_VALIDATED` with three
+immutable model bundle hashes; it would **not** return Battery EV PASS.
+
+**Test:** `python -m pytest -q tests/test_fit_battery_v11_final_development.py`
+runs synthetic guardrails without private archives. In particular it tests
+unmodified response-transform numerical parity, model-choice tie-breaks,
+normal-calibration disjointness, binary-only labels, SHA binding and
+no-overwrite behavior. These tests need a Python environment with
+numpy, pandas, scikit-learn, joblib and SciPy.
+
+## Unresolved before any external score
+
+- **No confirmed new independent EV** with compatible live 128×8 channel
+  semantics, identity mapping and adjudicated fault/control truth.
+- A profile label like `brand1`, `brand2` or `brand3` from NC2023
+  is not a general EV make/chemistry classifier. This builder makes
+  **three development-profile candidates**, not a universal model.
+  A new dataset requires a legitimate target-domain/profile protocol;
+  never route EVs by their ground-truth fault labels.
+- The original v11 development data have already been repeatedly
+  inspected; the new selection is scientific development, not a new
+  blinded holdout and not evidence that the 70% recall gate is met.
+- The bundles have no certified independent scoring API or verified
+  external feature mapping. Building artifacts is **not** a valid
+  independent EV Validation PASS, G5 full acceptance or G6 full acceptance.
+
+**Do not merge this experimental stack into main or relabel legacy
+2026-10-22 brand3 `model.joblib` as v11.** Preserve all saved failure
+reports and original development experiment results.
