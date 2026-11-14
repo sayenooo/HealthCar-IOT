@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import math
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -205,6 +206,23 @@ def reattest(output_root, *, project=ROOT, raw_dir=None):
         value = rec.get("threshold")
         need(type(value) is float and math.isfinite(value) and 0 <= value <= 1,
              "invalid candidate normal threshold")
+        # Verify calibration threshold and original scores without ever
+        # deserializing a model. A score-vector byte hash alone was previously
+        # non-auditable because the score values were not saved.
+        scores = rec.get("normal_calibration_scores")
+        need(isinstance(scores, list)
+             and len(scores) == rec["normal_calibration_evs"]
+             and all(type(x) is float and math.isfinite(x) and 0 <= x <= 1
+                     for x in scores),
+             "missing or malformed original normal-only calibration scores")
+        raw_scores = struct.pack("<" + "d" * len(scores), *scores)
+        need(hashlib.sha256(raw_scores).hexdigest() ==
+             rec.get("calibration_score_sha256"),
+             "normal-only calibration score vector digest mismatch")
+        cutoff_rank = math.ceil((len(scores) + 1) * .9)
+        need(cutoff_rank <= len(scores) and
+             value == sorted(scores)[cutoff_rank - 1],
+             "normal-only empirical 90th cutoff does not match original scores")
         expected_name = p + "_development_candidate.joblib"
         name = rec.get("model_filename")
         need(name == expected_name
