@@ -33,3 +33,15 @@ The exact-source evidence supports treating uncontrolled Windows newline transla
 Next, inspect the old Windows `_007` output **read-only** using `scripts/diagnose_g5_windows.py --output-root ... --packages-dir ...`, then run fresh complete original 12-step G5 twice on pinned Python 3.12 and compare both streams/provenance. Confirm `status=matched`, `runs_completed=2`, and `do_not_consume=false` before declaring scoped engineering reproducibility.
 
 **Limitations:** The audit environment is Python 3.13.5 without the canonical Python 3.12 and exact pinned `pyarrow`/`xlrd` packages. The canonical G5 model/test launcher was **not run** in this audit; the legacy Windows `_007` output files were **not available** here. Scientific independent EV failure validation is still open.
+
+## Reproducible offline reference anchor audit (14 Nov follow-up)
+
+A standalone stdlib-only verifier was added as `scripts/audit_g5_archive_anchors.py`. It checks all **five original archive SHA-256** from the repository's frozen registry and confirms the **three exact original Thermal/Charging JSONL member digests, LF termination, and zero CRLF** against the frozen runtime source manifests. It reads the original ZIPs as immutable binary streams; it does not extract/rewrite source datasets or deserialize any frozen model.
+
+```powershell
+& "$env:LOCALAPPDATA\HealthCar-g5-pinned-python312\Scripts\python.exe" .\scripts\audit_g5_archive_anchors.py --packages-dir "$env:USERPROFILE\Documents\HealthCar_original_zips"
+```
+
+**Observed in the local research environment** with the original five private library ZIPs: `status=passed`, `verified_original_archives=5`, 3/3 reference streams matching, and 0 original CRLF pairs. Also ran the new standalone synthetic unit tests: `6 passed` using Python 3.13.5, without model libraries. These checks are source-only and not the canonical Windows G5 or two-run G6 acceptance.
+
+The script deliberately returns `canonical_g5_12_of_12=false` and `g6_reproducibility=false`, even on passing source evidence. The exact previous `_007` emitted file hash remains unavailable here; do not label the historical failed run as repaired without verifying its bytes.
