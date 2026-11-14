@@ -59,7 +59,7 @@ below 70%. A *new external* preregistration is still mandatory.
    normal-only 90th-percentile threshold, stores exact model/scaler/
    response model, feature order, threshold and strict-greater-than
    decision in a new `joblib` bundle.
-6. Records source SHA-256, chosen methods/counts, frozen protocol SHA,
+6. Rejects an output directory inside the Git repository or nested within the original archive tree; large joblib/cache files stay outside both trees. Records source SHA-256, chosen methods/counts, frozen protocol SHA,
    dependency versions, input dimensions, calibration-score SHA-256
    and bundle SHA-256. Creates `manifest.json` **last**, only after
    all three candidate bundles finish. Refuses overwrite.
