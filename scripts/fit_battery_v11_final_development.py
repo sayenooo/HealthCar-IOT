@@ -319,6 +319,14 @@ def fit_profile(source, selected, spec, raw_dir, cache, out):
         "model_sha256": sha256_file(destination),
         "calibration_score_sha256": hashlib.sha256(
             np.asarray(calibration_scores, dtype="<f8").tobytes()).hexdigest(),
+        # Preserve the actual original normal-only score vector in the
+        # calibration-car order. Recomputed probabilities can differ by a
+        # final IEEE-754 bit after joblib reload / BLAS; the byte attestor
+        # validates this original vector exactly while executable smoke
+        # checks the rescored values within a tight numeric tolerance.
+        "normal_calibration_scores": [
+            float(score) for score in calibration_scores
+        ],
         # Bind the exact raw-source response cache used at fitting to the
         # final manifest. Previous receipts hashed saved models but NOT
         # these intermediate NPZ/JSON bytes used by the post-fit smoke.
