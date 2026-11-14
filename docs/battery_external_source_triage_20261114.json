@@ -1,0 +1,94 @@
+{
+  "schema_version": "healthcar.battery.external_schema_triage.v1",
+  "basis": "Public publisher descriptions plus third-party loader SCHEMA.md; no source archive independently fetched by HealthCar for this audit.",
+  "review_date": "2026-11-14",
+  "source_urls": {
+    "cao": [
+      "https://zenodo.org/records/10656500",
+      "https://www.nature.com/articles/s41467-025-56832-8",
+      "https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/cao_SCHEMA.md"
+    ],
+    "evbattery": [
+      "https://arxiv.org/abs/2201.12358",
+      "https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/evbattery_SCHEMA.md"
+    ],
+    "xie": [
+      "https://zenodo.org/records/18328701",
+      "https://github.com/Astrolabe-Analytics/public-battery-field-data/blob/main/fielddata/loaders/xie_SCHEMA.md"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "cao",
+      "domain": "passenger_ev",
+      "release_vehicle_count": 514,
+      "positive_vehicle_labels_reported": 61,
+      "unlabeled_vehicle_count_reported": 41,
+      "known_overlap_with_nc2023": 0,
+      "overlap_exhaustively_excluded": false,
+      "physical_vehicle_identity_verified": false,
+      "timestamp_usable_for_128_sample_v11": false,
+      "fault_label_timing_verified": false,
+      "frozen_model_ready": false,
+      "channels": {
+        "volt": "inferred",
+        "current": "inferred",
+        "soc": "inferred",
+        "max_single_volt": "derived_unverified",
+        "min_single_volt": "derived_unverified",
+        "max_temp": "absent",
+        "min_temp": "absent",
+        "timestamp": "absent"
+      },
+      "notes": "Third-party loader says 80 DTI + 393 QAS + 41 GIS; publisher paper states 515. QAS/DTI single scalar temperature; no per-record timestamps released; GIS unlabeled. 61 positive and 412 normal vehicle labels only across DTI/QAS."
+    },
+    {
+      "id": "evbattery",
+      "domain": "passenger_ev",
+      "release_vehicle_count": 464,
+      "positive_vehicle_labels_reported": 48,
+      "unlabeled_vehicle_count_reported": 0,
+      "known_overlap_with_nc2023": 49,
+      "overlap_exhaustively_excluded": false,
+      "physical_vehicle_identity_verified": false,
+      "timestamp_usable_for_128_sample_v11": false,
+      "fault_label_timing_verified": false,
+      "frozen_model_ready": false,
+      "channels": {
+        "volt": "reported",
+        "current": "reported",
+        "soc": "reported",
+        "max_single_volt": "reported",
+        "min_single_volt": "reported",
+        "max_temp": "reported",
+        "min_temp": "reported",
+        "timestamp": "relative_anonymized"
+      },
+      "notes": "Original three archives list 31+1+16 anomalous vehicles; entire battery_dataset3 set of 49 EVs with data matches NC2023 brand2 under different identities. Do not assume other 415 are fully independent. Publisher perturbed/interpolated sensor data and shifted/scaled timestamps."
+    },
+    {
+      "id": "xie",
+      "domain": "light_electric_mobility_pack",
+      "release_vehicle_count": 271,
+      "positive_vehicle_labels_reported": 83,
+      "unlabeled_vehicle_count_reported": 0,
+      "known_overlap_with_nc2023": 0,
+      "overlap_exhaustively_excluded": false,
+      "physical_vehicle_identity_verified": false,
+      "timestamp_usable_for_128_sample_v11": false,
+      "fault_label_timing_verified": false,
+      "frozen_model_ready": false,
+      "channels": {
+        "volt": "derived_unverified",
+        "current": "inferred",
+        "soc": "absent",
+        "max_single_volt": "derived_unverified",
+        "min_single_volt": "derived_unverified",
+        "max_temp": "derived_unverified",
+        "min_temp": "derived_unverified",
+        "timestamp": "reported_irregular"
+      },
+      "notes": "Swappable light-mobility pack, not passenger EV cohort. Sparse 10-30 s hardware-triggered plus hourly reports; no complete SOC channel; 83 faulty packs in selected pilot subset, engineering/lab labels not necessarily dated incident onset."
+    }
+  ]
+}
