@@ -67,3 +67,14 @@ def test_error_path_emits_new_run_diagnostic_and_rethrows():
     assert 'catch {' in block
     assert '& $python $diagnostic --output-root $nextOutput --packages-dir $source' in block
     assert '    throw\n' in block
+
+
+def test_content_forensic_runs_during_diagnose_only_and_failed_full_run():
+    s = load()
+    assert "$contentDiagnostic = Join-Path $repo 'scripts\\diagnose_g5_reference_content.py'" in s
+    old_cmd = '& $python $contentDiagnostic --output-root $old --packages-dir $source'
+    new_cmd = '& $python $contentDiagnostic --output-root $nextOutput --packages-dir $source'
+    assert old_cmd in s and new_cmd in s
+    assert s.index(old_cmd) < s.index('if ($DiagnoseOnly) {')
+    assert s.index(new_cmd) > s.index('catch {')
+    assert 'throw' in s[s.index(new_cmd):s.index('# A successful PowerShell exit alone')]
