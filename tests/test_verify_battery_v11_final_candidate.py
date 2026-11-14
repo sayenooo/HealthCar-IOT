@@ -373,3 +373,24 @@ def test_old_only_models_must_not_claim_any_raw_response_cache(tmp_path):
         response_cache_sha256="a"*64))
     with pytest.raises(check.CandidateError,match="old-only"):
         check.reattest(out,project=project)
+
+
+def test_verifier_cli_reason_is_safe_for_original_sha_failure(monkeypatch, capsys, tmp_path):
+    def fail(*a, **kw):
+        raise check.CandidateError("response cache was changed after original fitting\ncheck")
+    monkeypatch.setattr(check, "reattest", fail)
+    assert check.main(["--out", str(tmp_path)]) == 2
+    report=json.loads(capsys.readouterr().out)
+    assert report["status"]=="FAILED_CLOSED"
+    assert report["reason"]=="response cache was changed after original fitting check"
+    assert report["do_not_consume"] is True
+
+
+def test_verifier_cli_unknown_error_is_not_echoed(monkeypatch, capsys, tmp_path):
+    def fail(*a, **kw):
+        raise ValueError("PRIVATE_SOURCE_PATH_WAS_NOT_REDACTED")
+    monkeypatch.setattr(check, "reattest", fail)
+    assert check.main(["--out", str(tmp_path)]) == 2
+    report=json.loads(capsys.readouterr().out)
+    assert report["reason"] is None
+    assert "PRIVATE_SOURCE_PATH_WAS_NOT_REDACTED" not in json.dumps(report)
