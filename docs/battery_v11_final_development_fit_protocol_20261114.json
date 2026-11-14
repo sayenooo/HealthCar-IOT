@@ -1,0 +1,46 @@
+{
+  "schema_version": "healthcar.battery.v11.final_development_fit_protocol.v1",
+  "registered_date": "2026-11-14",
+  "status": "DEVELOPMENT_FINAL_FIT_PROTOCOL_NOT_EXTERNAL_VALIDATION",
+  "source_experiment": "reports/experiments/20261105_feature_augmentation_v11",
+  "source_freeze": "protocols/feature_augmentation_v11_freeze.json",
+  "choice_file": "selection.csv",
+  "choice_hash_source": "EVIDENCE_SHA256.json",
+  "methods_rule": "For each original source profile, take only the five fold-wise primary policy=all choices from frozen v11 selection.csv, count methods; take plurality winner, tie break by lexicographic method name. No outer predictions/metrics or external outcomes.",
+  "roles_rule": "On all original development EVs in each profile, assign normal-only calibration using unmodified develop_profiles_v7.roles(data, 20261114+profile_index); all remaining EVs fit classification and response transform; no EV appears in both.",
+  "profiles": [
+    "brand1",
+    "brand2",
+    "brand3"
+  ],
+  "profile_development_evs": {
+    "brand1": 198,
+    "brand2": 49,
+    "brand3": 100
+  },
+  "seed": 20261114,
+  "raw_channels": [
+    "volt",
+    "current",
+    "soc",
+    "max_single_volt",
+    "min_single_volt",
+    "max_temp",
+    "min_temp",
+    "timestamp"
+  ],
+  "snippet_shape": [
+    128,
+    8
+  ],
+  "feature_count_old": 324,
+  "feature_count_response": 12,
+  "normal_response_fit": "Copy exact v11 response_features contract: normal FIT EV-equal weighting, StandardScaler, Ridge(alpha=10), fixed target sd, abs residuals median/q90/top10 per EV; compare vector against original function numerically before saving.",
+  "model_family": "Unchanged v11 estimator: ExtraTrees300 leaf2 max_features .5 balanced seed20261105 or standardized Logistic C.1 balanced max_iter5000 seed20261105",
+  "calibration_rule": "Unchanged develop_profiles_v7.cut: normal-only empirical finite-sample 90th order statistic and strict >; no abnormal calibration EVs and no target cohort scores.",
+  "accepted_artifact_semantics": "Candidate profile-specific final-development fitted artifacts only. No universal deployment, no external-pass or physical EV fault-prognosis claim.",
+  "external_test_labels_accessed": false,
+  "outer_predictions_consulted_for_final_selection": false,
+  "all_347_vehicles_previously_exposed": true,
+  "independent_physical_ev_fault_validation": false
+}
