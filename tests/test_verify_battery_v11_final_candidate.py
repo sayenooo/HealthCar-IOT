@@ -47,7 +47,20 @@ def build_fixture(tmp_path):
     output.mkdir()
     records = []
     sources = {}
+    hashes = {}
     for p, n in (("brand1", 198), ("brand2", 49), ("brand3", 100)):
+        # Use a real (synthetic) profile CSV for independent membership
+        # verification, rather than trusting only manuscript counts.
+        csv_rel = "data/processed/" + p + "_vehicle_features.csv"
+        csv_path = frozen / csv_rel
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        identifiers = list(range(1000, 1000 + n))
+        with csv_path.open("w", newline="", encoding="utf-8") as output_csv:
+            writer = csv.DictWriter(output_csv, fieldnames=["car", "label"])
+            writer.writeheader()
+            writer.writerows({"car": car, "label": int(i < 6)}
+                             for i, car in enumerate(identifiers))
+        hashes[csv_rel] = check.sha(csv_path)
         name = p + "_development_candidate.joblib"
         (output / name).write_bytes(("test_only_" + p).encode())
         records.append({
@@ -57,6 +70,10 @@ def build_fixture(tmp_path):
             "labeled_development_evs": n,
             "training_evs": n - 12,
             "normal_calibration_evs": 12,
+            "training_car_ids": identifiers[:-12],
+            "normal_calibration_car_ids": identifiers[-12:],
+            "training_positive_evs": 6,
+            "training_normal_evs": n - 18,
             "fitted_input_features": 324,
             "scientific_ev_acceptance": False,
             "threshold": 0.55,
@@ -67,6 +84,8 @@ def build_fixture(tmp_path):
         sources[p] = {"filename": "battery_" + p + ".tar.gz",
                       "bytes": 1234, "sha256": "a" * 64,
                       "source_manifest_md5_verified": True}
+    original.write_text(json.dumps({"stage": "DEVELOPMENT_ONLY",
+                                   "hashes": hashes}))
     manifest = {
         "schema_version": "healthcar.battery.v11.final_development_candidate.v1",
         "status": "FITTED_DEVELOPMENT_CANDIDATES_NOT_EXTERNALLY_VALIDATED",
@@ -187,4 +206,51 @@ def test_changed_original_fitting_code_fails_read_only_attestation(tmp_path):
     builder = project / "scripts" / "fit_battery_v11_final_development.py"
     builder.write_bytes(builder.read_bytes() + b"extra")
     with pytest.raises(check.CandidateError, match="provenance"):
+        check.reattest(out, project=project)
+
+
+
+@pytest.mark.parametrize("problem", [
+    "overlap", "omit_vehicle", "false_normal", "false_class_counts",
+    "extra_vehicle", "duplicate_car",
+])
+def test_unsafe_fit_calibration_memberships_rejected_without_unpickling(
+    tmp_path, problem
+):
+    project, out = build_fixture(tmp_path)
+
+    def damage(manifest):
+        candidate = manifest["fitted_profiles"][0]
+        fit_ids = candidate["training_car_ids"]
+        cal_ids = candidate["normal_calibration_car_ids"]
+        if problem == "overlap":
+            cal_ids[0] = fit_ids[0]
+            cal_ids.sort()
+        elif problem == "omit_vehicle":
+            fit_ids[0] = 999_999
+            fit_ids.sort()
+        elif problem == "false_normal":
+            # First six development vehicles are fault-labeled in fixture.
+            cal_ids[-1] = fit_ids[0]
+            fit_ids[0] = 999_999
+            fit_ids.sort()
+            cal_ids.sort()
+        elif problem == "false_class_counts":
+            candidate["training_positive_evs"] = 1
+        elif problem == "extra_vehicle":
+            fit_ids.append(999_999)
+            candidate["training_evs"] += 1
+        else:
+            fit_ids[1] = fit_ids[0]
+    edit_manifest(out, damage)
+    with pytest.raises(check.CandidateError):
+        check.reattest(out, project=project)
+
+
+def test_frozen_development_binary_label_table_modified_after_fit_is_rejected(tmp_path):
+    project, out = build_fixture(tmp_path)
+    csv_file = (project / "components/battery/ev_validation/data/processed"
+                / "brand1_vehicle_features.csv")
+    csv_file.write_bytes(csv_file.read_bytes() + b"\n")
+    with pytest.raises(check.CandidateError, match="frozen development"):
         check.reattest(out, project=project)
