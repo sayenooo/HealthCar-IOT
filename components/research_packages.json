@@ -74,6 +74,7 @@
         "monitoring_protocol.json",
         "session_risk_protocol.json",
         "reference/healthcar_contract_keys.json",
+      "reference/runtime_sources.json",
         "reference/SOURCE_LICENSE.txt",
         "reference/source_license.json",
         "reference/osf_project.json",
