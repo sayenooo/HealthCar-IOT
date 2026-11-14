@@ -93,6 +93,23 @@ def focused_replay(packages_dir, output_dir, *, timeout=1800):
                 report["failed_step"] = "frozen_reference_integrity"
                 save()
                 raise ValueError("Charging reference content changed during focused replay")
+            if name == "charging_session_risk":
+                verification_file = package / "results/session_risk/verification_summary.json"
+                if verification_file.is_symlink() or not verification_file.is_file():
+                    raise ValueError("Charging source-bound verification report missing")
+                verification = json.loads(verification_file.read_text(encoding="utf-8"))
+                gate = verification.get("frozen_reference_gate")
+                if (not isinstance(gate, dict)
+                        or gate.get("reference_untouched") is not True
+                        or gate.get("strict_nonprobability_fields") is not True
+                        or gate.get("reference_sha256") != expected_reference_hash
+                        or gate.get("numeric_abs_tolerance") != 1e-12
+                        or gate.get("reference_rows") != verification.get("test_model_replay_rows")
+                        or not isinstance(gate.get("max_numeric_abs_difference"), (int, float))
+                        or not 0 <= gate["max_numeric_abs_difference"] <= 1e-12):
+                    raise ValueError("Charging strict frozen reference gate attestation missing")
+                report["reference_gate"] = gate
+                save()
         report["status"] = "passed"
         report["do_not_consume"] = True  # Not full G5/G6 acceptance.
         report["charging_session_risk_verified"] = True
