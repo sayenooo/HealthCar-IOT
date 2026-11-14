@@ -51,7 +51,34 @@ def stream_anchor(f):
     }
 
 
-def audit(packages_dir, registry, manifest_dir):
+def full_jsonl_roundtrip(stream):
+    """Validate every original reference record against canonical UTF-8/LF JSON.
+
+    This is a representation check, not an execution of the source model.
+    """
+    original = hashlib.sha256()
+    reserialized = hashlib.sha256()
+    records = mismatched = 0
+    first_mismatch = None
+    for line in stream:
+        records += 1
+        original.update(line)
+        canonical = (json.dumps(json.loads(line), ensure_ascii=False,
+                                allow_nan=False) + "\n").encode("utf-8")
+        reserialized.update(canonical)
+        if canonical != line:
+            mismatched += 1
+            if first_mismatch is None:
+                first_mismatch = records
+    return {"records_checked": records, "mismatched_records": mismatched,
+            "first_mismatch_record": first_mismatch,
+            "original_sha256": original.hexdigest(),
+            "reserialized_sha256": reserialized.hexdigest(),
+            "full_byte_match": mismatched == 0 and
+                 original.hexdigest() == reserialized.hexdigest()}
+
+
+def audit(packages_dir, registry, manifest_dir, *, full_jsonl=False):
     source = Path(packages_dir)
     if not source.is_dir() or source.is_symlink():
         raise ValueError("missing or unsafe original packages directory")
@@ -89,6 +116,15 @@ def audit(packages_dir, registry, manifest_dir):
                             or anchor["crlf_pairs"] != 0
                             or not anchor["ends_in_lf"] or anchor["records_by_lf"] == 0):
                         raise ValueError("frozen reference mismatch: " + component + "/" + relative)
+                    if full_jsonl:
+                        with z.open(info) as f:
+                            replay = full_jsonl_roundtrip(f)
+                        if (not replay["full_byte_match"] or
+                                replay["original_sha256"] != anchor["sha256"] or
+                                replay["records_checked"] != anchor["records_by_lf"]):
+                            raise ValueError("full JSONL roundtrip mismatch: " +
+                                             component + "/" + relative)
+                        anchor["full_jsonl_roundtrip"] = replay
                     record["anchors"][relative] = anchor
         result["packages"][component] = record
     result["verified_original_archives"] = len(result["packages"])
@@ -100,10 +136,13 @@ def main(argv=None):
     p.add_argument("--packages-dir", type=Path, required=True)
     p.add_argument("--registry", type=Path, default=ROOT / "components/research_packages.json")
     p.add_argument("--manifest-dir", type=Path, default=ROOT / "components")
+    p.add_argument("--full-jsonl", action="store_true",
+                   help="Re-parse and byte-compare every frozen JSONL reference line")
     a = p.parse_args(argv)
     try:
         registry = json.loads(a.registry.read_text(encoding="utf-8"))
-        result = audit(a.packages_dir, registry, a.manifest_dir)
+        result = audit(a.packages_dir, registry, a.manifest_dir,
+                       full_jsonl=a.full_jsonl)
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as e:
         print(json.dumps({"status": "failed", "scope": "original_source_anchor_audit_only",
                           "error_type": type(e).__name__, "reason": str(e)}, indent=2))
