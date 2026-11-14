@@ -47,3 +47,28 @@ def test_pinned_jsonl_explicit_utf8_and_lf(relative, filename, is_writer):
         assert call.func.attr == "open"
         assert call.args and ast.literal_eval(call.args[0]) == "w"
         assert options.get("newline") == "\n"
+
+
+def test_fixed_lf_writers_are_overlaid_before_original_model_runs():
+    """The original archived writers lack LF pinning; fixes must reach each run."""
+    import json
+
+    packages = json.loads((ROOT / "components/research_packages.json")
+                          .read_text(encoding="utf-8"))["packages"]
+    required = {
+        "thermal": ("scripts/verify_and_export.py",),
+        "charging": ("scripts/verify_monitoring.py",
+                     "scripts/verify_session_risk.py"),
+    }
+    for component, writers in required.items():
+        configured = packages[component]["overlay_paths"]
+        for writer in writers:
+            assert writer in configured, (component, writer)
+            assert (ROOT / "components" / component / writer).is_file()
+
+    runner = (ROOT / "scripts/run_component_checks.py").read_text(
+        encoding="utf-8")
+    assert "shutil.copyfile(source, target)" in runner
+    overlay = "code_hashes.update(overlay_code(component, package, registry))"
+    assert overlay in runner
+    assert runner.index(overlay) < runner.index("    commands = [")
