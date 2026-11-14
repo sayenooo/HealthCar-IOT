@@ -195,7 +195,7 @@ def main(argv=None):
         result=smoke(args.out,project=args.project_root,
                      explicit_trusted_local_models=args.allow_trusted_local_joblib)
     except (SmokeError,CandidateError,ValueError,OSError,KeyError,TypeError) as exc:
-        reason=(str(exc).replace("\\r"," ").replace("\\n"," ")[:240]
+        reason=(str(exc).replace("\r"," ").replace("\n"," ")[:240]
                 if type(exc) is SmokeError else None)
         result={'status':'BLOCKED_NOT_EXECUTED_OR_INCOMPLETE',
                 'error_type':type(exc).__name__,'reason':reason,
