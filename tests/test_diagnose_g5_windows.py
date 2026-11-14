@@ -129,3 +129,39 @@ def test_completed_steps_with_integrity_error_still_failed(tmp_path):
     assert report['first_non_passed_step'] is None
     assert report['runtime_stream_integrity_error'] == 'result stream bytes differ'
     assert report['steps_completed'] == report['steps_total'] == 1
+
+
+def test_symlinked_extracted_parent_rejected(tmp_path):
+    original = b'{"safe": true}\n'
+    _, archive, _ = create_test_zip(tmp_path, original)
+    run = tmp_path / 'g5' / 'original_run_1'
+    package_parent = run / 'component_run' / 'packages'
+    package_parent.mkdir(parents=True)
+    outside = tmp_path / 'other'
+    (outside / 'results').mkdir(parents=True)
+    (outside / 'results' / 'healthcar_common_results.jsonl').write_bytes(original)
+    link = package_parent / 'HealthCar_Thermal'
+    try:
+        link.symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip('symlinks not supported here')
+    with pytest.raises(ValueError, match='unsafe extracted reference path'):
+        compare_reference(run, archive, 'HealthCar_Thermal', 'thermal',
+                          'results/healthcar_common_results.jsonl')
+
+
+def test_symlinked_run_rejected(tmp_path):
+    original = b'{"safe": true}\n'
+    _, archive, _ = create_test_zip(tmp_path, original)
+    outside = tmp_path / 'other_run'
+    (outside / 'component_run' / 'packages' / 'HealthCar_Thermal' / 'results').mkdir(parents=True)
+    (outside / 'component_run' / 'packages' / 'HealthCar_Thermal' / 'results' /
+     'healthcar_common_results.jsonl').write_bytes(original)
+    link = tmp_path / 'run_link'
+    try:
+        link.symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip('symlinks not supported here')
+    with pytest.raises(ValueError, match='unsafe run directory'):
+        compare_reference(link, archive, 'HealthCar_Thermal', 'thermal',
+                          'results/healthcar_common_results.jsonl')
