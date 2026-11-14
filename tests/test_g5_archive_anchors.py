@@ -87,3 +87,23 @@ def test_cli_refuses_missing_archives(tmp_path,capsys):
     manifest.write_text(json.dumps({"packages":{"battery":{}}}))
     assert script.main(["--packages-dir",str(tmp_path),"--registry",str(manifest)])==1
     assert json.loads(capsys.readouterr().out)["status"] == "failed"
+
+
+def test_full_jsonl_roundtrip_works_and_reports_evidence(tmp_path):
+    src, registry, manifest = fixture(tmp_path)
+    got = script.audit(src, registry, manifest, full_jsonl=True)
+    proof = got["packages"]["charging"]["anchors"][script.ANCHORS["charging"][1]]["full_jsonl_roundtrip"]
+    assert proof["records_checked"] == 1
+    assert proof["mismatched_records"] == 0
+    assert proof["first_mismatch_record"] is None
+    assert proof["full_byte_match"]
+
+
+def test_full_jsonl_roundtrip_detects_canonical_format_change():
+    original = b'{"x":  1}\n'
+    proof = script.full_jsonl_roundtrip(io.BytesIO(original))
+    assert proof["records_checked"] == 1
+    assert proof["mismatched_records"] == 1
+    assert proof["first_mismatch_record"] == 1
+    assert proof["original_sha256"] != proof["reserialized_sha256"]
+    assert not proof["full_byte_match"]
