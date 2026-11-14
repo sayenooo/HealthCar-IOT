@@ -114,6 +114,17 @@ def fetch_to_directory(target, records, *, opener=None):
         else:
             plan.append((record,'download',None))
     target.mkdir(parents=True,exist_ok=True)
+    # Refuse an obviously impossible download BEFORE opening any network
+    # connection. Keep a 512MiB reserve for filesystem operations. A rerun
+    # counts only the remainder of already-verified partial-length bytes.
+    remaining=sum(
+        record['size'] - ((target/(record['name']+'.part')).stat().st_size
+                           if mode=='resume' else 0)
+        for record,mode,_ in plan if mode!='already_verified')
+    if remaining:
+        free=shutil.disk_usage(target).free
+        require(free>=remaining+512*1024*1024,
+                'insufficient free space for remaining NC2023 bytes plus 512MiB reserve')
     outcomes=[]
     for record,mode,sha_existing in plan:
         name=record['name']
