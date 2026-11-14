@@ -342,3 +342,40 @@ validation pass.** No original three NC2023 archive download,
 training on private raw sources, or physical-EV external result
 has been produced in this runtime; retain Draft and scientific
 acceptance false.
+
+## Public original-archive discovery and guarded download
+
+**Important correction:** The NC2023 original three source archives are
+public Figshare files, **not inherently private user archives**.
+Their publisher download URLs, IDs, sizes and MD5 checksums appear in
+the original frozen `data/source_audit/fault_metadata.json`, whose
+SHA256 is pinned in the v11 protocol. See
+`docs/BATTERY_NC2023_PUBLIC_ARCHIVES_DOWNLOAD_20261114.md`
+for exact source identification and safety boundaries.
+
+A new opt-in streaming downloader
+`scripts/fetch_battery_nc2023_originals.py` verifies pinned metadata,
+does not overwrite existing originals, writes only fresh `.part`
+files and atomically promotes **only exact size+MD5 matching archives**.
+It never uploads datasets or changes original experiments.
+
+**Offline verification:** 10/10 new downloader tests passed.
+Combined exact-blob local test run:
+`63 passed in 1.39s` (10 downloader + 20 frozen 324-feature extractor
++ 33 scorer tests). No real Figshare archive download occurred in
+this container: the hosted Figshare page returned HTTP 403 and
+local DNS was unavailable. **No original NC2023 fit or true
+independent physical EV validation** was run.
+
+The new explicit Windows command (when running the PR branch locally
+with network and enough free disk space) is:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_battery_v11_final_windows.ps1 -DownloadPublicOriginals
+```
+
+The command first checks pinned Python and original v11 evidence and
+runs all new test modules, then downloads the exact three original
+archives, fits three *development-only* candidate models, and runs
+the read-only model/source-byte attestor. A successful local run
+still **does not meet independent Battery EV acceptance**.
