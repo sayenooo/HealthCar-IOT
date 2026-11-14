@@ -230,9 +230,10 @@ def test_unsafe_fit_calibration_memberships_rejected_without_unpickling(
             fit_ids[0] = 999_999
             fit_ids.sort()
         elif problem == "false_normal":
-            # First six development vehicles are fault-labeled in fixture.
-            cal_ids[-1] = fit_ids[0]
-            fit_ids[0] = 999_999
+            # Swap two original vehicles so coverage, distinctness and class
+            # counts remain plausible, but a known anomaly enters calibration.
+            anomaly, normal = fit_ids[0], cal_ids[0]
+            fit_ids[0], cal_ids[0] = normal, anomaly
             fit_ids.sort()
             cal_ids.sort()
         elif problem == "false_class_counts":
