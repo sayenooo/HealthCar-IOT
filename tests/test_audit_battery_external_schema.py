@@ -21,6 +21,7 @@ def setup_fixture(tmp_path):
     for name in (
         "protocols/feature_augmentation_v11_freeze.json",
         "data/processed/vehicle_feature_names.json",
+        "data/processed/brand2_vehicle_features.csv",
         "scripts/conditional_response_v10.py",
     ):
         target = base / name
@@ -148,3 +149,40 @@ def test_cli_missing_registry_returns_safe_no_acceptance(tmp_path, capsys):
     assert output["do_not_consume"] is True
     assert output["independent_battery_ev_validation_passed"] is False
     assert str(tmp_path) not in json.dumps(output)
+
+
+
+@pytest.mark.parametrize("fault", [
+    "missing_pair", "same_target_twice", "wrong_development_key",
+    "false_pair_count",
+])
+def test_public_overlap_crosswalk_must_match_all_49_frozen_vehicles(tmp_path, fault):
+    base, registry = setup_fixture(tmp_path)
+    crosswalk = tmp_path / "overlap.json"
+    shutil.copyfile(triage.CROSSWALK, crosswalk)
+    obj = json.loads(crosswalk.read_text(encoding="utf-8"))
+    pairs = obj["crosswalk"]
+    source_id = next(iter(pairs))
+    if fault == "missing_pair":
+        pairs.pop(source_id)
+    elif fault == "same_target_twice":
+        keys = list(pairs)
+        pairs[keys[0]] = pairs[keys[1]]
+    elif fault == "wrong_development_key":
+        pairs["999999"] = pairs.pop(source_id)
+    else:
+        pairs[source_id] = "anonymous_invalid"
+    crosswalk.write_text(json.dumps(obj), encoding="utf-8")
+    with pytest.raises(triage.EligibilityError, match="overlap"):
+        triage.inspect_external_metadata(
+            battery_dir=base, manifest_path=registry,
+            crosswalk_path=crosswalk)
+
+
+def test_frozen_brand2_identity_table_tampering_rejected(tmp_path):
+    base, registry = setup_fixture(tmp_path)
+    path = base / "data/processed/brand2_vehicle_features.csv"
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(triage.EligibilityError, match="frozen source"):
+        triage.inspect_external_metadata(
+            battery_dir=base, manifest_path=registry)
