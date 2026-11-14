@@ -174,8 +174,44 @@ class ChargingCurrentRuntime:
             raise ChargingInferenceError('Current inference failed; state restored') from exc
 
 
+def frozen_training_month_encoding(frame):
+    """Capture exact calendar phase representation from frozen TRAIN features.
+
+    This never reads test rows, labels, fault outcomes, probabilities, model
+    decisions or a reference prediction. Only 'start', 'role', month_sin/cos.
+    The parquet source itself is SHA-256 pinned before any runtime replay.
+    """
+    required = {'start', 'role', 'month_sin', 'month_cos'}
+    if not isinstance(frame, pd.DataFrame) or not required.issubset(frame.columns):
+        raise ValueError('Missing frozen training calendar columns')
+    train = frame.loc[frame['role'].eq('train'),
+                      ['start', 'month_sin', 'month_cos']]
+    if train.empty or train['start'].isna().any():
+        raise ValueError('Missing original training calendar rows')
+    if not train['start'].lt(pd.Timestamp(RISK['train_end'])).all():
+        raise ValueError('Calendar lookup may use training timestamps only')
+    months = train['start'].dt.month
+    output = {}
+    for month in range(1, 13):
+        values = train.loc[months.eq(month), ['month_sin', 'month_cos']]
+        if values.empty or values.isna().any().any():
+            raise ValueError('Missing training calendar phase for a month')
+        # Every row of the *training* month must contain identical binary
+        # calendar encodings; never select a convenient one from test data.
+        if len(values.drop_duplicates()) != 1:
+            raise ValueError('Inconsistent frozen training month encoding')
+        sin, cos = (float(value) for value in values.iloc[0])
+        angle = 2 * np.pi * (month - 1) / 12
+        if (not np.isfinite(sin) or not np.isfinite(cos)
+                or abs(sin - float(np.sin(angle))) > 1e-12
+                or abs(cos - float(np.cos(angle))) > 1e-12):
+            raise ValueError('Frozen calendar encoding incompatible with formula')
+        output[month] = (sin, cos)
+    return output
+
+
 class ChargingSessionRiskRuntime:
-    def __init__(self, post_id, bundle):
+    def __init__(self, post_id, bundle, *, training_month_encoding=None):
         if not isinstance(post_id, str) or post_id not in SOURCES['session_source']['posts']:
             raise ValueError('Unknown reported charging post')
         if (not isinstance(bundle, Mapping) or bundle.get('protocol_sha256') != protocol_hash('session_risk_protocol.json')
@@ -189,6 +225,15 @@ class ChargingSessionRiskRuntime:
         if bundle.get('calibrator') is not None and not callable(getattr(bundle['calibrator'], 'predict_proba', None)):
             raise ValueError('Invalid probability calibrator')
         self.bundle = dict(bundle, features=list(NUM+CAT), numeric=list(NUM), categorical=list(CAT))
+        if training_month_encoding is not None:
+            if (not isinstance(training_month_encoding, dict)
+                    or set(training_month_encoding) != set(range(1, 13))
+                    or any(not isinstance(v, tuple) or len(v) != 2
+                           or any(type(x) is not float or not math.isfinite(x)
+                                  for x in v)
+                           for v in training_month_encoding.values())):
+                raise ValueError('Invalid frozen training month encoding')
+        self._training_month_encoding = training_month_encoding
         self.post_id = post_id
         self.asset_id = 'CN_figshare28182251_post_' + post_id
         self._completed, self._arrays, self._watermark, self._last_start, self._issued = {}, None, None, None, set()
@@ -277,8 +322,11 @@ class ChargingSessionRiskRuntime:
         f['hours_since_previous_end'] = min((t.value-int(prior[0]))/3.6e12, 720.) if prior is not None else 720.
         f['history_max_end_ns'] = int(prior[0]) if prior is not None else -1
         for name, value, period in [('hour', t.hour+t.minute/60+t.second/3600, 24), ('weekday', t.dayofweek, 7), ('month', t.month-1, 12)]:
-            f[name+'_sin'] = float(np.sin(2*np.pi*value/period))
-            f[name+'_cos'] = float(np.cos(2*np.pi*value/period))
+            if name == 'month' and self._training_month_encoding is not None:
+                f['month_sin'], f['month_cos'] = self._training_month_encoding[t.month]
+            else:
+                f[name+'_sin'] = float(np.sin(2*np.pi*value/period))
+                f[name+'_cos'] = float(np.cos(2*np.pi*value/period))
         return f
 
     @staticmethod
