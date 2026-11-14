@@ -59,7 +59,7 @@ below 70%. A *new external* preregistration is still mandatory.
    normal-only 90th-percentile threshold, stores exact model/scaler/
    response model, feature order, threshold and strict-greater-than
    decision in a new `joblib` bundle.
-6. Rejects an output directory inside the Git repository or nested within the original archive tree; large joblib/cache files stay outside both trees. Records source SHA-256, chosen methods/counts, frozen protocol SHA,
+6. Rejects an output directory inside the Git repository or nested within the original archive tree; large joblib/cache files stay outside both trees. Records source SHA-256, **the exact fitting script SHA-256**, chosen methods/counts, frozen protocol SHA,
    dependency versions, input dimensions, calibration-score SHA-256
    and bundle SHA-256. Creates `manifest.json` **last**, only after
    all three candidate bundles finish. Refuses overwrite.
@@ -207,3 +207,23 @@ private source data, sync anything to GitHub, or authorize scientific EV PASS.
 execute commands on the user's local Windows PC. The new Python and Windows
 launchers have been authored in this Draft PR; no CI/Windows training PASS
 is claimed from that alone.
+
+
+## Additional integrity guard
+
+The fitted candidate `manifest.json` records
+`builder_script_sha256` for the exact file
+`scripts/fit_battery_v11_final_development.py`.
+The independent verifier rejects a candidate if the fitting script no
+longer matches its recorded bytes, even if the model binaries and original
+selection rows are unchanged. The adversarial verifier tests include a
+post-fit builder-script modification.
+
+The Windows launcher chooses its numbered output directory **outside**
+the source directory even when the three NC2023 tarballs happen to be
+stored directly in Windows `Documents`.
+
+**Verification caveat:** GitHub commit/source inspection is not a local
+Windows run or pytest result. The original NC2023 archives and the user's
+Windows interpreter have not been accessible to this session; no fit or
+source-only pytest PASS is claimed for this latest PR revision.
