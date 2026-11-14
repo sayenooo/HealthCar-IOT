@@ -110,3 +110,45 @@ checkout.
 user's Windows machine; real saved-profile model execution on
 these original sources; fresh incident-labeled independent EV
 Battery Validation; full G5/G6 acceptance.
+
+## 15 November: intermediate response-cache integrity gap closed
+
+The first post-fit smoke checked each `brand*.npz` SHA256 against
+`brand*.json`, but **those two cache artifacts were not bound to the
+candidate's final manifest**. A malicious or accidental simultaneous
+edit to the cache and its JSON could previously change the inputs
+while leaving the saved model hashes and manifest unchanged.
+
+**Both files are now bound to each candidate's immutable fit receipt:**
+
+- For `response__*` and `combined__*` development models,
+  `fit_battery_v11_final_development.py` records
+  `response_cache_sha256` (NPZ) and
+  `response_cache_metadata_sha256` (JSON) in that candidate's
+  manifest record. For `old__*` models, both fields are `null`
+  because those models do not use or create response cache data.
+- The independent read-only verifier must confirm both digests
+  before it reports saved candidates trusted for local execution.
+  It additionally checks that the metadata's declared source
+  profile matches the candidate, its cache SHA256 matches the
+  pinned NPZ, its extractor source SHA256 equals the **original
+  frozen v10** `conditional_response_v10.py` digest, and its
+  original archive SHA256 equals the separately verified raw-source
+  receipt. Symlinks or missing files fail closed.
+- This strengthens reproducibility against accidental replacement
+  of a cache after fitting. It is **not** a digital signature:
+  a malicious party able to rewrite the entire manifest and all
+  trusted originals is outside this local-integrity model.
+- The existing post-fit smoke automatically invokes this
+  read-only verifier **before** `joblib.load`; no separate
+  user action or new CLI flag is required.
+
+Added adversarial source-cache verifier cases for tampered/missing
+NPZ/JSON, absent hashes, mismatched original archive, extractor
+or source identity, plus a fit-side test for both response
+hashes and a test proving old-only methods do not claim a cache.
+These tests are now committed to PR #33. They do not establish a
+full Windows/CI PASS or an independently held-out EV result.
+
+No original v10/v11 source scripts or historical artifacts were
+modified, and all acceptance claims remain DEVELOPMENT ONLY.
