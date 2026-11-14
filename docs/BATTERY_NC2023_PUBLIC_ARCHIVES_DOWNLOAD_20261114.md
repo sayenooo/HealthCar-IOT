@@ -239,10 +239,10 @@ discarding a partial archive**:
 
 ```text
 python -m pytest -q tests/test_fetch_battery_nc2023_originals.py tests/test_frozen_324_extractor.py tests/test_score_battery_v11_candidate.py tests/test_bootstrap_battery_v11_windows_source.py
-76 passed
+77 passed
 ```
 
-18 download tests cover valid 206, ignored/misreported Range,
+19 download tests cover valid 206, ignored/misreported Range,
 damaged prefix, complete partial, simulated connection reset and
 retry, archive already present, metadata tampering and explicit
 failure reporting. The other 58 tests cover extraction/scoring
@@ -258,3 +258,32 @@ superseded by this section. **No live Figshare 206 response has
 been verified in this environment.** If the server does not honor
 Range, the source remains incomplete and the launcher stops safely;
 no model or independent EV validation claim is made.
+
+### Final offline rerun — 2026-11-15
+
+The public original downloader now gives every real
+`urllib.request.urlopen` call a **90-second inactivity timeout**.
+This prevents an indefinitely stalled network read; a partial
+`.part` remains available for the safe 206-resume path. The new
+network-timeout contract is checked through a fake `urlopen` with
+three archive requests; no external HTTP request is made.
+
+Local test command:
+
+```text
+python -m pytest -q healthcar_battery_scoring_replica/tests healthcar_bootstrap_test/tests
+77 passed in 1.58s
+```
+
+This is **77 isolated local tests** (19 downloader, 20
+frozen 324-feature extractor, 33 scoring, 5 previously verified
+bootstrap guards), not the entire PR #33 Windows integration
+suite. The committed latest downloader and tests exactly match
+the Git blob hashes calculated from tested local files:
+
+- `a4be6116f48af29f6aff9b4544bf38e88ccef5ca`
+- `cedee73f036ed012e7a30ed54674a6eb6b4006d7`
+
+A live Figshare download, subsequent training of the three
+development models, and independent adjudicated EV Battery Validation
+remain **unexecuted and OPEN**, regardless of these synthetic tests.
