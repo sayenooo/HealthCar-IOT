@@ -15,7 +15,7 @@ spec.loader.exec_module(runner)
 ANCHOR = "results/session_risk/healthcar_session_risk_results.jsonl"
 
 
-def fixture(tmp_path, monkeypatch, outcomes=("passed", "passed"), mutate=False):
+def fixture(tmp_path, monkeypatch, outcomes=("passed", "passed"), mutate=False, attest=True):
     fake_repo = tmp_path / "repository"
     (fake_repo / "components/charging/reference").mkdir(parents=True)
     original_zip_dir = tmp_path / "originals"
@@ -49,9 +49,20 @@ def fixture(tmp_path, monkeypatch, outcomes=("passed", "passed"), mutate=False):
 
     def stage(name, script, args, cwd, logs, timeout):
         calls.append(name)
+        status = states.pop(0)
+        if name == "charging_session_risk" and status == "passed" and attest:
+            path = work_package / "results/session_risk/verification_summary.json"
+            path.write_text(json.dumps({
+                "test_model_replay_rows": 1,
+                "frozen_reference_gate": {
+                    "reference_untouched": True, "strict_nonprobability_fields": True,
+                    "reference_sha256": reference_hash,
+                    "numeric_abs_tolerance": 1e-12,
+                    "reference_rows": 1, "max_numeric_abs_difference": 1e-16
+                }}))
         if mutate:
             (work_package / ANCHOR).write_bytes(b"changed!")
-        return {"name": name, "status": states.pop(0), "exit_code": 0}
+        return {"name": name, "status": status, "exit_code": 0}
 
     monkeypatch.setattr(runner, "run_step", stage)
     output = tmp_path / "focused"
@@ -112,3 +123,11 @@ def test_outside_repository_root_required(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="fresh output"):
         runner.focused_replay(source, source / "bad")
     assert calls == []
+
+
+def test_old_verifier_without_new_reference_attestation_rejected(tmp_path, monkeypatch):
+    source, output, calls = fixture(tmp_path, monkeypatch, attest=False)
+    result = runner.focused_replay(source, output)
+    assert result["status"] == "failed"
+    assert result["error_type"] == "ValueError"
+    assert calls == ["charging_session_risk"]
