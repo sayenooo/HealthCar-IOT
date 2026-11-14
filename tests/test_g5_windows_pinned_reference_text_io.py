@@ -58,7 +58,8 @@ def test_fixed_lf_writers_are_overlaid_before_original_model_runs():
         "thermal": ("scripts/verify_and_export.py",),
         "charging": ("scripts/verify_monitoring.py",
                      "scripts/verify_session_risk.py",
-                     "scripts/session_risk_reference_gate.py"),
+                     "scripts/session_risk_reference_gate.py",
+                     "reference/runtime_sources.json"),
     }
     for component, writers in required.items():
         configured = packages[component]["overlay_paths"]
