@@ -125,6 +125,11 @@ def inspect_external_metadata(*, battery_dir=BATTERY, manifest_path=REGISTRY):
                     "known_overlap_with_nc2023"):
             must(type(candidate.get(key)) is int and candidate[key] >= 0,
                  "invalid candidate count: " + key)
+        # This cross-release collision has already been independently
+        # documented; a metadata edit cannot silently erase the 49 linked EVs.
+        if ident == "evbattery":
+            must(candidate["known_overlap_with_nc2023"] >= 49,
+                 "known NC2023/EVBattery overlap cannot be removed")
         must(candidate["known_overlap_with_nc2023"]
              <= candidate["release_vehicle_count"]
              and candidate["positive_vehicle_labels_reported"]
