@@ -152,3 +152,55 @@ guardrail tests but cannot execute the user's Windows 5.1 CMD
 environment, authenticate to their private GitHub session or
 train on the original 1.5 GB NC2023 tarballs. No claim of a
 successful Windows, original-source fit, or independent EV PASS.
+
+## 2026-11-15: Python 3.12 environment auto-repair without touching G5
+
+The user already had previous G5 Windows verification workflows, so
+the one-click Battery branch must not assume `py -3.12` is registered
+even if a working pinned venv already exists. The first auto-bootstrap
+iteration required the Python launcher for a new venv; that could cause
+an unnecessary install requirement. **This has been corrected.**
+
+The Windows runner now:
+
+1. Checks whether
+   `%LOCALAPPDATA%\\HealthCar-g5-pinned-python312\\Scripts\\python.exe`
+   exists. If so, *read-only checks* exact Python 3.12, original
+   Battery dependency pins (NumPy 2.3.5, Pandas 2.2.3,
+   scikit-learn 1.8.0, SciPy 1.17.0, joblib 1.5.3) and pytest.
+2. Reuses this legacy G5 environment **without running pip or changing
+   its contents** if the interpreter/packages are fully compatible.
+3. Otherwise checks for an existing
+   `%LOCALAPPDATA%\\HealthCar-battery-pinned-python312` venv.
+   If missing, attempts to create it using an installed/registered
+   Python 3.12 launcher (`py -3.12`), or a native `python.exe`
+   verified to be 3.12. Python 3.13 is NOT silently substituted.
+4. Installs the exact original
+   `components/battery/ev_validation/requirements.txt` pins,
+   plus pytest, **inside only the new Battery environment** if
+   packages are not ready. Failure remains explicit and blocks
+   model execution.
+5. Performs original freeze selection preflight, the local
+   source-only test gate, optional public Figshare download,
+   source-specific final-development fitting, and the model/source
+   receipt verification in that fixed order.
+
+**Executed verification:** 63/63 source downloader + feature
+extraction/scoring regression tests and 5/5 bootstrap source tests
+passed in the local offline Python test replicas. An additional 11
+live-GitHub-source static checks passed against the actual current
+Windows runner and source tests, including read-only G5 reuse before
+dedicated fallback and package-pin verification before model fitting.
+
+The exact Windows/PowerShell file has not been run in the user's
+console. A GitHub Actions runner failure before assignment is not
+a model/test result. This revision still does not assert any
+actual NC2023 full-archive download, three-model final fit, or
+independent EV failure validation PASS.
+
+The previously distributed `HealthCar_Battery_AUTO_FIX.cmd` remains
+compatible: its `git clone --branch
+research/battery-v11-final-fit-20261114` obtains the **latest
+committed branch files** each time it is launched into a new checkout.
+The bootstrap `.cmd` itself does not need a reinstall for this
+PowerShell runner improvement.
