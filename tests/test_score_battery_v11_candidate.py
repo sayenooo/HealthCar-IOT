@@ -127,3 +127,18 @@ def test_model_bundle_semantics_fail_closed(error):
     elif error=='wrong_group_inputs':kwargs['snippets']=None
     with pytest.raises((SourceInputError,TypeError,ValueError)):
         score_research_candidate(b,**kwargs)
+
+@pytest.mark.parametrize('group',["old","response","combined"])
+def test_trusted_local_joblib_roundtrip_preserves_research_scores(tmp_path,group):
+    import joblib
+    bundle=synthetic_bundle(group)
+    inputs={'old_features':None if group=='response' else old(),
+            'snippets':None if group=='old' else snippets(n=14)}
+    before=score_research_candidate(bundle,**inputs)
+    file=tmp_path/'locally_created_synthetic_bundle.joblib'
+    joblib.dump(bundle,file)
+    # WARNING: only deserialize this locally created trusted test artifact.
+    loaded=joblib.load(file)
+    after=score_research_candidate(loaded,**inputs)
+    assert before==after
+    assert before['independent_ev_fault_validation_passed'] is False
