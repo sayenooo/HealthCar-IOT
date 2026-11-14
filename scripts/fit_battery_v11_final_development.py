@@ -293,9 +293,22 @@ def fit_profile(source, selected, spec, raw_dir, cache, out):
     destination = out / (source + "_development_candidate.joblib")
     require(not destination.exists(), "refuse candidate overwrite")
     joblib.dump(payload, destination, compress=3)
+    # Anonymized source-scoped car IDs are part of the scientific receipt:
+    # an independent byte attestor can prove fit/calibration disjointness,
+    # full development coverage and normal-only threshold calibration.
+    fit_ids_sorted = sorted(int(car) for car in fit.car)
+    cal_ids_sorted = sorted(int(car) for car in cal.car)
+    require(not set(fit_ids_sorted) & set(cal_ids_sorted)
+            and len(fit_ids_sorted) == len(fit)
+            and len(cal_ids_sorted) == len(cal),
+            "fit/calibration vehicle receipt invalid")
     return {
         "profile": source,
         "method": method,
+        "training_car_ids": fit_ids_sorted,
+        "normal_calibration_car_ids": cal_ids_sorted,
+        "training_positive_evs": int((fit.label == 1).sum()),
+        "training_normal_evs": int((fit.label == 0).sum()),
         "training_evs": len(fit),
         "normal_calibration_evs": len(cal),
         "labeled_development_evs": count,
