@@ -43,6 +43,17 @@ def inspect_saved(output_root, *, comparator=compare):
     if any(name in receipt for name in ("failed_run", "error_type", "error")):
         raise ComparisonError("receipt retains failed-run markers")
 
+    # The canonical comparison validates the stream files themselves. Check
+    # every intermediate report directory too: a symlinked component_run or
+    # runtime_report could otherwise point outside this saved evidence tree.
+    # Never normalize, follow or repair a suspicious evidence layout.
+    for index in (1, 2):
+        run_dir = root / f"original_run_{index}"
+        for candidate in (run_dir, run_dir / "component_run",
+                          run_dir / "runtime_report"):
+            if not candidate.is_dir() or candidate.is_symlink():
+                raise ComparisonError("missing or unsafe saved evidence directory")
+
     proof = comparator(root / "original_run_1", root / "original_run_2")
     if (not isinstance(proof, dict) or proof.get("status") != "matched"
             or proof.get("source_separated") is not True
