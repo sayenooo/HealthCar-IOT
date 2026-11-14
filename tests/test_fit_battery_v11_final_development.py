@@ -262,3 +262,27 @@ def test_old_only_fit_does_not_claim_unused_raw_response_cache(tmp_path,monkeypa
         fake_profile_spec(n),tmp_path,cache,out)
     assert rec["response_cache_sha256"] is None
     assert rec["response_cache_metadata_sha256"] is None
+
+
+def test_fit_cli_reason_is_safe_and_actionable_for_our_protocol_failure(
+    monkeypatch, capsys
+):
+    def fail():
+        raise fit.FinalFitError("original frozen v11 source altered\nrecheck")
+    monkeypatch.setattr(fit, "preflight", fail)
+    assert fit.main(["--plan-only"]) == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["status"] == "BLOCKED"
+    assert report["reason"] == "original frozen v11 source altered recheck"
+    assert report["do_not_consume"] is True
+    assert report["independent_ev_validation"] is False
+
+
+def test_fit_cli_redacts_unexpected_library_error_message(monkeypatch, capsys):
+    def fail():
+        raise ValueError("DO_NOT_DISCLOSE_PRIVATE_VEHICLE_ID")
+    monkeypatch.setattr(fit, "preflight", fail)
+    assert fit.main(["--plan-only"]) == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["reason"] is None
+    assert "DO_NOT_DISCLOSE_PRIVATE_VEHICLE_ID" not in json.dumps(report)
