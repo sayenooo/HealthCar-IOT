@@ -165,3 +165,19 @@ def test_symlinked_run_rejected(tmp_path):
     with pytest.raises(ValueError, match='unsafe run directory'):
         compare_reference(link, archive, 'HealthCar_Thermal', 'thermal',
                           'results/healthcar_common_results.jsonl')
+
+
+def test_symlinked_component_run_summary_rejected(tmp_path):
+    root = tmp_path / 'g5'
+    run = root / 'original_run_1'
+    run.mkdir(parents=True)
+    outside = tmp_path / 'other_component_run'
+    outside.mkdir()
+    (outside / 'summary.json').write_text(json.dumps({'status': 'passed', 'steps': []}))
+    link = run / 'component_run'
+    try:
+        link.symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip('symlinks not supported here')
+    with pytest.raises(ValueError, match='unsafe component run directory'):
+        status_for(root)
