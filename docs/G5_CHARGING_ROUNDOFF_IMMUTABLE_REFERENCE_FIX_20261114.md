@@ -51,3 +51,6 @@ The focused runner verifies **all five original ZIP hashes before extraction**, 
 If the focused test passes: then rerun `scripts/recover_g5_g6_windows.ps1` without `-DiagnoseOnly` on the new branch. It selects a new output directory and carries out the root pytest + two complete original G5 runs + G6 strict comparison. Only actual 12/12 x2 plus `status=matched`, `runs_completed=2`, `do_not_consume=false` closes scoped engineering reproducibility.
 
 **Current status:** Candidate fix implemented in DRAFT PR #30. The new original-source Charging model/runtimes have **not** yet been executed on the user's Windows after this fix. Do not merge, loosen scientific thresholds, or claim independent EV-failure validation.
+
+
+**Additional full-size controlled stress check:** Independently re-read all 155,841 original immutable Charging reference records and applied a one-ULP `math.nextafter` change to both probability fields in exactly **24,153 records** (matching the observed number of changed rows, but with deliberately synthetic values). The new strict source-bound gate **passed**, reported `recomputed_roundoff_rows=24153` and max numeric difference **1.1102230246251565e-16**, and rechecked the unchanged original SHA-256 afterwards. This is a controlled gate test, **not an executed frozen ML prediction on Windows**.
