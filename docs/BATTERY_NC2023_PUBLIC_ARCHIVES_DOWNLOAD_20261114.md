@@ -1,0 +1,99 @@
+# Original NC2023 Battery source archives — public, pinned download
+
+**Research only · 14 November 2026 · No claim of independent EV validation**
+
+## Correction to earlier blocker
+
+The exact original three NC2023 Battery datasets are **publicly
+downloadable via the source's Figshare publication**; they are not private
+files belonging to the user. Their public metadata and official
+download URLs are already committed in the unchanged repository file
+`components/battery/ev_validation/data/source_audit/fault_metadata.json`.
+That file's SHA-256 is pinned in the original
+`feature_augmentation_v11_freeze.json`.
+
+Official publication:
+[Realistic fault detection of Li-ion battery via dynamical deep learning approach](https://doi.org/10.6084/m9.figshare.23659323.v1).
+
+| Archive | Bytes | Source file id | Original metadata MD5 |
+| --- | ---: | ---: | --- |
+| `battery_brand1.tar.gz` | 1,191,991,306 | 41520222 | `8d32af34063c0475587c07f6021861a1` |
+| `battery_brand2.tar.gz` | 236,920,600 | 41519265 | `8e16ac45307edc13630bcf8b833f361e` |
+| `battery_brand3.tar.gz` | 55,469,605 | 41519169 | `038e953f199bc86f356e03c88098df99` |
+
+Source-host URLs are strictly `https://ndownloader.figshare.com/files/{id}`
+with these exact numeric IDs. The downloader will not follow a
+*different source URL supplied by modified metadata*.
+HTTPS redirects to the hosting download service are accepted.
+
+## Verified offline downloader
+
+The new script
+`scripts/fetch_battery_nc2023_originals.py`:
+
+- Checks the original v11 protocol and frozen source-metadata SHA256
+  **before starting network I/O**.
+- Allows only the three original file names and exact Figshare IDs.
+- Streams to new `.part` files, refusing any existing partial or
+  corrupt final archive, without overwriting original data.
+- Verifies **exact byte count + original MD5** before renaming the
+  completed file; also records its calculated SHA256.
+- Rechecks already-downloaded correct archives and does not download
+  them again; it never uploads any data to third parties.
+- Does not create any trained models, external test scores or acceptance
+  reports by itself.
+
+Local, offline pytest (no web calls) on the new downloader plus the
+unchanged research-scoring regression corpus:
+
+```text
+python -m pytest -q tests/test_fetch_battery_nc2023_originals.py tests/test_frozen_324_extractor.py tests/test_score_battery_v11_candidate.py
+...............................................................          [100%]
+63 passed in 1.39s
+```
+
+The 63 checks include 10 new downloader guardrail tests and 53
+previously executed source-extraction/scorer tests. Exact Git blob
+identities of the newly executed download source and tests:
+`d678166b40a3508a1d190f2c7137ec589f79fdc9`
+and `06645351763b987494bdb49059f04462bf2e949d`.
+
+## One-command Windows workflow
+
+From the **PR #33 branch checkout**, in the existing pinned Python 3.12
+environment, run this command to perform **real download, tests, final
+development fit and independent no-unpickle receipt verification**
+on the Windows computer with working Internet and sufficient disk space:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_battery_v11_final_windows.ps1 -DownloadPublicOriginals
+```
+
+Downloads are stored under
+`%USERPROFILE%\Documents\HealthCar_NC2023_public_originals`,
+outside the repository. The normal script chooses a separate, fresh,
+numbered output for all model bundles. If the source archives are
+already stored elsewhere, use `-ArchivesDir` instead of the
+download option. Do not combine both switches.
+
+For *offline no-model checks*:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_battery_v11_final_windows.ps1 -TestOnly
+```
+
+**Network execution status:** In this assistant session the Figshare
+web page returned HTTP 403 and the runtime had no DNS/network access,
+so **no actual NC2023 archive download or original-source model fit**
+was performed. The download logic was tested only with local fake
+file streams and adversarial sources. The exact user's network, file
+permissions, Python 3.12 pinned packages, archive checksum checks
+and whole Windows runner have **not** been confirmed end to end.
+
+Even after a successful archive download + development fitting,
+**external physical EV Battery Validation remains OPEN**: the
+training examples are all from the exposed 347-vehicle development
+corpus. Brand2/brand3 old recalled development failures are preserved.
+No new unseen EV physical incident dataset with independent labels
+was evaluated. G5/G6 full acceptance and production deployment
+are not implied. Keep PR #33 Draft.
