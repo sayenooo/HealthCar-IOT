@@ -76,3 +76,46 @@ If your exact five original ZIPs are available in a private directory, add:
 when invoking the command (on the same line), to classify Thermal and Charging reference differences as **byte-identical**, **CRLF-only**, or **content-different**. This check validates each original ZIP against its SHA-256 registry before reading the archived reference. It never normalizes or rewrites model outputs.
 
 After diagnosing, use a *new* output directory for an actual G5/G6 run. Never interpret an old incomplete `_007` as an accepted 12/12 replay.
+
+
+## One-command recovery from the historical `_007` failure (PR #30)
+
+The PR also includes `scripts/recover_g5_g6_windows.ps1`: a **safe wrapper**
+for users who already have the five original ZIPs in
+`%USERPROFILE%\Documents\HealthCar_original_zips` and the pinned
+`%LOCALAPPDATA%\HealthCar-g5-pinned-python312\Scripts\python.exe`.
+
+From a PowerShell terminal after checking out the combined-fixes branch:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\recover_g5_g6_windows.ps1
+```
+
+The launcher diagnoses the old `_007` **read-only** (when present) against
+the SHA-verified immutable originals, checks all 764,205 archived Thermal/Charging
+JSONL references using the stdlib-only `--full-jsonl` audit, chooses the
+next unused `HealthCar_g5_two_runs_008` through `_099` output directory,
+then delegates to the existing strict Windows G5/G6 runner. That runner
+checks canonical Python 3.12, installs exact pinned requirements, runs
+repository-wide pytest, then performs **two fresh full original-source replays**.
+
+If the fresh run fails, the wrapper attempts to print a read-only diagnosis
+of the new failed output before re-throwing the error. It never writes into
+old output roots or source ZIPs. It accepts only
+`status=matched`, `runs_completed=2`, `do_not_consume=false` and
+`scoped_g6_reproducibility=true` in `two_run_summary.json`.
+That is scoped engineering reproducibility, **not** independent field EV
+failure-validation acceptance.
+
+To **diagnose only** without executing any original model:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\recover_g5_g6_windows.ps1 -DiagnoseOnly
+```
+
+Override the source directory using `-PackagesDir "C:\path\to\five\original_zips"`
+if your archives live elsewhere. Unlike the archived source integrity
+check and its Python unit tests, this PowerShell wrapper is **not yet
+Windows E2E-tested**. Local source-only tests for its guard ordering,
+fail-closed acceptance, no-overwrite behavior, and failed-run diagnosis:
+**6 passed** on the audit host; original archive audit tests: **8 passed**.
