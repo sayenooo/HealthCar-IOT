@@ -163,3 +163,20 @@ def test_cli_without_source_never_reports_training_success(capsys):
     assert report["status"] == "BLOCKED"
     assert report["independent_ev_validation"] is False
     assert report["models_trained"] is False
+
+
+
+def test_candidate_binary_output_cannot_be_inside_git_or_source_archive(tmp_path, monkeypatch):
+    project = tmp_path / "project"
+    archive = tmp_path / "original_archives"
+    project.mkdir()
+    archive.mkdir()
+    monkeypatch.setattr(fit, "PROJECT", project)
+    monkeypatch.setattr(fit, "preflight", lambda: {
+        "methods": {}, "protocol": {}, "old_features": []})
+    monkeypatch.setattr(fit, "verify_sources", lambda _: {})
+    for target in (project / "untracked_models" / "fit",
+                   archive / "nested_models"):
+        with pytest.raises(fit.FinalFitError, match="outside Git|separate"):
+            fit.run(raw_dir=archive, out_dir=target)
+        assert not target.exists()
