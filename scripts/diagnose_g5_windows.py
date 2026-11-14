@@ -145,7 +145,17 @@ def original_zip_for(component, source_dir, registry):
 def compare_reference(root, original_zip, archive_root, component, relative):
     """Read immutable archive member and extracted file without writing either."""
     archive_member = archive_root.rstrip("/") + "/" + relative
-    local = Path(root) / "component_run" / "packages" / archive_root / relative
+    run_root = Path(root)
+    if not run_root.is_dir() or run_root.is_symlink():
+        raise ValueError("unsafe run directory")
+    local = run_root / "component_run" / "packages" / archive_root / relative
+    # Never follow a symlink in any extracted path component, even if the
+    # leaf file itself is regular. A different on-disk tree is not evidence.
+    node = local
+    while node != run_root:
+        if node.is_symlink():
+            raise ValueError("unsafe extracted reference path")
+        node = node.parent
     if not local.exists():
         return {"component": component, "file": relative, "status": "not_found"}
     # ZIP filename is an exact known registry root + fixed reference filename.
@@ -187,6 +197,8 @@ def reference_diagnostics(output_root, packages_dir, registry_path):
             raise ValueError("invalid archive root")
         for runidx in (1, 2):
             runpath = root / f"original_run_{runidx}"
+            if runpath.is_symlink():
+                raise ValueError("unsafe original run directory")
             if not runpath.is_dir():
                 continue
             for filename in files:
