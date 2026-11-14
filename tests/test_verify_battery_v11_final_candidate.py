@@ -3,6 +3,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import struct
 from pathlib import Path
 
 import pytest
@@ -63,6 +64,9 @@ def build_fixture(tmp_path):
         hashes[csv_rel] = check.sha(csv_path)
         name = p + "_development_candidate.joblib"
         (output / name).write_bytes(("test_only_" + p).encode())
+        synthetic_calibration_scores = [0.05] * 11 + [0.55]
+        synthetic_calibration_sha = hashlib.sha256(
+            struct.pack("<12d", *synthetic_calibration_scores)).hexdigest()
         records.append({
             "profile": p, "method": "old__et",
             "inner_selection_vote_counts": {"old__et": 5},
@@ -79,7 +83,8 @@ def build_fixture(tmp_path):
             "threshold": 0.55,
             "model_filename": name,
             "model_sha256": check.sha(output / name),
-            "calibration_score_sha256": hashlib.sha256(p.encode()).hexdigest(),
+            "calibration_score_sha256": synthetic_calibration_sha,
+            "normal_calibration_scores": synthetic_calibration_scores,
         })
         sources[p] = {"filename": "battery_" + p + ".tar.gz",
                       "bytes": 1234, "sha256": "a" * 64,
@@ -394,3 +399,27 @@ def test_verifier_cli_unknown_error_is_not_echoed(monkeypatch, capsys, tmp_path)
     report=json.loads(capsys.readouterr().out)
     assert report["reason"] is None
     assert "PRIVATE_SOURCE_PATH_WAS_NOT_REDACTED" not in json.dumps(report)
+
+
+
+def test_saved_original_calibration_vector_sha_tamper_is_rejected(tmp_path):
+    project,out=build_fixture(tmp_path)
+    def mutate(m):
+        m["fitted_profiles"][0]["normal_calibration_scores"][0]=0.15
+    edit_manifest(out,mutate)
+    with pytest.raises(check.CandidateError,match="calibration score vector digest"):
+        check.reattest(out,project=project)
+
+
+def test_cutoff_tamper_detected_even_when_calibration_scores_valid(tmp_path):
+    project,out=build_fixture(tmp_path)
+    edit_manifest(out,lambda m:m["fitted_profiles"][0].update(threshold=0.41))
+    with pytest.raises(check.CandidateError,match="empirical 90th cutoff"):
+        check.reattest(out,project=project)
+
+
+def test_normal_calibration_vector_required_in_manifest(tmp_path):
+    project,out=build_fixture(tmp_path)
+    edit_manifest(out,lambda m:m["fitted_profiles"][0].pop("normal_calibration_scores"))
+    with pytest.raises(check.CandidateError,match="normal-only calibration scores"):
+        check.reattest(out,project=project)
