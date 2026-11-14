@@ -235,3 +235,16 @@ def test_blocked_cli_explains_exact_technical_failure_without_claiming_pass(
     assert 'safe HTTP Range' in record['reason']
     assert record['original_archives_verified'] is False
     assert record['external_ev_validation'] is False
+
+
+def test_real_urlopen_network_timeout_is_bounded(tmp_path,monkeypatch):
+    origin,path,freeze,files=fixture(tmp_path)
+    records=original_records(path,freeze,origin)
+    timeouts=[]
+    def urlopen(request,timeout=None):
+        timeouts.append(timeout)
+        name=next(k for k,v in dl.ALLOWED.items() if str(request).endswith(str(v)))
+        return io.BytesIO(files[name])
+    monkeypatch.setattr(dl.urllib.request,'urlopen',urlopen)
+    outcome=dl.fetch_to_directory(tmp_path/'download',records)
+    assert len(outcome)==3 and timeouts==[90,90,90]
