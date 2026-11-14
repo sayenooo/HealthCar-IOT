@@ -344,6 +344,7 @@ def run(*, raw_dir, out_dir):
         "protocol_sha256": spec["protocol_sha256"],
         "original_v11_freeze_sha256": spec["original_v11_freeze_sha256"],
         "source_inner_selection_sha256": spec["selection_sha256"],
+        "builder_script_sha256": sha256_file(Path(__file__).resolve()),
         "python": platform.python_version(),
         "numpy": np.__version__, "pandas": pd.__version__,
         "scikit_learn": sklearn.__version__, "joblib": joblib.__version__,
