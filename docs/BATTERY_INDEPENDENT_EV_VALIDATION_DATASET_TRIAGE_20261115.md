@@ -170,3 +170,56 @@ C. Only after a dataset passes every admission criterion, freeze
    https://astrolabe-analytics.github.io/public-battery-field-data/dashboard/
 5. Public source loaders and Zhang-vs-EVBattery overlap procedure:
    https://github.com/Astrolabe-Analytics/public-battery-field-data
+
+## Structural pilot for Cao GIS.zip — implemented, but no archive executed
+
+`scripts/inspect_cao_gis_archive.py` is an **offline read-only ZIP
+inventory tool**. Its purpose is to triage the smallest original
+Cao archive **without** extracting it, parsing external fault rows,
+unpickling or loading unknown trained models, or claiming a
+validated feature mapping.
+
+Download the original **GIS.zip** file from the original
+publisher Zenodo record (approx. 389 MB):
+https://zenodo.org/records/10656500
+
+From the updated PR #33 checkout, in Windows CMD:
+
+```bat
+python scripts\inspect_cao_gis_archive.py --archive "%USERPROFILE%\Downloads\GIS.zip"
+```
+
+Alternatively use a verified Python interpreter path or `py -3.12`.
+The inventory script uses **only the Python standard library**.
+
+Its JSON reports SHA256 of the local archive, file-extension counts,
+total member count and at most 12 short CSV column header samples.
+No observation rows are read or exported. If the ZIP contains only
+binary data, the inventory will report the file types and **will
+not deserialize them**. No real sensor signal is automatically
+approved by coincidentally matching a header name.
+
+**Successful structural inspection** status is
+`ZIP_STRUCTURE_ONLY_EXTERNAL_EV_VALIDATION_OPEN`, with these
+mandatory flags set to false:
+`fault_labels_inspected`, `vehicle_nonoverlap_confirmed`,
+`sensor_semantics_verified`,
+`independent_battery_ev_validation`.
+Malformed ZIPs, path traversal, symlink entries or missing local
+files fail closed. It never modifies original archives.
+
+Six synthetic archive tests were executed locally on Python 3.13.5:
+**6/6 PASS** (header-only, pickle-only, unsafe paths, corrupt ZIP,
+private row non-disclosure, and unapproved alternate ZIP name).
+Exact committed Git blob identities equal the locally executed files:
+`scripts/inspect_cao_gis_archive.py`
+`15c0219b3f8718dd54a6182efd83094ea37a2181`;
+`tests/test_inspect_cao_gis_archive.py`
+`8b8523ea7a6b5c7cee0b1477ce220aa1986f3612`.
+Together with the prior 87 source-only isolated regression
+tests, local **93/93 PASS**. This does **not** cover all newer
+fit/verify tests, Windows execution, or any real publisher ZIP.
+
+The Windows `-TestOnly` gate now includes these six offline
+structural tests. The optional Cao archive inspection is **not
+automatically started** by original NC2023 development fitting.
