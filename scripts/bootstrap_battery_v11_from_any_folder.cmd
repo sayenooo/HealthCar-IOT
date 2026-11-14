@@ -18,9 +18,15 @@ if not exist "%DOCUMENTS%\" (
   goto STOP_ERROR
 )
 
+rem Git for Windows is sometimes installed but not available on PATH.
 where git.exe >nul 2>&1
 if errorlevel 1 (
-  echo [BLOCKED] Git for Windows is not installed or not in PATH.
+  if exist "%ProgramFiles%\Git\cmd\git.exe" set "PATH=%ProgramFiles%\Git\cmd;%PATH%"
+  if exist "%LOCALAPPDATA%\Programs\Git\cmd\git.exe" set "PATH=%LOCALAPPDATA%\Programs\Git\cmd;%PATH%"
+)
+where git.exe >nul 2>&1
+if errorlevel 1 (
+  echo [BLOCKED] Git for Windows was not found in PATH or standard locations.
   echo Install Git from https://git-scm.com/download/win, then rerun this file.
   goto STOP_ERROR
 )
