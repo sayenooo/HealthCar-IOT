@@ -10,6 +10,7 @@ No saved-model loading or filesystem access occurs in these pure functions.
 """
 from __future__ import annotations
 import math
+import hashlib
 from collections.abc import Mapping
 import numpy as np
 
@@ -109,6 +110,58 @@ def response_for_vehicle(transform, snippets):
     require(out.shape==(12,) and bool(np.isfinite(out).all()),
             'invalid source response aggregation')
     return out
+
+def frozen_old_features_from_snippets(snippets, feature_names, *, member_names=None):
+    """Recompute 324 original NC2023 aggregates, without refitting a model.
+
+    The caller must have a complete, verified source history. When more
+    than 256 snippets exist, unique archive member names are mandatory
+    to reproduce the historical SHA256-lowest 256-sample reservoir.
+    This cannot establish sensor provenance or physical EV independence.
+    """
+    a=check_raw_snippets(snippets)
+    expected_base=[f'{channel}__{stat}' for channel in (
+        'volt','current','soc','max_single_volt','min_single_volt',
+        'max_temp','min_temp','cell_voltage_spread','temperature_spread')
+        for stat in ('mean','std','min','max','q25','median','q75',
+                     'first','last','delta','mean_abs_diff','std_diff')]
+    expected_names=[f'{pool}__{base}' for pool in ('median','iqr','q90')
+                    for base in expected_base]
+    require(isinstance(feature_names,list) and feature_names==expected_names,
+            '324-feature schema differs from frozen NC2023 feature names')
+    if member_names is None:
+        require(len(a)<=256,
+                'more than 256 snippets require complete named source history')
+    else:
+        require(isinstance(member_names,(list,tuple)) and
+                len(member_names)==len(a) and
+                all(isinstance(name,str) and len(name)>0 and '\x00' not in name
+                    for name in member_names) and
+                len(set(member_names))==len(a),
+                'invalid or duplicate source archive member names')
+        indexes=sorted(range(len(a)),key=lambda i:
+                       (hashlib.sha256(member_names[i].encode('utf-8')).digest(),
+                        member_names[i]))[:256]
+        a=a[indexes]
+    snippets9=np.concatenate([a[:,:,:7],
+        (a[:,:,3]-a[:,:,4])[:,:,None],
+        (a[:,:,5]-a[:,:,6])[:,:,None]],axis=2)
+    quarters=np.quantile(snippets9,[.25,.5,.75],axis=1)
+    diffs=np.diff(snippets9,axis=1)
+    blocks=[snippets9.mean(axis=1),snippets9.std(axis=1),
+            snippets9.min(axis=1),snippets9.max(axis=1),
+            quarters[0],quarters[1],quarters[2],
+            snippets9[:,0,:],snippets9[:,-1,:],
+            snippets9[:,-1,:]-snippets9[:,0,:],
+            np.abs(diffs).mean(axis=1),diffs.std(axis=1)]
+    samples=np.stack(blocks,axis=2).reshape(len(a),108)
+    result=np.r_[np.median(samples,axis=0),
+                 np.quantile(samples,.75,axis=0)-np.quantile(samples,.25,axis=0),
+                 np.quantile(samples,.9,axis=0)]
+    require(result.shape==(324,) and bool(np.isfinite(result).all()),
+            'invalid frozen NC2023 324-feature aggregation')
+    return {name:float(value) for name,value in zip(expected_names,result)}
+
 
 def score_research_candidate(payload, *, old_features, snippets=None):
     """One vehicle, one EXPLICIT preselected source profile; never an EV PASS.
