@@ -16,18 +16,54 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $repo
 
-$python = Join-Path $env:LOCALAPPDATA 'HealthCar-g5-pinned-python312\Scripts\python.exe'
+# Battery uses its own pinned venv, never modifies the historic G5 venv.
+# Python 3.12 itself must exist on the machine; do not silently change its
+# scientific run interpreter to 3.13 or fall back to Windows Store aliases.
+$venv = Join-Path $env:LOCALAPPDATA 'HealthCar-battery-pinned-python312'
+$python = Join-Path $venv 'Scripts\python.exe'
+$requirements = Join-Path $repo 'components\battery\ev_validation\requirements.txt'
+if (-not (Test-Path -LiteralPath $requirements -PathType Leaf)) {
+    throw 'Original pinned Battery research requirements missing.'
+}
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
-    throw 'Pinned Python 3.12 environment not found. No model run attempted.'
+    $launcher = Get-Command 'py.exe' -ErrorAction SilentlyContinue
+    $candidate = Get-Command 'python.exe' -ErrorAction SilentlyContinue
+    $useLauncher = $false
+    if ($null -ne $launcher) {
+        & $launcher.Source -3.12 -c "import sys; assert sys.version_info[:2] == (3,12)"
+        if ($LASTEXITCODE -eq 0) { $useLauncher = $true }
+    }
+    if (-not $useLauncher -and $null -ne $candidate) {
+        & $candidate.Source -c "import sys; assert sys.version_info[:2] == (3,12)"
+        if ($LASTEXITCODE -ne 0) { $candidate = $null }
+    }
+    if ($useLauncher) {
+        Write-Host 'Creating isolated pinned Battery Python 3.12 environment...'
+        & $launcher.Source -3.12 -m venv $venv
+    } elseif ($null -ne $candidate) {
+        Write-Host 'Creating isolated pinned Battery Python 3.12 environment...'
+        & $candidate.Source -m venv $venv
+    } else {
+        throw 'Python 3.12 is not installed/registered. Install official Python 3.12 with pip; no research model execution attempted.'
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create isolated Battery Python 3.12 environment.' }
 }
 & $python -c "import sys; assert sys.version_info[:2] == (3,12)"
 if ($LASTEXITCODE -ne 0) {
-    throw 'Existing pinned Python interpreter is not 3.12. No model run attempted.'
+    throw 'Battery venv interpreter is not Python 3.12; no model execution.'
 }
-& $python -c "import numpy,pandas,scipy,sklearn,joblib,pytest; print('Pinned environment import PASS')"
+# Check exact original dependency pins. Installing requirements is limited to
+# the isolated Battery venv and never upgrades/modifies the existing G5 env.
+$check = "from importlib import metadata as m; exp={'numpy':'2.3.5','pandas':'2.2.3','scikit-learn':'1.8.0','scipy':'1.17.0','joblib':'1.5.3'}; assert all(m.version(k)==v for k,v in exp.items()); import pytest"
+& $python -c $check
 if ($LASTEXITCODE -ne 0) {
-    throw 'A required pinned package is unavailable. Do not install arbitrary versions.'
+    Write-Host 'Installing the exact original Battery dependency pins into the isolated venv...'
+    & $python -m pip install --disable-pip-version-check -r $requirements 'pytest>=7,<10'
+    if ($LASTEXITCODE -ne 0) { throw 'Pinned Battery dependency installation failed; models not run.' }
+    & $python -c $check
+    if ($LASTEXITCODE -ne 0) { throw 'Exact pinned Battery packages unavailable after install; models not run.' }
 }
+Write-Host 'PASS: isolated Python 3.12 and original exact Battery package pins.'
 
 $fit = Join-Path $repo 'scripts\fit_battery_v11_final_development.py'
 $verify = Join-Path $repo 'scripts\verify_battery_v11_final_candidate.py'
