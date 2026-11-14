@@ -263,3 +263,26 @@ validation can be claimed. Python 3.13/scikit-learn 1.8 is not the
 intended pinned Windows Python 3.12 environment. CI runner assignment
 remains unavailable. Preserve Draft and all external acceptance flags
 as false.
+
+## Consolidated local regression run
+
+Retested the *previous independently reproduced full final-freeze attestor*
+(Git blob of local `audit_battery_final_freeze.py`:
+`553b66bda3af66274a3d2c5f0b5f6b02f9e16fdc`)
+together with the two **focused extracted-function suites** for this PR
+(algorithm parity + vehicle role identity). Command from isolated local
+Python test directory:
+
+```text
+python -m pytest -q healthcar_final_freeze_audit/test_audit_battery_final_freeze.py test_healthcar_choice_parity.py test_healthcar_membership_smoke.py
+.........................................                                [100%]
+41 passed in 0.98s
+```
+
+The 41 tests include 14 complete **prior** freeze-auditor tests, 12
+selection/response-function tests and 15 vehicle-membership tests.
+The frozen original 60-row `selection.csv` SHA was verified against
+the historical experiment receipt before this rerun. **Do not confuse
+these 41 local cases with tests of the full new training script,
+the complete updated verifier module, Windows launcher or the
+unavailable private NC2023 original archives.**
