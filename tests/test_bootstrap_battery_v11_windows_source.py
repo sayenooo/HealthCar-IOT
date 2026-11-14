@@ -103,3 +103,16 @@ def test_existing_g5_venv_is_reattested_and_never_auto_upgraded():
     assert legacy < probe < reuse < fallback < installer
     assert "leaving it untouched" in runner
     assert "READ-ONLY" in runner
+
+
+def test_saved_joblib_execution_requires_prior_independent_sha_attestation():
+    runner=(ROOT/"scripts/run_battery_v11_final_windows.ps1").read_text(
+        encoding="utf-8")
+    verify_at=runner.index("& $python $verify --out $out --raw-dir $found")
+    success_gate=runner.index("if ($LASTEXITCODE -ne 0) {",verify_at)
+    smoke_at=runner.index("& $python $smoke --out $out --allow-trusted-local-joblib")
+    need_receipt=runner.index("$smokeReceipt = Join-Path $out 'postfit_scoring_smoke.json'")
+    assert verify_at < success_gate < smoke_at < need_receipt
+    assert "$testSmoke" in runner
+    assert "$testVerify" in runner
+    assert "physical EV" not in runner or "not" in runner
