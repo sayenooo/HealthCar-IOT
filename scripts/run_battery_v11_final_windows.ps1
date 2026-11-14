@@ -33,7 +33,8 @@ $verify = Join-Path $repo 'scripts\verify_battery_v11_final_candidate.py'
 $testFit = Join-Path $repo 'tests\test_fit_battery_v11_final_development.py'
 $testVerify = Join-Path $repo 'tests\test_verify_battery_v11_final_candidate.py'
 $testScore = Join-Path $repo 'tests\test_score_battery_v11_candidate.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore)) {
+$testFrozen324 = Join-Path $repo 'tests\test_frozen_324_extractor.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -50,7 +51,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
