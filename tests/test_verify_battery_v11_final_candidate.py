@@ -23,6 +23,9 @@ def build_fixture(tmp_path):
     original.write_text('{"stage":"DEVELOPMENT_ONLY"}')
     proto = doc / "battery_v11_final_development_fit_protocol_20261114.json"
     proto.write_text('{"external_test_labels_accessed":false}')
+    builder = project / "scripts/fit_battery_v11_final_development.py"
+    builder.parent.mkdir(parents=True)
+    builder.write_text("# trusted pinned fitting source fixture\\n")
     evidence = frozen / "reports/experiments/20261105_feature_augmentation_v11"
     evidence.mkdir(parents=True)
     choices = []
@@ -73,6 +76,7 @@ def build_fixture(tmp_path):
         "protocol_sha256": check.sha(proto),
         "original_v11_freeze_sha256": check.sha(original),
         "source_inner_selection_sha256": check.sha(selected),
+        "builder_script_sha256": check.sha(builder),
         "independent_physical_ev_fault_validation": False,
         "external_vehicles_scored": 0, "production_enabled": False,
         "g5_full_acceptance": False, "g6_independent_ev_acceptance": False,
@@ -174,4 +178,13 @@ def test_symlinked_model_is_not_trusted(tmp_path):
     except (NotImplementedError, OSError):
         pytest.skip("symlink creation not supported")
     with pytest.raises(check.CandidateError, match="model binary"):
+        check.reattest(out, project=project)
+
+
+
+def test_changed_original_fitting_code_fails_read_only_attestation(tmp_path):
+    project, out = build_fixture(tmp_path)
+    builder = project / "scripts" / "fit_battery_v11_final_development.py"
+    builder.write_bytes(builder.read_bytes() + b"extra")
+    with pytest.raises(check.CandidateError, match="provenance"):
         check.reattest(out, project=project)
