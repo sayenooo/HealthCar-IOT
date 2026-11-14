@@ -79,7 +79,6 @@ def test_true_frozen_feature_names_and_mapping_complete():
                           'median__volt__std','median__volt__min']
     assert 'q90__temperature_spread__std_diff' in out
 
-
 @pytest.mark.parametrize('group',['old','response','combined'])
 def test_raw_end_to_end_research_scoring_uses_frozen_324(group):
     from score_battery_v11_candidate import score_source_vehicle_from_raw
