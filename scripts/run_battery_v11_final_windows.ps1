@@ -16,9 +16,25 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $repo
 
-# Battery uses its own pinned venv, never modifies the historic G5 venv.
-# Python 3.12 itself must exist on the machine; do not silently change its
-# scientific run interpreter to 3.13 or fall back to Windows Store aliases.
+# Prefer an already valid historical G5 venv READ-ONLY: the user's
+# Python 3.12 launcher may be unregistered even while that venv works.
+# Never pip-install or modify the historical environment.
+$check = "from importlib import metadata as m; import sys; assert sys.version_info[:2] == (3,12); exp={'numpy':'2.3.5','pandas':'2.2.3','scikit-learn':'1.8.0','scipy':'1.17.0','joblib':'1.5.3'}; assert all(m.version(k)==v for k,v in exp.items()); import pytest"
+$legacyPython = Join-Path $env:LOCALAPPDATA 'HealthCar-g5-pinned-python312\Scripts\python.exe'
+$legacyVerified = $false
+if (Test-Path -LiteralPath $legacyPython -PathType Leaf) {
+    & $legacyPython -c $check
+    if ($LASTEXITCODE -eq 0) {
+        $python = $legacyPython
+        $legacyVerified = $true
+        Write-Host 'PASS: reusing existing SHA-pinned G5 Python 3.12 venv READ-ONLY (no changes).'
+    } else {
+        Write-Host 'Historical G5 venv failed exact Battery pins; leaving it untouched.'
+    }
+}
+if (-not $legacyVerified) {
+# Dedicated fallback: Python 3.12 itself must be installed. Do not silently
+# switch to 3.13 or alter the historical G5 environment.
 $venv = Join-Path $env:LOCALAPPDATA 'HealthCar-battery-pinned-python312'
 $python = Join-Path $venv 'Scripts\python.exe'
 $requirements = Join-Path $repo 'components\battery\ev_validation\requirements.txt'
@@ -54,7 +70,6 @@ if ($LASTEXITCODE -ne 0) {
 }
 # Check exact original dependency pins. Installing requirements is limited to
 # the isolated Battery venv and never upgrades/modifies the existing G5 env.
-$check = "from importlib import metadata as m; exp={'numpy':'2.3.5','pandas':'2.2.3','scikit-learn':'1.8.0','scipy':'1.17.0','joblib':'1.5.3'}; assert all(m.version(k)==v for k,v in exp.items()); import pytest"
 & $python -c $check
 if ($LASTEXITCODE -ne 0) {
     Write-Host 'Installing the exact original Battery dependency pins into the isolated venv...'
@@ -64,6 +79,7 @@ if ($LASTEXITCODE -ne 0) {
     if ($LASTEXITCODE -ne 0) { throw 'Exact pinned Battery packages unavailable after install; models not run.' }
 }
 Write-Host 'PASS: isolated Python 3.12 and original exact Battery package pins.'
+} # end dedicated fallback; no modifications were made to the historical G5 venv
 
 $fit = Join-Path $repo 'scripts\fit_battery_v11_final_development.py'
 $verify = Join-Path $repo 'scripts\verify_battery_v11_final_candidate.py'
