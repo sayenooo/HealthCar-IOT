@@ -201,3 +201,64 @@ def test_committed_frozen_v11_inner_choices_are_deterministically_source_scoped(
     }
     assert all(sum(x["inner_selection_vote_counts"].values()) == 5
                for x in chosen.values())
+
+
+def test_new_final_fit_receipt_pins_both_response_cache_files(tmp_path,monkeypatch):
+    """A combined model cannot be recorded without exact cache byte digests."""
+    n=40
+    origin=tmp_path/"historical"
+    data_dir=origin/"data"/"processed"
+    data_dir.mkdir(parents=True)
+    cars=np.arange(900,900+n)
+    labels=np.asarray([1]*8+[0]*32)
+    pd.DataFrame({"car":cars,"label":labels,
+                  "x1":np.linspace(-1,1,n)+labels*.3,
+                  "x2":np.cos(np.arange(n))}).to_csv(
+                      data_dir/"brand1_vehicle_features.csv",index=False)
+    monkeypatch.setattr(fit,"BATTERY",origin)
+    cache=tmp_path/"cache";cache.mkdir()
+    out=tmp_path/"new_candidates";out.mkdir()
+    def stub_extract(source,rawdir,cache_dir):
+        assert source=="brand1"
+        x=np.random.default_rng(9).normal(size=(n*3,6))
+        y=np.random.default_rng(7).normal(size=(n*3,4))
+        np.savez_compressed(cache_dir/"brand1.npz",
+                            car=np.repeat(cars,3),X=x,Y=y,
+                            rank=np.arange(n*3))
+        (cache_dir/"brand1.json").write_text(
+            json.dumps({"source":"brand1","test_fixture":True}))
+    def stub_response(X,Y,car,ids,normal):
+        assert set(ids)==set(cars)
+        return np.random.default_rng(8).normal(size=(n,12)),{
+            "synthetic_transform":True}
+    monkeypatch.setattr(fit,"extract",stub_extract)
+    monkeypatch.setattr(fit,"response_bundle",stub_response)
+    rec=fit.fit_profile("brand1",
+        {"method":"combined__et",
+         "inner_selection_vote_counts":{"combined__et":5}},
+        fake_profile_spec(n),tmp_path,cache,out)
+    assert rec["fitted_input_features"]==14
+    assert rec["response_cache_sha256"]==fit.sha256_file(cache/"brand1.npz")
+    assert rec["response_cache_metadata_sha256"]==fit.sha256_file(cache/"brand1.json")
+    assert rec["response_cache_sha256"] != rec["response_cache_metadata_sha256"]
+    assert rec["scientific_ev_acceptance"] is False
+
+
+def test_old_only_fit_does_not_claim_unused_raw_response_cache(tmp_path,monkeypatch):
+    n=40
+    origin=tmp_path/"historical"
+    data_dir=origin/"data"/"processed"
+    data_dir.mkdir(parents=True)
+    labels=np.array([1]*8+[0]*32)
+    pd.DataFrame({"car":np.arange(100,100+n),"label":labels,
+                  "x1":np.arange(n)/n,
+                  "x2":np.arange(n)**2/n}).to_csv(
+                      data_dir/"brand1_vehicle_features.csv",index=False)
+    monkeypatch.setattr(fit,"BATTERY",origin)
+    out=tmp_path/"models";out.mkdir()
+    cache=tmp_path/"cache";cache.mkdir()
+    rec=fit.fit_profile("brand1",
+        {"method":"old__et","inner_selection_vote_counts":{"old__et":5}},
+        fake_profile_spec(n),tmp_path,cache,out)
+    assert rec["response_cache_sha256"] is None
+    assert rec["response_cache_metadata_sha256"] is None
