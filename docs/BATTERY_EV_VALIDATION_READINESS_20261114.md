@@ -85,3 +85,30 @@ Inspected the externally maintained [Public Battery Field Data dashboard](https:
 Catalog numbers are descriptive release metadata, not verified HealthCar experiments or source-file-level label proof. The separate Autosun Mendeley v3 metadata review above remains applicable. Do **not** download bulk archives without confirming size/license/use permission, and do not retrain or switch frozen thresholds after viewing external outcomes.
 
 **Recommended immediate eligibility audit for `cao`**: first obtain and inspect the small public registry schema/loader metadata without downloading ~38 GB of raw telemetry; request authoritative field names, original fault classes, a physical-EV-level non-overlap key, fault event scope/timing and label/control examples. If any are absent, mark this candidate `BLOCKED_SCHEMA_OR_LABELS` rather than pretending it closes Battery EV Validation. Dataset source: [Cao et al., Nature Communications 2025](https://www.nature.com/articles/s41467-025-56832-8).
+
+## Saved-v11 four-policy overlap diagnostic (descriptive only; NOT a new classifier)
+
+Independent read-only recomputation from the frozen `outer_selected.csv`,
+comparing `all`, `combined`, `old`, `response` per same EV. The following
+OR/union takes **any** policy's positive prediction; it is a **retrospective
+upper-bound diagnostic**, not a deployable threshold or prespecified
+held-out decision rule:
+
+| Development profile | Anomaly vehicles detected by at least one saved policy | Normal vehicles falsely flagged by union | Recall (union) | FPR (union) | Outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| brand1 | 23/30 | 21/168 | 76.67% | 12.50% | False-positive gate exceeded |
+| brand2 | 9/16 | 2/33 | 56.25% | 6.06% | Recall gate still fails |
+| brand3 | 7/9 | 11/91 | 77.78% | 12.09% | False-positive gate exceeded |
+
+Seven positive brand2 EV IDs in the saved four-policy results (215, 219,
+225, 239, 240, 243, 247) are missed by **all four saved policy
+predictions**. The earlier *five* shared misses reported among **six raw
+candidate variants** is a different comparison set, not an inconsistency.
+IDs here are the original anonymized saved development identities.
+
+This diagnostic rejects a simplistic policy-OR shortcut: it does not
+simultaneously meet recall and FPR targets in any of the three profiles.
+It must **not** be used to select a post-hoc policy, alter frozen thresholds
+or claim the 347 exposed development EVs are an external holdout. The
+correct next gate remains a compatible independent physical EV cohort with
+real fault/control ground truth and a preregistered scoring protocol.
