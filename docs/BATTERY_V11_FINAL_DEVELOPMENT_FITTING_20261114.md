@@ -379,3 +379,38 @@ runs all new test modules, then downloads the exact three original
 archives, fits three *development-only* candidate models, and runs
 the read-only model/source-byte attestor. A successful local run
 still **does not meet independent Battery EV acceptance**.
+
+## 15 Nov: post-fit executable-binary check, after byte-only reattestation
+
+A successful candidate receipt verifies only the original source
+cohort/hashes and saved-model **bytes**. It intentionally does not
+establish the artifact can deserialize and calculate valid scores.
+
+The Windows runner now additionally requires
+`scripts/smoke_battery_v11_saved_candidates.py
+--out <new-model-output> --allow-trusted-local-joblib`
+**only after** the independent read-only SHA attestor succeeded.
+This optional trusted-local tool is not an alternative to the
+non-unpickling receipt attestor and must never be run on untrusted
+downloaded joblib files.
+
+The smoke loads locally generated trusted models, reconstructs
+the original frozen old and/or normal-only response features,
+and checks positive-class scores for one **training** and one
+**normal-only calibration** EV per profile, six known EVs in
+total. No external labels, threshold retuning or previously unseen
+vehicles are used. The new non-overwriting output file is
+`postfit_scoring_smoke.json` and explicitly records
+`physical_ev_fault_validation_passed=false`.
+
+**Executed offline synthetic test evidence:** 7/7 new post-fit
+checks and 84/84 combined local source regression tests PASS,
+against locally executed Git blob-identical source and tests.
+All-new-scoped documentation:
+`docs/BATTERY_V11_POSTFIT_MODEL_EXECUTION_SMOKE_20261115.md`.
+
+**Important:** original three NC2023 source archives were not
+fetched in the assistant's environment, thus no genuine new
+trained candidates or Windows end-to-end smoke receipt exists
+yet. GitHub Actions cannot substitute for local original-source
+execution while jobs fail before getting a runner.
