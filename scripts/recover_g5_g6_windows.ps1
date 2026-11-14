@@ -70,7 +70,15 @@ if ($null -eq $nextOutput) {
     throw 'No free G5 output folder (_008 ... _099); no original models run.'
 }
 Write-Host ('=== NEW FULL PINNED G5/G6 RUN: ' + $nextOutput + ' ===')
-& $canonical -PackagesDir $source -OutputRoot $nextOutput -Timeout $Timeout
+try {
+    & $canonical -PackagesDir $source -OutputRoot $nextOutput -Timeout $Timeout
+} catch {
+    Write-Warning 'Canonical run failed. Collecting read-only diagnostics for the fresh output.'
+    if (Test-Path -LiteralPath $nextOutput -PathType Container) {
+        & $python $diagnostic --output-root $nextOutput --packages-dir $source
+    }
+    throw
+}
 
 # A successful PowerShell exit alone is not enough: verify acceptance artifact.
 $finalPath = Join-Path $nextOutput 'two_run_summary.json'
