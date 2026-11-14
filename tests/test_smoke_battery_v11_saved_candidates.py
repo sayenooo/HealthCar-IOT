@@ -1,0 +1,136 @@
+import hashlib
+import json
+import sys
+import types
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+import pytest
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.preprocessing import StandardScaler
+
+# Test replica's verifier stub limits scope to this NEW smoke module. The
+# repository's real verifier performs the frozen source/member SHA reattest.
+verified = types.ModuleType('verify_battery_v11_final_candidate')
+class CandidateError(ValueError): pass
+def file_sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def read_json(path):return json.loads(Path(path).read_text())
+verified.reattest=lambda output,project: {'status':'READ_ONLY_CANDIDATE_BYTES_REATTESTED_NOT_EXTERNAL_VALIDATION'}
+verified.CandidateError=CandidateError
+verified.sha=file_sha
+verified.read_json=read_json
+sys.modules['verify_battery_v11_final_candidate']=verified
+scorer=types.ModuleType('score_battery_v11_candidate')
+scorer.RESPONSE_NAMES=[f'{t}_{p}' for t in ['voltage_delta','temperature_delta','voltage_spread','temperature_spread'] for p in ['median','q90','tail10']]
+sys.modules['score_battery_v11_candidate']=scorer
+sys.path.insert(0,str(Path(__file__).resolve().parents[1] / 'scripts'))
+import smoke_battery_v11_saved_candidates as smoke
+
+
+def make_fixture(tmp_path):
+    r=np.random.default_rng(42)
+    project=tmp_path/'project'
+    processed=project/'components/battery/ev_validation/data/processed'
+    processed.mkdir(parents=True)
+    names=[f'signal_{j}' for j in range(324)]
+    (processed/'vehicle_feature_names.json').write_text(json.dumps(names))
+    output=tmp_path/'output';output.mkdir()
+    records=[]
+    cache=output/'_private_raw_feature_cache';cache.mkdir()
+    for k,(profile,group) in enumerate((('brand1','old'),('brand2','response'),('brand3','combined'))):
+        n=20;ids=np.arange(1000+k*100,1000+k*100+n)
+        old=r.normal(size=(n,324))
+        df=pd.DataFrame(old,columns=names);df.insert(0,'car',ids)
+        df.to_csv(processed/(profile+'_vehicle_features.csv'),index=False)
+        train_ids=list(map(int,ids[:10]));cal_ids=list(map(int,ids[10:]))
+        dim={'old':324,'response':12,'combined':336}[group]
+        tr=r.normal(size=(40,dim));y=np.arange(40)%2
+        model=LogisticRegression(max_iter=500,random_state=42).fit(tr,y)
+        normal_response=None
+        if group!='old':
+            num=4*n
+            rawx=r.normal(size=(num,6));rawy=r.normal(size=(num,4))
+            scale=StandardScaler().fit(np.column_stack((rawx,rawx[:,0]*rawx[:,1],rawx[:,0]**2,rawx[:,1]**2)))
+            design=scale.transform(np.column_stack((rawx,rawx[:,0]*rawx[:,1],rawx[:,0]**2,rawx[:,1]**2)))
+            ridge=Ridge(alpha=10.).fit(design,rawy)
+            normal_response=dict(scaler=scale,ridge=ridge,normal_target_sd=np.ones(4),response_feature_names=scorer.RESPONSE_NAMES)
+            with (cache/(profile+'.npz')).open('wb') as stream:
+                np.savez_compressed(stream,car=np.repeat(ids,4),X=rawx,Y=rawy,rank=np.arange(num))
+            (cache/(profile+'.json')).write_text(json.dumps({'source':profile,'cache_sha256':file_sha(cache/(profile+'.npz'))}))
+        method=group+'__logistic';threshold=.45
+        payload=dict(source_profile=profile,method=method,scope='source_profile_development_only_not_external_ev_validated',decision='strict_gt',old_feature_names=names,input_feature_names={'old':names,'response':scorer.RESPONSE_NAMES,'combined':names+scorer.RESPONSE_NAMES}[group],threshold=threshold,model=model,normal_response=normal_response)
+        path=output/(profile+'_development_candidate.joblib');joblib.dump(payload,path)
+        records.append(dict(profile=profile,method=method,model_filename=path.name,model_sha256=file_sha(path),training_car_ids=train_ids,normal_calibration_car_ids=cal_ids,threshold=threshold))
+    (output/'manifest.json').write_text(json.dumps({'fitted_profiles':records}))
+    return output,project,records
+
+
+def test_all_three_models_execute_6_known_cohort_probes(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    result=smoke.smoke(out,project=project,explicit_trusted_local_models=True)
+    assert result['model_count_executed']==3
+    assert result['known_development_vehicle_probes']==6
+    assert result['physical_ev_fault_validation_passed'] is False
+    assert result['independent_evs_scored']==0
+    assert sum(len(x['probed_known_development_vehicles']) for x in result['profiles'])==6
+    for x in result['profiles']:
+        assert {y['role'] for y in x['probed_known_development_vehicles']}=={'training','normal_calibration'}
+        assert all(0<=y['score']<=1 for y in x['probed_known_development_vehicles'])
+    assert (out/'postfit_scoring_smoke.json').exists()
+
+
+def test_byte_verifier_must_run_before_joblib_loading(tmp_path,monkeypatch):
+    out,project,_=make_fixture(tmp_path)
+    def reject(*args,**kwargs): raise CandidateError('attestation failed')
+    monkeypatch.setattr(smoke,'reattest',reject)
+    monkeypatch.setattr(smoke.joblib,'load',lambda *a,**kw:pytest.fail('unverified joblib loaded'))
+    with pytest.raises(CandidateError):smoke.smoke(out,project=project,explicit_trusted_local_models=True)
+    assert not (out/'postfit_scoring_smoke.json').exists()
+
+
+def test_explicit_trusted_local_joblib_opt_in_is_mandatory(tmp_path,monkeypatch):
+    out,project,_=make_fixture(tmp_path)
+    monkeypatch.setattr(smoke.joblib,'load',lambda *a,**kw:pytest.fail('should not deserialize'))
+    with pytest.raises(smoke.SmokeError,match='Explicit'):
+        smoke.smoke(out,project=project)
+
+
+def test_repeat_refuses_smoke_receipt_overwrite(tmp_path):
+    out,project,_=make_fixture(tmp_path)
+    smoke.smoke(out,project=project,explicit_trusted_local_models=True)
+    with pytest.raises(smoke.SmokeError,match='already exists'):
+        smoke.smoke(out,project=project,explicit_trusted_local_models=True)
+
+
+def test_tampered_cached_response_bytes_fail_before_predict(tmp_path):
+    out,project,_=make_fixture(tmp_path)
+    cache=out/'_private_raw_feature_cache/brand2.npz'
+    with cache.open('ab') as file:file.write(b'bad')
+    with pytest.raises(smoke.SmokeError,match='extractor hash receipt'):
+        smoke.smoke(out,project=project,explicit_trusted_local_models=True)
+    assert not (out/'postfit_scoring_smoke.json').exists()
+
+
+def test_model_bundle_wrong_method_rejected(tmp_path):
+    out,project,records=make_fixture(tmp_path)
+    model=out/records[0]['model_filename']
+    payload=joblib.load(model);payload['method']='combined__logistic';joblib.dump(payload,model)
+    records[0]['model_sha256']=file_sha(model)
+    with pytest.raises(smoke.SmokeError,match='saved model settings'):
+        smoke.probe_profile(out,project,records[0])
+
+
+def test_direct_response_from_verified_cache_matches_formula(tmp_path):
+    out,project,rec=make_fixture(tmp_path)
+    model=joblib.load(out/'brand2_development_candidate.joblib')
+    X,Y=smoke.checked_cache(out,'brand2',rec[1]['training_car_ids'][0])
+    got=smoke.response_from_verified_cache(model['normal_response'],X,Y)
+    d=np.column_stack((X,X[:,0]*X[:,1],X[:,0]**2,X[:,1]**2))
+    tr=model['normal_response'];r=np.abs(Y-tr['ridge'].predict(tr['scaler'].transform(d)))
+    expect=[]
+    for j in range(4):
+        values=r[:,j]
+        expect.extend([np.median(values),np.quantile(values,.9),np.sort(values)[-max(1,int(np.ceil(len(values)*.1))):].mean()])
+    np.testing.assert_allclose(got,expect,rtol=1e-12,atol=1e-12)
