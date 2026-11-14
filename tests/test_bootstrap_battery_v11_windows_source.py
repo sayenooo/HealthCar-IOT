@@ -116,3 +116,43 @@ def test_saved_joblib_execution_requires_prior_independent_sha_attestation():
     assert "$testSmoke" in runner
     assert "$testVerify" in runner
     assert "physical EV" not in runner or "not" in runner
+
+
+def test_clean_existing_pr33_checkout_fast_forwards_instead_of_recloning():
+    s=source()
+    start=s.index(":REUSE_OR_NEW")
+    reuse=s.index("git -C \"%BASE%\" fetch --no-tags origin \"%BRANCH%\"")
+    merge=s.index("git -C \"%BASE%\" merge --ff-only FETCH_HEAD")
+    jump=s.index("goto VERIFY_CHECKOUT",merge)
+    fresh=s.index(":CHOOSE_NEW_DIRECTORY",jump)
+    assert start < reuse < merge < jump < fresh
+    assert 'set "TARGET=%BASE%"' in s[merge:fresh]
+    # No destructive recovery to force an incompatible checkout to match.
+    assert "git reset" not in s.lower()
+    assert "git clean" not in s.lower()
+    assert "git checkout -f" not in s.lower()
+
+
+def test_reuse_requires_exact_origin_branch_and_zero_uncommitted_files():
+    s=source()
+    origin=s.index("remote get-url origin")
+    origin_gate=s.index('if /I not "%CHECKED_REMOTE%"=="%REPOSITORY%"')
+    branch=s.index("branch --show-current",origin)
+    branch_gate=s.index('if /I not "%CHECKED_BRANCH%"=="%BRANCH%"',origin)
+    dirty=s.index("status --porcelain --untracked-files=all")
+    dirty_gate=s.index("if defined DIRTY_WORKTREE goto CHOOSE_NEW_DIRECTORY")
+    fetch=s.index('fetch --no-tags origin "%BRANCH%"')
+    assert origin < origin_gate < branch < branch_gate < dirty < dirty_gate < fetch
+    assert s.count(":VERIFY_CHECKOUT")==1
+    assert s.index(":VERIFY_CHECKOUT")<s.index('if not exist "%TARGET%\\scripts\\run_battery_v11_final_windows.ps1"')
+
+
+def test_failed_existing_checkout_refresh_does_not_fall_back_to_destructive_reset():
+    s=source()
+    fetch=s.index('fetch --no-tags origin "%BRANCH%"')
+    merge=s.index('merge --ff-only FETCH_HEAD')
+    region=s[fetch:s.index(":CHOOSE_NEW_DIRECTORY",merge)]
+    assert "[BLOCKED] Failed to update existing checkout" in region
+    assert "[BLOCKED] The existing checkout cannot be fast-forwarded" in region
+    assert region.count("goto STOP_ERROR")>=2
+    assert "No Battery model training has started" in s
