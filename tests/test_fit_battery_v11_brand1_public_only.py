@@ -156,3 +156,28 @@ def test_original_brand1_publisher_identity_and_scope():
     assert mod.CALIBRATION_SHA256 == (
         "446252799438b54a41cc4d6153d83699eb10d121f89cc44c192deeb9b418cdd3")
     assert mod.SCHEMA != "healthcar.battery.v11.final_development_candidate.v1"
+
+
+@pytest.mark.parametrize("tampered", [
+    '{"status": "BLOCKED", "status": "BRAND1_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY"}',
+    '{"status": "BRAND1_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY", "sub": {"x":1,"x":2}}',
+    '{"status": "BRAND1_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY", "scalar": NaN}',
+    '{"status": "BRAND1_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY", "scalar": Infinity}',
+    '{"status": "BRAND1_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY", "scalar": -Infinity}',
+])
+def test_ambiguous_saved_brand1_model_receipt_rejected(tmp_path, tampered, monkeypatch):
+    dest = tmp_path / "forged_brand1_receipt"
+    dest.mkdir()
+    (dest / "manifest.json").write_text(tampered, encoding="utf-8")
+    monkeypatch.setattr(mod.joblib, "load", lambda *_: pytest.fail("untrusted model load"))
+    with pytest.raises(mod.FinalFitError, match="duplicate|nonfinite"):
+        mod.inspect_receipt(dest, tmp_path / "raw")
+
+
+def test_brand1_json_strict_guard_accepts_unique_finite_keys():
+    assert mod.reject_json_duplicate_keys([("status", "development"), ("n", 59)]) == {
+        "status": "development", "n": 59}
+    with pytest.raises(mod.FinalFitError, match="duplicate"):
+        mod.reject_json_duplicate_keys([("status", "failed"), ("status", "passed")])
+    with pytest.raises(mod.FinalFitError, match="nonfinite"):
+        mod.reject_json_nonfinite("NaN")
