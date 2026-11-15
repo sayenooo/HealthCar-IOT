@@ -137,3 +137,46 @@ physical EV end-to-end acceptance is a separate unresolved milestone.
 > Original outer-development recall: brand1 70.00%, brand2 56.25%,
 > brand3 66.67%. Repeated tests on any of those disclosed development EVs
 > **cannot** turn the scientific EV Validation gate green.
+
+
+## 15 November repair: resumable stage-specific saved-model replay (code available; Windows not executed here)
+
+The three-source Windows runner now accepts **`-ResumeRoot`**, explicitly
+pointing at one prior `Documents/HealthCar_battery_v11_three_source_dev_NNN`
+directory created by this very runner. The new recovery workflow exists
+because a 1.19-GB brand1 download could fail *after* successfully finishing
+brand2 and brand3. Starting from scratch in a fresh output directory
+would retrain both already verified profiles needlessly.
+
+Example (replace `001` with the **actual prior folder**):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_battery_v11_three_source_windows.ps1 -ResumeRoot "$env:USERPROFILE\Documents\HealthCar_battery_v11_three_source_dev_001"
+```
+
+Fail-closed behavior:
+1. Only an existing, non-reparse/symlink **three-source numbered directory
+   directly under Documents** can be resumed; arbitrary paths are refused.
+2. Every prior profile having `manifest.json` is **verified via its
+   original source-specific `--verify-only`** before reuse. A forged
+   complete manifest blocks the run; no over-writing or silent retraining.
+3. A source-profile directory left incomplete by an interrupted Python fit
+   is **preserved untouched**. The next free
+   `brand1_retry_001`, `brand2_retry_001` etc. is used instead.
+4. More than one complete manifest for the same source is considered
+   ambiguous and refused.
+5. The original Figshare `.part` files are resumed only by the original
+   downloader with exact HTTP Range/size/MD5 safeguards.
+6. If a complete final `triad_manifest.json` already exists, the runner
+   runs the **entire read-only three-source byte reattestation** and does
+   not replace the receipt.
+7. The original non-resume run still creates a fresh uniquely numbered
+   folder and never mutates existing G5/older Battery directories.
+
+**Evidence distinction:** the PowerShell runner and source-contract
+regression tests were reviewed in GitHub. They were **not executed on a
+Windows PowerShell 5.1/3.12 host** in this assistant session. Source
+guardrails do not establish actual successful interrupted-download
+recovery until a controlled Windows test completes. The resumed model
+artifacts remain already-exposed research development models, not
+independent physical EV failure validation.
