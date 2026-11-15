@@ -37,6 +37,11 @@ def reject_duplicate_json_keys(pairs):
     return obj
 
 
+def reject_nonfinite_json_constant(value):
+    """Python's permissive NaN/Infinity are not valid JSON evidence."""
+    raise ComparisonError("invalid nonfinite JSON constant: " + value)
+
+
 def read_json_file(path):
     path = Path(path)
     require(path.is_file() and not path.is_symlink() and
@@ -44,7 +49,8 @@ def read_json_file(path):
             "missing, unsafe or oversized run report: " + path.name)
     try:
         data = json.loads(path.read_text(encoding="utf-8"),
-                          object_pairs_hook=reject_duplicate_json_keys)
+                          object_pairs_hook=reject_duplicate_json_keys,
+                          parse_constant=reject_nonfinite_json_constant)
     except (ValueError, UnicodeError, OSError) as exc:
         raise ComparisonError("invalid JSON report: " + path.name) from exc
     require(isinstance(data, dict), "invalid report object: " + path.name)
