@@ -90,6 +90,15 @@ def inspect_receipt(out_dir, *, plan=None):
              sha256_file(PROJECT / "scripts" / "fit_battery_v11_final_development.py")
          and obj.get("partial_builder_sha256") == sha256_file(Path(__file__).resolve()),
          "saved candidate code/selection provenance changed")
+    original_csv = BATTERY / "data" / "processed" / "brand2_vehicle_features.csv"
+    need(obj.get("original_processed_brand2_sha256") == sha256_file(original_csv),
+         "original processed brand2 source hash differs from receipt")
+    smoke = obj.get("smoke")
+    need(isinstance(smoke, dict)
+         and smoke.get("known_development_calibration_scores_recomputed") == 12
+         and smoke.get("trusted_local_model_execution") is True
+         and smoke.get("independent_fault_labels_scored") == 0,
+         "trusted local development-only smoke receipt missing or inflated")
     rec = obj.get("candidate")
     need(isinstance(rec, dict) and rec.get("profile") == PROFILE
          and rec.get("method") == METHOD
