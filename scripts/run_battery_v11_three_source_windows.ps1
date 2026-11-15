@@ -3,6 +3,7 @@
 [CmdletBinding()]
 param(
   [string]$ArchivesDir = '',
+  [string]$ResumeRoot = '',
   [switch]$PreflightOnly,
   [switch]$TestOnly
 )
@@ -87,16 +88,35 @@ if ($download) {
   $raw = (Resolve-Path -LiteralPath $ArchivesDir -ErrorAction Stop).Path
 }
 # Existing source folder never becomes a model destination.
-$root = $null
-foreach ($n in 1..99) {
-  $candidate = Join-Path $docs ('HealthCar_battery_v11_three_source_dev_{0:D3}' -f $n)
-  if (-not (Test-Path -LiteralPath $candidate)) {
-    $root = $candidate
-    break
+# Optional resume is explicit and strictly limited to a previously created
+# three-source research directory directly under the user's Documents folder.
+# Do not auto-select previous results, overwrite incomplete results, or trust a
+# similarly named directory outside this location.
+if ($ResumeRoot -ne '') {
+  $root = (Resolve-Path -LiteralPath $ResumeRoot -ErrorAction Stop).Path
+  $info = Get-Item -LiteralPath $root -ErrorAction Stop
+  if (-not $info.PSIsContainer -or ($info.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'ResumeRoot must be a real local research directory, not a symlink.'
   }
-}
-if ($null -eq $root) {
-  throw 'No unused output directory number 001..099. Never overwrite an old model.'
+  $rootParent = [IO.Path]::GetFullPath((Split-Path -Parent $root)).TrimEnd('\')
+  $docsCanonical = [IO.Path]::GetFullPath($docs).TrimEnd('\')
+  $leaf = Split-Path -Leaf $root
+  if (-not ($rootParent -ieq $docsCanonical) -or
+      $leaf -notmatch '^HealthCar_battery_v11_three_source_dev_[0-9]{3}$') {
+    throw 'ResumeRoot must be the original numbered HealthCar three-source folder in Documents.'
+  }
+} else {
+  $root = $null
+  foreach ($n in 1..99) {
+    $candidate = Join-Path $docs ('HealthCar_battery_v11_three_source_dev_{0:D3}' -f $n)
+    if (-not (Test-Path -LiteralPath $candidate)) {
+      $root = $candidate
+      break
+    }
+  }
+  if ($null -eq $root) {
+    throw 'No unused output directory number 001..099. Never overwrite an old model.'
+  }
 }
 $rootPath = [System.IO.Path]::GetFullPath($root).TrimEnd('\')
 $rawPath = [System.IO.Path]::GetFullPath($raw).TrimEnd('\')
@@ -104,39 +124,93 @@ if ($rootPath -ieq $rawPath -or $rootPath.StartsWith($rawPath + '\', [System.Str
     $rawPath.StartsWith($rootPath + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
   throw 'Original archive directory must be separate from the model output root.'
 }
+if ($ResumeRoot -eq '') {
+  New-Item -ItemType Directory -Path $root -ErrorAction Stop | Out-Null
+}
 
-New-Item -ItemType Directory -Path $root -ErrorAction Stop | Out-Null
-$brand1Out = Join-Path $root 'brand1'
-$brand2Out = Join-Path $root 'brand2'
-$brand3Out = Join-Path $root 'brand3'
+# Completed candidates are NEVER blindly trusted: --verify-only rehashes
+# their true frozen model/receipt/source bytes before reuse. An interrupted
+# model directory has no manifest and is never overwritten; a new _retry_NNN
+# directory is selected instead. A forged/invalid existing complete manifest
+# causes a hard stop rather than retraining over potentially tampered results.
+function Get-SafeProfileTarget([string]$profile) {
+  $completed = @()
+  $firstUnused = $null
+  foreach ($idx in 0..99) {
+    if ($idx -eq 0) { $name = $profile }
+    else { $name = ('{0}_retry_{1:D3}' -f $profile, $idx) }
+    $candidate = Join-Path $root $name
+    if (Test-Path -LiteralPath $candidate) {
+      $candidateInfo = Get-Item -LiteralPath $candidate -ErrorAction Stop
+      if (-not $candidateInfo.PSIsContainer -or
+          ($candidateInfo.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Unsafe existing candidate path: ' + $name
+      }
+      if (Test-Path -LiteralPath (Join-Path $candidate 'manifest.json') -PathType Leaf) {
+        $completed += $candidate
+      }
+    } elseif ($null -eq $firstUnused) {
+      $firstUnused = $candidate
+    }
+  }
+  if ($completed.Count -gt 1) {
+    throw 'Multiple complete candidates for one profile; ambiguous resume is refused.'
+  }
+  if ($completed.Count -eq 1) {
+    return @{ Path = $completed[0]; Complete = $true }
+  }
+  if ($null -eq $firstUnused) {
+    throw 'No unused safe candidate retry directory for ' + $profile
+  }
+  return @{ Path = $firstUnused; Complete = $false }
+}
+
+$p1 = Get-SafeProfileTarget 'brand1'
+$p2 = Get-SafeProfileTarget 'brand2'
+$p3 = Get-SafeProfileTarget 'brand3'
+$brand1Out = $p1.Path
+$brand2Out = $p2.Path
+$brand3Out = $p3.Path
 $receipt = Join-Path $root 'triad_manifest.json'
 
 # FIRST: processed-only source: a useful checkpoint without a raw tarball.
 Write-Host '=== ORIGINAL FROZEN BRAND2 OLD-ONLY 49 EV FIT / TRUSTED SMOKE ==='
-& $python $brand2 --out $brand2Out
-if ($LASTEXITCODE -ne 0) { throw 'Brand2 original processed-only fitting BLOCKED; no trio acceptance.' }
+if (-not $p2.Complete) {
+  & $python $brand2 --out $brand2Out
+  if ($LASTEXITCODE -ne 0) { throw 'Brand2 original processed-only fitting BLOCKED; no trio acceptance.' }
+} else {
+  Write-Host 'REUSE: found prior brand2 manifest; verifying source and model bytes, not refitting.'
+}
 & $python $brand2 --out $brand2Out --verify-only
 if ($LASTEXITCODE -ne 0) { throw 'Brand2 saved byte/cohort verifier failed.' }
 
 # SECOND: the smaller original response archive (~55MB).
 Write-Host '=== ORIGINAL BRAND3 55MB ARCHIVE -> 100 EV FROZEN DEVELOPMENT FIT ==='
-if ($download) {
-  & $python $brand3 --raw-dir $raw --out $brand3Out --download-public-original
+if (-not $p3.Complete) {
+  if ($download) {
+    & $python $brand3 --raw-dir $raw --out $brand3Out --download-public-original
+  } else {
+    & $python $brand3 --raw-dir $raw --out $brand3Out
+  }
+  if ($LASTEXITCODE -ne 0) { throw 'Brand3 original-source fitting BLOCKED; no trio acceptance.' }
 } else {
-  & $python $brand3 --raw-dir $raw --out $brand3Out
+  Write-Host 'REUSE: found prior brand3 manifest; verifying original archive/response/model bytes.'
 }
-if ($LASTEXITCODE -ne 0) { throw 'Brand3 original-source fitting BLOCKED; no trio acceptance.' }
 & $python $brand3 --raw-dir $raw --out $brand3Out --verify-only
 if ($LASTEXITCODE -ne 0) { throw 'Brand3 saved byte/cohort verifier failed.' }
 
 # THIRD: the 1.19GB original archive: cached/resumable if already present.
 Write-Host '=== ORIGINAL BRAND1 1.19GB ARCHIVE -> 198 EV FROZEN DEVELOPMENT FIT ==='
-if ($download) {
-  & $python $brand1 --raw-dir $raw --out $brand1Out --download-public-original
+if (-not $p1.Complete) {
+  if ($download) {
+    & $python $brand1 --raw-dir $raw --out $brand1Out --download-public-original
+  } else {
+    & $python $brand1 --raw-dir $raw --out $brand1Out
+  }
+  if ($LASTEXITCODE -ne 0) { throw 'Brand1 original-source fitting BLOCKED; no trio acceptance.' }
 } else {
-  & $python $brand1 --raw-dir $raw --out $brand1Out
+  Write-Host 'REUSE: found prior brand1 manifest; verifying original archive/response/model bytes.'
 }
-if ($LASTEXITCODE -ne 0) { throw 'Brand1 original-source fitting BLOCKED; no trio acceptance.' }
 & $python $brand1 --raw-dir $raw --out $brand1Out --verify-only
 if ($LASTEXITCODE -ne 0) { throw 'Brand1 saved byte/cohort verifier failed.' }
 
@@ -146,9 +220,13 @@ $arguments = @(
   '--brand3-raw', $raw, '--receipt', $receipt
 )
 Write-Host '=== INDEPENDENT BYTE-ONLY SOURCE-SEPARATED THREE-PROFILE REATTESTATION ==='
-& $python $trio @arguments
-if ($LASTEXITCODE -ne 0) {
-  throw 'Three-source partial development receipt was BLOCKED.'
+if (-not (Test-Path -LiteralPath $receipt)) {
+  & $python $trio @arguments
+  if ($LASTEXITCODE -ne 0) {
+    throw 'Three-source partial development receipt was BLOCKED.'
+  }
+} else {
+  Write-Host 'REUSE: existing trio research receipt; full byte reattestation follows.'
 }
 Write-Host '=== READ-ONLY REOPEN AND REHASH SAVED THREE-PROFILE DEVELOPMENT RECEIPT ==='
 & $python $trio @arguments --verify-only
