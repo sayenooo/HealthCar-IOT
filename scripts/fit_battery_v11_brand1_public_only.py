@@ -1,4 +1,4 @@
-"""Fit ONLY frozen NC2023 brand1 from the original public 55 MB archive.
+"""Fit ONLY frozen NC2023 brand1 from the original public 1.19 GB archive.
 
 This is a source-specific DEVELOPMENT checkpoint, NOT the canonical
 three-profile fit, independently evaluated EV, or production diagnosis.
@@ -164,7 +164,7 @@ def inspect_receipt(output, raw_dir, *, plan=None):
          and rec.get("labeled_development_evs") == 198
          and rec.get("fitted_input_features") == 336
          and rec.get("scientific_ev_acceptance") is False,
-         "candidate model does not match the frozen brand1 selection and 100 EVs")
+         "candidate model does not match the frozen brand1 selection and 198 EVs")
     need(rec.get("training_car_ids") == sorted(int(x) for x in fit.car)
          and rec.get("normal_calibration_car_ids") == sorted(int(x) for x in cal.car)
          and id_hash(rec["normal_calibration_car_ids"]) == CALIBRATION_SHA256,
