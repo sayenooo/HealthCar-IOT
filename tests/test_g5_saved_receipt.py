@@ -283,3 +283,21 @@ def test_embedded_original_runner_good_json_reaches_canonical_validator(
     monkeypatch.setattr(g5, "validate_runner_summary", checkpoint)
     with pytest.raises(CanonicalCalled):
         g5.evidence(run)
+
+
+def test_original_five_archive_digest_pins_resist_registry_substitution():
+    """Self-consistent rewritten registry and old runner receipts must fail."""
+    import healthcar.g5_reproducibility as g5
+    originals = dict(g5.INDEPENDENT_FIVE_ARCHIVE_SHA256)
+    assert len(originals) == 5
+    assert g5.require_independent_source_archive_pins(originals) is None
+    for source in originals:
+        forged = dict(originals)
+        forged[source] = "0" * 64
+        with pytest.raises(g5.ComparisonError, match="independent frozen"):
+            g5.require_independent_source_archive_pins(forged)
+    with pytest.raises(g5.ComparisonError, match="independent frozen"):
+        g5.require_independent_source_archive_pins(
+            {k: v for k, v in originals.items() if k != "battery"})
+    with pytest.raises(g5.ComparisonError, match="independent frozen"):
+        g5.require_independent_source_archive_pins(None)
