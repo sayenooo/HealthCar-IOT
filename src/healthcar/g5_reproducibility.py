@@ -94,6 +94,11 @@ def evidence(run_dir):
     # statuses and the five versioned original-stream attestations.
     require(original_path.is_file() and not original_path.is_symlink(),
             "missing or unsafe original runner summary")
+    # The canonical runner validator uses plain json.loads() and can accept
+    # repeated keys or non-standard NaN/Infinity. Parse the exact saved runner
+    # bytes with our strict reader FIRST, then let the existing semantic
+    # 12-stage/source-stream verifier check the same path. No model is run.
+    read_json_file(original_path)
     try:
         original = validate_runner_summary(original_path, require_stream_binding=True)
     except (ValueError, TypeError, KeyError, OSError) as exc:
