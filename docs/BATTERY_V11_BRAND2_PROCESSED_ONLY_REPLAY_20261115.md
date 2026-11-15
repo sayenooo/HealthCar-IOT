@@ -83,3 +83,37 @@ raw-response sources for the canonical fitter. G5/G6 full acceptance stays
 
 Do not merge into `main` or replace PR #33 canonical workflow until
 the read-only receipt and actual source-only tests pass on pinned 3.12.
+
+## 15 November — hard-pinned published-original gate (new)
+
+The original PR #34 code checked self-consistency of the locally checked-out
+source, `feature_augmentation_v11_freeze.json`, and the original v11
+`EVIDENCE_SHA256.json`. Self-consistency is **not** sufficient when an
+untrusted fork can rewrite both source and its local checksums together.
+The partial model builder now checks four independently recovered, frozen
+original-source identities **before any model fitting or saved receipt
+verification**:
+
+| Frozen source | Immutable expected digest |
+| --- | --- |
+| brand2 49-EV processed CSV | SHA-256 `0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092` |
+| 324-feature ordered name list | SHA-256 `2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2` |
+| v11 original 60-row inner choice CSV | SHA-256 `660588f1f1fd9c029a3d1de082480298a2350c3c2afb1a11b36ccd47e21692a0` |
+| v11 original freeze protocol JSON | Git blob SHA-1 `1549974a26b74030b8f09969886d16b4fd46e496` |
+
+The original code's SHA-pinned full-feature/selection checks still run.
+The new extra gate rejects changed authentic-looking CSVs, rewritten local
+freeze manifests, and modified frozen inner choice evidence. It does not
+change the model algorithm, original feature values, selection, number of
+vehicles or original acceptance thresholds.
+
+Three regression tests added to
+`tests/test_fit_battery_v11_brand2_processed_only.py` cover the changed
+brand2 source SHA, fabricated self-consistent selection hash and changed
+freeze blob identity; these need execution on a Python 3.12 installation.
+**The exact new source and Python tests have not been executed on a Python
+runtime in this connected session**, and GitHub CI green is not claimed.
+
+Scientific limits are unchanged: this remains **one** development-only
+profile without raw original archives, without independent incident-labeled
+vehicles, and without final G5/G6 acceptance.
