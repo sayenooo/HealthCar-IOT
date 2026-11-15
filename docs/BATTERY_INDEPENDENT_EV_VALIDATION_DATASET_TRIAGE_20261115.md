@@ -342,3 +342,59 @@ out-of-domain EVs as **unlabeled transfer**, not fault-detection validation.
 publisher-source pilot. Changan 100 MB sample is secondary P2 for an
 *unlabeled input transfer* feasibility pilot **after authorized access**.
 Neither qualifies for an external Battery EV PASS from metadata alone.
+
+## 15 November: publisher-code-verified Cao input rejection and MDPI availability
+
+A direct read of the **original publisher's public GitHub source**, rather
+than relying on the Zenodo filenames, now establishes that Cao's preprocessed
+examples are **not the original NC2023 eight-channel charging snippets**:
+
+- Publisher code: [Cao et al. original `Train_.py`](https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis/blob/main/Train_.py).
+  Original Git blob SHA-1 `8b82d6f8ddf24a7ac9d387e1c7fc8544e9c63a03`
+  read through the connected GitHub API, not a reconstructed source.
+  It defines **`INPUT_SIZE = 7`** for its LSTM and uses three files
+  `vin_1.pkl`, `vin_2.pkl`, `vin_3.pkl` per test record, loading them
+  via Python pickle. A model-constrained autoencoder transforms
+  matrices with partitions of **2/110/110/3** and **2/110/110/4**.
+  These are *algorithm-internal numerical shapes*, not an external
+  published guarantee of matching timestamp/SOC/current/voltage/temperature
+  fields, units, shape or labels.
+- Official source [code repository](https://github.com/crcaorui/Model-Constrained-Deep-Learning-for-Online-Fault-Diagnosis)
+  is publicly accessible and does **not** supply a verified, safe,
+  non-pickle 128x8 schema conversion to NC2023.
+- Confirmed **`NO_FROZEN_V11_INPUT_COMPATIBILITY`** for the supplied
+  preprocessed LSTM/pickle representations without an independently specified
+  raw-sensor adapter (not a blanket claim that the underlying original BMS
+  devices cannot ever provide the fields). Do **not** silently shape-match
+  7 to 8 by manufacturing an eighth channel. Consider as separate
+  transfer/voltage-anomaly experiment after safe inspection and predeclared
+  labels, not a frozen original v11 PASS.
+
+An unusually close **published real-world label/schema description** was
+also found: [Liu et al., Applied Sciences 2025, 15(11):5795](https://www.mdpi.com/2076-3417/15/11/5795).
+Its study states **28,389 `(256,8)` charging observations** including
+eight named BMS fields and independently confirmed manufacturer vehicle
+faults. However the same paper's **Data Availability Statement says the
+data are not publicly shared at this time**, and requests must be sent to
+corresponding author Shaofan Liu. Thus a nearly matching field contract
+does **not** imply the data/vehicle IDs/incident reports have been obtained
+or that their preprocessing is independently compatible with HealthCar.
+Admission verdict `SENSOR_FIELDS_CLOSE_BUT_SOURCE_RESTRICTED`.
+No synthetic/recreated samples or screenshot-derived labels count as an
+independent fault EV evaluation.
+
+The original NC2023 public Figshare three `battery_brand*.tar.gz` are
+**published processed charging snippets**, not the private raw
+manufacturer telemetry: the [Zhang et al. Nature Communications 2023
+Data Availability statement](https://www.nature.com/articles/s41467-023-41226-5)
+explicitly says underlying raw EV data are protected and unavailable due
+to privacy laws, while published *processed* EV data are public. This
+distinction does not block reproducing the exact published NC2023 training
+experiment; it limits claims about raw-sensor lineage and independent
+incident truth.
+
+**Result:** Original NC2023 downloads remain openly published. Cao GIS is
+a large public labelled-field source but its published processed model
+inputs are not automatically admissible to a frozen eight-channel v11
+algorithm. Liu 2025 has the closest claimed feature contract but no
+public download. Independent physical-EV external acceptance **OPEN**.
