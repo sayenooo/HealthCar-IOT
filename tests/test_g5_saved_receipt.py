@@ -209,3 +209,15 @@ def test_duplicate_key_guard_accepts_distinct_keys():
     assert reject_duplicate_json_keys([("a", 1), ("b", 2)]) == {"a": 1, "b": 2}
     with pytest.raises(module.ComparisonError, match="duplicate"):
         reject_duplicate_json_keys([("a", 1), ("a", 2)])
+
+
+@pytest.mark.parametrize("token", ["NaN", "Infinity", "-Infinity"])
+def test_nonfinite_json_receipts_rejected(tmp_path, token):
+    root = saved_root(tmp_path)
+    receipt = root / "two_run_summary.json"
+    original = receipt.read_text(encoding="utf-8")
+    assert original.endswith("}")
+    receipt.write_text(original[:-1] + ', "injected_number": ' + token + '}',
+                       encoding="utf-8")
+    with pytest.raises(module.ComparisonError, match="invalid JSON|nonfinite"):
+        module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
