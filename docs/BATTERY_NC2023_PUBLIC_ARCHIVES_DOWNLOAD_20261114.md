@@ -365,3 +365,54 @@ new independent EV label validation was performed in this
 environment. GitHub-hosted tests have previously stopped before
 getting a runner; do not convert this local result into a hosted
 CI PASS. Keep Battery scientific status OPEN.
+
+## 15 November official primary-source retrieval audit (confirmed original link identities)
+
+The 2023 [Nature Communications publisher article](https://www.nature.com/articles/s41467-023-41226-5)
+explicitly distinguishes **private manufacturer raw telemetry** (not
+published due to privacy laws) from the **original released processed
+charging snippets**. This reproducer uses the latter. It does **not** assert
+access to unreleased primary EV BMS packets or new independent EV fault cases.
+
+Three direct original **published processed** source URLs, obtained from
+the actual GitHub original frozen source manifest and cross-matched with
+the article's official Figshare publication:
+
+| Original processed file | Original published official direct URL | Size | Original MD5 |
+| --- | --- | ---: | --- |
+| `battery_brand1.tar.gz` | https://ndownloader.figshare.com/files/41520222 | 1191991306 | `8d32af34063c0475587c07f6021861a1` |
+| `battery_brand2.tar.gz` | https://ndownloader.figshare.com/files/41519265 | 236920600 | `8e16ac45307edc13630bcf8b833f361e` |
+| `battery_brand3.tar.gz` | https://ndownloader.figshare.com/files/41519169 | 55469605 | `038e953f199bc86f356e03c88098df99` |
+
+All three IDs, sizes and hashes match the unchanged original
+`data/source_audit/fault_metadata.json` and original v11 freeze. The
+official article supports availability at
+https://figshare.com/articles/dataset/Realistic_fault_detection_of_Li-ion_battery_via_dynamical_deep_learning_approach/23659323 .
+The original authors also published a secondary
+[unofficial retrieval fallback mirror](https://disk.pku.edu.cn/link/37D733DF405D8D7998B8F57E4487515A)
+in the 2023 paper; any downloaded copy from a mirror must still match
+**all three original byte sizes and MD5s** before it may be used.
+
+For an original Windows execution, the already committed frozen
+source-verifying script is **not hypothetical**:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_battery_v11_final_windows.ps1 -DownloadPublicOriginals
+```
+
+Run that command from the **actual PR #33 branch root**, not the old
+`HealthCar_G5_fix_20261114` folder; use the repository's
+`scripts/bootstrap_battery_v11_from_any_folder.cmd` when starting from
+Downloads or another directory. No source verification/fit has been
+executed by the current assistant session because the local Python/
+container execution service fails with a runtime ClientError; the
+web document fetcher also does not provide the actual tar.gz bytes.
+Thus the direct URLs' **published identities are confirmed but live
+download speed/MD5, target Windows run and final three saved models
+remain unverified**.
+
+As an optional independent cross-check of published dataset identity,
+the separately maintained Astrolabe field-data catalogue links
+`zhang2023` to this same Figshare dataset; it is **not** independent
+fault-labelled EV test data and cannot create a scientific PASS by
+reimporting the exact same development vehicles.
