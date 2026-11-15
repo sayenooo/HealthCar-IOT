@@ -14,14 +14,16 @@ original data files were NOT modified.
 
 | Original development source | Cars | Normal | Fault-labeled | Predictors | Missing / nonfinite | Constant predictors |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| brand1 | 198 | 168 | 30 | 324 | 0 | 0 |
+| brand1 | 198 | 168 | 30 | 324 | 0 | **1** |
 | brand2 | 49 | 33 | 16 | 324 | 0 | 0 |
 | brand3 | 100 | 91 | 9 | 324 | 0 | 1 |
 
-The sole constant feature is
-`median__temperature_spread__delta` **within brand3**; it is
-recorded as a data-quality diagnostic, not removed or retrospectively
-used for candidate feature selection. The exact 324 frozen
+The two constant predictors in the original frozen data are:
+- `median__volt__std` in **brand1**: 198/198 vehicles have the value exactly 1.0.
+- `median__temperature_spread__delta` in **brand3**: 100/100 vehicles have the value exactly 0.0.
+
+**Correction, 15 November 2026:** the original manually saved audit reported zero constants for brand1. Fresh reinspection of the original independently SHA-matched Oct-29 archive revealed that error. These predictors are retained; no model choice or original development result is changed.
+The exact 324 frozen
 feature names are present **in the original order** in every
 source. Metadata columns are excluded from the predictor list;
 the original brand3 CSV legitimately does not have the
@@ -89,3 +91,7 @@ ever repaired or overwritten silently.
 
 **Scientific status: DEVELOPMENT-ONLY DATA QUALITY VERIFIED;
 BATTERY EV VALIDATION / G5 / G6 STILL OPEN.**
+
+### Independently confirmed correction, 15 November 2026
+
+The owner's preserved `HealthCar_Battery_Development_2026-10-29.zip` (SHA-256 `f5563a6f4d306da7023dd14eff4de5f68f74ad5a5f439254ee2e367f68c0b434`) contains all three frozen processed NC2023 feature CSVs with byte-for-byte matching original v11 source SHA-256. Re-auditing all 347 EVs with pandas and NumPy confirmed the two constant predictors above and reproduced all three frozen normal-only calibration group hashes (59/12/32 EVs). This corrects the saved report/JSON metadata, **not** the original source files or experiments. The already committed standard-library `audit_battery_v11_frozen_feature_tables.py` computes constant predictors correctly; the previous manually exported report was incomplete. All external fault validation/G5/G6 gates remain open.
