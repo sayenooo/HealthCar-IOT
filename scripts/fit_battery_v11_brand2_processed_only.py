@@ -37,6 +37,14 @@ CALIBRATION_SHA256 = "606652997b35be1b3b42dc8ffb9c33731849285a1540f340403011365b
 SCHEMA = "healthcar.battery.v11.brand2_processed_only.v1"
 STATUS = "BRAND2_FROZEN_PROCESSED_ONLY_DEVELOPMENT_NOT_EXTERNAL_VALIDATION"
 
+# Independent original-publication pins, not merely mutable local manifest hashes.
+# All four exact source identities were previously verified against the original
+# 5 Nov v11 frozen evidence; failure means no training and no receipt acceptance.
+ORIGINAL_BRAND2_SHA256 = "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092"
+ORIGINAL_FEATURE_NAMES_SHA256 = "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2"
+ORIGINAL_SELECTION_SHA256 = "660588f1f1fd9c029a3d1de082480298a2350c3c2afb1a11b36ccd47e21692a0"
+ORIGINAL_FREEZE_GIT_BLOB_SHA1 = "1549974a26b74030b8f09969886d16b4fd46e496"
+
 
 def need(ok, message):
     if not ok:
@@ -48,8 +56,27 @@ def sorted_ids_digest(ids):
     return hashlib.sha256(json.dumps(ids, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def original_git_blob_sha1(path):
+    # Git blob identity additionally pins the original freeze file itself.
+    data = Path(path).read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") +
+                        b"\\x00" + data).hexdigest()
+
+
+def require_published_originals(spec):
+    freeze = BATTERY / "protocols" / "feature_augmentation_v11_freeze.json"
+    names = BATTERY / "data" / "processed" / "vehicle_feature_names.json"
+    brand2 = BATTERY / "data" / "processed" / "brand2_vehicle_features.csv"
+    need(spec.get("selection_sha256") == ORIGINAL_SELECTION_SHA256
+         and sha256_file(names) == ORIGINAL_FEATURE_NAMES_SHA256
+         and sha256_file(brand2) == ORIGINAL_BRAND2_SHA256
+         and original_git_blob_sha1(freeze) == ORIGINAL_FREEZE_GIT_BLOB_SHA1,
+         "published original v11 source or saved inner selection changed")
+
+
 def canonical_plan():
     spec = preflight()
+    require_published_originals(spec)
     selected = spec["methods"][PROFILE]
     need(selected["method"] == METHOD, "original inner-only brand2 method changed")
     frame = pd.read_csv(BATTERY / "data" / "processed" / "brand2_vehicle_features.csv")
