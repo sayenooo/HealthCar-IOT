@@ -1,0 +1,110 @@
+{
+  "schema": "healthcar.battery.v11.processed_features_source_audit.v1",
+  "audit_date": "2026-11-15",
+  "status": "ORIGINAL_SHA256_REVERIFIED_AND_PROCESSED_FEATURE_SCHEMA_AUDITED_DEVELOPMENT_ONLY",
+  "source_repo": "sayenooo/ev-health-monitoring-and-predictive-maintenance-system",
+  "source_branch": "research/battery-v11-final-fit-20261114",
+  "original_freeze": "components/battery/ev_validation/protocols/feature_augmentation_v11_freeze.json",
+  "original_processed_source_sha256_verified": true,
+  "source_files": [
+    {
+      "path": "data/processed/vehicle_feature_names.json",
+      "git_blob_sha1": "8e109c0fdb4cf07a61a6ea2b4b0b831aeed49488",
+      "sha256": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+      "sha256_matches_original_v11_freeze": true
+    },
+    {
+      "path": "data/processed/brand1_vehicle_features.csv",
+      "git_blob_sha1": "1dbc5bf3f381a372b67a02a1f3139cdd51c47112",
+      "sha256": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+      "sha256_matches_original_v11_freeze": true
+    },
+    {
+      "path": "data/processed/brand2_vehicle_features.csv",
+      "git_blob_sha1": "95a68514f5c130ed75b3b5cceb04b93d210011bc",
+      "sha256": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+      "sha256_matches_original_v11_freeze": true
+    },
+    {
+      "path": "data/processed/brand3_vehicle_features.csv",
+      "git_blob_sha1": "5c3eb0bbde3e7d27ca2b317bb3ed3e8868fef204",
+      "sha256": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5",
+      "sha256_matches_original_v11_freeze": true
+    }
+  ],
+  "full_source_processed_vehicle_count": 347,
+  "model_feature_count": 324,
+  "source_profiles": [
+    {
+      "source": "brand1",
+      "vehicles": 198,
+      "normal": 168,
+      "fault_labeled": 30,
+      "metadata": [
+        "car",
+        "label",
+        "published_role",
+        "snippets_available",
+        "snippets_sampled"
+      ],
+      "feature_names_complete_and_in_frozen_order": true,
+      "missing_features": 0,
+      "missing_or_nonfinite_feature_values": 0,
+      "duplicate_source_vehicle_ids": 0,
+      "identical_feature_vectors_within_source": 0,
+      "constant_features": []
+    },
+    {
+      "source": "brand2",
+      "vehicles": 49,
+      "normal": 33,
+      "fault_labeled": 16,
+      "metadata": [
+        "car",
+        "label",
+        "published_role",
+        "snippets_available",
+        "snippets_sampled"
+      ],
+      "feature_names_complete_and_in_frozen_order": true,
+      "missing_features": 0,
+      "missing_or_nonfinite_feature_values": 0,
+      "duplicate_source_vehicle_ids": 0,
+      "identical_feature_vectors_within_source": 0,
+      "constant_features": []
+    },
+    {
+      "source": "brand3",
+      "vehicles": 100,
+      "normal": 91,
+      "fault_labeled": 9,
+      "metadata": [
+        "car",
+        "label",
+        "snippets_sampled"
+      ],
+      "feature_names_complete_and_in_frozen_order": true,
+      "missing_features": 0,
+      "missing_or_nonfinite_feature_values": 0,
+      "duplicate_source_vehicle_ids": 0,
+      "identical_feature_vectors_within_source": 0,
+      "constant_features": [
+        "median__temperature_spread__delta"
+      ]
+    }
+  ],
+  "exact_324_feature_cross_source_duplicate_vectors": 0,
+  "metadata_feature_list_intersection": 0,
+  "source_data_audit_method": "connected GitHub file contents parsed as CSV; independent JS SHA256 of the exact retrieved ASCII source bytes matched frozen source SHA256; no raw tar archives opened",
+  "new_script_python_local_synthetic_tests_passed": 9,
+  "shared_nasa_plus_feature_audit_local_pytest_passed": 17,
+  "scientific_limitations": [
+    "Matching 324-feature vectors do not establish distinct underlying physical vehicles or absence of raw-snippet overlaps.",
+    "Frozen v11 processed-data integrity does not prove NC2023 fault-label validity, real failure chronology, or external generalization.",
+    "One constant feature within brand3 is recorded, not removed or used for posthoc feature selection.",
+    "No original tar.gz re-extraction, full saved-model fit, independent vehicle fault cohort, or G5/G6 acceptance was executed."
+  ],
+  "independent_fault_evs_scored": 0,
+  "battery_EV_validation_passed": false,
+  "G5_G6_acceptance": false
+}
