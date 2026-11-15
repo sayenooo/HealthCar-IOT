@@ -258,3 +258,87 @@ sensor/input contract**:
 then a provenance/disjointness/input audit of Cao GIS; if Cao cannot meet
 the exact frozen source signal contract, report an honest blocked transfer.
 No independent physical EV fault cohort has been scored by HealthCar.
+
+## 15 November independent-source metadata update — GIS archive preview and Changan field fleet
+
+**Evidence tier:** public publisher landing pages and archive-tree preview only.
+No archive was downloaded or opened in Python. No device IDs/labels were
+inspected, and no compatibility or independence gate was approved.
+
+### Cao GIS original ZIP — real public preview, still `SCHEMA_UNVERIFIED`
+
+Official [GIS.zip archive tree preview](https://zenodo.org/records/10656500/preview/GIS.zip?include_deleted=0)
+currently lists **41 numbered top-level groups** (`0` through `40`),
+each exposing three `vin_1.pkl`, `vin_2.pkl`, `vin_3.pkl` files:
+**123 listed pickle members** in this preview. This is **not a validated count
+of physically distinct EVs**, incident classes or ground-truth cases;
+the file names reveal neither sensor schemas nor timestamps, labels or
+development overlap. The official publisher [record](https://zenodo.org/records/10656500)
+lists `GIS.zip` ~389.4 MB with MD5
+`2b4d5f9d0d045bbe5bb0318ea84f7e7e`, not SHA256.
+
+- Next structural gate: download only from publisher to an isolated folder,
+  read ZIP central-directory names/sizes/CRC safely without extraction,
+  compare expected filename shapes and verify full published MD5/SHA256.
+  Existing `scripts/inspect_cao_gis_archive.py` does **not unpickle**.
+- A `.pkl` extension is **not** proof of a (128,8) BMS time-series schema.
+  Never deserialize untrusted publisher pickle in the standard model-training
+  environment. Inspect the author's published format/documentation first;
+  if deserialization is legally/technically essential, use a separately
+  sandboxed, resource-restricted offline examination with no credentials or
+  valuable filesystem access.
+- Metadata preview cannot prove labels, controls, fault timing, channel units,
+  or that GIS 41 groups are disjoint from the original 347 NC2023 EVs.
+  **Independent EV admission remains BLOCKED.**
+
+### Changan IVST — 300 true field EVs, candidate *input-contract* transfer only
+
+[Publisher's official Changan/IVST page](https://ivstskl.changan.com.cn/?p=2697)
+documents 300 decommissioned fleet EVs (0.5–4 years of operation,
+0–500,000 km), nominal 10-second telemetry, roughly 850 million records:
+`terminaltime`, `soc`, `chargestatus`, `totalcurrent`,
+`minvoltagebattery`, `maxvoltagebattery`,
+`mintemperaturevalue`, `maxtemperaturevalue`,
+`batteryvoltage` (list), `probetemperatures` (list),
+`totalvoltage`, mileage and speed.
+
+A subset of these appears *potentially physically relevant* to the
+frozen eight-channel Battery v11 input contract, **but no per-channel unit,
+cell-average derivation, exact array shape, vehicle independence, missingness,
+charge-only filtering, or fault/control truth has been audited**. Do not
+silently treat the list of cell voltages as a verified cell-voltage mean,
+or use non-charging frames as direct NC2023 snippets without explicit contract
+and domain checks.
+
+The original site advertises a **100 MB sample** and 72 GB full CSV dataset,
+but BOTH download links currently lead to forms requiring name, phone,
+email, institution, research purpose and agreement to its data terms:
+[sample application](https://ivstskl.changan.com.cn/?p=2799),
+[full application](https://ivstskl.changan.com.cn/?p=3152).
+No automated download bypass or unsolicited submission of the user's personal
+information is appropriate. The publisher states academic use and CC
+BY-NC-SA 4.0 attribution conditions.
+
+**Scientific triage:** `METADATA_ONLY_INPUT_CONTRACT_CANDIDATE`; no
+confirmed incident-level fault labels or matched healthy controls, so the
+dataset **cannot currently produce recall/FPR/AUC scientific EV fault PASS**.
+If a sample is legitimately obtained, first check raw field units and
+128x8 schema feasibility, identity, data completeness and source overlap.
+If only operational data are available, report coverage and abstention on
+out-of-domain EVs as **unlabeled transfer**, not fault-detection validation.
+
+### Not-valid substitutes despite fault-like labels
+
+- An August 2026 [Mendeley EV fault dataset](https://data.mendeley.com/datasets/t42ynjk936/2)
+  describes MATLAB-modelled rows with three inputs (SOC, temperature and
+  voltage). It is not proof of real physically diagnosed fleet-vehicle
+  outcomes, nor a compatible frozen 128x8 input.
+- A 500-row Kaggle charging/thermal-runaway *table* has sparse
+  one-minute session records. Do not represent synthetic/benchmark
+  label classes or one-minute tabular rows as real 128-step/8-channel
+  validated vehicle incident data.
+
+**Current decision:** Cao GIS remains priority P1 for a *structural*
+publisher-source pilot. Changan 100 MB sample is secondary P2 for an
+*unlabeled input transfer* feasibility pilot **after authorized access**.
+Neither qualifies for an external Battery EV PASS from metadata alone.
