@@ -85,12 +85,16 @@ def collect(outputs, originals):
     need(all(p.is_dir() and not p.is_symlink() for p in locations),
          "missing or symlinked source/model folder")
     resolved = [p.resolve() for p in locations]
-    need(len(set(resolved)) == len(resolved) and
-         all(not any(i != j and (p.is_relative_to(q) or
-                                  q.is_relative_to(p))
-                     for j, q in enumerate(resolved))
-             for i, p in enumerate(resolved)),
-         "separate original folders/model destinations required")
+    # The two original tar.gz files MAY legitimately live in the same
+    # source-only folder, but no model directory may overlap another model
+    # directory or any source directory.
+    models, raw_dirs = resolved[:3], resolved[3:]
+    need(len(set(models)) == 3 and
+         all(i == j or not (p.is_relative_to(q) or q.is_relative_to(p))
+             for i, p in enumerate(models) for j, q in enumerate(models)) and
+         all(not (m.is_relative_to(raw) or raw.is_relative_to(m))
+             for m in models for raw in raw_dirs),
+         "separate source and model destinations required")
     for out in resolved[:3]:
         need(not out.is_relative_to(REPO.resolve()),
              "research model output may not be inside Git repository")
