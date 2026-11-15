@@ -223,3 +223,38 @@ fit/verify tests, Windows execution, or any real publisher ZIP.
 The Windows `-TestOnly` gate now includes these six offline
 structural tests. The optional Cao archive inspection is **not
 automatically started** by original NC2023 development fitting.
+
+## 15 November follow-up — Li et al. 2026 sparse-voltage data, NOT v11-admissible
+
+A newly verified external source has closer fault-label relevance but a **different
+sensor/input contract**:
+
+- Li, Che, Onori, Li & Hu, *Cross-modal topology decodes battery faults from
+  sparse voltage snapshots*, arXiv preprint dated 11 August 2026,
+  https://arxiv.org/abs/2608.10825 .
+- Authors report **99 in-service EVs**, 16.4 million field records,
+  four fault types, and 500-second voltage snapshots. Published author metrics
+  (accuracy .96, F1 .84) evaluate **their DeFault method**, not HealthCar;
+  do not copy those numbers into a HealthCar validation result.
+- Dataset record https://zenodo.org/records/18505707 was originally described
+  as voltage snapshots, associated labels, and code (a nominal ~6.1 MB RAR
+  was visible in earlier indexing). **The live Zenodo record checked on
+  15 November is marked `Restricted`**, and its metadata shows modification
+  5 November 2026. The updated record
+  https://zenodo.org/records/19006180 also marks files restricted. Do not
+  claim downloadable bytes, a known archive SHA-256, extracted labels or
+  independent test evidence.
+- **Compatibility verdict:** `UNVERIFIED_INDEPENDENCE_AND_INCOMPATIBLE_INPUT_SCHEMA`.
+  The original Battery v11 expects seven real BMS channels plus timestamps
+  in (128,8) snippets, not merely sparse voltage snapshots. Missing physical
+  channels may **not** be filled with guessed or duplicated voltages.
+- If legally accessible later, this source could support a **separately
+  preregistered voltage-only external diagnostic or transfer experiment**
+  after a vehicle-level overlap and fault-label adjudication audit. It is
+  **not** eligible for frozen v11 external scientific PASS in its current
+  documented form.
+
+**Gates unchanged:** prioritize real original three-profile NC2023 fitting,
+then a provenance/disjointness/input audit of Cao GIS; if Cao cannot meet
+the exact frozen source signal contract, report an honest blocked transfer.
+No independent physical EV fault cohort has been scored by HealthCar.
