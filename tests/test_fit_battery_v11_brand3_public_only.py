@@ -144,3 +144,20 @@ def test_real_frozen_public_brand3_fit_only_when_original_is_supplied(tmp_path):
         target.write(b"tamper")
     with pytest.raises(mod.FinalFitError, match="missing/changed"):
         mod.inspect_receipt(out, raw)
+
+
+@pytest.mark.parametrize("tampered", [
+    '{"status":"BLOCKED","status":"BRAND3_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY"}',
+    '{"status":"BRAND3_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY","nested":{"x":1,"x":2}}',
+    '{"status":"BRAND3_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY","value":NaN}',
+    '{"status":"BRAND3_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY","value":Infinity}',
+    '{"status":"BRAND3_PUBLIC_ORIGINAL_SINGLE_SOURCE_FITTED_DEVELOPMENT_ONLY","value":-Infinity}',
+])
+def test_ambiguous_saved_brand3_manifest_rejected_before_unpickling(
+        tmp_path, monkeypatch, tampered):
+    out = tmp_path / "suspicious_receipt"
+    out.mkdir()
+    (out / "manifest.json").write_text(tampered, encoding="utf-8")
+    monkeypatch.setattr(mod.joblib, "load", lambda *_: pytest.fail("untrusted model loaded"))
+    with pytest.raises(mod.FinalFitError, match="duplicate|nonfinite"):
+        mod.inspect_receipt(out, tmp_path / "raw")
