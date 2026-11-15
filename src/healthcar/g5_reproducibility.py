@@ -18,6 +18,17 @@ REPRODUCIBILITY_DISTRIBUTIONS = frozenset((
 ))
 MAX_SUMMARY_BYTES = 10 * 1024 * 1024
 
+# These five archive hashes were independently reattested from original
+# owner-Library ZIP bytes, 5/5 SHA256 and all 411 ZIP-member CRC checks on
+# 15 Nov 2026. Pin outside the mutable repo registry for receipt audit.
+INDEPENDENT_FIVE_ARCHIVE_SHA256 = {
+    "battery": "e585f9e9d31e4a35cb74b8d8c8ffb2b6e45f7e5d51641a552067d39b5743c3a6",
+    "motor": "d9a4a245bc387fdee7f8dbf9de8e7354742e22177b025b70e79e974dfdd44472",
+    "inverter": "5ce8d955989ac46a08ed3b327e4fbb63740da5de5a9176647bb3b35293787343",
+    "thermal": "6da89f202900fcab9d2d624ae4fcb34155a7d3c1ea70ad189a22c1a0d254e8b4",
+    "charging": "9907a93b1be4d515933a3dfa29d66b723b0e67f87a8913b1bd91d998f7ab4160",
+}
+
 
 class ComparisonError(ValueError):
     """Run is missing, failed, incomplete or altered since its own attestation."""
@@ -73,6 +84,13 @@ def file_binding(path):
             "bytes": size, "records": count}
 
 
+def require_independent_source_archive_pins(observed):
+    """Reject a self-consistent but substituted original five-ZIP registry."""
+    require(isinstance(observed, dict) and
+            observed == INDEPENDENT_FIVE_ARCHIVE_SHA256,
+            "original five research package hashes differ from independent frozen evidence")
+
+
 def evidence(run_dir):
     run_dir = Path(run_dir)
     require(run_dir.is_dir() and not run_dir.is_symlink(), "missing/unsafe run directory")
@@ -116,6 +134,7 @@ def evidence(run_dir):
 
     expected = sorted(RUNTIME_FILES)
     source_hashes = {name: original["packages"][name]["sha256"] for name in expected}
+    require_independent_source_archive_pins(source_hashes)
     require(top.get("source_package_sha256_verified") == source_hashes and
             inventory.get("source_package_sha256") == source_hashes,
             "source package provenance differs across run reports")
