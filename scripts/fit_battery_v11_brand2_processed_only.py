@@ -12,12 +12,18 @@ import json
 import math
 import platform
 import struct
+import sys
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 import sklearn
+
+# Preserve import behavior for CLI and importlib-based offline tests.
+SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
 
 from fit_battery_v11_final_development import (
     PROJECT, BATTERY, FinalFitError, fit_profile, preflight, sha256_file,
