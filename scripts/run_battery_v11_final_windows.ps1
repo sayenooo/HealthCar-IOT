@@ -99,7 +99,10 @@ $readiness = Join-Path $repo 'scripts\audit_battery_v11_scientific_readiness.py'
 $testReadiness = Join-Path $repo 'tests\test_audit_battery_v11_scientific_readiness.py'
 $abEvidenceAudit = Join-Path $repo 'scripts\audit_healthcar_battery_ab_scope.py'
 $testABEvidence = Join-Path $repo 'tests\test_audit_healthcar_battery_ab_scope.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence)) {
+$nasaAudit = Join-Path $repo 'scripts\audit_battery_nasa_processed_series.py'
+$testNasaAudit = Join-Path $repo 'tests\test_audit_battery_nasa_processed_series.py'
+$nasaCapacity = Join-Path $repo 'components\battery\data\processed\nasa_capacity.csv'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence,$nasaAudit,$testNasaAudit,$nasaCapacity)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -109,6 +112,11 @@ Write-Host '=== BATTERY A/B SAVED EVIDENCE SCOPE (NOT EV ACCEPTANCE) ==='
 & $python $abEvidenceAudit --repo $repo
 if ($LASTEXITCODE -ne 0) {
     throw 'Saved Battery A/B evidence mismatch; do not interpret an incomplete receipt as an accepted EV capability.'
+}
+Write-Host '=== NASA SECONDARY CAPACITY SOURCE SHA + 636-ROW SCIENTIFIC DOMAIN AUDIT ==='
+& $python $nasaAudit --csv $nasaCapacity
+if ($LASTEXITCODE -ne 0) {
+    throw 'NASA processed laboratory capacity source differs from pinned schema/bytes; no EV acceptance claimed.'
 }
 Write-Host '=== ORIGINAL V11 DEVELOPMENT EVIDENCE / INNER CHOICES ==='
 & $python $fit --plan-only
@@ -126,7 +134,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence $testNasaAudit
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
