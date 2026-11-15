@@ -9,7 +9,12 @@
     "git_blob_sha1": "adbecc26dd2b695e14d1f705d69e01b83c205395",
     "source_label": "NASA_PCoE_secondary_extraction",
     "measurement_context": "lab_18650_cell",
-    "primary_nasa_mat_reextracted_here": false
+    "primary_nasa_mat_reextracted_here": false,
+    "processed_file_sha256": "13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1",
+    "nasa_secondary_passport_sha256": "7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92",
+    "processed_sha_differs_from_passport_sha": true,
+    "passport_checksum_target_file_not_confirmed": true,
+    "checkpoint_note": "GitHub content was SHA-256 verified and its Git blob SHA-1 independently reconstructed. The source passport's different SHA-256 is NOT assumed to be the SHA-256 of this processed file; upstream file identity remains unconfirmed."
   },
   "summary": {
     "lab_cells": 4,
