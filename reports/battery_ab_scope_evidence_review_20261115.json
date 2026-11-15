@@ -1,0 +1,118 @@
+{
+  "schema": "healthcar.battery.saved_ab_scope_review.v1",
+  "review_date_utc": "2026-11-15",
+  "status": "SAVED_EVIDENCE_REVIEW_ONLY_NOT_EV_ACCEPTANCE",
+  "original_repo": "sayenooo/ev-health-monitoring-and-predictive-maintenance-system",
+  "source_version_branch": "research/battery-v11-final-fit-20261114",
+  "source_github_blob_sha1": {
+    "components/battery/results/monitoring_summary.json": "fb7ebe766d0c5fc2e2a58e18f63cc338effe30b0",
+    "components/battery/results/battery_execution_summary.json": "3d042ed2aef4edf6800cbc8c2002142f65393091",
+    "components/battery/results/dataset_passports.json": "e4826d24a326b8168c21456a8feeef054a3234c8",
+    "components/battery/results/task_cards.json": "87037b5cefe8b5255aa6e25ecc92d5a66cba7a33",
+    "components/battery/results/completion_ledger.json": "83a9233e8f4d4e3afa8aba2493ac534a978784e6",
+    "components/battery/results/nasa_reproduction_check.json": "152b5eab16abc50ab659152d966e846444caf84b",
+    "components/battery/results/calce_reproduction_check.json": "d348c6d18af0f094ef57f2cd187af7d4f0b1c78e",
+    "components/battery/ev_validation/reports/experiments/20261105_feature_augmentation_v11/summary.json": "00472fdc1ccff2789fdcff343d736b9c863e4f5f"
+  },
+  "checks": {
+    "two_AB_cards": true,
+    "ledger_scoped_complete": true,
+    "no_road_EV_identity_claim": true,
+    "nasa_primary_reextraction_unverified": true,
+    "calce_primary_reextraction_unverified": true,
+    "source_fault_labels_absent": true,
+    "monitoring_cross_receipt_consistent": true,
+    "nasa_saved_reproduction_passed": true,
+    "calce_saved_reproduction_passed": true,
+    "nasa_three_horizons": true,
+    "NC_development_only": true
+  },
+  "monitoring": {
+    "task": "BAT-A",
+    "domain": "BMW i3 source trips; unique physical EV identities unverified",
+    "trip_count": 8,
+    "scored_windows": 547,
+    "selected_mae_v": 1.4195573638895616,
+    "base_electrical_ridge_mae_v": 1.1426990397025711,
+    "persistence_mae_v": 1.999273274588663,
+    "best_simple_mae_v": 1.1426990397025711,
+    "selected_worse_than_best_simple_pct": 24.228455137150796,
+    "new_EV_faults_scored": 0
+  },
+  "laboratory_capacity": {
+    "task": "BAT-B",
+    "domain": "NASA 4 lab cells with CALCE 6 other lab cells as separate check",
+    "nasa_horizons": [
+      {
+        "horizon_cycles": 1,
+        "model_mae_pp": 0.4686948397351954,
+        "best_simple_mae_pp": 0.4686948397351954,
+        "better_than_best_simple": false,
+        "equals_best_simple": true
+      },
+      {
+        "horizon_cycles": 5,
+        "model_mae_pp": 1.2591575680568046,
+        "best_simple_mae_pp": 1.1435900019106484,
+        "better_than_best_simple": false,
+        "equals_best_simple": false
+      },
+      {
+        "horizon_cycles": 10,
+        "model_mae_pp": 1.646447514486839,
+        "best_simple_mae_pp": 1.5662516042102883,
+        "better_than_best_simple": false,
+        "equals_best_simple": false
+      }
+    ],
+    "calce_reproduction_saved_pass": true,
+    "primary_NASA_mat_reextracted": false,
+    "primary_CALCE_xlsx_reextracted": false,
+    "road_EV_pack_soh_validated": false
+  },
+  "fault_anomaly": {
+    "original_nc2023_dev_evs": 347,
+    "primary_development_profiles": [
+      {
+        "source": "brand1",
+        "original_development_evs": 198,
+        "recall": 0.7,
+        "fpr": 0.07738095238095238,
+        "auc": 0.873015873015873,
+        "ap": 0.5733759255487458,
+        "passed_original_development_gate": true
+      },
+      {
+        "source": "brand2",
+        "original_development_evs": 49,
+        "recall": 0.5625,
+        "fpr": 0.06060606060606061,
+        "auc": 0.7746212121212122,
+        "ap": 0.669338474025974,
+        "passed_original_development_gate": false
+      },
+      {
+        "source": "brand3",
+        "original_development_evs": 100,
+        "recall": 0.6666666666666666,
+        "fpr": 0.07692307692307693,
+        "auc": 0.9426129426129426,
+        "ap": 0.47327980661313995,
+        "passed_original_development_gate": false
+      }
+    ],
+    "failed_primary_development_profiles": [
+      "brand2",
+      "brand3"
+    ],
+    "independent_EV_fault_test_passed": false
+  },
+  "scope_boundary": {
+    "raw_third_party_archives_replayed_by_this_review": false,
+    "trained_models_loaded_by_this_review": false,
+    "original_report_field_consistency_checked": true,
+    "whole_vehicle_battery_AB_accepted": false,
+    "whole_healthcar_G5_G6_accepted": false,
+    "source_saved_reproduction_is_not_primary_data_revalidation": true
+  }
+}
