@@ -1,0 +1,90 @@
+{
+  "schema": "healthcar.battery.nasa_processed_trajectory_audit.v1",
+  "generated_utc_date": "2026-11-15",
+  "status": "PROCESSED_SECONDARY_LAB_SERIES_AUDITED_NOT_PRIMARY_OR_EV_PACK_VALIDATION",
+  "source": {
+    "repository": "sayenooo/ev-health-monitoring-and-predictive-maintenance-system",
+    "branch": "research/battery-v11-final-fit-20261114",
+    "path": "components/battery/data/processed/nasa_capacity.csv",
+    "git_blob_sha1": "adbecc26dd2b695e14d1f705d69e01b83c205395",
+    "source_label": "NASA_PCoE_secondary_extraction",
+    "measurement_context": "lab_18650_cell",
+    "primary_nasa_mat_reextracted_here": false
+  },
+  "summary": {
+    "lab_cells": 4,
+    "discharge_rows": 636,
+    "total_capacity_increase_steps": 131,
+    "unique_row_keys": 636,
+    "all_extracted_series_cycle_complete": true,
+    "diagnosed_fault_labels_present": false
+  },
+  "cells": [
+    {
+      "battery_id": "B0005",
+      "discharge_measurements": 168,
+      "first_cycle": 1,
+      "last_cycle": 168,
+      "duplicate_cycle_ids": 0,
+      "out_of_order_or_repeated_steps": 0,
+      "missing_cycle_indices_in_extracted_series": 0,
+      "first_capacity_ah": 1.856487,
+      "last_capacity_ah": 1.325079,
+      "relative_soh_at_last_observation_pct": 71.37561426500696,
+      "min_observed_capacity_ah": 1.287453,
+      "max_observed_capacity_ah": 1.856487,
+      "capacity_increase_steps": 36
+    },
+    {
+      "battery_id": "B0006",
+      "discharge_measurements": 168,
+      "first_cycle": 1,
+      "last_cycle": 168,
+      "duplicate_cycle_ids": 0,
+      "out_of_order_or_repeated_steps": 0,
+      "missing_cycle_indices_in_extracted_series": 0,
+      "first_capacity_ah": 2.035338,
+      "last_capacity_ah": 1.185675,
+      "relative_soh_at_last_observation_pct": 58.25445208609087,
+      "min_observed_capacity_ah": 1.153818,
+      "max_observed_capacity_ah": 2.035338,
+      "capacity_increase_steps": 27
+    },
+    {
+      "battery_id": "B0007",
+      "discharge_measurements": 168,
+      "first_cycle": 1,
+      "last_cycle": 168,
+      "duplicate_cycle_ids": 0,
+      "out_of_order_or_repeated_steps": 0,
+      "missing_cycle_indices_in_extracted_series": 0,
+      "first_capacity_ah": 1.891052,
+      "last_capacity_ah": 1.432455,
+      "relative_soh_at_last_observation_pct": 75.74910684634796,
+      "min_observed_capacity_ah": 1.400455,
+      "max_observed_capacity_ah": 1.891052,
+      "capacity_increase_steps": 47
+    },
+    {
+      "battery_id": "B0018",
+      "discharge_measurements": 132,
+      "first_cycle": 1,
+      "last_cycle": 132,
+      "duplicate_cycle_ids": 0,
+      "out_of_order_or_repeated_steps": 0,
+      "missing_cycle_indices_in_extracted_series": 0,
+      "first_capacity_ah": 1.855005,
+      "last_capacity_ah": 1.341051,
+      "relative_soh_at_last_observation_pct": 72.29365958582322,
+      "min_observed_capacity_ah": 1.341051,
+      "max_observed_capacity_ah": 1.855005,
+      "capacity_increase_steps": 21
+    }
+  ],
+  "limitations": [
+    "This audits processed NASA PCoE secondary extraction, not the original NASA .mat source files.",
+    "Capacity increases between successive discharge measurements occur naturally in this series; do not enforce a strictly monotonic target or label these as physical faults.",
+    "A relative SOH ratio from lab 18650 cells is not the SOH of a real EV battery pack.",
+    "No new future target or independent vehicle diagnosis was evaluated."
+  ]
+}
