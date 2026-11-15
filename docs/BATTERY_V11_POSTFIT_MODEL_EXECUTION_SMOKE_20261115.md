@@ -223,3 +223,72 @@ integrity**. It is **NOT** a measurement of recall, FPR, AUC or AP on
 new independent physical EV fault outcomes. Scientific Battery
 Validation remains OPEN, with brand2 and brand3 failing their
 frozen original development recall gates as recorded separately.
+
+## 2026-11-15: seeded normal-only calibration membership gate
+
+The old read-only final candidate verifier checked that fit and
+calibration car IDs were disjoint, complete and normal-only, **but
+not that exactly the prescribed normal cars had been sampled by
+the original frozen `roles()` seed**. A different selection of
+normal calibration vehicles could have changed the empirical
+alarm threshold while preserving the original class counts.
+
+A separate read-only source/manifest validator now closes this gap:
+`scripts/audit_battery_v11_frozen_calibration_roles.py`.
+
+It recomputes the exact original v7
+`roles(frame, seed)` algorithm used by the final fitter:
+sort per-profile cars; collect only normal vehicles; use NumPy
+`default_rng(20261114 + profile_index)` and the
+`max(9, ceil(0.35 * normal_count))` calibration sample size.
+It verifies the **original frozen CSV SHA256** and independently
+checks a static SHA256 of the sorted calibration-ID vector before
+any trusted-local model deserialization.
+
+| Profile | Development EVs | Normal-only calibration | Training EVs | Sorted calibration IDs SHA256 |
+| --- | ---: | ---: | ---: | --- |
+| brand1 | 198 | 59 | 139 | `446252799438b54a41cc4d6153d83699eb10d121f89cc44c192deeb9b418cdd3` |
+| brand2 | 49 | 12 | 37 | `606652997b35be1b3b42dc8ffb9c33731849285a1540f340403011365bb8bfdc` |
+| brand3 | 100 | 32 | 68 | `a49b903d07079b725bd94d3c34a2c82b7834749e91e594c884e90d6445d04cc8` |
+
+These hashes were independently reproduced on the **actual original
+347 published car IDs and labels**, which were read from the
+SHA-verified GitHub processed CSVs. The reproduction used an
+ephemeral car/label-only projection; it did **not** rehash or
+re-extract the original 324-column files a second time. The
+source audit is separately pinned to the actual full
+324-column CSV SHA-256 to avoid substituting the projection.
+
+Before any original archive downloading or fitting:
+
+```bash
+python scripts/audit_battery_v11_frozen_calibration_roles.py --repo .
+```
+
+After the trained candidates pass the independent byte-only
+manifest/model verifier, but **before any trusted joblib smoke**:
+
+```bash
+python scripts/audit_battery_v11_frozen_calibration_roles.py --repo . --manifest path/to/model_output/manifest.json
+```
+
+The canonical Windows PowerShell launcher automatically performs
+both gates and includes the new role tests in `-TestOnly`.
+The after-fit stage proves that the saved original fit/calibration
+ID lists, class counts and original seed match exactly.
+No model binaries are opened by this validator.
+
+**Executed evidence:** eight synthetic adversarial tests **8/8
+PASS** in Python 3.13.5, including a swapped normal calibration
+car that preserves counts and a forged external-scoring claim.
+Together with the locally available NASA and original 324-feature
+audit tests: **25/25 PASS** in this sandbox. The exact
+locally tested source and tests match GitHub Git blob IDs
+`aa3675129f3dc2542f2d794fe35910c80956c03e` and
+`ea7fff229bab155e45ce474a068ac0cd01bd178c`.
+
+This does **not** claim the full fitter/verifier suite, actual
+1.5GB original-source fitting, independent external physical EV
+fault validation or G5/G6 acceptance succeeded. The new
+role gate strengthens *development receipt integrity*, not
+scientific generalization.
