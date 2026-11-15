@@ -59,6 +59,20 @@ def git_blob_sha1(path):
     return hashlib.sha1(header + payload).hexdigest()
 
 
+def reject_json_duplicate_keys(pairs):
+    """Never allow ambiguous duplicate status/model/provenance receipt fields."""
+    result = {}
+    for key, value in pairs:
+        need(key not in result, "duplicate key in saved brand3 receipt")
+        result[key] = value
+    return result
+
+
+def reject_json_nonfinite(value):
+    """Scientific saved JSON must not contain NaN or Infinity."""
+    raise FinalFitError("nonfinite constant in saved brand3 receipt: " + value)
+
+
 def id_hash(ids):
     normalized = sorted(int(x) for x in ids)
     return hashlib.sha256(json.dumps(normalized, separators=(",", ":")).encode("utf-8")).hexdigest()
@@ -130,7 +144,9 @@ def inspect_receipt(output, raw_dir, *, plan=None):
     need(manifest.is_file() and not manifest.is_symlink()
          and 0 < manifest.stat().st_size < 1024 * 1024,
          "complete brand3 model manifest missing")
-    receipt = json.loads(manifest.read_text(encoding="utf-8"))
+    receipt = json.loads(manifest.read_text(encoding="utf-8"),
+                         object_pairs_hook=reject_json_duplicate_keys,
+                         parse_constant=reject_json_nonfinite)
     need(isinstance(receipt, dict) and receipt.get("schema_version") == SCHEMA
          and receipt.get("status") == STATUS
          and receipt.get("full_three_profile_fit") is False
