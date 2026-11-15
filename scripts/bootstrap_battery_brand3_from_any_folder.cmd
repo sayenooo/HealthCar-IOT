@@ -48,7 +48,7 @@ for /f "delims=" %%S in ('git -C "%BASE%" status --porcelain --untracked-files=a
 if defined DIRTY_WORKTREE goto CHOOSE_NEW_DIRECTORY
 echo.
 echo === HEALTHCAR BATTERY BRAND3 PR35 - REUSE SAFE CHECKOUT ===
-echo Existing clean PR33 checkout: "%BASE%"
+echo Existing clean brand3 PR35 checkout: "%BASE%"
 echo Updating only by fast-forward; local edits and old G5 are preserved.
 git -C "%BASE%" fetch --no-tags origin "%BRANCH%"
 if errorlevel 1 (
@@ -116,7 +116,7 @@ echo.
 
 cd /d "%TARGET%"
 if errorlevel 1 (
-  echo [BLOCKED] Could not enter the new PR33 project folder.
+  echo [BLOCKED] Could not enter the brand3 PR35 project folder.
   goto STOP_ERROR
 )
 
@@ -125,7 +125,7 @@ echo Running the entrypoint from the exact brand3-only branch folder.
 echo Only the original brand3 55 MB archive will be downloaded; plus disk space for fitting.
 echo No original test labels or trained artifacts will be uploaded.
 echo.
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\run_battery_v11_brand3_only_windows.ps1" 
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\run_battery_v11_brand3_only_windows.ps1"
 set "RUN_EXIT=%ERRORLEVEL%"
 if not "%RUN_EXIT%"=="0" (
   echo.
@@ -139,7 +139,7 @@ echo.
 echo [COMPLETED] Original-brand3-only development candidate runner returned success.
 echo This is NOT independent EV battery failure validation or production readiness.
 echo Review the separate newly numbered result folder under Documents.
-echo New PR33 checkout: "%TARGET%"
+echo New brand3 PR35 checkout: "%TARGET%"
 echo.
 pause
 exit /b 0
