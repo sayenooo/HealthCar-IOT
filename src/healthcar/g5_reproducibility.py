@@ -28,13 +28,23 @@ def require(condition, message):
         raise ComparisonError(message)
 
 
+def reject_duplicate_json_keys(pairs):
+    """Never let later duplicate receipt fields hide an earlier failed status."""
+    obj = {}
+    for key, value in pairs:
+        require(key not in obj, "duplicate JSON object key in research receipt")
+        obj[key] = value
+    return obj
+
+
 def read_json_file(path):
     path = Path(path)
     require(path.is_file() and not path.is_symlink() and
             0 < path.stat().st_size <= MAX_SUMMARY_BYTES,
             "missing, unsafe or oversized run report: " + path.name)
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"),
+                          object_pairs_hook=reject_duplicate_json_keys)
     except (ValueError, UnicodeError, OSError) as exc:
         raise ComparisonError("invalid JSON report: " + path.name) from exc
     require(isinstance(data, dict), "invalid report object: " + path.name)
