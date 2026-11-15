@@ -97,12 +97,19 @@ $testCaoZip = Join-Path $repo 'tests\test_inspect_cao_gis_archive.py'
 $caoInventory = Join-Path $repo 'scripts\inspect_cao_gis_archive.py'
 $readiness = Join-Path $repo 'scripts\audit_battery_v11_scientific_readiness.py'
 $testReadiness = Join-Path $repo 'tests\test_audit_battery_v11_scientific_readiness.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness)) {
+$abEvidenceAudit = Join-Path $repo 'scripts\audit_healthcar_battery_ab_scope.py'
+$testABEvidence = Join-Path $repo 'tests\test_audit_healthcar_battery_ab_scope.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
 }
 
+Write-Host '=== BATTERY A/B SAVED EVIDENCE SCOPE (NOT EV ACCEPTANCE) ==='
+& $python $abEvidenceAudit --repo $repo
+if ($LASTEXITCODE -ne 0) {
+    throw 'Saved Battery A/B evidence mismatch; do not interpret an incomplete receipt as an accepted EV capability.'
+}
 Write-Host '=== ORIGINAL V11 DEVELOPMENT EVIDENCE / INNER CHOICES ==='
 & $python $fit --plan-only
 if ($LASTEXITCODE -ne 0) {
@@ -119,7 +126,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
