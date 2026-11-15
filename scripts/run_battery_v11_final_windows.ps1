@@ -104,7 +104,9 @@ $testNasaAudit = Join-Path $repo 'tests\test_audit_battery_nasa_processed_series
 $nasaCapacity = Join-Path $repo 'components\battery\data\processed\nasa_capacity.csv'
 $featureAudit = Join-Path $repo 'scripts\audit_battery_v11_frozen_feature_tables.py'
 $testFeatureAudit = Join-Path $repo 'tests\test_audit_battery_v11_frozen_feature_tables.py'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence,$nasaAudit,$testNasaAudit,$nasaCapacity,$featureAudit,$testFeatureAudit)) {
+$roleAudit = Join-Path $repo 'scripts\audit_battery_v11_frozen_calibration_roles.py'
+$testRoleAudit = Join-Path $repo 'tests\test_audit_battery_v11_frozen_calibration_roles.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence,$nasaAudit,$testNasaAudit,$nasaCapacity,$featureAudit,$testFeatureAudit,$roleAudit,$testRoleAudit)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -125,6 +127,11 @@ Write-Host '=== SHA-PINNED 347 EV x 324 FROZEN FEATURES DATA QUALITY (NOT EV ACC
 if ($LASTEXITCODE -ne 0) {
     throw 'Frozen 347-EV feature table identity/schema check FAILED; do not fit a candidate.'
 }
+Write-Host '=== FROZEN SEED NORMAL-ONLY CALIBRATION COHORT REPRODUCTION (NO MODELS) ==='
+& $python $roleAudit --repo $repo
+if ($LASTEXITCODE -ne 0) {
+    throw 'Frozen seed would not generate expected original normal-calibration EVs; no model fit attempted.'
+}
 Write-Host '=== ORIGINAL V11 DEVELOPMENT EVIDENCE / INNER CHOICES ==='
 & $python $fit --plan-only
 if ($LASTEXITCODE -ne 0) {
@@ -141,7 +148,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence $testNasaAudit $testFeatureAudit
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence $testNasaAudit $testFeatureAudit $testRoleAudit
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
@@ -236,6 +243,11 @@ Write-Host '=== INDEPENDENT READ-ONLY MODEL AND ORIGINAL ARCHIVE SHA VERIFICATIO
 & $python $verify --out $out --raw-dir $found
 if ($LASTEXITCODE -ne 0) {
     throw 'Post-fit saved artifact verification FAILED; no verified candidate reported.'
+}
+Write-Host '=== INDEPENDENT FROZEN-ROLE ATTESTATION OF EXACT SAVED FIT/CALIBRATION VEHICLES ==='
+& $python $roleAudit --repo $repo --manifest $receipt
+if ($LASTEXITCODE -ne 0) {
+    throw 'Saved model cohort manifest disagrees with original frozen deterministic calibration roles; do not unpickle model.'
 }
 Write-Host '=== POST-FIT TRUSTED-LOCAL JOBLIB INFERENCE SMOKE (KNOWN DEVELOPMENT EVs ONLY) ==='
 # This is safe only for models fitted in this same local run. The previous
