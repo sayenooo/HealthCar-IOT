@@ -51,6 +51,20 @@ def need(ok, message):
         raise FinalFitError(message)
 
 
+def reject_json_duplicate_keys(pairs):
+    """Do not allow a second field to override saved model provenance."""
+    result = {}
+    for key, value in pairs:
+        need(key not in result, "duplicate key in saved brand2 receipt")
+        result[key] = value
+    return result
+
+
+def reject_json_nonfinite(value):
+    """Reject non-standard NaN/Infinity tokens in saved research JSON."""
+    raise FinalFitError("nonfinite constant in saved brand2 receipt: " + value)
+
+
 def sorted_ids_digest(ids):
     ids = sorted(int(x) for x in ids)
     return hashlib.sha256(json.dumps(ids, separators=(",", ":")).encode("utf-8")).hexdigest()
@@ -103,7 +117,9 @@ def inspect_receipt(out_dir, *, plan=None):
     need(manifest_path.is_file() and not manifest_path.is_symlink()
          and 0 < manifest_path.stat().st_size < 1024 * 1024,
          "complete partial-development manifest missing")
-    obj = json.loads(manifest_path.read_text(encoding="utf-8"))
+    obj = json.loads(manifest_path.read_text(encoding="utf-8"),
+                     object_pairs_hook=reject_json_duplicate_keys,
+                     parse_constant=reject_json_nonfinite)
     need(isinstance(obj, dict) and obj.get("schema_version") == SCHEMA
          and obj.get("status") == STATUS
          and obj.get("full_three_profile_fit") is False
