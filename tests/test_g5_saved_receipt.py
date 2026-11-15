@@ -221,3 +221,65 @@ def test_nonfinite_json_receipts_rejected(tmp_path, token):
                        encoding="utf-8")
     with pytest.raises(module.ComparisonError, match="invalid JSON|nonfinite"):
         module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
+
+
+@pytest.mark.parametrize("source", [
+    '{"status": "failed", "status": "passed"}',
+    '{"status": "passed", "test_value": NaN}',
+    '{"status": "passed", "test_value": Infinity}',
+    '{"status": "passed", "test_value": {"x": 1, "x": 2}}',
+])
+def test_embedded_original_runner_json_rejects_ambiguous_values(
+        tmp_path, monkeypatch, source):
+    """The original 12-stage runner summary must be strict even though its
+    separate legacy semantic verifier uses default Python json.loads.
+    """
+    import healthcar.g5_reproducibility as g5
+    run = tmp_path / "original_run_1"
+    (run / "component_run").mkdir(parents=True)
+    (run / "runtime_report").mkdir()
+    (run / "summary.json").write_text(json.dumps({
+        "schema_version": g5.SCENARIO_SCHEMA,
+        "status": "passed",
+        "stage": "complete_source_separated_offline_verification",
+        "pinned_original_component_verifiers_completed": True,
+        "post_run_inventory_completed": True,
+        "fully_integrated": False,
+        "g5_full_acceptance": False,
+        "g6_independent_ev_acceptance": False,
+    }), encoding="utf-8")
+    (run / "component_run" / "summary.json").write_text(
+        source, encoding="utf-8")
+    def must_not_validate(*args, **kwargs):
+        pytest.fail("ambiguous original runner JSON reached semantic validator")
+    monkeypatch.setattr(g5, "validate_runner_summary", must_not_validate)
+    with pytest.raises(g5.ComparisonError, match="invalid JSON report"):
+        g5.evidence(run)
+
+
+def test_embedded_original_runner_good_json_reaches_canonical_validator(
+        tmp_path, monkeypatch):
+    """Control confirms the strict guard itself does not veto valid JSON."""
+    import healthcar.g5_reproducibility as g5
+    run = tmp_path / "original_run_1"
+    (run / "component_run").mkdir(parents=True)
+    (run / "runtime_report").mkdir()
+    (run / "summary.json").write_text(json.dumps({
+        "schema_version": g5.SCENARIO_SCHEMA,
+        "status": "passed",
+        "stage": "complete_source_separated_offline_verification",
+        "pinned_original_component_verifiers_completed": True,
+        "post_run_inventory_completed": True,
+        "fully_integrated": False,
+        "g5_full_acceptance": False,
+        "g6_independent_ev_acceptance": False,
+    }), encoding="utf-8")
+    (run / "component_run" / "summary.json").write_text(
+        '{"status":"passed"}', encoding="utf-8")
+    class CanonicalCalled(Exception):
+        pass
+    def checkpoint(*args, **kwargs):
+        raise CanonicalCalled()
+    monkeypatch.setattr(g5, "validate_runner_summary", checkpoint)
+    with pytest.raises(CanonicalCalled):
+        g5.evidence(run)
