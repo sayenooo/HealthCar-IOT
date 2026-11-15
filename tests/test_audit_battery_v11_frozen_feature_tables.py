@@ -130,3 +130,17 @@ def test_failed_cli_never_reports_ev_pass(tmp_path,capsys):
     assert mod.main(['--repo',str(tmp_path)])==2
     data=json.loads(capsys.readouterr().out)
     assert data['independent_fault_validation_passed'] is False
+
+
+def test_brand1_constant_one_is_reported(tmp_path):
+    # Regression: original SHA-pinned brand1 has median__volt__std == 1.0
+    # for all 198 vehicles; audit must never omit constant-valued 1.0 columns.
+    repo = fixture(tmp_path)
+    def change(rows):
+        col = rows[0].index('feature_010')
+        for row in rows[1:]:
+            row[col] = '1.0'
+    change_csv(repo, 'brand1', change)
+    report = mod.audit(repo)
+    assert 'feature_010' in report['source_profiles'][0]['constant_feature_names']
+    assert report['independent_fault_validation_passed'] is False
