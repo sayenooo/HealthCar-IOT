@@ -121,3 +121,19 @@ def test_original_freeze_git_blob_is_pinned_without_writing(monkeypatch):
     monkeypatch.setattr(mod, "original_git_blob_sha1", lambda path: "0" * 40)
     with pytest.raises(mod.FinalFitError, match="published original v11"):
         mod.require_published_originals(plan)
+
+
+@pytest.mark.parametrize("tampered", [
+    '{"status":"BLOCKED","status":"BRAND2_FROZEN_PROCESSED_ONLY_DEVELOPMENT_NOT_EXTERNAL_VALIDATION"}',
+    '{"status":"BRAND2_FROZEN_PROCESSED_ONLY_DEVELOPMENT_NOT_EXTERNAL_VALIDATION","nested":{"a":1,"a":2}}',
+    '{"status":"BRAND2_FROZEN_PROCESSED_ONLY_DEVELOPMENT_NOT_EXTERNAL_VALIDATION","value":NaN}',
+    '{"status":"BRAND2_FROZEN_PROCESSED_ONLY_DEVELOPMENT_NOT_EXTERNAL_VALIDATION","value":Infinity}',
+    '{"status":"BRAND2_FROZEN_PROCESSED_ONLY_DEVELOPMENT_NOT_EXTERNAL_VALIDATION","value":-Infinity}',
+])
+def test_ambiguous_saved_brand2_receipt_rejected_before_model_load(tmp_path, monkeypatch, tampered):
+    root = tmp_path / "tampered_partial_receipt"
+    root.mkdir()
+    (root / "manifest.json").write_text(tampered, encoding="utf-8")
+    monkeypatch.setattr(mod.joblib, "load", lambda *a, **kw: pytest.fail("model load forbidden"))
+    with pytest.raises(mod.FinalFitError, match="duplicate|nonfinite"):
+        mod.inspect_receipt(root)
