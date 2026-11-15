@@ -52,7 +52,9 @@
       "missing_or_nonfinite_feature_values": 0,
       "duplicate_source_vehicle_ids": 0,
       "identical_feature_vectors_within_source": 0,
-      "constant_features": []
+      "constant_features": [
+        "median__volt__std"
+      ]
     },
     {
       "source": "brand2",
@@ -101,10 +103,21 @@
   "scientific_limitations": [
     "Matching 324-feature vectors do not establish distinct underlying physical vehicles or absence of raw-snippet overlaps.",
     "Frozen v11 processed-data integrity does not prove NC2023 fault-label validity, real failure chronology, or external generalization.",
-    "One constant feature within brand3 is recorded, not removed or used for posthoc feature selection.",
+    "Two constant processed predictors: brand1 median__volt__std (1.0 on all 198 source EVs) and brand3 median__temperature_spread__delta (0.0 on all 100); neither was removed or used for retrospective method selection.",
     "No original tar.gz re-extraction, full saved-model fit, independent vehicle fault cohort, or G5/G6 acceptance was executed."
   ],
   "independent_fault_evs_scored": 0,
   "battery_EV_validation_passed": false,
-  "G5_G6_acceptance": false
+  "G5_G6_acceptance": false,
+  "correction_20261115": {
+    "reason": "Prior archived manually exported audit omitted one truly constant brand1 predictor.",
+    "corrected_field": "source_profiles[0].constant_features",
+    "brand1_constant_value": 1,
+    "brand1_constant_vehicle_count": 198,
+    "independently_source_archive_sha256": "f5563a6f4d306da7023dd14eff4de5f68f74ad5a5f439254ee2e367f68c0b434",
+    "frozen_original_csv_sha256": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "raw_source_tarball_extracted": false,
+    "original_models_unchanged": true,
+    "external_scientific_acceptance_changed": false
+  }
 }
