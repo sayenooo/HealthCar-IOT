@@ -19,7 +19,8 @@ def test_resume_is_explicit_and_fixed_to_numbered_documents_folder():
     assert "Resolve-Path -LiteralPath $ResumeRoot -ErrorAction Stop" in s
     assert "Get-Item -LiteralPath $root" in s
     assert "$info.Attributes -band [IO.FileAttributes]::ReparsePoint" in s
-    assert "HealthCar_battery_v11_three_source_dev_[0-9]{3}" in s
+    assert "HealthCar_battery_v11_three_source_dev_0(?:0[1-9]|[1-9][0-9])" in s
+    assert "if ($ResumeRoot -ne '' -and ($PreflightOnly -or $TestOnly))" in s
     assert "$rootParent -ieq $docsCanonical" in s
     assert "if ($ResumeRoot -eq '')" in s
     assert "New-Item -ItemType Directory -Path $root" in s
