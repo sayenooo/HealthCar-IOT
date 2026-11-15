@@ -23,7 +23,8 @@ $tests = @(
   (Join-Path $repo 'tests\test_fit_battery_v11_brand1_public_only.py'),
   (Join-Path $repo 'tests\test_fit_battery_v11_brand2_processed_only.py'),
   (Join-Path $repo 'tests\test_fit_battery_v11_brand3_public_only.py'),
-  (Join-Path $repo 'tests\test_verify_battery_v11_three_source_development.py')
+  (Join-Path $repo 'tests\test_verify_battery_v11_three_source_development.py'),
+  (Join-Path $repo 'tests\test_three_source_windows_resume_source.py')
 )
 foreach ($item in (@($basePreflight,$brand1,$brand2,$brand3,$trio) + $tests)) {
   if (-not (Test-Path -LiteralPath $item -PathType Leaf)) {
