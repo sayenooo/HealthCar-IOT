@@ -178,3 +178,34 @@ def test_symlinked_nested_evidence_directory_is_rejected(tmp_path, dirname):
         pytest.skip("platform does not allow creating directory symlinks")
     with pytest.raises(module.ComparisonError, match="unsafe saved evidence"):
         module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
+
+
+def test_duplicate_top_level_receipt_key_rejected(tmp_path):
+    root = saved_root(tmp_path)
+    receipt = root / "two_run_summary.json"
+    original = receipt.read_text(encoding="utf-8")
+    assert original.endswith("}")
+    # A permissive JSON parser would silently accept the last status value.
+    receipt.write_text(original[:-1] + ', "status": "matched"}', encoding="utf-8")
+    with pytest.raises(module.ComparisonError, match="JSON|duplicate"):
+        module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
+
+
+def test_duplicate_nested_research_json_key_rejected(tmp_path):
+    root = saved_root(tmp_path)
+    receipt = root / "two_run_summary.json"
+    original = receipt.read_text(encoding="utf-8")
+    assert original.endswith("}")
+    receipt.write_text(original[:-1] +
+        ', "research_note": {"status": "failed", "status": "matched"}}',
+        encoding="utf-8")
+    with pytest.raises(module.ComparisonError, match="JSON|duplicate"):
+        module.inspect_saved(root, comparator=lambda *_: pytest.fail("must not compare"))
+
+
+def test_duplicate_key_guard_accepts_distinct_keys():
+    assert module.read_json_file is not None
+    from healthcar.g5_reproducibility import reject_duplicate_json_keys
+    assert reject_duplicate_json_keys([("a", 1), ("b", 2)]) == {"a": 1, "b": 2}
+    with pytest.raises(module.ComparisonError, match="duplicate"):
+        reject_duplicate_json_keys([("a", 1), ("a", 2)])
