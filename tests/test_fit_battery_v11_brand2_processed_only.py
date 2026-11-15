@@ -90,3 +90,34 @@ def test_processed_only_true_original_brand2_fit_and_tamper_rejection(tmp_path):
     with pytest.raises(mod.FinalFitError, match="tampered"):
         mod.inspect_receipt(dest)
     assert (dest / "manifest.json").is_file()
+
+
+def test_published_original_sha_pins_reject_rehashed_mutation(monkeypatch):
+    """Rehashing a modified local CSV + local freeze never substitutes
+    for the independently pinned original v11 published source bytes.
+    """
+    original = mod.sha256_file
+    def corrupt_local_source(path):
+        if Path(path).name == "brand2_vehicle_features.csv":
+            return "0" * 64
+        return original(path)
+    monkeypatch.setattr(mod, "sha256_file", corrupt_local_source)
+    with pytest.raises(mod.FinalFitError, match="published original v11"):
+        mod.canonical_plan()
+
+
+def test_published_inner_choice_sha_is_immutable_even_with_self_consistent_repo():
+    plan = mod.preflight()
+    fake = dict(plan, selection_sha256="0" * 64)
+    with pytest.raises(mod.FinalFitError, match="published original v11"):
+        mod.require_published_originals(fake)
+
+
+def test_original_freeze_git_blob_is_pinned_without_writing(monkeypatch):
+    plan = mod.preflight()
+    assert mod.original_git_blob_sha1(
+        mod.BATTERY / "protocols" / "feature_augmentation_v11_freeze.json"
+    ) == mod.ORIGINAL_FREEZE_GIT_BLOB_SHA1
+    monkeypatch.setattr(mod, "original_git_blob_sha1", lambda path: "0" * 40)
+    with pytest.raises(mod.FinalFitError, match="published original v11"):
+        mod.require_published_originals(plan)
