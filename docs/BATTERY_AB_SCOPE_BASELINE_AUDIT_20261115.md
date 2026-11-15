@@ -90,3 +90,58 @@ horizons.
 **Final status:** Battery A/B = **SCOPED RESEARCH SAVED**;
 Battery NC2023 diagnosis = **DEVELOPMENT ONLY, VALIDATION OPEN**;
 full EV Battery and G5/G6 acceptance = **OPEN**.
+
+## 2026-11-15: real processed NASA capacity series audited
+
+The processed `components/battery/data/processed/nasa_capacity.csv` was
+read from the connected original GitHub branch. Its Git blob SHA-1
+`adbecc26dd2b695e14d1f705d69e01b83c205395` was **independently
+recomputed from the retrieved raw ASCII content** and matched.
+The resulting processed CSV SHA-256 is
+`13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1`.
+
+Actual row-level checks (not synthetic data):
+
+| Lab cell | Recorded discharge cycles | First/last capacity (Ah) | Relative SOH at final cycle | Upward capacity steps |
+| --- | ---: | --- | ---: | ---: |
+| B0005 | 168 | 1.856487 / 1.325079 | 71.38% | 36 |
+| B0006 | 168 | 2.035338 / 1.185675 | 58.25% | 27 |
+| B0007 | 168 | 1.891052 / 1.432455 | 75.75% | 47 |
+| B0018 | 132 | 1.855005 / 1.341051 | 72.29% | 21 |
+
+**636/636 records across four original processed laboratory-cell
+series** have finite positive capacity, unique and consecutive
+within-cell discharge indexes. **131 observed stepwise increases**
+in measured capacity demonstrate that monotone-decreasing
+measurement enforcement would silently modify the recorded
+capacity trajectory. No diagnosed physical EV fault labels are
+present or inferred from these increases.
+
+**Critical source-provenance nuance:** The existing NASA_SECONDARY
+dataset passport lists SHA-256
+`7edccd38f1f471fa2f6aaddab52b56c907efef0030728448b7641617d5ed9a92`.
+This is **not** the SHA-256 of the checked-in processed CSV.
+Its exact target (upstream secondary extraction versus another
+artifact) has **not been confirmed**, so the project must not
+pretend the two are the same checksum or interpret this alone as
+source corruption. See the machine-readable report
+`reports/battery_nasa_processed_series_audit_20261115.json`,
+which records both separately.
+
+New executable source audit
+`scripts/audit_battery_nasa_processed_series.py` refuses any
+unexpected processed CSV SHA, column/schema, series identity,
+missing/disordered discharge cycles, unknown sources or nonfinite
+capacity. It does not reject *genuine* non-monotone capacity
+measurements. Eight local offline fixture tests ran: **8/8 PASS
+on Python 3.13.5**. The exact executed source and test Python Git
+blob IDs matched the new committed files. The canonical
+`run_battery_v11_final_windows.ps1` now requires this audit
+before NC2023 original-source model fitting, and runs its eight
+tests in `-TestOnly`.
+
+**Evidence boundary:** Actual processed NASA rows were inspected
+through the GitHub connector with a byte identity check, but this
+session did **not** re-extract the original NASA `.mat` primary
+records, did not execute a full Windows pipeline, and did not
+validate an EV battery pack's future SOH or faults.
