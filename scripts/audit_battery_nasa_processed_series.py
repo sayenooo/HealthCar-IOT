@@ -10,6 +10,8 @@ from pathlib import Path
 CELLS = ('B0005', 'B0006', 'B0007', 'B0018')
 SOURCE = 'NASA_PCoE_secondary_extraction'
 CONTEXT = 'lab_18650_cell'
+# Exact checked-in processed CSV bytes, not the upstream secondary-source hash.
+PROCESSED_SHA256 = '13f8428ec929e6a1f70b5ee4bcbf54fc15baaa4151314b05ea2a7afe609574b1'
 COLUMNS = ['battery_id', 'discharge_index', 'capacity_ah', 'source', 'measurement_context']
 
 class SeriesError(ValueError):
@@ -19,11 +21,13 @@ def require(ok, reason):
     if not ok:
         raise SeriesError(reason)
 
-def audit(csv_path: Path):
+def audit(csv_path: Path, *, expected_sha256=PROCESSED_SHA256):
     path = Path(csv_path)
     require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= 4*1024*1024,
             'missing or unsafe processed NASA source CSV')
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    require(digest == expected_sha256,
+            'processed NASA CSV SHA256 differs from pinned repo snapshot')
     with path.open(newline='', encoding='utf-8-sig') as stream:
         reader = csv.DictReader(stream)
         require(reader.fieldnames == COLUMNS, 'processed NASA source columns differ')
