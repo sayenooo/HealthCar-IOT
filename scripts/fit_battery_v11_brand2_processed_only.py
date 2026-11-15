@@ -60,7 +60,7 @@ def original_git_blob_sha1(path):
     # Git blob identity additionally pins the original freeze file itself.
     data = Path(path).read_bytes()
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") +
-                        b"\\x00" + data).hexdigest()
+                        b"\x00" + data).hexdigest()
 
 
 def require_published_originals(spec):
