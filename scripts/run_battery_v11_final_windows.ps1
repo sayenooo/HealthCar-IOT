@@ -102,7 +102,9 @@ $testABEvidence = Join-Path $repo 'tests\test_audit_healthcar_battery_ab_scope.p
 $nasaAudit = Join-Path $repo 'scripts\audit_battery_nasa_processed_series.py'
 $testNasaAudit = Join-Path $repo 'tests\test_audit_battery_nasa_processed_series.py'
 $nasaCapacity = Join-Path $repo 'components\battery\data\processed\nasa_capacity.csv'
-foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence,$nasaAudit,$testNasaAudit,$nasaCapacity)) {
+$featureAudit = Join-Path $repo 'scripts\audit_battery_v11_frozen_feature_tables.py'
+$testFeatureAudit = Join-Path $repo 'tests\test_audit_battery_v11_frozen_feature_tables.py'
+foreach ($required in @($fit,$verify,$testFit,$testVerify,$testScore,$testFrozen324,$fetchPublic,$testFetchPublic,$testBootstrap,$bootstrap,$smoke,$testSmoke,$testCaoZip,$caoInventory,$readiness,$testReadiness,$abEvidenceAudit,$testABEvidence,$nasaAudit,$testNasaAudit,$nasaCapacity,$featureAudit,$testFeatureAudit)) {
     if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
         throw 'PR #33 fit/verify scripts not present in this checkout.'
     }
@@ -117,6 +119,11 @@ Write-Host '=== NASA SECONDARY CAPACITY SOURCE SHA + 636-ROW SCIENTIFIC DOMAIN A
 & $python $nasaAudit --csv $nasaCapacity
 if ($LASTEXITCODE -ne 0) {
     throw 'NASA processed laboratory capacity source differs from pinned schema/bytes; no EV acceptance claimed.'
+}
+Write-Host '=== SHA-PINNED 347 EV x 324 FROZEN FEATURES DATA QUALITY (NOT EV ACCEPTANCE) ==='
+& $python $featureAudit --repo $repo
+if ($LASTEXITCODE -ne 0) {
+    throw 'Frozen 347-EV feature table identity/schema check FAILED; do not fit a candidate.'
 }
 Write-Host '=== ORIGINAL V11 DEVELOPMENT EVIDENCE / INNER CHOICES ==='
 & $python $fit --plan-only
@@ -134,7 +141,7 @@ if ($PreflightOnly) {
 }
 
 Write-Host '=== LOCAL SOURCE-ONLY TESTS (NOT GITHUB CI) ==='
-& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence $testNasaAudit
+& $python -m pytest -q $testFit $testVerify $testScore $testFrozen324 $testFetchPublic $testBootstrap $testSmoke $testCaoZip $testReadiness $testABEvidence $testNasaAudit $testFeatureAudit
 if ($LASTEXITCODE -ne 0) {
     throw 'New Battery v11 source-only tests FAILED; no model fitting attempted.'
 }
