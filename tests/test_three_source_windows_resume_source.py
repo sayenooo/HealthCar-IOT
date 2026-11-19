@@ -81,3 +81,19 @@ def test_resume_only_allowed_before_training_when_no_test_only():
     assert "throw '-ResumeRoot can only be used for a real fit/verification run" in s
     assert s.index("if ($ResumeRoot -ne '' -and ($PreflightOnly -or $TestOnly))") < s.index(
         "& powershell.exe -NoProfile -ExecutionPolicy Bypass")
+
+
+def test_native_windows_parser_guard_is_before_runner():
+    checker = ROOT / "scripts" / "check_battery_windows_powershell_syntax.ps1"
+    bootstrap = ROOT / "scripts" / "bootstrap_battery_three_source_from_any_folder.cmd"
+    assert checker.is_file()
+    assert bootstrap.is_file()
+    raw = checker.read_text(encoding="utf-8")
+    cmd = bootstrap.read_text(encoding="utf-8")
+    assert "[System.Management.Automation.Language.Parser]::ParseFile(" in raw
+    assert "$parseErrors.Count -gt 0" in raw
+    assert "exit 2" in raw
+    assert "run_battery_v11_three_source_windows.ps1" in raw
+    assert cmd.count('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\\check_battery_windows_powershell_syntax.ps1"') == 1
+    assert cmd.index('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\\check_battery_windows_powershell_syntax.ps1"') < cmd.index('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\\run_battery_v11_three_source_windows.ps1"')
+    assert "if errorlevel 1 (" in cmd
