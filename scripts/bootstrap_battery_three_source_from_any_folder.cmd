@@ -120,6 +120,16 @@ if errorlevel 1 (
   goto STOP_ERROR
 )
 
+echo === POWERSHELL 5.1 NATIVE SYNTAX GATE (NO MODEL/DOWNLOAD) ===
+if not exist "scripts\check_battery_windows_powershell_syntax.ps1" (
+  echo [BLOCKED] Battery PowerShell source parser gate is missing.
+  goto STOP_ERROR
+)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\check_battery_windows_powershell_syntax.ps1"
+if errorlevel 1 (
+  echo [BLOCKED] Battery PowerShell parser found syntax errors; models not run.
+  goto STOP_ERROR
+)
 echo === PINNED PYTHON PREFLIGHT + TESTS + PUBLIC ARCHIVES + FIT ===
 echo Running the entrypoint from the exact brand1-only branch folder.
 echo Only original brand3 55MB + brand1 1.19GB archives downloaded; brand2 CSV-only.
