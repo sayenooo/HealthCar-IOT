@@ -58,3 +58,26 @@ def test_no_forged_scientific_gate_or_force_reset():
     assert "force-push" not in s
     assert "battery scientific ev pass and full g5/g6 acceptance remain open." in s
     assert "source-scoped" in s
+
+
+def test_runner_not_truncated_or_accidentally_duplicated():
+    """Regression: an earlier edit inserted a duplicated 134-line tail and
+    truncated the quoted ResumeRoot regex, making the whole .ps1 invalid.
+    """
+    s = script()
+    assert "$leaf -notmatch '^HealthCar_battery_v11_three_source_dev_0(?:0[1-9]|[1-9][0-9])$') {" in s
+    assert s.count("function Get-SafeProfileTarget") == 1
+    assert s.count("=== INDEPENDENT BYTE-ONLY SOURCE-SEPARATED THREE-PROFILE REATTESTATION ===") == 1
+    assert s.count("=== READ-ONLY REOPEN AND REHASH SAVED THREE-PROFILE DEVELOPMENT RECEIPT ===") == 1
+    assert s.count("SOURCE-SCOPED 347-EV THREE DEVELOPMENT MODEL ARTIFACTS VERIFIED") == 1
+    assert s.rstrip().endswith(
+        "Write-Host 'Battery scientific EV PASS and full G5/G6 acceptance remain OPEN.'")
+    assert "\n) {\n" not in s
+
+
+def test_resume_only_allowed_before_training_when_no_test_only():
+    s = script()
+    assert "if ($ResumeRoot -ne '' -and ($PreflightOnly -or $TestOnly))" in s
+    assert "throw '-ResumeRoot can only be used for a real fit/verification run" in s
+    assert s.index("if ($ResumeRoot -ne '' -and ($PreflightOnly -or $TestOnly))") < s.index(
+        "& powershell.exe -NoProfile -ExecutionPolicy Bypass")
