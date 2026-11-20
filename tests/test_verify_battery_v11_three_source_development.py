@@ -105,7 +105,11 @@ def test_separate_model_directories_shared_originals_allowed(tmp_path, monkeypat
 def test_original_folder_cannot_contain_model_result(tmp_path, monkeypatch):
     outputs, sources, receipt = fixture(tmp_path, monkeypatch)
     sources["brand1"] = tmp_path
+    # Exercise the source/model overlap guard directly: attestation would
+    # reject the receipt's location first because it too is under tmp_path.
     with pytest.raises(mod.TrioEvidenceError, match="separate"):
+        mod.collect(outputs, sources)
+    with pytest.raises(mod.TrioEvidenceError, match="trio receipt cannot"):
         mod.attestation(outputs, sources, receipt)
     assert not receipt.exists()
 

@@ -2,7 +2,7 @@
 
 Ordinary pytest does not download any data and does not fit a model.
 Set HEALTHCAR_BRAND1_TAR_DIR to an approved original archive directory
-to opt into the real 55 MB original-source integration test.
+to opt into the real 1.19 GB original-source integration test.
 """
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ spec.loader.exec_module(mod)
 
 def test_real_frozen_brand1_selection_and_normal_calibration():
     spec, choice, frame, fit, cal = mod.canonical_plan()
-    assert choice["method"] == "combined__logistic"
-    assert len(frame) == 198 and frame.car.nunique() == 100
+    assert choice["method"] == "combined__et"
+    assert len(frame) == 198 and frame.car.nunique() == 198
     assert len(fit) == 139 and len(cal) == 59
     assert int((fit.label == 1).sum()) == 30
     assert int((cal.label == 1).sum()) == 0

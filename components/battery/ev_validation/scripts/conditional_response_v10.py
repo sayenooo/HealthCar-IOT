@@ -121,3 +121,4 @@ def main():
  result=dict(status='DEVELOPMENT_ONLY',full_battery_ev_validation_passed=False,independent_test=False,selection='No winner selected using outer outcomes; all eight fixed comparisons reported',results=results,source_audits=audit,protocol_sha256=sha(ROOT/'protocols/conditional_response_v10_freeze.json'),versions=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__))
  (a.out/'summary.json').write_text(json.dumps(result,indent=2));print('COMPLETED',flush=True)
 if __name__=='__main__':main()
+
