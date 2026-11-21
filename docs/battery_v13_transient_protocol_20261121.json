@@ -1,0 +1,50 @@
+{
+  "experiment": "v13_full_history_transient_and_persistence",
+  "date": "2026-11-21",
+  "stage": "EXPOSED_DEVELOPMENT_ONLY",
+  "sources": [
+    "brand2",
+    "brand3"
+  ],
+  "evs": 149,
+  "hypothesis": "Vehicle median/IQR/q90 features may lose rare spread peaks or sustained within-snippet excursions. Add 22 features derived from all QC-clean snippets, with normal exceedance limits fitted within each training split.",
+  "features": "For voltage and temperature spreads: snippet-peak q95,q99,max,top1%mean; max-adjacent-jump q95,q99; fraction of points/snippets exceeding a FIT normal limit; q95 and max of longest consecutive exceedance run divided by128; mean positive excess divided by max(limit,1e-6).",
+  "normal_limit": "Median across normal FIT EVs of their own full-point q99. Equal EV weighting; no calibration/validation/outcome values used.",
+  "raw_sha256": {
+    "brand2": "9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47",
+    "brand3": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0"
+  },
+  "qc": "Restricted pickle reader; exact128x8 finite; increasing timestamp; reject inverted extrema; remove clean snippet duplicates across EVs using hash of first7channels. Abort if any target EV has no clean signals. Within-EV duplicates retained as in V11.",
+  "denominator": "All pre-existing49brand2 and100brand3 signal-bearing EVs. Brand2 ID230 absent from published signals, outside previous cohort. No new EV exclusions. Brand1 not tested.",
+  "units": "Native source channel ordering verified. Each source fitted separately. Run lengths are sample fractions, not seconds. Vehicle fault labels do not identify snippet fault time.",
+  "methods": [
+    "old__et",
+    "old__logistic",
+    "transient__et",
+    "transient__logistic",
+    "combined__et",
+    "combined__logistic"
+  ],
+  "models": "Unchanged V11 ET300trees,min_leaf2,max_features.5,balanced and StandardScaler+LogisticC.1,balanced,seed20261105.",
+  "splits": "Same v6 outer5 and V11 inner3/fit-normal-cal seeds. Fit transient normal limits fresh inside each inner and outer split.",
+  "selection": "V9 inner-only operating-point ranker across six candidates per source/fold. Raw probabilities for inner AUC, calibration tail rank for final pooled fold AUC.",
+  "threshold": "Normal-only ceil((n+1)*.9) order statistic, same V11. Strict> outside1e-12+1e-12*abs(threshold) tolerance; boundary abstains with no auto-positive; keep all denominators.",
+  "acceptance": "Report each profile AUC>=.75,recall>=.70,FPR<=.10,AP>prevalence. Independent external EV count remains0. No full Battery/G5/G6 acceptance.",
+  "stopping": "One finite run, disclose all outcomes. No outer tuning or model promotion; saved V11 unchanged.",
+  "sha256": {
+    "components/battery/ev_validation/data/processed/brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+    "components/battery/ev_validation/data/processed/brand3_vehicle_features.csv": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5",
+    "components/battery/ev_validation/data/processed/vehicle_feature_names.json": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+    "components/battery/ev_validation/data/splits/v6_profile_development_roles.csv": "2598c6de246f84449ec8d3ba48e70767239f09e2b5776a5a1ca9dcc3657cf906",
+    "components/battery/ev_validation/scripts/conditional_response_v10.py": "c39a71f15a3948b2455dec63cb792f19664cecb7bd3b614e2f477e30c5eab1ed",
+    "components/battery/ev_validation/scripts/develop_profiles_v7.py": "8cf4406c380b1ec2ae42eb4d7d6624788b109dcbd1bb45077acd90c198f64d19",
+    "components/battery/ev_validation/scripts/develop_profiles_v8.py": "2a7a2cf16c31f38620f5043b336a1b7a0d828a7f22d28d7ba9fa387a1dd47ad3",
+    "components/battery/ev_validation/scripts/develop_profiles_v9.py": "602ca7b7904b567bab0cb132dbfc067d931f8a1567a98934a0b2084ea274e527",
+    "components/battery/ev_validation/scripts/feature_augmentation_v11.py": "9c2dd4cc4fb2d37b7c5abaed70c24e1560e91f0510177c4240beb95173ea69c4",
+    "components/battery/ev_validation/scripts/restricted_source_reader.py": "41e2e58dc09ff2288da43d8201cc64b596d6bd59c01ef28171e9ae6ca1622641",
+    "scripts/battery_v13_transients.py": "bee1de12571bbe84efd5429dce82fa2422764723cc29f1ef9a15773007d766c4",
+    "scripts/experiment_battery_v12_pooled.py": "94b12979fe777892f7f7ec78007d92672d129cbca7d8ca8bf0c5b13b823b8209",
+    "scripts/experiment_battery_v13_transients.py": "4866159dca691b536111951df3b9f58a8389d8ef73dff371ca6d071d172c46df",
+    "tests/test_battery_v13_transients.py": "7a3379ff9d4ddb0f79a48c328dc7c35f0ae9b6bb4ee4cbf5fd746009d08f5ca5"
+  }
+}
