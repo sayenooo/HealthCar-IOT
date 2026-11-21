@@ -1,0 +1,36 @@
+{
+  "brand1": {
+    "missed_by_all_four": [
+      49,
+      91,
+      105,
+      108,
+      140,
+      184,
+      192
+    ],
+    "positive_evs": 30,
+    "maximum_faults_found_by_union": 23,
+    "warning": "Post-hoc diagnostic union is not a deployable policy; no FPR guarantee and no promotion by outer results"
+  },
+  "brand2": {
+    "missed_by_all_four": [
+      215,
+      219,
+      225,
+      239,
+      240
+    ],
+    "positive_evs": 16,
+    "maximum_faults_found_by_union": 11,
+    "warning": "Post-hoc diagnostic union is not a deployable policy; no FPR guarantee and no promotion by outer results"
+  },
+  "brand3": {
+    "missed_by_all_four": [
+      405
+    ],
+    "positive_evs": 9,
+    "maximum_faults_found_by_union": 8,
+    "warning": "Post-hoc diagnostic union is not a deployable policy; no FPR guarantee and no promotion by outer results"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "status": "EXPOSED_NESTED_DEVELOPMENT_ONLY",
+  "battery_ev_validation_passed": false,
+  "independent_external_evs": 0,
+  "production_enabled": false,
+  "v11_candidates_replaced": false,
+  "evs": 347,
+  "classifier_fits": 160,
+  "primary_policy": "inner_selected",
+  "results": [
+    {
+      "evs": 198,
+      "TN": 157,
+      "FP": 11,
+      "FN": 12,
+      "TP": 18,
+      "auc": 0.839781746031746,
+      "AP": 0.5869684679389101,
+      "partial_auc_fpr010": 0.7332915622389307,
+      "recall": 0.6,
+      "fpr": 0.06547619047619048,
+      "prevalence": 0.15151515151515152,
+      "recall_ci95": [
+        0.4060349300518187,
+        0.7734423511714064
+      ],
+      "fpr_ci95": [
+        0.033135914463726414,
+        0.1141334921736226
+      ],
+      "source": "brand1",
+      "abstentions": 0,
+      "development_gates_met": false
+    },
+    {
+      "evs": 49,
+      "TN": 31,
+      "FP": 2,
+      "FN": 8,
+      "TP": 8,
+      "auc": 0.7793560606060606,
+      "AP": 0.6898526077097505,
+      "partial_auc_fpr010": 0.6697318580542264,
+      "recall": 0.5,
+      "fpr": 0.06060606060606061,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.2465101114905753,
+        0.7534898885094247
+      ],
+      "fpr_ci95": [
+        0.0074258377422598025,
+        0.20226431252635502
+      ],
+      "source": "brand2",
+      "abstentions": 0,
+      "development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 86,
+      "FP": 5,
+      "FN": 4,
+      "TP": 5,
+      "auc": 0.9181929181929182,
+      "AP": 0.39754901960784317,
+      "partial_auc_fpr010": 0.6626234389392285,
+      "recall": 0.5555555555555556,
+      "fpr": 0.054945054945054944,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.21200850677886798,
+        0.8630043377348335
+      ],
+      "fpr_ci95": [
+        0.01807892650697888,
+        0.12358107731838751
+      ],
+      "source": "brand3",
+      "abstentions": 0,
+      "development_gates_met": false
+    }
+  ],
+  "all_development_gates_met": false,
+  "protocol_sha256": "a70e1472e5e25c25a7279b44346e0ef3202c0904a6092c5db27eabe77ec3b493",
+  "script_sha256": "94b12979fe777892f7f7ec78007d92672d129cbca7d8ca8bf0c5b13b823b8209",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "abstention_policy": "No automatic positive at numerical boundary; keep EV in all denominators; abstention is not a healthy verdict",
+  "limitation": "All 347 EVs previously exposed. Shared-source learning requires correct source mapping and fitted source normalizer. No unseen-source or independent validation claim."
+}
