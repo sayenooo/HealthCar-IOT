@@ -1,0 +1,39 @@
+{
+  "experiment": "v12_source_normalized_pooled_learning",
+  "date": "2026-11-21",
+  "stage": "EXPOSED_DEVELOPMENT_ONLY",
+  "hypothesis": "Source-normalized pooled fitting can borrow scarce positive examples across brands. Compare pooled versus local models inside each outer split. No claim of previously unseen vehicles.",
+  "sources": [
+    "brand1",
+    "brand2",
+    "brand3"
+  ],
+  "evs": 347,
+  "methods": [
+    "local_et",
+    "local_logistic",
+    "pooled_et",
+    "pooled_logistic"
+  ],
+  "features": "324 frozen vehicle features; no identifiers, counts, mileage, timestamps or outcome columns",
+  "normalization": "Per source median and max(IQR, .01*abs(median),1e-6) from normal FIT EVs only; clip standardized values to [-20,20]",
+  "weighting": "Equal total weight per source/class; mean weight one. Local models equal classes. Weighted StandardScaler for logistic after source normalization.",
+  "models": "ET:300 trees, leaf2, max_features .5, seed20261121; Logistic:C .1, max_iter5000, seed20261121. All hyperparameters fixed.",
+  "splits": "Same frozen v6 five outer folds and v11/v7 inner3 folds/role seeds. Pooled fits exclude simultaneous outer/evaluation/calibration EVs from all sources.",
+  "selection": "Per source, rank four candidates using only INNER predictions with v9 rank_candidates: feasible FPR<=.1,AUC>=.75,AP>prevalence, then violation,recall,partialAUC,FPR,name. No outer choice or threshold tuning. Inner AUC uses raw probabilities; final AUC uses comparable normal-tail ranks.",
+  "threshold": "Unchanged ceil((n_cal+1)*.9) normal-only order statistic; strict > outside numerical tolerance1e-12+1e-12*abs(threshold). Boundary abstains; all EVs remain denominators and abstentions count as no automatic positive, never healthy.",
+  "stopping": "One complete run; report all results even if worse. No candidate search based on this outer outcome. Do not replace V11 saved candidates.",
+  "acceptance": "Per-source exploratory AUC>=.75,recall>=.70,FPR<=.10,AP>prevalence. Does not close independent validation/G5/G6 even if all pass.",
+  "sha256": {
+    "scripts/experiment_battery_v12_pooled.py": "94b12979fe777892f7f7ec78007d92672d129cbca7d8ca8bf0c5b13b823b8209",
+    "tests/test_experiment_battery_v12_pooled.py": "c9cae83ca869e6d437481bd100c0a305850f492c901cde2fa79e4392915c6f01",
+    "components/battery/ev_validation/scripts/develop_profiles_v7.py": "8cf4406c380b1ec2ae42eb4d7d6624788b109dcbd1bb45077acd90c198f64d19",
+    "components/battery/ev_validation/scripts/develop_profiles_v8.py": "2a7a2cf16c31f38620f5043b336a1b7a0d828a7f22d28d7ba9fa387a1dd47ad3",
+    "components/battery/ev_validation/scripts/develop_profiles_v9.py": "602ca7b7904b567bab0cb132dbfc067d931f8a1567a98934a0b2084ea274e527",
+    "components/battery/ev_validation/data/splits/v6_profile_development_roles.csv": "2598c6de246f84449ec8d3ba48e70767239f09e2b5776a5a1ca9dcc3657cf906",
+    "components/battery/ev_validation/data/processed/vehicle_feature_names.json": "2bb1480021026a8be7fec9dabbc8943ea458e8f38591f8edbaf3049c7c819cf2",
+    "components/battery/ev_validation/data/processed/brand1_vehicle_features.csv": "116e253a9da82722184d2dfe4218c0f2f3ff099fde5086d678f70f5f2051b31c",
+    "components/battery/ev_validation/data/processed/brand2_vehicle_features.csv": "0005b9f74c46a8cde02d92dbaeb6df2b47edc391157b7a1ad81971e861176092",
+    "components/battery/ev_validation/data/processed/brand3_vehicle_features.csv": "b0e0de8fec41591c064456fb9caae6e9e47ea89a89f7aad66d828a17b72872f5"
+  }
+}
