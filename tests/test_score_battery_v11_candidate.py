@@ -9,7 +9,27 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import StandardScaler
 from score_battery_v11_candidate import (
     SourceInputError, RESPONSE_NAMES, check_raw_snippets, check_old_features,
-    v10_design_from_snippets, response_for_vehicle, score_research_candidate)
+    v10_design_from_snippets, response_for_vehicle, score_research_candidate,
+    research_threshold_decision)
+
+@pytest.mark.parametrize('value',[0.24913440856444635,0.24913440856444646,
+                                  np.nextafter(0.24913440856444635,0).item()])
+def test_observed_brand3_roundoff_abstains_without_moving_threshold(value):
+    threshold=0.24913440856444635
+    result=research_threshold_decision(value,threshold)
+    assert result['strict_review_flag']==(value>threshold)
+    assert result['review_flag'] is None
+    assert result['decision_status']=='NUMERICAL_BOUNDARY_ABSTAIN'
+
+@pytest.mark.parametrize('score,expected',[(0.2,False),(0.3,True)])
+def test_clear_scores_keep_original_strict_rule(score,expected):
+    result=research_threshold_decision(score,0.24913440856444635)
+    assert result['review_flag'] is expected
+    assert result['decision_status']=='DECIDED'
+
+@pytest.mark.parametrize('score',[float('nan'),float('inf'),True,-0.1,1.1])
+def test_invalid_numerical_decisions_rejected(score):
+    with pytest.raises(SourceInputError):research_threshold_decision(score,0.25)
 
 NAMES=[f'original_aggregate_{i}' for i in range(324)]
 

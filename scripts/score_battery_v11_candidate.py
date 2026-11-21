@@ -30,6 +30,25 @@ def require(ok, message):
     if not ok:
         raise SourceInputError(message)
 
+def research_threshold_decision(score, threshold):
+    """Keep strict > evidence; abstain when floating precision can flip it.
+
+    The bound matches the pre-existing saved-model replay tolerance
+    (atol=rtol=1e-12). It is numerical, not a statistically calibrated
+    confidence band, and does not retune the frozen decision threshold.
+    """
+    require(all(type(x) in (int,float) and math.isfinite(x) and 0<=x<=1
+                for x in (score,threshold)), 'invalid decision score or threshold')
+    tolerance=1e-12+1e-12*abs(threshold)
+    distance=score-threshold
+    strict=bool(score>threshold)
+    boundary=abs(distance)<=tolerance
+    return {'strict_review_flag':strict,
+            'review_flag':None if boundary else strict,
+            'decision_status':'NUMERICAL_BOUNDARY_ABSTAIN' if boundary else 'DECIDED',
+            'distance_to_threshold':float(distance),
+            'numerical_tolerance':float(tolerance)}
+
 def check_old_features(value, names):
     """Accept ordered feature values, never silently impute/reorder/recast."""
     require(isinstance(names, list) and len(names) == 324
@@ -219,7 +238,7 @@ def score_research_candidate(payload, *, old_features, snippets=None):
     return {'status':'SOURCE_PROFILE_RESEARCH_SCORE_ONLY_NOT_EV_VALIDATION',
             'method':method,'raw_anomaly_score':raw,
             'normal_only_threshold':float(value),
-            'review_flag':bool(raw>value),
+            **research_threshold_decision(raw,float(value)),
             'score_label_is_physical_fault_probability':False,
             'original_feature_provenance_independently_verified':False,
             'independent_ev_fault_validation_passed':False}
