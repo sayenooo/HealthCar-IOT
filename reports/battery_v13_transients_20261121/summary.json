@@ -1,0 +1,177 @@
+{
+  "status": "EXPOSED_TWO_PROFILE_DEVELOPMENT_ONLY",
+  "evs": 149,
+  "classifier_fits": 240,
+  "sources": [
+    "brand2",
+    "brand3"
+  ],
+  "brand1_evaluated": false,
+  "independent_external_evs": 0,
+  "battery_ev_validation_passed": false,
+  "g5_passed": false,
+  "g6_passed": false,
+  "v11_candidates_replaced": false,
+  "primary_policy": "inner_selected",
+  "results": [
+    {
+      "evs": 49,
+      "TN": 31,
+      "FP": 2,
+      "FN": 6,
+      "TP": 10,
+      "auc": 0.759469696969697,
+      "AP": 0.6813827742399171,
+      "partial_auc_fpr010": 0.7029505582137161,
+      "recall": 0.625,
+      "fpr": 0.06060606060606061,
+      "prevalence": 0.32653061224489793,
+      "recall_ci95": [
+        0.35434609430207814,
+        0.8480163249188779
+      ],
+      "fpr_ci95": [
+        0.0074258377422598025,
+        0.20226431252635502
+      ],
+      "source": "brand2",
+      "policy": "inner_selected",
+      "method": "inner_selected",
+      "abstentions": 0,
+      "development_gates_met": false
+    },
+    {
+      "evs": 100,
+      "TN": 85,
+      "FP": 6,
+      "FN": 2,
+      "TP": 7,
+      "auc": 0.9505494505494505,
+      "AP": 0.5163264003843714,
+      "partial_auc_fpr010": 0.7590209498104235,
+      "recall": 0.7777777777777778,
+      "fpr": 0.06593406593406594,
+      "prevalence": 0.09,
+      "recall_ci95": [
+        0.39990642628368783,
+        0.9718550265221018
+      ],
+      "fpr_ci95": [
+        0.02457914385280994,
+        0.13800354017007568
+      ],
+      "source": "brand3",
+      "policy": "inner_selected",
+      "method": "inner_selected",
+      "abstentions": 0,
+      "development_gates_met": true
+    }
+  ],
+  "all_target_development_gates_met": false,
+  "protocol_sha256": "2f6216a7c98d93a7b4698ea01a077b918e531dba228b8a23dd3b54d04b73e7fc",
+  "script_sha256": "4866159dca691b536111951df3b9f58a8389d8ef73dff371ca6d071d172c46df",
+  "transient_feature_names": [
+    "voltage_spread__peak_q95",
+    "voltage_spread__peak_q99",
+    "voltage_spread__peak_max",
+    "voltage_spread__peak_top1_mean",
+    "voltage_spread__jump_q95",
+    "voltage_spread__jump_q99",
+    "voltage_spread__point_exceed_fraction",
+    "voltage_spread__snippet_exceed_fraction",
+    "voltage_spread__run_q95_fraction",
+    "voltage_spread__run_max_fraction",
+    "voltage_spread__mean_excess_scaled",
+    "temperature_spread__peak_q95",
+    "temperature_spread__peak_q99",
+    "temperature_spread__peak_max",
+    "temperature_spread__peak_top1_mean",
+    "temperature_spread__jump_q95",
+    "temperature_spread__jump_q99",
+    "temperature_spread__point_exceed_fraction",
+    "temperature_spread__snippet_exceed_fraction",
+    "temperature_spread__run_q95_fraction",
+    "temperature_spread__run_max_fraction",
+    "temperature_spread__mean_excess_scaled"
+  ],
+  "source_audits": [
+    {
+      "source": "brand2",
+      "archive_sha256": "9fa79298743de34fb84f75286159ce3678717877034fea05c0306a13979bfb47",
+      "extractor_sha256": "bee1de12571bbe84efd5429dce82fa2422764723cc29f1ef9a15773007d766c4",
+      "channel_order": [
+        "volt",
+        "current",
+        "soc",
+        "max_single_volt",
+        "min_single_volt",
+        "max_temp",
+        "min_temp",
+        "timestamp"
+      ],
+      "qc": {
+        "raw": 194245,
+        "inverted_extrema": 1144,
+        "cross_vehicle_duplicates_removed": 239,
+        "clean": 192862
+      },
+      "observed_evs": 49,
+      "shapes": {
+        "car": [
+          192862
+        ],
+        "spread": [
+          192862,
+          128,
+          2
+        ]
+      },
+      "hashes": {
+        "car.npy": "f84dd7f363870bc9fc8a2922b2621d52891040103cc3c19ee8aa5d6f94b32c26",
+        "spread.npy": "7ac3ad0d0be30ca4f9d28e7697f83c53866d23ac96853cc6893f2ba33c11eeaa"
+      }
+    },
+    {
+      "source": "brand3",
+      "archive_sha256": "afb5fb2a762cceb5627c112ed2d8d981590274e7f44239321d64384e317b4fd0",
+      "extractor_sha256": "bee1de12571bbe84efd5429dce82fa2422764723cc29f1ef9a15773007d766c4",
+      "channel_order": [
+        "volt",
+        "current",
+        "soc",
+        "max_single_volt",
+        "min_single_volt",
+        "max_temp",
+        "min_temp",
+        "timestamp"
+      ],
+      "qc": {
+        "raw": 29598,
+        "cross_vehicle_duplicates_removed": 0,
+        "clean": 29598
+      },
+      "observed_evs": 100,
+      "shapes": {
+        "car": [
+          29598
+        ],
+        "spread": [
+          29598,
+          128,
+          2
+        ]
+      },
+      "hashes": {
+        "car.npy": "bb00022c0c688335a29eb87c3c0062cc470060079f7606f6032ff0d18c46a79a",
+        "spread.npy": "4a123d79592bfb285724f05c7786a9ae1df22558694184a3c45aa972138566f6"
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "limitation": "All EVs previously exposed; no independent validation. Brand2 published ID230 has no signals and is outside the pre-existing 49-EV cohort; not newly excluded. Longest runs are sample fractions, not elapsed seconds. No snippet failure timing labels."
+}

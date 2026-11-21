@@ -1,0 +1,8 @@
+{
+  "limits_recomputed_from_raw": 40,
+  "status": "AUDIT_PASS",
+  "selected_evs": 149,
+  "candidate_prediction_rows_checked": 4470,
+  "role_groups_checked": 40,
+  "independent_validation_passed": false
+}

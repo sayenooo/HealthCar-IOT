@@ -1,0 +1,30 @@
+{
+  "brand2": {
+    "missed_by_all_six": [
+      215,
+      219,
+      239,
+      240
+    ],
+    "selected_policy_missed": [
+      243,
+      239,
+      215,
+      240,
+      225,
+      219
+    ],
+    "diagnostic_only": true,
+    "previous_shared_miss_225_found_by": [
+      "transient__logistic"
+    ]
+  },
+  "brand3": {
+    "missed_by_all_six": [],
+    "selected_policy_missed": [
+      405,
+      462
+    ],
+    "diagnostic_only": true
+  }
+}
