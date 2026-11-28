@@ -4,6 +4,7 @@ import os
 import json
 import streamlit as st
 from iot.core import connect
+from iot.measurement_store import init
 
 st.set_page_config(page_title="HealthCar IoT", page_icon="⚡", layout="wide")
 st.title("HealthCar · IoT")
@@ -44,4 +45,25 @@ def view():
     st.subheader("Evidence and decision history")
     st.json([dict(sequence=row["sequence"],received_at=row["received_at"],result=r,agent=d) for row,r,d in reversed(items)],expanded=False)
 
+@st.fragment(run_every="2s")
+def measurements_view():
+    st.subheader("Historical measurement streams")
+    with closing(connect(db_path)) as db:
+        init(db)
+        groups=db.execute("SELECT run_id,stream_id,COUNT(*) AS n FROM iot_measurements GROUP BY run_id,stream_id ORDER BY MAX(received_at) DESC").fetchall()
+        if not groups:
+            st.info("No measurement messages received yet.")
+            return
+        options={(r["run_id"],r["stream_id"]):r["n"] for r in groups}
+        run,stream=st.selectbox("Measurement source",list(options),format_func=lambda k:f"{k[1]} · {k[0][:8]} ({options[k]} records)",key="measurement_source")
+        rows=[json.loads(r["payload"]) for r in db.execute("SELECT payload FROM iot_measurements WHERE run_id=? AND stream_id=? ORDER BY sequence DESC LIMIT 500",(run,stream))]
+    rows.reverse()
+    st.caption(f"{rows[-1]['representation']} · {rows[-1]['clock_basis']} · no new inference")
+    channel=st.selectbox("Measurement channel",list(rows[-1]["measurements"]),key="measurement_channel")
+    st.line_chart([r["measurements"][channel] for r in rows])
+    st.caption("Horizontal axis: replay record order, not a shared physical timeline.")
+    st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],**r["measurements"]) for r in rows[-50:]],use_container_width=True)
+    st.json(rows[-1]["provenance"],expanded=False)
+
+measurements_view()
 view()

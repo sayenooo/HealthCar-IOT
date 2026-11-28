@@ -4,7 +4,7 @@ import json
 import logging
 from iot.core import connect, ingest, TOPIC
 from iot.measurement_store import init, ingest_measurement
-from iot.sensors import TOPIC as MEASUREMENT_TOPIC
+from iot.sensors import TOPIC_PREFIX as MEASUREMENT_PREFIX
 
 def main():
     import paho.mqtt.client as mqtt
@@ -21,7 +21,7 @@ def main():
         if reason.is_failure:
             logging.error("broker connection rejected: %s", reason)
             return
-        client.subscribe([(TOPIC + "+", 1), (MEASUREMENT_TOPIC, 1)])
+        client.subscribe([(TOPIC + "+", 1), (MEASUREMENT_PREFIX + '+', 1)])
     def on_subscribe(client, userdata, mid, reasons, properties):
         if any(reason.is_failure for reason in reasons):
             logging.error("subscription rejected: %s", reasons)
@@ -32,7 +32,7 @@ def main():
             if len(msg.payload) > 1024*1024:
                 raise ValueError("oversized message")
             payload = json.loads(msg.payload)
-            inserted = ingest_measurement(db,payload,msg.topic) if msg.topic == MEASUREMENT_TOPIC else ingest(db,payload,msg.topic)
+            inserted = ingest_measurement(db,payload,msg.topic) if msg.topic.startswith(MEASUREMENT_PREFIX) else ingest(db,payload,msg.topic)
             logging.info("%s %s", "stored" if inserted else "duplicate", msg.topic)
         except Exception:
             logging.exception("REJECTED: event not accepted; inspect the source and subscriber logs")

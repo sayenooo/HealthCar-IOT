@@ -4,27 +4,45 @@ import math
 import re
 from datetime import datetime
 from iot.core import encode,require,utcnow,ID
-from iot.sensors import SCHEMA,TOPIC,SOURCES
+from iot.sensors import SCHEMA,TOPIC_PREFIX,SOURCES,MOTOR_SOURCES,component_for
 
 def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS iot_measurements (
       run_id TEXT NOT NULL, stream_id TEXT NOT NULL, sequence INTEGER NOT NULL,
-      source_clock REAL NOT NULL, identity TEXT NOT NULL, fingerprint TEXT NOT NULL,
+      source_clock NOT NULL, identity TEXT NOT NULL, fingerprint TEXT NOT NULL,
       received_at TEXT NOT NULL, payload TEXT NOT NULL,
       PRIMARY KEY(run_id,stream_id,sequence))""")
     db.commit()
 
 def ingest_measurement(db,msg,topic):
-    require(isinstance(msg,dict) and set(msg)=={"schema_version","component","source","asset_id","stream_id","sequence","source_clock","clock_basis","representation","measurements","provenance","run_id","published_at"},"invalid measurement envelope")
-    require(topic==TOPIC and msg["schema_version"]==SCHEMA and msg["component"]=="battery","invalid measurement topic/schema")
+    require(isinstance(msg,dict),"invalid measurement envelope")
+    expected={"schema_version","component","source","asset_id","stream_id","sequence","source_clock","clock_basis","representation","measurements","provenance","run_id","published_at"}
+    if msg.get("component")=="motor":
+        expected.add("context")
+    require(set(msg)==expected,"invalid measurement envelope")
+    require(msg["schema_version"]==SCHEMA,"invalid measurement schema")
     require(isinstance(msg["source"],str) and msg["source"] in SOURCES,"unknown source")
-    path,basis,representation,fields=SOURCES[msg["source"]]
+    source=msg["source"]
+    require(msg["component"]==component_for(source) and topic==TOPIC_PREFIX+msg["component"],"invalid measurement topic/component")
+    path,basis,representation,fields=SOURCES[source]
     require(msg["clock_basis"]==basis and msg["representation"]==representation,"wrong source semantics")
     for key in ("run_id","stream_id","asset_id"):
         require(isinstance(msg[key],str) and ID.fullmatch(msg[key]),"invalid identity")
     require(msg["stream_id"].startswith(msg["source"]+"_"),"source stream mismatch")
     require(type(msg["sequence"]) is int and msg["sequence"]>=1,"invalid sequence")
-    require(type(msg["source_clock"]) in (int,float) and math.isfinite(msg["source_clock"]) and msg["source_clock"]>=0,"invalid source clock")
+    clock=msg["source_clock"]
+    if source=="paderborn":
+        ctx=msg["context"]
+        require(isinstance(ctx,dict) and set(ctx)=={"source_member","condition_id","source_datetime"} and all(isinstance(v,str) and v for v in ctx.values()),"invalid motor context")
+        require(isinstance(clock,str) and datetime.strptime(ctx["source_datetime"],"%d.%m.%Y %H:%M:%S").isoformat()==clock,"invalid source clock")
+        bearing=msg["stream_id"].removeprefix("paderborn_")
+        require(msg["asset_id"]=="PADERBORN_"+bearing and re.fullmatch(re.escape(bearing+"/"+ctx["condition_id"]+"_"+bearing+"_")+r"[1-9][0-9]*\.mat",ctx["source_member"]),"invalid motor identity")
+    else:
+        require(type(clock) in (int,float) and math.isfinite(clock) and clock>=0,"invalid source clock")
+        if source=="pronostia":
+            ctx=msg["context"]
+            require(isinstance(ctx,dict) and set(ctx)=={"source_file"} and isinstance(ctx["source_file"],str) and re.fullmatch(r"acc_[0-9]{5}\.csv",ctx["source_file"]),"invalid vibration record")
+            require(msg["asset_id"]=="PRONOSTIA_"+msg["stream_id"].removeprefix("pronostia_"),"invalid motor identity")
     require(isinstance(msg["published_at"],str) and datetime.fromisoformat(msg["published_at"]).utcoffset() is not None,"invalid publish timestamp")
     values=msg["measurements"]
     require(isinstance(values,dict) and set(values)==set(fields) and all(type(v) in (float,int) and math.isfinite(v) for v in values.values()),"invalid measurement channels")
@@ -39,9 +57,16 @@ def ingest_measurement(db,msg,topic):
         if old:
             require(old["fingerprint"]==fingerprint,"conflicting measurement duplicate")
             return False
-        last=db.execute("SELECT sequence,source_clock,identity FROM iot_measurements WHERE run_id=? AND stream_id=? ORDER BY sequence DESC LIMIT 1",key[:2]).fetchone()
+        last=db.execute("SELECT sequence,source_clock,identity,payload FROM iot_measurements WHERE run_id=? AND stream_id=? ORDER BY sequence DESC LIMIT 1",key[:2]).fetchone()
         require(msg["sequence"]==(last["sequence"]+1 if last else 1),"measurement sequence gap")
         if last:
-            require(last["identity"]==identity and msg["source_clock"]>last["source_clock"],"measurement identity or clock conflict")
+            require(last["identity"]==identity,"measurement identity conflict")
+            if source=="paderborn":
+                import json
+                prior=json.loads(last["payload"])
+                require((clock,msg["context"]["source_member"])>(prior["source_clock"],prior["context"]["source_member"]),"measurement clock or member conflict")
+                require(not db.execute("SELECT 1 FROM iot_measurements WHERE run_id=? AND stream_id=? AND json_extract(payload,'$.context.source_member')=?",(key[0],key[1],msg["context"]["source_member"])).fetchone(),"duplicate source member")
+            else:
+                require(clock>last["source_clock"],"measurement clock conflict")
         db.execute("INSERT INTO iot_measurements VALUES (?,?,?,?,?,?,?,?)",(*key,msg["source_clock"],identity,fingerprint,utcnow(),encode(msg)))
     return True
