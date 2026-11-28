@@ -21,11 +21,11 @@ SCHEMA = "healthcar.iot.measurement.v1"
 BMW_FIELDS = ("current_a","soc_pct","battery_temp_c","ambient_temp_c","speed_kmh","accel_mps2","voltage_v")
 PADERBORN_FIELDS = tuple(f"{signal}_{stat}" for signal in ("phase_current_1","phase_current_2","vibration_1") for stat in ("centered_rms","kurtosis","crest_factor","band_0_1000_fraction","band_1000_5000_fraction","band_5000_20000_fraction")) + ("nominal_rpm","nominal_torque_nm","nominal_force_n")
 PRONOSTIA_FIELDS = ("horizontal_centered_rms","vertical_centered_rms","horizontal_kurtosis","vertical_kurtosis","horizontal_crest_factor","vertical_crest_factor","rpm","force_n")
-MOTOR_IGBT_FIELDS=("setting_supplyVoltage","setting_gateVoltage","setting_switchingFrequency","setting_dutyCycle","setting_highTemp","gate_q05","gate_q95","on_fraction","vce_on_median","epoch","setting_epoch","capture_index")
+MOTOR_SOURCES = {"paderborn","pronostia"}
+IGBT_FIELDS=("setting_supplyVoltage","setting_gateVoltage","setting_switchingFrequency","setting_dutyCycle","setting_highTemp","gate_q05","gate_q95","on_fraction","vce_on_median","epoch","setting_epoch","capture_index")
 IGBT_PATH="results/modeling_cohort.csv"
 SOURCES = {
-    "igbt": (IGBT_PATH,"session_elapsed_seconds","audited_igbt_capture_features",IGBT_FIELDS),"paderborn","pronostia"}
-SOURCES = {
+    "igbt": (IGBT_PATH,"session_elapsed_seconds","audited_igbt_capture_features",IGBT_FIELDS),
     "paderborn": ("components/motor/results/full_ingestion/paderborn_features.csv.gz","source_measurement_datetime","completed_4s_record_features",PADERBORN_FIELDS),
     "pronostia": ("components/motor/results/full_ingestion/pronostia_features.csv.gz","test_elapsed_seconds","completed_vibration_record_features",PRONOSTIA_FIELDS),
     "bmw": ("components/battery/data/processed/bmw_battery_10s.csv","trip_elapsed_seconds","completed_10s_window",BMW_FIELDS),
