@@ -51,6 +51,8 @@ def ingest_measurement(db,msg,topic):
         require(msg["asset_id"]=="PADERBORN_"+bearing and re.fullmatch(re.escape(bearing+"/"+ctx["condition_id"]+"_"+bearing+"_")+r"[1-9][0-9]*\.mat",ctx["source_member"]),"invalid motor identity")
     else:
         require(type(clock) in (int,float) and math.isfinite(clock) and clock>=0,"invalid source clock")
+        if source=="nasa":
+            require(msg["asset_id"]=="NASA_LAB_"+msg["stream_id"].removeprefix("nasa_") and float(clock).is_integer() and clock==msg["sequence"],"invalid NASA identity or cycle")
         if source=="pronostia":
             ctx=msg["context"]
             require(isinstance(ctx,dict) and set(ctx)=={"source_file"} and isinstance(ctx["source_file"],str) and re.fullmatch(r"acc_[0-9]{5}\.csv",ctx["source_file"]),"invalid vibration record")

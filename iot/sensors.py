@@ -134,7 +134,8 @@ def records(source, root=ROOT, archive=None):
             clock = number(row["window_end_s"])
             require(number(row["sample_count"]) == 100 and math.isclose(number(row["available_time_s"]),clock-.1,abs_tol=1e-7),"incomplete source window")
         else:
-            asset = stream = row["battery_id"]
+            stream = row["battery_id"]
+            asset = "NASA_LAB_"+stream
             clock = number(row["discharge_index"])
             require(clock.is_integer() and clock>=1,"invalid discharge cycle")
         require(bool(asset) and bool(stream) and clock>previous.get(stream,-1),"invalid or reversed source clock")

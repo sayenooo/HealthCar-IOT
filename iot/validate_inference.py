@@ -1,7 +1,7 @@
-"""Archive-backed IoT inference acceptance gate for six source feeds.
+"""Archive-backed IoT inference acceptance gate for seven source feeds.
 
 Run the actual sensor publisher through Mosquitto and the actual subscriber,
-then execute the inference worker twice to verify restart parity. No training,
+then execute the inference worker twice to verify restart parity. NASA reconstructs original fitting folds once; other feeds use frozen artifacts.
 no saved estimates used as input, and no fabricated PASS on missing archives.
 """
 import argparse
@@ -22,6 +22,7 @@ from healthcar.component_results import adapt_result
 ROOT=Path(__file__).resolve().parents[1]
 SPECS={
     "bmw":("battery","results/healthcar_battery_events.jsonl",555,555,6),
+    "nasa":("battery","results/healthcar_battery_events.jsonl",636,1908,0),
     "igbt":("inverter","results/models/inverter_events.jsonl",622,1244,16),
     "paderborn":("motor","results/models/motor_events.jsonl",952,952,80),
     "pronostia":("motor","results/models/motor_events.jsonl",7532,7532,0),
@@ -40,8 +41,8 @@ def compare(actual,reference,path="result"):
         require(type(actual) is type(reference) and actual==reference,path+": value mismatch")
 
 # These counts are pinned in the original 2026-11-13 full component reports.
-REFERENCE_COUNTS={"bmw":555,"igbt":1244,"paderborn":952,"pronostia":7497,"thermal_grid":169208,"charging_grid":401693}
-AVAILABILITY={"pronostia":(7497,35,0),"thermal_grid":(214891,147425,45683),"charging_grid":(401693,2795,0)}
+REFERENCE_COUNTS={"bmw":555,"nasa":1848,"igbt":1244,"paderborn":952,"pronostia":7497,"thermal_grid":169208,"charging_grid":401693}
+AVAILABILITY={"nasa":(1848,60,0),"pronostia":(7497,35,0),"thermal_grid":(214891,147425,45683),"charging_grid":(401693,2795,0)}
 
 def result_key(r,source=None):
     clock=r["timing"]["as_of"]
@@ -52,6 +53,8 @@ def result_key(r,source=None):
 def reference_selected(source,item):
     if source=="bmw":
         return item["task"]=="voltage_monitoring"
+    if source=="nasa":
+        return item["task"]=="lab_soh_forecast"
     if source=="paderborn":
         return item["task"]=="bearing_condition_monitoring"
     if source=="pronostia":
@@ -62,7 +65,9 @@ def reference_selected(source,item):
 
 def check_unmatched(source,r):
     """No reference is not automatically a pass."""
-    if source=="pronostia":
+    if source=="nasa":
+        require(r["status"]=="unavailable" and r["task"]=="lab_soh_forecast" and r["unavailable_reason"]=="warmup","unexpected NASA result")
+    elif source=="pronostia":
         require(r["status"]=="unavailable" and r["task"]=="future_vibration_indicator" and r["unavailable_reason"]=="insufficient_valid_history","unexpected Motor result")
     elif source=="thermal_grid":
         require(r["status"]=="unavailable" or (r["status"]=="available" and r["task"]=="coolant_inlet_temperature_forecast"),"unexpected Thermal monitoring result")

@@ -18,7 +18,7 @@ from iot.sensors import records, component_for, inverter_manifest
 from iot.grid_sensors import manifest
 
 ROOT=Path(__file__).resolve().parents[1]
-SUPPORTED=("bmw","paderborn","pronostia","igbt","thermal_grid","charging_grid")
+SUPPORTED=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid")
 MODE="frozen_model_inference_on_historical_measurements"
 
 def init(db):
@@ -50,6 +50,9 @@ class FrozenModels:
                 # The entire ZIP has already matched the immutable repository pin.
                 name=self.package.registry["archive_root"]+"/EVIDENCE_SHA256.json"
                 self.hashes=json.loads(self.package.zip.read(name))
+                if self.source=="nasa":
+                    from iot.nasa_soh import prepare
+                    self.nasa_params=prepare(self.package,self.hashes)
             elif self.component=="motor":
                 self.hashes=json.loads((ROOT/"components/motor/EVIDENCE_SHA256.json").read_text())
             else:
@@ -78,6 +81,9 @@ class FrozenModels:
             from battery_runtime import BMWVoltageRuntime
             trip=stream.removeprefix("bmw_")
             instance=BMWVoltageRuntime(trip_id=trip,**self.load("results/models/"+trip+".joblib"))
+        elif source=="nasa":
+            from iot.nasa_soh import NASARuntime
+            instance=NASARuntime(stream.removeprefix("nasa_"),self.nasa_params)
         elif source in ("paderborn","pronostia"):
             from motor_runtime import CARDS,PaderbornConditionRuntime,PronostiaForecastRuntime
             bearing=msg["asset_id"].removeprefix(source.upper()+"_")
@@ -111,6 +117,8 @@ class FrozenModels:
         if source=="bmw":
             row.update(trip_id=msg["stream_id"].removeprefix("bmw_"),window_end_s=clock)
             return [runtime.step(row)]
+        if source=="nasa":
+            return runtime.step(msg)
         if source in ("paderborn","pronostia"):
             row["bearing_id"]=msg["asset_id"].removeprefix(source.upper()+"_")
             if source=="pronostia":
