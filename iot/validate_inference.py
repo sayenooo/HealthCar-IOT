@@ -79,7 +79,7 @@ def check_unmatched(source,r):
     else:
         require(False,"unrecognized runtime result")
 
-def references(source,archive):
+def references(source,archive,keys=None):
     _,path,*_=SPECS[source]
     result={}
     with FrozenModels(source,archive) as models:
@@ -88,7 +88,7 @@ def references(source,archive):
         item=json.loads(line)
         if not reference_selected(source,item):
             continue
-        r=adapt_result(item)
+        # Avoid normalizing and retaining hundreds of thousands of unrelated\n        # reference records during a short prefix gate.\n        if keys is not None:\n            clock=item["as_of"]\n            if source=="charging_grid" and isinstance(clock,(int,float)):\n                clock=round(clock,9)\n            if (item["asset_id"],item["source_id"],item["task"],clock,item["horizon"]) not in keys:\n                continue\n        r=adapt_result(item)
         key=result_key(r,source)
         require(key not in result,"duplicate reference")
         result[key]=r
@@ -156,7 +156,8 @@ def verify_prefix_db(db_path,run_id,source,archive,limit):
         require(len(rows)==output_count,"prefix result coverage mismatch")
         # Only compare references keyed to actual source inputs; for forecasts
         # without an archived evaluation target use the explicit unmatched policy.
-        refs=references(source,archive)
+        keys={result_key(json.loads(row["result_json"]),source) for row in rows}
+        refs=references(source,archive,keys)
         counts=Counter()
         seen=set()
         for row in rows:
@@ -193,8 +194,19 @@ def run(source,archive,host,port,work,timeout=7200,limit=None):
         return [sys.executable,"-m",module,*map(str,args)]
     env=dict(os.environ,PYTHONPATH=os.pathsep.join([str(ROOT/"src"),str(ROOT),os.environ.get("PYTHONPATH","")]))
     def invoke(module,*args):
-        result=subprocess.run(command(module,*args),cwd=ROOT,env=env,check=True,capture_output=True,text=True,timeout=timeout)
-        return result.stdout
+        # Keep stderr and stdout even if subprocess exits or times out.
+        # The outer acceptance ledger must point to diagnostic logs.
+        label=module.rsplit(".",1)[-1]
+        if label=="inference" and (work/"inference.stdout.log").exists():
+            label="inference-restart"
+        out_path=work/(label+".stdout.log")
+        err_path=work/(label+".stderr.log")
+        with out_path.open("w",encoding="utf-8") as out, err_path.open("w",encoding="utf-8") as err:
+            try:
+                subprocess.run(command(module,*args),cwd=ROOT,env=env,check=True,stdout=out,stderr=err,timeout=timeout)
+            except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as exc:
+                raise RuntimeError(f"{module} failed; inspect {out_path} and {err_path}") from exc
+        return out_path.read_text(encoding="utf-8",errors="replace")
     with log.open("w",encoding="utf-8") as out:
         worker=subprocess.Popen(command("iot.subscriber","--db",db,"--host",host,"--port",port),cwd=ROOT,env=env,stdout=out,stderr=out)
         try:
