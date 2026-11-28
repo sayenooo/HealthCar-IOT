@@ -2,12 +2,14 @@
 from contextlib import closing
 import json
 import os
+import sqlite3
 import pandas as pd
 import streamlit as st
 from iot.core import connect
 from iot.measurement_store import init
 from iot.inference import init as init_inference
 from iot import dashboard_data as data
+from iot.dashboard_bundle import AcceptanceBundle
 
 LABELS={"battery":"Battery","motor":"Motor","inverter":"Inverter","thermal":"Thermal","charging":"Charging"}
 MODE_LABELS={data.FRESH:"Measurements & new inference",data.ARCHIVED:"Archived result playback"}
@@ -25,9 +27,10 @@ def export(rows):
     # Only the visible, bounded task/horizon selection is exported.
     return json.dumps(rows,ensure_ascii=False,indent=2,allow_nan=False).encode("utf-8")
 
-def render_overview(db,mode):
-    counts=data.overview(db,mode)
-    st.caption("All recorded runs in this evidence mode • separate assets, not a single vehicle")
+def render_overview(db,mode,counts=None):
+    if counts is None:
+        counts=data.overview(db,mode)
+    st.caption("Selected evidence collection • separate assets, not a single vehicle")
     columns=st.columns(4)
     columns[0].metric("Measurements" if mode==data.FRESH else "Components with results",
                       f"{sum(x['measurements'] for x in counts.values()):,}" if mode==data.FRESH else str(sum(x["results"]>0 for x in counts.values())))
@@ -127,11 +130,48 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
             st.json({"result":result,"agent":decision})
         st.download_button("Export visible result history (JSON)",export(rows),file_name="healthcar_selected_history.json",mime="application/json")
 
+def render_selection(db_for_run,mode,component,groups):
+    st.divider()
+    st.header(LABELS[component])
+    if not groups:
+        st.info("No records for this component in the selected evidence mode.")
+        return
+    key=st.selectbox("Source stream / run",list(groups),format_func=lambda k:f"{k[1]} · run {k[0][:8]}",key="stream_"+mode+"_"+component)
+    run,stream=key
+    db=db_for_run(run)
+    item=groups[key]
+    st.caption(f"{item['measurements']:,} measurements · {item['results']:,} model results")
+    render_measurements(data.measurement_rows(db,mode,run,stream))
+    tasks=data.task_options(db,mode,run,stream)
+    if not tasks:
+        st.info("No model results yet. Start the frozen inference worker for this measurement run.")
+        return
+    task,horizon=st.selectbox("Model task / horizon",tasks,format_func=lambda k:k[0].replace("_"," ")+" · horizon "+k[1],key="task_"+mode+"_"+run+"_"+stream)
+    rows=data.result_rows(db,mode,run,stream,task,horizon)
+    if not rows:
+        st.info("No result records for the selected task.")
+        return
+    state,events=data.advisories(db,mode,run,stream,task,horizon)
+    render_results(rows,mode,run,stream,task,horizon,state,events)
+
 def main():
     st.set_page_config(page_title="HealthCar IoT",page_icon="⚡",layout="wide")
     st.title("HealthCar")
     st.caption("EV health monitoring · Research telemetry · Agentic AI")
     st.info("Historical source replay, not a live connected vehicle. The five components use separate research assets.")
+    directory=os.environ.get("HEALTHCAR_IOT_ACCEPTANCE_DIR")
+    if directory:
+        st.sidebar.caption("Completed acceptance · read-only")
+        component=st.sidebar.radio("Component",data.COMPONENTS,format_func=LABELS.get)
+        st.sidebar.button("Refresh dashboard")
+        try:
+            with AcceptanceBundle(directory) as bundle:
+                st.caption("Full acceptance report: 8/8 source gates passed · revision "+bundle.report["revision"][:7])
+                render_overview(None,data.FRESH,bundle.overview())
+                render_selection(bundle.connection,data.FRESH,component,bundle.streams(component))
+        except (OSError,ValueError,sqlite3.Error) as exc:
+            st.error("Unable to open verified acceptance bundle: "+str(exc))
+        return
     path=os.environ.get("HEALTHCAR_IOT_DB","healthcar_iot.sqlite3")
     with closing(connect(path)) as db:
         init(db)
@@ -144,31 +184,9 @@ def main():
     @st.fragment(run_every="5s" if auto else None)
     def panel():
         with closing(connect(path)) as db:
-            # A consistent read snapshot for counts, selections and history.
             db.execute("BEGIN")
             render_overview(db,mode)
-            st.divider()
-            st.header(LABELS[component])
-            groups=data.streams(db,mode,component)
-            if not groups:
-                st.info("No records for this component in the selected evidence mode.")
-                return
-            key=st.selectbox("Source stream / run",list(groups),format_func=lambda k:f"{k[1]} · run {k[0][:8]}",key="stream_"+mode+"_"+component)
-            run,stream=key
-            item=groups[key]
-            st.caption(f"{item['measurements']:,} measurements · {item['results']:,} model results")
-            render_measurements(data.measurement_rows(db,mode,run,stream))
-            tasks=data.task_options(db,mode,run,stream)
-            if not tasks:
-                st.info("No model results yet. Start the frozen inference worker for this measurement run.")
-                return
-            task,horizon=st.selectbox("Model task / horizon",tasks,format_func=lambda k:k[0].replace("_"," ")+" · horizon "+k[1],key="task_"+mode+"_"+run+"_"+stream)
-            rows=data.result_rows(db,mode,run,stream,task,horizon)
-            if not rows:
-                st.info("No result records for the selected task.")
-                return
-            state,events=data.advisories(db,mode,run,stream,task,horizon)
-            render_results(rows,mode,run,stream,task,horizon,state,events)
+            render_selection(lambda run:db,mode,component,data.streams(db,mode,component))
     panel()
 
 if __name__=="__main__":
