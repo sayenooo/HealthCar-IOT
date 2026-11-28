@@ -13,6 +13,7 @@ from iot.core import utcnow
 from iot.packages import ROOT
 
 SOURCES=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid","session_risk")
+PREFIX_LIMITS={"bmw":30,"nasa":30,"paderborn":30,"pronostia":30,"igbt":40,"thermal_grid":300,"charging_grid":100,"session_risk":12000}
 DEPENDENCIES=("paho.mqtt.client","numpy","pandas","scipy","sklearn","joblib","pyarrow","thrift","streamlit","matplotlib")
 
 def preflight(directory,host,port):
@@ -62,7 +63,9 @@ def main():
     parser.add_argument("--host",default="127.0.0.1")
     parser.add_argument("--port",type=int,default=1883)
     parser.add_argument("--timeout",type=int,default=7200)
-    parser.add_argument("--preflight-only",action="store_true")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--preflight-only",action="store_true")
+    modes.add_argument("--prefix",action="store_true",help="Run bounded original-source gates before full acceptance")
     args=parser.parse_args()
     work=args.work_dir.resolve()
     work.mkdir(parents=True,exist_ok=False)
@@ -75,7 +78,7 @@ def main():
         dirty=True
     ledger=dict(status="running",started_at=utcnow(),revision=revision,tracked_changes=dirty,
                 scope="eight historical measurement feeds; excludes physical vehicle diagnosis",
-                gates={s:{"status":"pending"} for s in SOURCES})
+                validation_mode="prefix" if args.prefix else "full",gates={s:{"status":"pending"} for s in SOURCES})
     write(report,ledger)
     checks,archives=preflight(args.packages.resolve(),args.host,args.port)
     checks["clean_git_revision"]=dict(passed=bool(revision) and not dirty)
@@ -99,21 +102,25 @@ def main():
         cmd=[sys.executable,"-m","iot.validate_inference","--source",source,
              "--archive",str(archives[component]),"--work-dir",str(stage),
              "--host",args.host,"--port",str(args.port),"--timeout",str(args.timeout)]
+        if args.prefix:
+            cmd+=["--limit",str(PREFIX_LIMITS[source])]
         with (work/(source+".log")).open("w",encoding="utf-8") as log:
             try:
                 result=subprocess.run(cmd,cwd=ROOT,env=env,stdout=log,stderr=log,check=False)
                 summary=json.loads((stage/"summary.json").read_text()) if result.returncode==0 else {}
-                if result.returncode!=0 or not validate_summary(source,summary):
+                valid=(summary.get("status")=="prefix_passed" and summary.get("source")==source and summary.get("received")==PREFIX_LIMITS[source] and summary.get("reference_matches",0)>0 and summary.get("available",0)>0 and summary.get("restart_parity") is True) if args.prefix else validate_summary(source,summary)
+                if result.returncode!=0 or not valid:
                     ledger["gates"][source]={"status":"failed","returncode":result.returncode}
                 else:
                     ledger["gates"][source]=summary
             except (OSError,ValueError) as exc:
                 ledger["gates"][source]={"status":"failed","error":str(exc)}
         write(report,ledger)
-    ledger.update(status="passed" if all(g["status"]=="passed" for g in ledger["gates"].values()) else "failed",finished_at=utcnow())
+    success="prefix_passed" if args.prefix else "passed"
+    ledger.update(status=success if all(g["status"]==success for g in ledger["gates"].values()) else "failed",finished_at=utcnow())
     write(report,ledger)
     print(json.dumps(ledger,indent=2))
-    return 0 if ledger["status"]=="passed" else 1
+    return 0 if ledger["status"]==success else 1
 
 if __name__=="__main__":
     sys.exit(main())

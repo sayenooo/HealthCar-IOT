@@ -16,7 +16,9 @@ import sys
 import tempfile
 import time
 from iot.core import connect,require
-from iot.inference import FrozenModels
+from iot.inference import FrozenModels, MODE
+from iot.sensors import records
+from itertools import islice
 from healthcar.component_results import adapt_result
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -135,7 +137,55 @@ def verify_db(db_path,run_id,source,archive):
     finally:
         db.close()
 
-def run(source,archive,host,port,work,timeout=7200):
+def verify_prefix_db(db_path,run_id,source,archive,limit):
+    """Check a real causal prefix, never promote it to a complete source PASS."""
+    from iot.core import encode
+    expected=list(islice(records(source,archive=archive),limit))
+    require(len(expected)==limit,"source prefix too short")
+    db=connect(db_path)
+    try:
+        rows=db.execute("SELECT payload FROM iot_measurements WHERE run_id=? ORDER BY rowid",(run_id,)).fetchall()
+        require(len(rows)==limit,"incomplete prefix delivery")
+        for row,ref in zip(rows,expected):
+            message=json.loads(row["payload"])
+            require(encode({k:v for k,v in message.items() if k not in ("run_id","published_at")})==encode(ref),"prefix source mismatch")
+        per_input={"bmw":1,"nasa":3,"igbt":2,"paderborn":1,"pronostia":1,"thermal_grid":4,"charging_grid":2}
+        output_count=sum(int(x["context"]["kind"]=="start") for x in expected) if source=="session_risk" else limit*per_input[source]
+        require(output_count>0,"prefix contains no prediction-producing inputs; increase limit")
+        rows=db.execute("SELECT * FROM iot_inference WHERE run_id=?",(run_id,)).fetchall()
+        require(len(rows)==output_count,"prefix result coverage mismatch")
+        # Only compare references keyed to actual source inputs; for forecasts
+        # without an archived evaluation target use the explicit unmatched policy.
+        refs=references(source,archive)
+        counts=Counter()
+        seen=set()
+        for row in rows:
+            result=json.loads(row["result_json"])
+            decision=json.loads(row["decision_json"])
+            key=result_key(result,source)
+            require(key not in seen,"duplicate prefix result key")
+            seen.add(key)
+            if key in refs:
+                compare(result,refs[key])
+                counts["matches"]+=1
+            else:
+                check_unmatched(source,result)
+                counts["additional"]+=int(result["status"]=="available")
+            require(decision["informational_only"] is True and result["physical_failure_probability"] is None,"invalid research scope")
+            if result["decision"]["notification"]:
+                require(decision["action"]=="early_warning","missing warning")
+                counts["notifications"]+=1
+            counts[result["status"]]+=1
+        require(counts["available"]>0 and counts["matches"]>0,"prefix has no comparable available inference; increase limit")
+        notifications=db.execute("SELECT COUNT(*) FROM iot_advisory_log WHERE mode=? AND run_id=? AND transition='model_notification'",(MODE,run_id)).fetchone()[0]
+        require(notifications==counts["notifications"],"prefix notification mismatch")
+        return dict(source=source,received=limit,results=output_count,available=counts["available"],unavailable=counts["unavailable"],notifications=counts["notifications"],reference_matches=counts["matches"],additional_causal_forecasts=counts["additional"],numeric_atol=1e-9)
+    finally:
+        db.close()
+
+def run(source,archive,host,port,work,timeout=7200,limit=None):
+    require(limit is None or 0<limit<SPECS[source][2],"prefix limit must be positive and smaller than full source")
+    target=limit if limit is not None else SPECS[source][2]
     work.mkdir(parents=True,exist_ok=False)
     db=work/"iot.sqlite3"
     log=work/"subscriber.log"
@@ -155,7 +205,8 @@ def run(source,archive,host,port,work,timeout=7200):
                 time.sleep(.1)
             else:
                 raise RuntimeError("subscriber not ready")
-            stdout=invoke("iot.sensors","--source",source,"--archive",archive,"--host",host,"--port",port,"--delay",0)
+            prefix_args=("--limit",limit) if limit is not None else ()
+            stdout=invoke("iot.sensors","--source",source,"--archive",archive,"--host",host,"--port",port,"--delay",0,*prefix_args)
             run_id=re.search(r"run_id=([a-f0-9]+)",stdout)
             require(run_id is not None,"missing run id")
             run_id=run_id.group(1)
@@ -165,19 +216,23 @@ def run(source,archive,host,port,work,timeout=7200):
                     n=con.execute("SELECT COUNT(*) FROM iot_measurements WHERE run_id=?",(run_id,)).fetchone()[0]
                 finally:
                     con.close()
-                if n==SPECS[source][2]:
+                if n==target:
                     break
                 time.sleep(.1)
             else:
                 raise RuntimeError("incomplete MQTT delivery")
             require("REJECTED" not in log.read_text(encoding="utf-8"),"subscriber rejected a message")
             args=("--db",db,"--source",source,"--archive",archive,"--run-id",run_id,"--once")
+            if limit is not None:
+                args+=("--source-limit",limit)
+            def verify():
+                return verify_db(db,run_id,source,archive) if limit is None else verify_prefix_db(db,run_id,source,archive,limit)
             (work/"inference.log").write_text(invoke("iot.inference",*args),encoding="utf-8")
-            result=verify_db(db,run_id,source,archive)
+            result=verify()
             restart=invoke("iot.inference",*args)
-            require(all(x.endswith("new_results=0") for x in restart.splitlines() if "new_results=" in x) and restart.count("new_results=")==SPECS[source][2],"restart parity incomplete")
-            verify_db(db,run_id,source,archive)
-            result.update(status="passed",run_id=run_id,restart_parity=True,scope="historical source-specific research inference")
+            require(all(x.endswith("new_results=0") for x in restart.splitlines() if "new_results=" in x) and restart.count("new_results=")==target,"restart parity incomplete")
+            verify()
+            result.update(status="passed" if limit is None else "prefix_passed",run_id=run_id,restart_parity=True,scope="historical source-specific research inference")
             (work/"summary.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
             return result
         finally:
@@ -192,8 +247,9 @@ def main():
     p.add_argument("--host",default="127.0.0.1")
     p.add_argument("--port",type=int,default=1883)
     p.add_argument("--timeout",type=int,default=7200,help="Per subprocess timeout in seconds")
+    p.add_argument("--limit",type=int,help="Validate an exact initial source prefix; never counts as full PASS")
     args=p.parse_args()
-    print(json.dumps(run(args.source,args.archive.resolve(),args.host,args.port,args.work_dir.resolve(),args.timeout),indent=2))
+    print(json.dumps(run(args.source,args.archive.resolve(),args.host,args.port,args.work_dir.resolve(),args.timeout,args.limit),indent=2))
 
 if __name__=="__main__":
     main()

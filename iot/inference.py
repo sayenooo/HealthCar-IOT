@@ -4,6 +4,7 @@ One worker per selected source/run. On restart it rebuilds causal runtime state
 from the accepted prefix and verifies previously persisted results.
 """
 import argparse
+from itertools import islice
 import io
 import json
 import sys
@@ -140,9 +141,13 @@ class FrozenModels:
         result=runtime.step(row)
         return [result["monitoring"],result["expectation"]]
 
-def index_source(source,archive):
+def index_source(source,archive,limit=None):
     # Compare each received payload to exact verified source rows, not only claimed hashes.
-    return {(r["stream_id"],r["sequence"]):encode(r) for r in records(source,archive=archive)}
+    rows=records(source,archive=archive)
+    if limit is not None:
+        require(type(limit) is int and limit>0,"invalid source limit")
+        rows=islice(rows,limit)
+    return {(r["stream_id"],r["sequence"]):encode(r) for r in rows}
 
 def accept(db,msg,models,expected):
     key=(msg["stream_id"],msg["sequence"])
@@ -191,8 +196,9 @@ def main():
     p.add_argument("--archive",type=Path,required=True)
     p.add_argument("--run-id",required=True)
     p.add_argument("--once",action="store_true",help="process current accepted prefix and exit")
+    p.add_argument("--source-limit",type=int,help="Restrict verified source index to exact initial prefix")
     args=p.parse_args()
-    expected=index_source(args.source,args.archive)
+    expected=index_source(args.source,args.archive,args.source_limit)
     db=connect(args.db)
     init_measurements(db)
     init(db)
