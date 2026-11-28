@@ -7,7 +7,7 @@ Project submission hub for the course. Open the architecture, implementation and
 | Material | Location / status |
 |---|---|
 | System architecture (GitHub-rendered Mermaid) | [Implemented architecture](../iot/SYSTEM_ARCHITECTURE.md) |
-| Academic architecture image (PNG/SVG) | Prepared separately; upload to this folder |
+| Academic architecture image | [SVG — view or download](HealthCar_Academic_Architecture.svg); PNG prepared separately |
 | Final report (DOCX) | Prepared separately; upload to this folder |
 | Final presentation (PPTX) | Prepared separately; upload to this folder |
 | Defense speech and Q&A | [DEFENSE.md](DEFENSE.md) |
@@ -16,10 +16,13 @@ Project submission hub for the course. Open the architecture, implementation and
 | Dashboard browser evidence | [DASHBOARD_V3.md](../iot/DASHBOARD_V3.md) |
 | Live demo and rehearsal evidence | [DEMO_RUNBOOK.md](../iot/DEMO_RUNBOOK.md) |
 
+## Academic architecture preview
+
+![HealthCar academic system architecture](HealthCar_Academic_Architecture.svg)
+
 ## Submission files to add
 
 - `HealthCar_Academic_Architecture.png`
-- `HealthCar_Academic_Architecture.svg`
 - `HealthCar_IOT_Final_Report_Academic.docx`
 - `HealthCar_IOT_Final_Presentation.pptx`
 

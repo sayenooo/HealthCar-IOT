@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="HealthCar IoT implemented system architecture">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#167E72"/></marker><marker id="muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#6C8299"/></marker></defs>
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<rect x="48" y="38" width="8" height="89" rx="4" fill="#167E72" stroke="none" stroke-width="1.5"/>
+<text x="75" y="78" font-family="Lato, sans-serif" font-size="46" font-weight="800" fill="#13283E" text-anchor="start">HealthCar-IOT</text>
+<text x="77" y="116" font-family="Lato, sans-serif" font-size="25" font-weight="400" fill="#4D6074" text-anchor="start">EV health monitoring &amp; predictive maintenance  /  Implemented system architecture</text>
+<rect x="1528" y="48" width="344" height="47" rx="12" fill="#E2F3EB" stroke="#91C6AC" stroke-width="1.5"/>
+<text x="1700" y="78" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#176E52" text-anchor="middle">8/8 FULL E2E VALIDATION</text>
+<path d="M408 265 H454" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M674 335 V365" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M674 555 V585" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M894 742 H922 V327 H952" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1162 518 V548" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1372 720 H1430" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M454 485 H433 V902 H1650 V850" fill="none" stroke="#6C8299" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 7" marker-end="url(#muted)"/>
+<rect x="48" y="165" width="360" height="685" rx="20" fill="#E7F1FB" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="66" y="183" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="84.5" y="207" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">01</text>
+<text x="115" y="207" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">Virtual sensors</text>
+<text x="69" y="239" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4D6074" text-anchor="start">Historical datasets as sensor replicas</text>
+<text x="69" y="264" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4D6074" text-anchor="start">8 source feeds · separate assets</text>
+<rect x="68" y="292" width="320" height="82" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="83" y="320" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Battery</text>
+<text x="83" y="344" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">BMW voltage · NASA capacity</text>
+<rect x="68" y="392" width="320" height="82" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="83" y="420" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Motor</text>
+<text x="83" y="444" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Paderborn · PRONOSTIA</text>
+<rect x="68" y="492" width="320" height="82" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="83" y="520" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Inverter</text>
+<text x="83" y="544" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">NASA IGBT test captures</text>
+<rect x="68" y="592" width="320" height="82" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="83" y="620" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Thermal</text>
+<text x="83" y="644" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">TUM CUPRA Born telemetry</text>
+<rect x="68" y="692" width="320" height="82" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="83" y="720" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Charging</text>
+<text x="83" y="744" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Current recordings · session events</text>
+<text x="68" y="819" font-family="Lato, sans-serif" font-size="17" font-weight="400" fill="#52687D" text-anchor="start">Prepared measurements / features</text>
+<rect x="454" y="165" width="440" height="170" rx="20" fill="#E5F6F7" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="472" y="183" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="490.5" y="207" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">02</text>
+<text x="521" y="207" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">IoT communication</text>
+<rect x="474" y="230" width="400" height="82" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="489" y="258" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">MQTT · Mosquitto</text>
+<text x="489" y="282" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Publisher → broker → subscriber</text>
+<text x="489" y="303" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Local broker · QoS 1</text>
+<rect x="454" y="365" width="440" height="190" rx="20" fill="#EEF1F5" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="472" y="383" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="490.5" y="407" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">03</text>
+<text x="521" y="407" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">Data processing</text>
+<text x="475" y="439" font-family="Lato, sans-serif" font-size="19" font-weight="400" fill="#4D6074" text-anchor="start">Schema, identity &amp; sequence validation</text>
+<text x="475" y="469" font-family="Lato, sans-serif" font-size="19" font-weight="400" fill="#4D6074" text-anchor="start">SQLite measurement persistence</text>
+<text x="475" y="499" font-family="Lato, sans-serif" font-size="19" font-weight="400" fill="#4D6074" text-anchor="start">Exact source verification · causal inputs</text>
+<rect x="454" y="585" width="440" height="265" rx="20" fill="#F0EAF9" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="472" y="603" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="490.5" y="627" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">04</text>
+<text x="521" y="627" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">ML inference engine</text>
+<rect x="474" y="650" width="400" height="65" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="489" y="678" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">A · Health monitoring</text>
+<text x="489" y="702" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Current assessment / classification</text>
+<rect x="474" y="727" width="400" height="65" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="489" y="755" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">B · Predictive maintenance</text>
+<text x="489" y="779" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Future indicators / event-specific risk</text>
+<text x="475" y="826" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="start">11 tasks · verified research packages</text>
+<rect x="952" y="165" width="420" height="353" rx="20" fill="#E7F5EB" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="970" y="183" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="988.5" y="207" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">05</text>
+<text x="1019" y="207" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">Agentic AI</text>
+<text x="973" y="239" font-family="Lato, sans-serif" font-size="19" font-weight="400" fill="#4D6074" text-anchor="start">Contextual advisory agent</text>
+<text x="973" y="264" font-family="Lato, sans-serif" font-size="19" font-weight="400" fill="#4D6074" text-anchor="start">Recent 5 compatible results</text>
+<rect x="973" y="304" width="111" height="46" rx="10" fill="#E1F2E7" stroke="#9BC8B4" stroke-width="1.5"/>
+<text x="1028.5" y="333" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#174D40" text-anchor="middle">Observe</text>
+<rect x="1102" y="304" width="111" height="46" rx="10" fill="#E1F2E7" stroke="#9BC8B4" stroke-width="1.5"/>
+<text x="1157.5" y="333" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#174D40" text-anchor="middle">Analyze</text>
+<rect x="1231" y="304" width="120" height="46" rx="10" fill="#E1F2E7" stroke="#9BC8B4" stroke-width="1.5"/>
+<text x="1291.0" y="333" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#174D40" text-anchor="middle">Decide</text>
+<rect x="973" y="381" width="160" height="46" rx="10" fill="#E1F2E7" stroke="#9BC8B4" stroke-width="1.5"/>
+<text x="1053.0" y="410" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#174D40" text-anchor="middle">Reassess</text>
+<rect x="1191" y="381" width="160" height="46" rx="10" fill="#E1F2E7" stroke="#9BC8B4" stroke-width="1.5"/>
+<text x="1271.0" y="410" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#174D40" text-anchor="middle">Act</text>
+<path d="M1084 327 H1102" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1213 327 H1231" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1291 350 V381" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1191 404 H1133" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M973 404 H961 V327 H973" fill="none" stroke="#167E72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="973" y="467" font-family="Lato, sans-serif" font-size="17" font-weight="400" fill="#4D6074" text-anchor="start">Deterministic policy · no LLM</text>
+<text x="973" y="490" font-family="Lato, sans-serif" font-size="17" font-weight="400" fill="#4D6074" text-anchor="start">Reassess on the next valid result</text>
+<rect x="952" y="548" width="420" height="302" rx="20" fill="#FFF0DF" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="970" y="566" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="988.5" y="590" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">06</text>
+<text x="1019" y="590" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">Decisions &amp; evidence</text>
+<rect x="973" y="606" width="7" height="7" rx="3" fill="#B04B2B" stroke="none" stroke-width="1.5"/>
+<text x="992" y="619" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#B04B2B" text-anchor="start">Early warning</text>
+<rect x="973" y="643" width="7" height="7" rx="3" fill="#916415" stroke="none" stroke-width="1.5"/>
+<text x="992" y="656" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#916415" text-anchor="start">Recommend inspection</text>
+<rect x="973" y="680" width="7" height="7" rx="3" fill="#356B90" stroke="none" stroke-width="1.5"/>
+<text x="992" y="693" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#356B90" text-anchor="start">Continue monitoring</text>
+<rect x="973" y="717" width="7" height="7" rx="3" fill="#356B90" stroke="none" stroke-width="1.5"/>
+<text x="992" y="730" font-family="Lato, sans-serif" font-size="19" font-weight="700" fill="#356B90" text-anchor="start">Request observations</text>
+<rect x="972" y="760" width="380" height="67" rx="10" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="985" y="783" font-family="Lato, sans-serif" font-size="17" font-weight="400" fill="#4D6074" text-anchor="start">Signal lifecycle · SQLite history</text>
+<text x="985" y="806" font-family="Lato, sans-serif" font-size="17" font-weight="400" fill="#4D6074" text-anchor="start">Atomic model results + agent decisions</text>
+<rect x="1430" y="165" width="442" height="685" rx="20" fill="#E7F1FB" stroke="#CBD6E0" stroke-width="1.5"/>
+<rect x="1448" y="183" width="37" height="34" rx="9" fill="#D6EAE6" stroke="none" stroke-width="1.5"/>
+<text x="1466.5" y="207" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="#167E72" text-anchor="middle">07</text>
+<text x="1497" y="207" font-family="Lato, sans-serif" font-size="25" font-weight="700" fill="#14283F" text-anchor="start">Unified dashboard</text>
+<text x="1451" y="239" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4D6074" text-anchor="start">Streamlit · read-only research view</text>
+<text x="1451" y="264" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4D6074" text-anchor="start">Federates eight accepted databases</text>
+<rect x="1450" y="292" width="402" height="90" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="1465" y="320" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Overview</text>
+<text x="1465" y="344" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Five component domains · coverage</text>
+<rect x="1450" y="401" width="402" height="90" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="1465" y="429" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">Monitoring</text>
+<text x="1465" y="453" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Telemetry · model outputs · horizons</text>
+<rect x="1450" y="510" width="402" height="90" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="1465" y="538" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">AI Agent</text>
+<text x="1465" y="562" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Recommendations · signal lifecycle</text>
+<rect x="1450" y="619" width="402" height="90" rx="12" fill="#FFFFFF" stroke="#BBC9D7" stroke-width="1.5"/>
+<text x="1465" y="647" font-family="Lato, sans-serif" font-size="20" font-weight="700" fill="#193047" text-anchor="start">History</text>
+<text x="1465" y="671" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Source provenance · JSON export</text>
+<rect x="1450" y="744" width="402" height="80" rx="12" fill="#DFF0E8" stroke="#91BBA9" stroke-width="1.5"/>
+<text x="1467" y="772" font-family="Lato, sans-serif" font-size="22" font-weight="700" fill="#176E52" text-anchor="start">Research user</text>
+<text x="1467" y="799" font-family="Lato, sans-serif" font-size="16" font-weight="400" fill="#4D6074" text-anchor="start">Informational guidance · no vehicle control</text>
+<rect x="673" y="886" width="574" height="29" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<text x="960" y="907" font-family="Lato, sans-serif" font-size="17" font-weight="400" fill="#546A80" text-anchor="middle">Persisted measurements → read-only dashboard</text>
+<line x1="48" y1="938" x2="1872" y2="938" stroke="#CBD6E0" stroke-width="1.5"/>
+<text x="68" y="977" font-family="Lato, sans-serif" font-size="31" font-weight="700" fill="#167E72" text-anchor="start">900,033</text>
+<text x="68" y="1004" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4C6073" text-anchor="start">Input events</text>
+<text x="432" y="977" font-family="Lato, sans-serif" font-size="31" font-weight="700" fill="#167E72" text-anchor="start">934,836</text>
+<text x="432" y="1004" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4C6073" text-anchor="start">Model results</text>
+<text x="796" y="977" font-family="Lato, sans-serif" font-size="31" font-weight="700" fill="#167E72" text-anchor="start">738,838</text>
+<text x="796" y="1004" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4C6073" text-anchor="start">Reference matches</text>
+<text x="1160" y="977" font-family="Lato, sans-serif" font-size="31" font-weight="700" fill="#167E72" text-anchor="start">15,328</text>
+<text x="1160" y="1004" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4C6073" text-anchor="start">Model notifications</text>
+<text x="1524" y="977" font-family="Lato, sans-serif" font-size="31" font-weight="700" fill="#167E72" text-anchor="start">8/8</text>
+<text x="1524" y="1004" font-family="Lato, sans-serif" font-size="18" font-weight="400" fill="#4C6073" text-anchor="start">Restart parity</text>
+<text x="68" y="1046" font-family="Lato, sans-serif" font-size="19" font-weight="400" fill="#4D6074" text-anchor="start">Scope: historical research integration; no synchronized physical EV or validated physical-failure diagnosis. Counts are not model accuracy.</text>
+</svg>
