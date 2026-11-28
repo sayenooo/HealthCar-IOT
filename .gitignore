@@ -12,3 +12,12 @@ results/telemetry_demo/
 *.log
 # Legacy intermediate omitted from the curated EV checkpoint.
 components/battery/ev_validation/data/processed/brand1_snippet_features.npz
+
+# Local IoT execution environments and generated evidence (never commit bulk data).
+/.venv-iot/
+/validation-*/
+/demo-paderborn-*/
+/healthcar_iot.sqlite3
+/healthcar_iot.sqlite3-wal
+/healthcar_iot.sqlite3-shm
+/healthcar_selected_history.json

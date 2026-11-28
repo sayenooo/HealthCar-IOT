@@ -1,4 +1,39 @@
-# HealthCar
+# HealthCar-IOT
+
+**EV health monitoring · Predictive maintenance · Contextual Agentic AI**
+
+Semester-project research prototype using eight historical measurement feeds across five EV component domains, MQTT QoS 1, source-specific inference, a deterministic advisory agent and a unified Streamlit dashboard.
+
+## Semester project checkpoint — 28 November 2026
+
+| Verification | Observed result |
+|---|---:|
+| Full historical source gates | 8/8 passed |
+| Input events | 900,033 |
+| Model results | 934,836 |
+| Reference matches (absolute tolerance 1e-9) | 738,838 |
+| Model notification flags | 15,328 |
+| Restart parity | 8/8 passed |
+| Fresh Paderborn defense demo | 30 inputs, 30 matching outputs, 2 notifications, restart parity |
+| Representative dashboard browser acceptance | Passed |
+
+These are integration and reproduction counts, not accuracy or validated physical vehicle failure detection. The five domains contain separate research assets, not one synchronized EV. The agent provides informational advice only.
+
+## Start here
+
+- [IoT setup and quick start](iot/README.md)
+- [Implemented system architecture](iot/SYSTEM_ARCHITECTURE.md)
+- [Full Windows acceptance](iot/FULL_ACCEPTANCE_2026-11-28.md)
+- [Dashboard verification](iot/DASHBOARD_V3.md)
+- [Defense demonstration and fresh replay](iot/DEMO_RUNBOOK.md)
+- [Semester release notes](iot/SEMESTER_RELEASE.md)
+
+The original component research remains preserved below as historical background. Its independent physical-EV research gates are separate from the completed IoT software acceptance.
+
+---
+
+## Original HealthCar research checkpoint (historical)
+
 
 > **Development update — 13 November 2026:** New original-source G5
 > orchestration, source-aware verification, and Thermal full stateful

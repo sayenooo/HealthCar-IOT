@@ -47,4 +47,10 @@ Start the bounded demo before the talk if the rehearsal indicates that the class
 
 ## Important limitations
 
-The agent is a deterministic contextual advisory policy with a five-result window, not an LLM. The Paderborn example is laboratory bearing classification, not physical EV motor diagnosis. All forecasts and notifications preserve the source-specific original model scope. The bounded replay is not a replacement for the full acceptance gate. The script requires Windows rehearsal before its first demonstrated PASS.
+The agent is a deterministic contextual advisory policy with a five-result window, not an LLM. The Paderborn example is laboratory bearing classification, not physical EV motor diagnosis. All forecasts and notifications preserve the source-specific original model scope. The bounded replay is not a replacement for the full acceptance gate. The Windows rehearsal passed as documented below.
+
+## Windows rehearsal — 28 November 2026
+
+User-supplied terminal output on revision 762c951: Mosquitto container running, source paderborn, run_id fac40927c2354b8f86baad0528cfdc7c, 30 received, 30 available results, 0 unavailable, 30 reference matches, 2 notifications, 0 additional causal forecasts, absolute tolerance 1e-9, status prefix_passed, restart_parity true. The wrapper printed DEMO PREFIX PASS. This is a separate fresh bounded run, not a new full acceptance. Optional demo dashboard on port 8503 was not manually exercised in this rehearsal.
+
+CI on 762c951: IoT smoke and research integrity passed on push and PR (46145058326, 46145058321, 46145052297, 46145052345).
