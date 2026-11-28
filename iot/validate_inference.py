@@ -1,4 +1,4 @@
-"""Archive-backed IoT inference acceptance gate for seven source feeds.
+"""Archive-backed IoT inference acceptance gate for eight source feeds.
 
 Run the actual sensor publisher through Mosquitto and the actual subscriber,
 then execute the inference worker twice to verify restart parity. NASA reconstructs original fitting folds once; other feeds use frozen artifacts.
@@ -28,6 +28,7 @@ SPECS={
     "pronostia":("motor","results/models/motor_events.jsonl",7532,7532,0),
     "thermal_grid":("thermal","results/healthcar_common_results.jsonl",90579,362316,206),
     "charging_grid":("charging","results/monitoring/healthcar_charging_results.jsonl",202244,404488,235),
+    "session_risk":("charging","results/session_risk/healthcar_session_risk_results.jsonl",596913,155841,14785),
 }
 
 def compare(actual,reference,path="result"):
@@ -41,8 +42,8 @@ def compare(actual,reference,path="result"):
         require(type(actual) is type(reference) and actual==reference,path+": value mismatch")
 
 # These counts are pinned in the original 2026-11-13 full component reports.
-REFERENCE_COUNTS={"bmw":555,"nasa":1848,"igbt":1244,"paderborn":952,"pronostia":7497,"thermal_grid":169208,"charging_grid":401693}
-AVAILABILITY={"nasa":(1848,60,0),"pronostia":(7497,35,0),"thermal_grid":(214891,147425,45683),"charging_grid":(401693,2795,0)}
+REFERENCE_COUNTS={"bmw":555,"nasa":1848,"igbt":1244,"paderborn":952,"pronostia":7497,"thermal_grid":169208,"charging_grid":401693,"session_risk":155841}
+AVAILABILITY={"session_risk":(155841,0,0),"nasa":(1848,60,0),"pronostia":(7497,35,0),"thermal_grid":(214891,147425,45683),"charging_grid":(401693,2795,0)}
 
 def result_key(r,source=None):
     clock=r["timing"]["as_of"]
@@ -99,6 +100,9 @@ def verify_db(db_path,run_id,source,archive):
     try:
         received=db.execute("SELECT COUNT(*) FROM iot_measurements WHERE run_id=?",(run_id,)).fetchone()[0]
         require(received==inputs,"incomplete measurement delivery")
+        if source=="session_risk":
+            kinds=dict(db.execute("SELECT json_extract(payload,\'$.context.kind\'),COUNT(*) FROM iot_measurements WHERE run_id=? GROUP BY 1",(run_id,)).fetchall())
+            require(kinds=={"start":155841,"completion":441072},"session event coverage differs")
         rows=db.execute("SELECT * FROM iot_inference WHERE run_id=?",(run_id,)).fetchall()
         require(len(rows)==outputs and len(refs)==REFERENCE_COUNTS[source],"incomplete inference/reference coverage")
         for row in rows:

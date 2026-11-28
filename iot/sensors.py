@@ -14,6 +14,7 @@ import uuid
 from iot.core import encode, utcnow, require
 from iot.packages import VerifiedArchive, sha256
 from iot.grid_sensors import GRID_SOURCES, grid_records
+from iot import session_sensors as sessions
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPIC_PREFIX = "healthcar/v1/measurements/"
@@ -34,6 +35,7 @@ SOURCES = {
 }
 
 SOURCES.update({k:v[1:] for k,v in GRID_SOURCES.items()})
+SOURCES[sessions.SOURCE]=(sessions.PATH,sessions.BASIS,sessions.REPRESENTATION,sessions.FIELDS)
 
 def number(raw):
     value = float(raw)
@@ -41,6 +43,8 @@ def number(raw):
     return value
 
 def component_for(source):
+    if source==sessions.SOURCE:
+        return "charging"
     if source in GRID_SOURCES:
         return GRID_SOURCES[source][0]
     return "inverter" if source=="igbt" else "motor" if source in MOTOR_SOURCES else "battery"
@@ -113,6 +117,10 @@ def inverter_records(archive,root=ROOT):
                    provenance=dict(path=relative,sha256=sha256(raw),line=line))
 
 def records(source, root=ROOT, archive=None):
+    if source==sessions.SOURCE:
+        require(archive is not None,"original Charging ZIP required")
+        yield from sessions.session_records(archive,root)
+        return
     if source in GRID_SOURCES:
         require(archive is not None,"original research ZIP required")
         yield from grid_records(source,archive,root)

@@ -55,6 +55,12 @@ def render_measurements(rows):
         return
     latest=rows[-1]
     st.caption(f"{latest['representation']} • {latest['clock_basis']} • last {len(rows)} records")
+    if latest["source"]=="session_risk":
+        st.caption("Reported session starts and outcome reports · source-local time · no physical sensor signal")
+        st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],kind=r["context"]["kind"],row_id=r["context"]["row_id"]) for r in rows[-50:]],use_container_width=True,hide_index=True)
+        with st.expander("Latest event provenance"):
+            st.json({"context":latest["context"],"provenance":latest["provenance"]})
+        return
     channels=list(latest["measurements"])
     channel=st.selectbox("Measurement channel",channels,key="channel_"+latest["source"])
     st.metric(channel,fmt(latest["measurements"][channel]))

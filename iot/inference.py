@@ -16,9 +16,10 @@ from iot.actions import init as init_actions, record as record_action
 from iot.packages import VerifiedArchive
 from iot.sensors import records, component_for, inverter_manifest
 from iot.grid_sensors import manifest
+from iot import session_sensors as sessions
 
 ROOT=Path(__file__).resolve().parents[1]
-SUPPORTED=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid")
+SUPPORTED=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid","session_risk")
 MODE="frozen_model_inference_on_historical_measurements"
 
 def init(db):
@@ -101,6 +102,9 @@ class FrozenModels:
             from thermal_runtime import ThermalSessionRuntime,HORIZONS
             asset=msg["asset_id"]
             instance=ThermalSessionRuntime(asset_id=asset,session_id=ctx["session_id"],bundles={h:self.load(f"results/models/{asset}_h{h}.joblib") for h in HORIZONS})
+        elif source==sessions.SOURCE:
+            from charging_runtime import ChargingSessionRiskRuntime
+            instance=ChargingSessionRiskRuntime(ctx["post_id"],self.load("results/session_risk/session_risk_model.joblib"))
         else:
             from charging_runtime import ChargingCurrentRuntime
             trial=ctx["trial_id"]
@@ -112,6 +116,8 @@ class FrozenModels:
     def step(self,msg):
         source=self.source
         runtime=self.runtime(msg)
+        if source==sessions.SOURCE:
+            return sessions.apply_event(runtime,msg)
         row=dict(msg["measurements"],asset_id=msg["asset_id"],**msg.get("context",{}))
         clock=msg["source_clock"]
         if source=="bmw":
@@ -143,7 +149,10 @@ def accept(db,msg,models,expected):
     actual=encode({k:v for k,v in msg.items() if k not in ("run_id","published_at")})
     require(expected.get(key)==actual,"measurement does not match original source row")
     results=models.step(msg)
-    require(bool(results),"runtime returned no results")
+    if msg["source"]==sessions.SOURCE and msg["context"]["kind"]=="completion":
+        require(not results,"completion issued unexpected prediction")
+    else:
+        require(bool(results),"runtime returned no results")
     run,stream,seq=msg["run_id"],msg["stream_id"],msg["sequence"]
     with db:
         db.execute("BEGIN IMMEDIATE")

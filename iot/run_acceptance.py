@@ -1,4 +1,4 @@
-"""Run all seven archive-backed gates locally, with an explicit acceptance ledger."""
+"""Run all eight archive-backed gates locally, with an explicit acceptance ledger."""
 import argparse
 import hashlib
 import importlib
@@ -12,7 +12,7 @@ from iot.validate_inference import SPECS,REFERENCE_COUNTS
 from iot.core import utcnow
 from iot.packages import ROOT
 
-SOURCES=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid")
+SOURCES=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid","session_risk")
 DEPENDENCIES=("paho.mqtt.client","numpy","pandas","scipy","sklearn","joblib","pyarrow","thrift","streamlit","matplotlib")
 
 def preflight(directory,host,port):
@@ -74,7 +74,7 @@ def main():
         revision=None
         dirty=True
     ledger=dict(status="running",started_at=utcnow(),revision=revision,tracked_changes=dirty,
-                scope="seven historical measurement feeds; excludes session risk and physical vehicle diagnosis",
+                scope="eight historical measurement feeds; excludes physical vehicle diagnosis",
                 gates={s:{"status":"pending"} for s in SOURCES})
     write(report,ledger)
     checks,archives=preflight(args.packages.resolve(),args.host,args.port)

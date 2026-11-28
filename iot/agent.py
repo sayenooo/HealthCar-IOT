@@ -6,10 +6,10 @@ WINDOW=5
 
 def stable_identity(result, measurement=None):
     identity=dict(result["identity"])
-    # Motor source_id is a per-record filename, not the stream identity.
+    # Motor files and session-risk row IDs identify individual records.
     # Only accepted measurement streams supply stable grouping; archived playback
     # continues to use its original identity.
-    if measurement is not None and identity["component"]=="motor":
+    if measurement is not None and (identity["component"]=="motor" or result["task"]=="session_technical_termination_risk"):
         identity["source_id"]=measurement["stream_id"]
     return identity
 
@@ -73,6 +73,8 @@ def decide_context(result, history=(), previous=None, measurement=None):
                   observation_delta=delta,observation_delta_unit=result["observation"]["unit"] if delta is not None else None)
     if measurement is not None:
         evidence["input_measurement"]={k:measurement[k] for k in ("source","source_clock","measurements","provenance")}
+        if measurement["source"]=="session_risk":
+            evidence["input_measurement"]["context"]=measurement["context"]
     return dict(policy_version=VERSION,action=action,reason=reason,recommendation=recommendation,
                 prior_action=previous["action"] if previous else None,
                 changed=previous is None or previous["action"]!=action,

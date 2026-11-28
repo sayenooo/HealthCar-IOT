@@ -6,6 +6,7 @@ from datetime import datetime
 from iot.core import encode,require,utcnow,ID
 from iot.sensors import SCHEMA,TOPIC_PREFIX,SOURCES,MOTOR_SOURCES,component_for,inverter_manifest
 from iot.grid_sensors import GRID_SOURCES,validate_grid
+from iot import session_sensors as sessions
 
 def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS iot_measurements (
@@ -32,7 +33,7 @@ def ingest_measurement(db,msg,topic):
     require(msg["stream_id"].startswith(msg["source"]+"_"),"source stream mismatch")
     require(type(msg["sequence"]) is int and msg["sequence"]>=1,"invalid sequence")
     clock=msg["source_clock"]
-    if source in GRID_SOURCES:
+    if source in GRID_SOURCES or source==sessions.SOURCE:
         pass # source-specific clock and context checked below
     elif source=="igbt":
         ctx=msg["context"]
@@ -65,6 +66,8 @@ def ingest_measurement(db,msg,topic):
     require(isinstance(p,dict) and set(p)=={"path","sha256","line"} and p["path"]==path and isinstance(p["sha256"],str) and re.fullmatch("[a-f0-9]{64}",p["sha256"]) and type(p["line"]) is int and p["line"]>=2,"invalid provenance")
     if source in GRID_SOURCES:
         validate_grid(msg)
+    if source==sessions.SOURCE:
+        sessions.validate_session(msg)
     if source=="igbt":
         require(p["sha256"]==manifest["files_sha256"][path],"unpinned IGBT source hash")
         require(values["capture_index"]>=0 and float(values["capture_index"]).is_integer(),"invalid capture index")
@@ -82,7 +85,10 @@ def ingest_measurement(db,msg,topic):
         require(msg["sequence"]==(last["sequence"]+1 if last else 1),"measurement sequence gap")
         if last:
             require(last["identity"]==identity,"measurement identity conflict")
-            if source=="paderborn":
+            if source==sessions.SOURCE:
+                import json
+                require(sessions.event_order(msg)>sessions.event_order(json.loads(last["payload"])),"session chronology mismatch")
+            elif source=="paderborn":
                 import json
                 prior=json.loads(last["payload"])
                 require((clock,msg["context"]["source_member"])>(prior["source_clock"],prior["context"]["source_member"]),"measurement clock or member conflict")
