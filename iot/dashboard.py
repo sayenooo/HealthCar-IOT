@@ -5,11 +5,12 @@ import json
 import streamlit as st
 from iot.core import connect
 from iot.measurement_store import init
+from iot.inference import init as init_inference
 
 st.set_page_config(page_title="HealthCar IoT", page_icon="⚡", layout="wide")
 st.title("HealthCar · IoT")
 st.caption("Research replay • Separate source assets • Advisory decisions only")
-st.warning("Saved model-result playback, not live raw-sensor inference or a validated whole-vehicle diagnosis.")
+st.warning("Historical research measurements and separate model-result modes; not live vehicle data or a validated whole-vehicle diagnosis.")
 db_path = os.environ.get("HEALTHCAR_IOT_DB","healthcar_iot.sqlite3")
 
 @st.fragment(run_every="2s")
@@ -65,5 +66,25 @@ def measurements_view():
     st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],**r["measurements"]) for r in rows[-50:]],use_container_width=True)
     st.json(rows[-1]["provenance"],expanded=False)
 
+@st.fragment(run_every="2s")
+def inference_view():
+    st.subheader("New frozen-model inference")
+    with closing(connect(db_path)) as db:
+        init_inference(db)
+        groups=db.execute("SELECT run_id,stream_id,COUNT(*) AS n FROM iot_inference GROUP BY run_id,stream_id ORDER BY MAX(computed_at) DESC").fetchall()
+        if not groups:
+            st.info("No fresh inference outputs yet. Start the inference worker with a verified archive and measurement run ID.")
+            return
+        options={(r["run_id"],r["stream_id"]):r["n"] for r in groups}
+        run,stream=st.selectbox("Inference stream",list(options),format_func=lambda k:f"{k[1]} · {k[0][:8]} ({options[k]} results)",key="inference_source")
+        rows=db.execute("SELECT * FROM iot_inference WHERE run_id=? AND stream_id=? ORDER BY sequence DESC LIMIT 500",(run,stream)).fetchall()
+    st.caption("New inference from accepted historical measurements; separate from archived model results.")
+    results=[(row,json.loads(row["result_json"]),json.loads(row["decision_json"])) for row in rows]
+    st.dataframe([dict(sequence=row["sequence"],task=r["task"],status=r["status"],observed=r["observation"]["value"],prediction=r["prediction"]["value"],unit=r["prediction"]["unit"],horizon=r["prediction"]["horizon"],horizon_unit=r["prediction"]["horizon_unit"],action=d["action"],recommendation=d["recommendation"]) for row,r,d in results],use_container_width=True)
+    st.json({"model_archive_sha256":rows[0]["model_archive_sha256"],"latest_result":results[0][1],"latest_agent_decision":results[0][2]},expanded=False)
+
 measurements_view()
+inference_view()
+st.divider()
+st.subheader("Archived model-result playback")
 view()
