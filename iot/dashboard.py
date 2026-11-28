@@ -40,16 +40,16 @@ def fmt(value,unit=""):
 def point_chart(points,columns,probability=False):
     """Show the selected sequence window, preserving gaps and nulls."""
     names={"observed":"Observed","prediction":"Model output","lower":"Lower bound","upper":"Upper bound","value":"Measurement"}
-    frame=points.reset_index().melt(id_vars=["sequence"],value_vars=columns,var_name="series",value_name="value").dropna(subset=["value"])
+    frame=points.reset_index().melt(id_vars=["sequence"],value_vars=columns,var_name="series",value_name="plot_value").dropna(subset=["plot_value"])
     frame["series"]=frame["series"].map(names)
     if probability:
-        frame["value"]=frame["value"]*100
+        frame["plot_value"]=frame["plot_value"]*100
     return alt.Chart(frame).mark_circle(size=35,opacity=.85).encode(
         x=alt.X("sequence:Q",title="Source record",scale=alt.Scale(zero=False),axis=alt.Axis(tickMinStep=1)),
-        y=alt.Y("value:Q",title="Probability (%)" if probability else "Value (source units)",
+        y=alt.Y("plot_value:Q",title="Probability (%)" if probability else "Value (source units)",
                 scale=alt.Scale(domain=[0,100]) if probability else alt.Scale(zero=False)),
         color=alt.Color("series:N",title=None,legend=alt.Legend(orient="bottom")),
-        tooltip=[alt.Tooltip("sequence:Q",title="Record"),alt.Tooltip("series:N",title="Series"),alt.Tooltip("value:Q",format=".5g",title="Value")]).properties(height=260)
+        tooltip=[alt.Tooltip("sequence:Q",title="Record"),alt.Tooltip("series:N",title="Series"),alt.Tooltip("plot_value:Q",format=".5g",title="Value")]).properties(height=260)
 
 def export(rows):
     # Only the visible, bounded task/horizon selection is exported.
@@ -198,7 +198,9 @@ def render_selection(db_for_run,mode,component,groups):
         return
     state,events=data.advisories(db,mode,run,stream,task,horizon)
     render_results(rows,mode,run,stream,task,horizon,state,events)
-    with st.expander("Sensor telemetry & source data",expanded=False):
+    with st.container(border=True):
+        show_telemetry=st.checkbox("Show sensor telemetry & source data",value=False,key="telemetry_"+mode+"_"+run+"_"+stream)
+    if show_telemetry:
         render_measurements(data.measurement_rows(db,mode,run,stream))
 
 def main():

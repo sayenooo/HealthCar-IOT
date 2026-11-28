@@ -17,5 +17,12 @@ class DashboardPresentationTests(unittest.TestCase):
         spec=chart.to_dict()
         self.assertFalse(spec["encoding"]["x"]["scale"]["zero"])
         self.assertEqual(spec["encoding"]["y"]["scale"]["domain"],[0,100])
-        self.assertEqual(chart.data["value"].tolist(),[10.0,50.0])
+        self.assertEqual(chart.data["plot_value"].tolist(),[10.0,50.0])
         self.assertEqual(chart.data["sequence"].tolist(),[5800,5802])
+
+    def test_telemetry_value_column(self):
+        frame=pd.DataFrame({"sequence":[1,2,3],"value":[1.5,None,2.5]}).set_index("sequence")
+        chart=point_chart(frame,["value"])
+        self.assertEqual(chart.data["plot_value"].tolist(),[1.5,2.5])
+        self.assertEqual(chart.data["series"].tolist(),["Measurement","Measurement"])
+        self.assertEqual(chart.to_dict()["encoding"]["y"]["field"],"plot_value")

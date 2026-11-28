@@ -80,3 +80,8 @@ class BundleTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
             self.assertTrue(any(t.label=="Agent decisions" for t in app.tabs))
+            toggle=next(x for x in app.checkbox if x.label=="Show sensor telemetry & source data")
+            toggle.check().run()
+            self.assertFalse(app.exception)
+            self.assertFalse(app.error)
+            self.assertTrue(any(x.label=="Measurement channel" for x in app.selectbox))
