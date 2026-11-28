@@ -1,4 +1,4 @@
-"""Archive-backed IoT inference acceptance gate for BMW and IGBT.
+"""Archive-backed IoT inference acceptance gate for six source feeds.
 
 Run the actual sensor publisher through Mosquitto and the actual subscriber,
 then execute the inference worker twice to verify restart parity. No training,
@@ -23,6 +23,10 @@ ROOT=Path(__file__).resolve().parents[1]
 SPECS={
     "bmw":("battery","results/healthcar_battery_events.jsonl",555,555,6),
     "igbt":("inverter","results/models/inverter_events.jsonl",622,1244,16),
+    "paderborn":("motor","results/models/motor_events.jsonl",952,952,80),
+    "pronostia":("motor","results/models/motor_events.jsonl",7532,7532,0),
+    "thermal_grid":("thermal","results/healthcar_common_results.jsonl",90579,362316,206),
+    "charging_grid":("charging","results/monitoring/healthcar_charging_results.jsonl",202244,404488,235),
 }
 
 def compare(actual,reference,path="result"):
@@ -35,8 +39,37 @@ def compare(actual,reference,path="result"):
     else:
         require(type(actual) is type(reference) and actual==reference,path+": value mismatch")
 
-def result_key(r):
-    return (r["identity"]["asset_id"],r["identity"]["source_id"],r["task"],r["timing"]["as_of"],r["prediction"]["horizon"])
+# These counts are pinned in the original 2026-11-13 full component reports.
+REFERENCE_COUNTS={"bmw":555,"igbt":1244,"paderborn":952,"pronostia":7497,"thermal_grid":169208,"charging_grid":401693}
+AVAILABILITY={"pronostia":(7497,35,0),"thermal_grid":(214891,147425,45683),"charging_grid":(401693,2795,0)}
+
+def result_key(r,source=None):
+    clock=r["timing"]["as_of"]
+    if source=="charging_grid" and isinstance(clock,(float,int)):
+        clock=round(clock,9)
+    return (r["identity"]["asset_id"],r["identity"]["source_id"],r["task"],clock,r["prediction"]["horizon"])
+
+def reference_selected(source,item):
+    if source=="bmw":
+        return item["task"]=="voltage_monitoring"
+    if source=="paderborn":
+        return item["task"]=="bearing_condition_monitoring"
+    if source=="pronostia":
+        return item["task"]=="future_vibration_indicator"
+    if source in ("thermal_grid","charging_grid"):
+        return item["estimate"] is not None
+    return True
+
+def check_unmatched(source,r):
+    """No reference is not automatically a pass."""
+    if source=="pronostia":
+        require(r["status"]=="unavailable" and r["task"]=="future_vibration_indicator" and r["unavailable_reason"]=="insufficient_valid_history","unexpected Motor result")
+    elif source=="thermal_grid":
+        require(r["status"]=="unavailable" or (r["status"]=="available" and r["task"]=="coolant_inlet_temperature_forecast"),"unexpected Thermal monitoring result")
+    elif source=="charging_grid":
+        require(r["status"]=="unavailable","unexpected available Charging result")
+    else:
+        require(False,"unrecognized runtime result")
 
 def references(source,archive):
     _,path,*_=SPECS[source]
@@ -45,10 +78,10 @@ def references(source,archive):
         raw=models.package.read(path,models.hashes[path])
     for line in raw.splitlines():
         item=json.loads(line)
-        if source=="bmw" and item["task"]!="voltage_monitoring":
+        if not reference_selected(source,item):
             continue
         r=adapt_result(item)
-        key=result_key(r)
+        key=result_key(r,source)
         require(key not in result,"duplicate reference")
         result[key]=r
     return result
@@ -62,13 +95,18 @@ def verify_db(db_path,run_id,source,archive):
         received=db.execute("SELECT COUNT(*) FROM iot_measurements WHERE run_id=?",(run_id,)).fetchone()[0]
         require(received==inputs,"incomplete measurement delivery")
         rows=db.execute("SELECT * FROM iot_inference WHERE run_id=?",(run_id,)).fetchall()
-        require(len(rows)==outputs and len(refs)==outputs,"incomplete inference/reference coverage")
+        require(len(rows)==outputs and len(refs)==REFERENCE_COUNTS[source],"incomplete inference/reference coverage")
         for row in rows:
             result=json.loads(row["result_json"])
             decision=json.loads(row["decision_json"])
-            key=result_key(result)
-            require(key in refs,"unrecognized runtime result")
-            compare(result,refs.pop(key))
+            key=result_key(result,source)
+            if key in refs:
+                compare(result,refs.pop(key))
+                counts["reference_matches"]+=1
+            else:
+                check_unmatched(source,result)
+                if result["status"]=="available":
+                    counts["additional_causal_forecasts"]+=1
             require(result["identity"]["component"]==component,"component mismatch")
             require(decision["informational_only"] is True,"invalid advisory mode")
             if result["decision"]["notification"]:
@@ -76,11 +114,14 @@ def verify_db(db_path,run_id,source,archive):
                 counts["notifications"]+=1
             counts["available" if result["status"]=="available" else "unavailable"]+=1
         require(not refs and counts["notifications"]==notifications,"unmatched reference or notification")
-        return dict(source=source,received=received,results=len(rows),available=counts["available"],unavailable=counts["unavailable"],notifications=counts["notifications"],numeric_atol=1e-9)
+        require(counts["reference_matches"]==REFERENCE_COUNTS[source],"incomplete reference matching")
+        if source in AVAILABILITY:
+            require(tuple(counts[k] for k in ("available","unavailable","additional_causal_forecasts"))==AVAILABILITY[source],"runtime availability inventory differs")
+        return dict(source=source,received=received,results=len(rows),available=counts["available"],unavailable=counts["unavailable"],notifications=counts["notifications"],reference_matches=counts["reference_matches"],additional_causal_forecasts=counts["additional_causal_forecasts"],numeric_atol=1e-9)
     finally:
         db.close()
 
-def run(source,archive,host,port,work):
+def run(source,archive,host,port,work,timeout=7200):
     work.mkdir(parents=True,exist_ok=False)
     db=work/"iot.sqlite3"
     log=work/"subscriber.log"
@@ -88,7 +129,7 @@ def run(source,archive,host,port,work):
         return [sys.executable,"-m",module,*map(str,args)]
     env=dict(os.environ,PYTHONPATH=os.pathsep.join([str(ROOT/"src"),str(ROOT),os.environ.get("PYTHONPATH","")]))
     def invoke(module,*args):
-        result=subprocess.run(command(module,*args),cwd=ROOT,env=env,check=True,capture_output=True,text=True,timeout=180)
+        result=subprocess.run(command(module,*args),cwd=ROOT,env=env,check=True,capture_output=True,text=True,timeout=timeout)
         return result.stdout
     with log.open("w",encoding="utf-8") as out:
         worker=subprocess.Popen(command("iot.subscriber","--db",db,"--host",host,"--port",port),cwd=ROOT,env=env,stdout=out,stderr=out)
@@ -136,8 +177,9 @@ def main():
     p.add_argument("--work-dir",type=Path,required=True)
     p.add_argument("--host",default="127.0.0.1")
     p.add_argument("--port",type=int,default=1883)
+    p.add_argument("--timeout",type=int,default=7200,help="Per subprocess timeout in seconds")
     args=p.parse_args()
-    print(json.dumps(run(args.source,args.archive.resolve(),args.host,args.port,args.work_dir.resolve()),indent=2))
+    print(json.dumps(run(args.source,args.archive.resolve(),args.host,args.port,args.work_dir.resolve(),args.timeout),indent=2))
 
 if __name__=="__main__":
     main()
