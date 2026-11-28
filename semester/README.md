@@ -9,7 +9,7 @@ Project submission hub for the course. Open the architecture, implementation and
 | System architecture (GitHub-rendered Mermaid) | [Implemented architecture](../iot/SYSTEM_ARCHITECTURE.md) |
 | Academic architecture image | [SVG — view or download](HealthCar_Academic_Architecture.svg); PNG prepared separately |
 | Final report (DOCX) | Prepared separately; upload to this folder |
-| Final presentation (PPTX) | Prepared separately; upload to this folder |
+| Final presentation (PPTX) | [Download presentation](presentation.pptx) |
 | Defense speech and Q&A | [DEFENSE.md](DEFENSE.md) |
 | Implementation and quick start | [IoT README](../iot/README.md) |
 | Full E2E evidence summary | [FULL_ACCEPTANCE_2026-11-28.md](../iot/FULL_ACCEPTANCE_2026-11-28.md) |
@@ -24,7 +24,6 @@ Project submission hub for the course. Open the architecture, implementation and
 
 - `HealthCar_Academic_Architecture.png`
 - `HealthCar_IOT_Final_Report_Academic.docx`
-- `HealthCar_IOT_Final_Presentation.pptx`
 
 The academic illustration was produced in ChatGPT, not Gemini. Confirm whether the course accepts that substitution. Review the report and presentation and complete any required student information in the private submission copy; avoid publishing student IDs on this public repository.
 
