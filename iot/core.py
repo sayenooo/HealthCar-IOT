@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from healthcar.component_results import adapt_result, ResultInputError
 from iot.agent import decide_context, WINDOW
+from iot.actions import init as init_actions, record as record_action
 
 SCHEMA = "healthcar.iot.event.v1"
 TOPIC = "healthcar/v1/results/"
@@ -77,6 +78,7 @@ def connect(path):
       result_json TEXT NOT NULL, decision_json TEXT NOT NULL,
       PRIMARY KEY (run_id, stream_id, sequence))""")
     db.execute("CREATE INDEX IF NOT EXISTS iot_task_history ON iot_events(run_id,stream_id,task,horizon,sequence)")
+    init_actions(db)
     db.commit()
     return db
 
@@ -113,4 +115,5 @@ def ingest(db, message, topic):
                    (run,stream,sequence,ident["component"],result["task"],horizon,
                     encode(ident),encode(clock),timing["time_basis"],fingerprint,utcnow(),
                     message["published_at"],encode(result),encode(action)))
+        record_action(db,MODE,run,stream,sequence,result,action,utcnow())
     return True

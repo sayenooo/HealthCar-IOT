@@ -12,6 +12,7 @@ from pathlib import Path
 from iot.core import connect, decide, encode, require, utcnow
 from iot.measurement_store import init as init_measurements
 from iot.agent import decide_context, WINDOW, VERSION
+from iot.actions import init as init_actions, record as record_action
 from iot.packages import VerifiedArchive
 from iot.sensors import records, component_for, inverter_manifest
 from iot.grid_sensors import manifest
@@ -27,6 +28,7 @@ def init(db):
         decision_json TEXT NOT NULL, model_archive_sha256 TEXT NOT NULL,
         computed_at TEXT NOT NULL, PRIMARY KEY(run_id,stream_id,sequence,task,horizon))""")
     db.execute("CREATE INDEX IF NOT EXISTS iot_inference_history ON iot_inference(run_id,stream_id,task,horizon,sequence)")
+    init_actions(db)
     db.commit()
 
 class FrozenModels:
@@ -160,7 +162,9 @@ def accept(db,msg,models,expected):
             require(sorted(map(tuple,existing))==sorted(prepared),"recomputed result differs from persisted result")
             return 0
         for values in prepared:
-            db.execute("INSERT INTO iot_inference VALUES (?,?,?,?,?,?,?,?,?)",(run,stream,seq,*values,utcnow()))
+            stamp=utcnow()
+            db.execute("INSERT INTO iot_inference VALUES (?,?,?,?,?,?,?,?,?)",(run,stream,seq,*values,stamp))
+            record_action(db,MODE,run,stream,seq,json.loads(values[2]),json.loads(values[3]),stamp)
     return len(prepared)
 
 def main():

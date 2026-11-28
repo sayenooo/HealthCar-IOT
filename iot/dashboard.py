@@ -93,8 +93,34 @@ def inference_view():
     st.write(latest["recommendation"])
     st.json({"model_archive_sha256":rows[0]["model_archive_sha256"],"latest_result":results[0][1],"latest_agent_decision":latest},expanded=False)
 
+@st.fragment(run_every="2s")
+def advisory_view():
+    st.subheader("Decision & Action Center")
+    st.caption("Advisory signal lifecycle · no vehicle control or proof of repair")
+    with closing(connect(db_path)) as db:
+        modes=db.execute("SELECT DISTINCT mode FROM iot_advisory_state ORDER BY mode").fetchall()
+        if not modes:
+            st.info("No advisory lifecycle records yet. Start a new replay or inference run.")
+            return
+        mode=st.selectbox("Evidence mode",[r[0] for r in modes],key="advisory_mode")
+        runs=db.execute("SELECT DISTINCT run_id FROM iot_advisory_state WHERE mode=? ORDER BY run_id",(mode,)).fetchall()
+        run=st.selectbox("Advisory run",[r[0] for r in runs],key="advisory_run")
+        states=db.execute("SELECT * FROM iot_advisory_state WHERE mode=? AND run_id=? ORDER BY stream_id,task,horizon",(mode,run)).fetchall()
+        events=db.execute("SELECT * FROM iot_advisory_log WHERE mode=? AND run_id=? ORDER BY recorded_at DESC,stream_id,sequence DESC LIMIT 200",(mode,run)).fetchall()
+    current=[(row,json.loads(row["state_json"])) for row in states]
+    a,b,c=st.columns(3)
+    a.metric("Open signal episodes",sum(s["episode_start"] is not None for _,s in current))
+    b.metric("Awaiting data",sum(s["data_gap"] for _,s in current))
+    c.metric("Open warning episodes",sum(s["episode_start"] is not None and s["peak"]=="warning" for _,s in current))
+    st.dataframe([dict(stream=row["stream_id"],task=row["task"],horizon=row["horizon"],status=s["status"],peak=s["peak"],last_action=s["last_action"],sequence=row["last_sequence"]) for row,s in current],use_container_width=True)
+    st.caption("Most recent 200 recorded transitions. A subsided signal does not establish component health.")
+    st.dataframe([dict(component=row["component"],stream=row["stream_id"],task=row["task"],source_clock=row["source_clock"],transition=row["transition"],status=row["status"],recommendation=json.loads(row["detail_json"])["recommendation"]) for row in events],use_container_width=True)
+    if events:
+        st.json(json.loads(events[0]["detail_json"]),expanded=False)
+
 measurements_view()
 inference_view()
+advisory_view()
 st.divider()
 st.subheader("Archived model-result playback")
 view()
