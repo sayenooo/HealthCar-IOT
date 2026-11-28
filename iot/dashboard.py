@@ -81,7 +81,17 @@ def inference_view():
     st.caption("New inference from accepted historical measurements; separate from archived model results.")
     results=[(row,json.loads(row["result_json"]),json.loads(row["decision_json"])) for row in rows]
     st.dataframe([dict(sequence=row["sequence"],task=r["task"],status=r["status"],observed=r["observation"]["value"],prediction=r["prediction"]["value"],unit=r["prediction"]["unit"],horizon=r["prediction"]["horizon"],horizon_unit=r["prediction"]["horizon_unit"],action=d["action"],recommendation=d["recommendation"]) for row,r,d in results],use_container_width=True)
-    st.json({"model_archive_sha256":rows[0]["model_archive_sha256"],"latest_result":results[0][1],"latest_agent_decision":results[0][2]},expanded=False)
+    latest=results[0][2]
+    st.subheader("Agent reassessment")
+    st.caption(latest.get("policy_version","legacy agent v1")+" · advisory only")
+    context=latest.get("context")
+    if context:
+        a,b,c=st.columns(3)
+        a.metric("Recent observations",context["window_records"])
+        b.metric("Consecutive review flags",context["consecutive_reviews"])
+        c.metric("Unavailable observations",context["unavailable"])
+    st.write(latest["recommendation"])
+    st.json({"model_archive_sha256":rows[0]["model_archive_sha256"],"latest_result":results[0][1],"latest_agent_decision":latest},expanded=False)
 
 measurements_view()
 inference_view()

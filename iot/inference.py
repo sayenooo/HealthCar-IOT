@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 from iot.core import connect, decide, encode, require, utcnow
 from iot.measurement_store import init as init_measurements
+from iot.agent import decide_context, WINDOW, VERSION
 from iot.packages import VerifiedArchive
 from iot.sensors import records, component_for, inverter_manifest
 from iot.grid_sensors import manifest
@@ -25,6 +26,7 @@ def init(db):
         task TEXT NOT NULL, horizon TEXT NOT NULL, result_json TEXT NOT NULL,
         decision_json TEXT NOT NULL, model_archive_sha256 TEXT NOT NULL,
         computed_at TEXT NOT NULL, PRIMARY KEY(run_id,stream_id,sequence,task,horizon))""")
+    db.execute("CREATE INDEX IF NOT EXISTS iot_inference_history ON iot_inference(run_id,stream_id,task,horizon,sequence)")
     db.commit()
 
 class FrozenModels:
@@ -145,8 +147,14 @@ def accept(db,msg,models,expected):
             horizon=encode(result["prediction"]["horizon"])
             require((task,horizon) not in seen,"duplicate runtime result")
             seen.add((task,horizon))
-            prior=db.execute("SELECT decision_json FROM iot_inference WHERE run_id=? AND stream_id=? AND task=? AND horizon=? AND sequence<? ORDER BY sequence DESC LIMIT 1",(run,stream,task,horizon,seq)).fetchone()
-            action=decide(result,json.loads(prior["decision_json"]) if prior else None)
+            prior=db.execute("SELECT result_json,decision_json FROM iot_inference WHERE run_id=? AND stream_id=? AND task=? AND horizon=? AND sequence<? ORDER BY sequence DESC LIMIT ?",(run,stream,task,horizon,seq,WINDOW-1)).fetchall()
+            previous=json.loads(prior[0]["decision_json"]) if prior else None
+            # Preserve existing v1 decisions for exact restart parity; only new records use v2.
+            old=next((x for x in existing if x["task"]==task and x["horizon"]==horizon),None)
+            if old is not None and "policy_version" not in json.loads(old["decision_json"]):
+                action=decide(result,previous)
+            else:
+                action=decide_context(result,[json.loads(x["result_json"]) for x in reversed(prior)],previous,msg)
             prepared.append((task,horizon,encode(result),encode(action),models.hash))
         if existing:
             require(sorted(map(tuple,existing))==sorted(prepared),"recomputed result differs from persisted result")

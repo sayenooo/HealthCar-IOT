@@ -6,6 +6,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from healthcar.component_results import adapt_result, ResultInputError
+from iot.agent import decide_context, WINDOW
 
 SCHEMA = "healthcar.iot.event.v1"
 TOPIC = "healthcar/v1/results/"
@@ -106,7 +107,8 @@ def ingest(db, message, topic):
                 require(datetime.fromisoformat(clock) > datetime.fromisoformat(prior_clock), "non-increasing task clock")
             else:
                 require(clock > prior_clock, "non-increasing task clock")
-        action = decide(result, json.loads(previous["decision_json"]) if previous else None)
+        history=db.execute("SELECT result_json FROM iot_events WHERE run_id=? AND stream_id=? AND task=? AND horizon=? AND sequence<? ORDER BY sequence DESC LIMIT ?",(run,stream,result["task"],horizon,sequence,WINDOW-1)).fetchall()
+        action=decide_context(result,[json.loads(r["result_json"]) for r in reversed(history)],json.loads(previous["decision_json"]) if previous else None)
         db.execute("INSERT INTO iot_events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                    (run,stream,sequence,ident["component"],result["task"],horizon,
                     encode(ident),encode(clock),timing["time_basis"],fingerprint,utcnow(),
