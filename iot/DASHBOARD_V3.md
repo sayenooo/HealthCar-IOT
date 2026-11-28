@@ -13,3 +13,7 @@ User screenshots confirm dark theme, Overview, navigation, Battery and Motor mon
 CI on 0eef69b: both IoT smoke and research integrity passed on push and pull request (46141937648, 46141937628, 46141933192, 46141933159).
 
 Remaining manual checks: expand sensor telemetry and verify the corrected chart renders without errors; download a selected-history JSON file and verify it opens. No new full inference run is required. Screenshots do not demonstrate every possible task/horizon selection or actual file download.
+
+## Final manual checks
+
+The user supplied screenshots of the expanded NASA battery telemetry plot and raw source/provenance table, plus an actual exported healthcar_selected_history.json. The export was parsed in full: 650521 bytes, SHA-256 57b49423b6b2aada42808c6d38bae3dd43fe6b05416c601fc35e16fbf1417453. It contains 132 sequential records (1–132), all NASA_LAB_B0018, lab_soh_forecast, horizon 1 recorded cycle. 5 warmup records request observations and 127 available results continue monitoring. All 132 agent prediction evidence objects match their corresponding result; all are informational only and physical_failure_probability is null. At cycle 132, observation 72.29365958582322 % SOH, prediction 72.08216080403561 % SOH. Export and telemetry manual checks passed. M07.5 browser acceptance is complete for the exercised representative paths, not exhaustive UI permutations.
