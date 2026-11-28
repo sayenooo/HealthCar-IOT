@@ -114,6 +114,11 @@ def verify_db(db_path,run_id,source,archive):
                 counts["notifications"]+=1
             counts["available" if result["status"]=="available" else "unavailable"]+=1
         require(not refs and counts["notifications"]==notifications,"unmatched reference or notification")
+        lifecycle=db.execute("SELECT COUNT(*) FROM iot_advisory_log WHERE mode=? AND run_id=? AND transition='model_notification'",("frozen_model_inference_on_historical_measurements",run_id)).fetchone()[0]
+        require(lifecycle==notifications,"advisory lifecycle missed or duplicated model notification")
+        require(db.execute("""SELECT COUNT(*) FROM iot_inference i LEFT JOIN iot_measurements m
+                  ON i.run_id=m.run_id AND i.stream_id=m.stream_id AND i.sequence=m.sequence
+                  WHERE i.run_id=? AND m.sequence IS NULL""",(run_id,)).fetchone()[0]==0,"orphan inference record")
         require(counts["reference_matches"]==REFERENCE_COUNTS[source],"incomplete reference matching")
         if source in AVAILABILITY:
             require(tuple(counts[k] for k in ("available","unavailable","additional_causal_forecasts"))==AVAILABILITY[source],"runtime availability inventory differs")

@@ -1,6 +1,7 @@
 """Transactional advisory lifecycle. Never commands a vehicle or diagnoses failure."""
 import json
 from healthcar.component_results import ResultInputError
+from iot.agent import stable_identity
 
 POLICY="advisory-lifecycle-v1"
 CLEAR_AFTER=3
@@ -75,7 +76,7 @@ def advance(previous,result,decision,sequence):
     state["last_reason"]=decision["reason"]
     return state,transition
 
-def record(db,mode,run,stream,sequence,result,decision,recorded_at):
+def record(db,mode,run,stream,sequence,result,decision,recorded_at,measurement=None):
     """Call inside the result transaction, only for a newly inserted result."""
     require(mode in MODES,"unknown advisory mode")
     ident=result["identity"]
@@ -84,7 +85,7 @@ def record(db,mode,run,stream,sequence,result,decision,recorded_at):
     key=(mode,run,stream,task,horizon)
     prior=db.execute("SELECT last_sequence,identity_json,state_json FROM iot_advisory_state WHERE mode=? AND run_id=? AND stream_id=? AND task=? AND horizon=?",key).fetchone()
     previous=None
-    identity=encode(ident)
+    identity=encode(stable_identity(result,measurement))
     if prior:
         require(prior["last_sequence"]<sequence and prior["identity_json"]==identity,"advisory sequence or identity mismatch")
         previous=json.loads(prior["state_json"])

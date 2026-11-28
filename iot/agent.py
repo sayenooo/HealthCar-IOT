@@ -4,12 +4,21 @@ from collections import Counter
 VERSION="contextual-agent-v2"
 WINDOW=5
 
+def stable_identity(result, measurement=None):
+    identity=dict(result["identity"])
+    # Motor source_id is a per-record filename, not the stream identity.
+    # Only accepted measurement streams supply stable grouping; archived playback
+    # continues to use its original identity.
+    if measurement is not None and identity["component"]=="motor":
+        identity["source_id"]=measurement["stream_id"]
+    return identity
+
 def decide_context(result, history=(), previous=None, measurement=None):
     # Caller supplies only earlier results in the same source/task/horizon.
     identity=result["identity"]
     prediction=result["prediction"]
     def scope(r):
-        return (r["identity"],r["task"],r["prediction"]["horizon"],r["timing"]["time_basis"])
+        return (stable_identity(r,measurement),r["task"],r["prediction"]["horizon"],r["timing"]["time_basis"])
     prior=[r for r in history if scope(r)==scope(result)][-(WINDOW-1):]
     observations=prior+[result]
     counts=Counter()

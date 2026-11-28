@@ -80,7 +80,7 @@ class FrozenModels:
             instance=BMWVoltageRuntime(trip_id=trip,**self.load("results/models/"+trip+".joblib"))
         elif source in ("paderborn","pronostia"):
             from motor_runtime import CARDS,PaderbornConditionRuntime,PronostiaForecastRuntime
-            bearing=stream.removeprefix(source+"_")
+            bearing=msg["asset_id"].removeprefix(source.upper()+"_")
             index=0 if source=="paderborn" else 1
             fold=next(i for i,roles in enumerate(CARDS[index]["split"],1) if bearing in roles["test"])
             if index==0:
@@ -112,7 +112,7 @@ class FrozenModels:
             row.update(trip_id=msg["stream_id"].removeprefix("bmw_"),window_end_s=clock)
             return [runtime.step(row)]
         if source in ("paderborn","pronostia"):
-            row["bearing_id"]=msg["stream_id"].removeprefix(source+"_")
+            row["bearing_id"]=msg["asset_id"].removeprefix(source.upper()+"_")
             if source=="pronostia":
                 row["elapsed_s"]=clock
             return [runtime.step(row)]
@@ -164,7 +164,7 @@ def accept(db,msg,models,expected):
         for values in prepared:
             stamp=utcnow()
             db.execute("INSERT INTO iot_inference VALUES (?,?,?,?,?,?,?,?,?)",(run,stream,seq,*values,stamp))
-            record_action(db,MODE,run,stream,seq,json.loads(values[2]),json.loads(values[3]),stamp)
+            record_action(db,MODE,run,stream,seq,json.loads(values[2]),json.loads(values[3]),stamp,msg)
     return len(prepared)
 
 def main():

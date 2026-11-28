@@ -46,7 +46,8 @@ def ingest_measurement(db,msg,topic):
         ctx=msg["context"]
         require(isinstance(ctx,dict) and set(ctx)=={"source_member","condition_id","source_datetime"} and all(isinstance(v,str) and v for v in ctx.values()),"invalid motor context")
         require(isinstance(clock,str) and datetime.strptime(ctx["source_datetime"],"%d.%m.%Y %H:%M:%S").isoformat()==clock,"invalid source clock")
-        bearing=msg["stream_id"].removeprefix("paderborn_")
+        bearing=msg["asset_id"].removeprefix("PADERBORN_")
+        require(msg["stream_id"]=="paderborn_"+bearing+"_"+ctx["condition_id"],"invalid bearing/regime stream")
         require(msg["asset_id"]=="PADERBORN_"+bearing and re.fullmatch(re.escape(bearing+"/"+ctx["condition_id"]+"_"+bearing+"_")+r"[1-9][0-9]*\.mat",ctx["source_member"]),"invalid motor identity")
     else:
         require(type(clock) in (int,float) and math.isfinite(clock) and clock>=0,"invalid source clock")

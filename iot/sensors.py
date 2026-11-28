@@ -72,9 +72,10 @@ def motor_records(source, root=ROOT):
         if source=="pronostia":
             require(clock>previous.get(bearing,-1),"non-increasing motor clock")
         previous[bearing]=clock
-        counters[bearing]=counters.get(bearing,0)+1
+        stream=source+"_"+bearing+("_"+context["condition_id"] if source=="paderborn" else "")
+        counters[stream]=counters.get(stream,0)+1
         yield dict(schema_version=SCHEMA,component="motor",source=source,asset_id=source.upper()+"_"+bearing,
-                   stream_id=source+"_"+bearing,sequence=counters[bearing],source_clock=clock,
+                   stream_id=stream,sequence=counters[stream],source_clock=clock,
                    clock_basis=basis,representation=representation,measurements={f:number(row[f]) for f in fields},
                    context=context,provenance=dict(path=relative,sha256=digest,line=line))
 
