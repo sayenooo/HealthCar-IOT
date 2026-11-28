@@ -1,0 +1,143 @@
+"""Archive-backed IoT inference acceptance gate for BMW and IGBT.
+
+Run the actual sensor publisher through Mosquitto and the actual subscriber,
+then execute the inference worker twice to verify restart parity. No training,
+no saved estimates used as input, and no fabricated PASS on missing archives.
+"""
+import argparse
+from collections import Counter
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from iot.core import connect,require
+from iot.inference import FrozenModels
+from healthcar.component_results import adapt_result
+
+ROOT=Path(__file__).resolve().parents[1]
+SPECS={
+    "bmw":("battery","results/healthcar_battery_events.jsonl",555,555,6),
+    "igbt":("inverter","results/models/inverter_events.jsonl",622,1244,16),
+}
+
+def compare(actual,reference,path="result"):
+    if isinstance(reference,dict):
+        require(isinstance(actual,dict) and set(actual)==set(reference),path+": fields differ")
+        for key in reference:
+            compare(actual[key],reference[key],path+"."+key)
+    elif type(reference) in (int,float):
+        require(type(actual) in (int,float) and math.isclose(actual,reference,rel_tol=0,abs_tol=1e-9),path+": numeric mismatch")
+    else:
+        require(type(actual) is type(reference) and actual==reference,path+": value mismatch")
+
+def result_key(r):
+    return (r["identity"]["asset_id"],r["identity"]["source_id"],r["task"],r["timing"]["as_of"],r["prediction"]["horizon"])
+
+def references(source,archive):
+    _,path,*_=SPECS[source]
+    result={}
+    with FrozenModels(source,archive) as models:
+        raw=models.package.read(path,models.hashes[path])
+    for line in raw.splitlines():
+        item=json.loads(line)
+        if source=="bmw" and item["task"]!="voltage_monitoring":
+            continue
+        r=adapt_result(item)
+        key=result_key(r)
+        require(key not in result,"duplicate reference")
+        result[key]=r
+    return result
+
+def verify_db(db_path,run_id,source,archive):
+    component,_,inputs,outputs,notifications=SPECS[source]
+    refs=references(source,archive)
+    db=connect(db_path)
+    counts=Counter()
+    try:
+        received=db.execute("SELECT COUNT(*) FROM iot_measurements WHERE run_id=?",(run_id,)).fetchone()[0]
+        require(received==inputs,"incomplete measurement delivery")
+        rows=db.execute("SELECT * FROM iot_inference WHERE run_id=?",(run_id,)).fetchall()
+        require(len(rows)==outputs and len(refs)==outputs,"incomplete inference/reference coverage")
+        for row in rows:
+            result=json.loads(row["result_json"])
+            decision=json.loads(row["decision_json"])
+            key=result_key(result)
+            require(key in refs,"unrecognized runtime result")
+            compare(result,refs.pop(key))
+            require(result["identity"]["component"]==component,"component mismatch")
+            require(decision["informational_only"] is True,"invalid advisory mode")
+            if result["decision"]["notification"]:
+                require(decision["action"]=="early_warning","agent missed original notification")
+                counts["notifications"]+=1
+            counts["available" if result["status"]=="available" else "unavailable"]+=1
+        require(not refs and counts["notifications"]==notifications,"unmatched reference or notification")
+        return dict(source=source,received=received,results=len(rows),available=counts["available"],unavailable=counts["unavailable"],notifications=counts["notifications"],numeric_atol=1e-9)
+    finally:
+        db.close()
+
+def run(source,archive,host,port,work):
+    work.mkdir(parents=True,exist_ok=False)
+    db=work/"iot.sqlite3"
+    log=work/"subscriber.log"
+    def command(module,*args):
+        return [sys.executable,"-m",module,*map(str,args)]
+    env=dict(os.environ,PYTHONPATH=os.pathsep.join([str(ROOT/"src"),str(ROOT),os.environ.get("PYTHONPATH","")]))
+    def invoke(module,*args):
+        result=subprocess.run(command(module,*args),cwd=ROOT,env=env,check=True,capture_output=True,text=True,timeout=180)
+        return result.stdout
+    with log.open("w",encoding="utf-8") as out:
+        worker=subprocess.Popen(command("iot.subscriber","--db",db,"--host",host,"--port",port),cwd=ROOT,env=env,stdout=out,stderr=out)
+        try:
+            for _ in range(150):
+                if "READY:" in log.read_text(encoding="utf-8"):
+                    break
+                require(worker.poll() is None,"subscriber exited")
+                time.sleep(.1)
+            else:
+                raise RuntimeError("subscriber not ready")
+            stdout=invoke("iot.sensors","--source",source,"--archive",archive,"--host",host,"--port",port,"--delay",0)
+            run_id=re.search(r"run_id=([a-f0-9]+)",stdout)
+            require(run_id is not None,"missing run id")
+            run_id=run_id.group(1)
+            for _ in range(200):
+                con=connect(db)
+                try:
+                    n=con.execute("SELECT COUNT(*) FROM iot_measurements WHERE run_id=?",(run_id,)).fetchone()[0]
+                finally:
+                    con.close()
+                if n==SPECS[source][2]:
+                    break
+                time.sleep(.1)
+            else:
+                raise RuntimeError("incomplete MQTT delivery")
+            require("REJECTED" not in log.read_text(encoding="utf-8"),"subscriber rejected a message")
+            args=("--db",db,"--source",source,"--archive",archive,"--run-id",run_id,"--once")
+            (work/"inference.log").write_text(invoke("iot.inference",*args),encoding="utf-8")
+            result=verify_db(db,run_id,source,archive)
+            restart=invoke("iot.inference",*args)
+            require(all(x.endswith("new_results=0") for x in restart.splitlines() if "new_results=" in x) and restart.count("new_results=")==SPECS[source][2],"restart parity incomplete")
+            verify_db(db,run_id,source,archive)
+            result.update(status="passed",run_id=run_id,restart_parity=True,scope="historical source-specific research inference")
+            (work/"summary.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            return result
+        finally:
+            worker.terminate()
+            worker.wait(timeout=15)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--source",choices=SPECS,required=True)
+    p.add_argument("--archive",type=Path,required=True)
+    p.add_argument("--work-dir",type=Path,required=True)
+    p.add_argument("--host",default="127.0.0.1")
+    p.add_argument("--port",type=int,default=1883)
+    args=p.parse_args()
+    print(json.dumps(run(args.source,args.archive.resolve(),args.host,args.port,args.work_dir.resolve()),indent=2))
+
+if __name__=="__main__":
+    main()
