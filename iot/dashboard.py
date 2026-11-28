@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import pandas as pd
+import altair as alt
 import streamlit as st
 from iot.core import connect
 from iot.measurement_store import init
@@ -16,12 +17,39 @@ MODE_LABELS={data.FRESH:"Measurements & new inference",data.ARCHIVED:"Archived r
 STATUS={"monitoring":"Monitoring","warning":"Warning signal","review":"Review required","awaiting_data":"Awaiting data","reassessing":"Reassessing"}
 ACTIONS={"continue_monitoring":"Continue monitoring","recommend_inspection":"Recommend inspection","early_warning":"Early warning","request_observations":"Request observations"}
 
+UNITS={"SOH_percent":"% SOH","V_source_recorded":"V (source)","degC":"°C","source_acceleration_RMS":"RMS (source units)"}
+PREFERRED={"bmw":"voltage_v","nasa":"capacity_ah","paderborn":"vibration_1_centered_rms","pronostia":"horizontal_centered_rms","igbt":"vce_on_median","thermal_grid":"temp","charging_grid":"current"}
+CHANNEL_LABELS={"voltage_v":"Pack voltage (V)","capacity_ah":"Discharge capacity (Ah)","vibration_1_centered_rms":"Vibration RMS","horizontal_centered_rms":"Horizontal vibration RMS","vce_on_median":"On-region Vce (source units)","temp":"Temperature (source channel)","current":"Current (source channel)"}
+
+def channel_label(channel):
+    return CHANNEL_LABELS.get(channel,channel.replace("_"," "))
+
+def default_channel(source,channels):
+    return channels.index(PREFERRED[source]) if PREFERRED.get(source) in channels else 0
+
 def fmt(value,unit=""):
+    if unit=="probability" and type(value) in (float,int):
+        return f"{100*value:.2f}%"
+    unit=UNITS.get(unit,unit)
     if value is None:
         return "Unavailable"
     if type(value) in (float,int):
         return f"{value:.5g} {unit}".strip()
     return str(value)
+
+def point_chart(points,columns,probability=False):
+    """Show the selected sequence window, preserving gaps and nulls."""
+    names={"observed":"Observed","prediction":"Model output","lower":"Lower bound","upper":"Upper bound","value":"Measurement"}
+    frame=points.reset_index().melt(id_vars=["sequence"],value_vars=columns,var_name="series",value_name="value").dropna(subset=["value"])
+    frame["series"]=frame["series"].map(names)
+    if probability:
+        frame["value"]=frame["value"]*100
+    return alt.Chart(frame).mark_circle(size=35,opacity=.85).encode(
+        x=alt.X("sequence:Q",title="Source record",scale=alt.Scale(zero=False),axis=alt.Axis(tickMinStep=1)),
+        y=alt.Y("value:Q",title="Probability (%)" if probability else "Value (source units)",
+                scale=alt.Scale(domain=[0,100]) if probability else alt.Scale(zero=False)),
+        color=alt.Color("series:N",title=None,legend=alt.Legend(orient="bottom")),
+        tooltip=[alt.Tooltip("sequence:Q",title="Record"),alt.Tooltip("series:N",title="Series"),alt.Tooltip("value:Q",format=".5g",title="Value")]).properties(height=260)
 
 def export(rows):
     # Only the visible, bounded task/horizon selection is exported.
@@ -39,7 +67,7 @@ def render_overview(db,mode,counts=None):
     columns[3].metric("Open signal episodes",f"{sum(x['open_episodes'] for x in counts.values()):,}")
     for col,component in zip(st.columns(5),data.COMPONENTS):
         item=counts[component]
-        with col:
+        with col,st.container(border=True):
             st.markdown("**"+LABELS[component]+"**")
             st.metric("Results",f"{item['results']:,}",label_visibility="visible")
             st.caption(f"{item['measurements']:,} measurements" if mode==data.FRESH else "Archived evidence")
@@ -65,11 +93,14 @@ def render_measurements(rows):
             st.json({"context":latest["context"],"provenance":latest["provenance"]})
         return
     channels=list(latest["measurements"])
-    channel=st.selectbox("Measurement channel",channels,key="channel_"+latest["source"])
-    st.metric(channel,fmt(latest["measurements"][channel]))
+    channel=st.selectbox("Measurement channel",channels,index=default_channel(latest["source"],channels),format_func=channel_label,key="channel_"+latest["source"])
+    st.metric(channel_label(channel),fmt(latest["measurements"][channel]))
     points=pd.DataFrame([dict(sequence=r["sequence"],value=r["measurements"][channel]) for r in rows]).set_index("sequence")
     # Points retain gaps and do not suggest an interpolated physical signal.
-    st.scatter_chart(points,y="value")
+    if points["value"].notna().any() and pd.api.types.is_numeric_dtype(points["value"]):
+        st.altair_chart(point_chart(points,["value"]),use_container_width=True)
+    else:
+        st.caption("No numeric values to plot for this channel in the selected window.")
     st.caption("X: replay record sequence, not a shared vehicle timeline. Missing values are omitted, never zero-filled.")
     with st.expander("Source records & provenance"):
         st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],**r["measurements"]) for r in rows[-50:]],use_container_width=True,hide_index=True)
@@ -80,14 +111,26 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
     decision=rows[-1]["agent"]
     p=result["prediction"]
     ident=result["identity"]
-    st.caption(ident["evidence_domain"])
-    st.caption(f"Asset: {ident['asset_id']} · Source: {ident['source_id']}")
+    with st.container(border=True):
+        st.markdown("**Agent recommendation**")
+        action=decision["action"]
+        title=ACTIONS.get(action,action)
+        if action=="early_warning":
+            st.error(title)
+        elif action in ("recommend_inspection","request_observations"):
+            st.warning(title)
+        else:
+            st.info(title)
+        st.write(decision["recommendation"])
+        if state:
+            st.caption("Signal lifecycle: "+STATUS.get(state["state"]["status"],state["state"]["status"]))
+        st.caption("Historical evidence only · informational recommendation")
     prediction_tab,agent_tab,history_tab=st.tabs(["Monitoring & prediction","Agent decisions","Evidence & history"])
     with prediction_tab:
         a,b,c=st.columns(3)
-        a.metric("Latest observation",fmt(result["observation"]["value"],result["observation"]["unit"]))
+        a.metric("Observation in result",fmt(result["observation"]["value"],result["observation"]["unit"]) if result["observation"]["value"] is not None else "Not provided")
         b.metric("Model output",fmt(p["value"],p["unit"]))
-        c.metric("Forecast horizon",f"{p['horizon']} {p['horizon_unit']}")
+        c.metric("Assessment horizon","Current" if p["horizon"]==0 else f"{p['horizon']} {p['horizon_unit'].replace('_',' ')}")
         st.caption(f"Source time: {result['timing']['as_of']} · {result['timing']['time_basis']} · {result['data_quality']}")
         if result["status"]!="available":
             st.warning("Model abstained: "+str(result["unavailable_reason"]))
@@ -97,7 +140,7 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
             points=pd.DataFrame(data.chart_rows(rows)).set_index("sequence")
             cols=[name for name in ("observed","prediction","lower","upper") if points[name].notna().any()]
             if cols:
-                st.scatter_chart(points,y=cols)
+                st.altair_chart(point_chart(points,cols,p["unit"]=="probability"),use_container_width=True)
                 st.caption("X: source record sequence. Predictions appear at their assessment/issue sequence; future targets are not observed here. Interval bounds are model-specific, not guaranteed coverage.")
             else:
                 st.info("No numeric model values in the selected window.")
@@ -124,6 +167,8 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
             st.dataframe([dict(sequence=e["sequence"],source_time=e["source_clock"],transition=e["transition"],status=e["status"],recommendation=e["detail"]["recommendation"]) for e in events],use_container_width=True,hide_index=True)
         st.caption("Missing data never proves health. A subsided signal does not establish repair.")
     with history_tab:
+        st.caption(ident["evidence_domain"])
+        st.caption(f"Asset: {ident['asset_id']} · Source: {ident['source_id']}")
         st.caption(f"Last {len(rows)} results for this task and horizon, within one source and run.")
         st.dataframe([dict(sequence=r["sequence"],source_time=r["result"]["timing"]["as_of"],status=r["result"]["status"],prediction=str(r["result"]["prediction"]["value"]),action=r["agent"]["action"]) for r in reversed(rows)],use_container_width=True,hide_index=True)
         with st.expander("Latest complete evidence"):
@@ -141,10 +186,10 @@ def render_selection(db_for_run,mode,component,groups):
     db=db_for_run(run)
     item=groups[key]
     st.caption(f"{item['measurements']:,} measurements · {item['results']:,} model results")
-    render_measurements(data.measurement_rows(db,mode,run,stream))
     tasks=data.task_options(db,mode,run,stream)
     if not tasks:
         st.info("No model results yet. Start the frozen inference worker for this measurement run.")
+        render_measurements(data.measurement_rows(db,mode,run,stream))
         return
     task,horizon=st.selectbox("Model task / horizon",tasks,format_func=lambda k:k[0].replace("_"," ")+" · horizon "+k[1],key="task_"+mode+"_"+run+"_"+stream)
     rows=data.result_rows(db,mode,run,stream,task,horizon)
@@ -153,6 +198,8 @@ def render_selection(db_for_run,mode,component,groups):
         return
     state,events=data.advisories(db,mode,run,stream,task,horizon)
     render_results(rows,mode,run,stream,task,horizon,state,events)
+    with st.expander("Sensor telemetry & source data",expanded=False):
+        render_measurements(data.measurement_rows(db,mode,run,stream))
 
 def main():
     st.set_page_config(page_title="HealthCar IoT",page_icon="⚡",layout="wide")
