@@ -105,7 +105,8 @@ class FrozenModels:
             instance=ThermalSessionRuntime(asset_id=asset,session_id=ctx["session_id"],bundles={h:self.load(f"results/models/{asset}_h{h}.joblib") for h in HORIZONS})
         elif source==sessions.SOURCE:
             from charging_runtime import ChargingSessionRiskRuntime
-            instance=ChargingSessionRiskRuntime(ctx["post_id"],self.load("results/session_risk/session_risk_model.joblib"))
+            from iot.session_calendar import portable_runtime
+            instance=portable_runtime(ChargingSessionRiskRuntime,ctx["post_id"],self.load("results/session_risk/session_risk_model.joblib"))
         else:
             from charging_runtime import ChargingCurrentRuntime
             trial=ctx["trial_id"]

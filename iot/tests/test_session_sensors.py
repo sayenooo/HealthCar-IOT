@@ -30,3 +30,24 @@ class SessionTests(unittest.TestCase):
     def test_inventory(self):
         self.assertEqual(SPECS["session_risk"][2:],(596913,155841,14785))
         self.assertEqual(REFERENCE_COUNTS["session_risk"],155841)
+
+    def test_calendar_bits_and_runtime_binding(self):
+        from datetime import datetime
+        from iot.session_calendar import calendar_features,portable_runtime,MONTH,WEEK
+        t=datetime(2021,9,1,11,12,37)
+        f=calendar_features(t)
+        self.assertEqual(f["month_sin"].hex(),"-0x1.bb67ae8584ca8p-1")
+        self.assertEqual(f["weekday_sin"].hex(),"0x1.f329c0558e969p-1")
+        self.assertEqual(len(MONTH),12)
+        self.assertEqual(len(WEEK),7)
+        class Original:
+            def __init__(self,post,bundle):
+                self.post,self.bundle=post,bundle
+            def _features_at(self,t,row):
+                return {"month_sin":float.fromhex("-0x1.bb67ae8584ca9p-1"),"other":row["other"]}
+        bundle=object()
+        runtime=portable_runtime(Original,"1",bundle)
+        got=runtime._features_at(t,{"other":42})
+        self.assertEqual(got,dict(f,other=42))
+        self.assertIs(runtime.bundle,bundle)
+        self.assertEqual(runtime.post,"1")
