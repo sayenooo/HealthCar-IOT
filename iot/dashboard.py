@@ -1,126 +1,169 @@
-"""Single dashboard for saved-result IoT research playback."""
+"""HealthCar IoT — unified research monitoring dashboard."""
 from contextlib import closing
-import os
 import json
+import os
+import pandas as pd
 import streamlit as st
 from iot.core import connect
 from iot.measurement_store import init
 from iot.inference import init as init_inference
+from iot import dashboard_data as data
 
-st.set_page_config(page_title="HealthCar IoT", page_icon="⚡", layout="wide")
-st.title("HealthCar · IoT")
-st.caption("Research replay • Separate source assets • Advisory decisions only")
-st.warning("Historical research measurements and separate model-result modes; not live vehicle data or a validated whole-vehicle diagnosis.")
-db_path = os.environ.get("HEALTHCAR_IOT_DB","healthcar_iot.sqlite3")
+LABELS={"battery":"Battery","motor":"Motor","inverter":"Inverter","thermal":"Thermal","charging":"Charging"}
+MODE_LABELS={data.FRESH:"Measurements & new inference",data.ARCHIVED:"Archived result playback"}
+STATUS={"monitoring":"Monitoring","warning":"Warning signal","review":"Review required","awaiting_data":"Awaiting data","reassessing":"Reassessing"}
+ACTIONS={"continue_monitoring":"Continue monitoring","recommend_inspection":"Recommend inspection","early_warning":"Early warning","request_observations":"Request observations"}
 
-@st.fragment(run_every="2s")
-def view():
-    with closing(connect(db_path)) as db:
-        runs = [row[0] for row in db.execute("SELECT run_id FROM iot_events GROUP BY run_id ORDER BY MAX(received_at) DESC")]
-        if not runs:
-            st.info("Waiting for MQTT telemetry. Start the subscriber, then the replay publisher.")
-            return
-        run_id = st.selectbox("Replay run",runs,key="run")
-        rows = db.execute("SELECT * FROM iot_events WHERE run_id=? ORDER BY received_at,stream_id,sequence",(run_id,)).fetchall()
-    results = [(row,json.loads(row["result_json"]),json.loads(row["decision_json"])) for row in rows]
-    a,b,c = st.columns(3)
-    a.metric("Received records",len(results))
-    b.metric("Evidence components",len({row["component"] for row,_,_ in results}))
-    c.metric("Early warnings",sum(d["action"]=="early_warning" for _,_,d in results))
-    component = st.selectbox("Component",sorted({row["component"] for row,_,_ in results}),key="component")
-    items = [(row,r,d) for row,r,d in results if row["component"]==component]
-    stream = st.selectbox("Source stream",sorted({row["stream_id"] for row,_,_ in items}),key="stream")
-    items = [(row,r,d) for row,r,d in items if row["stream_id"]==stream]
-    st.json(items[-1][1]["identity"],expanded=False)
-    st.caption("Source time basis: "+items[-1][1]["timing"]["time_basis"])
-    latest = {}
-    for row,r,d in items:
-        latest[(r["task"],r["prediction"]["horizon"])] = (row,r,d)
-    st.subheader("Latest observations and predictions")
-    st.dataframe([dict(task=r["task"],status=r["status"],observed=r["observation"]["value"],prediction=r["prediction"]["value"],
-                       unit=r["prediction"]["unit"],horizon=r["prediction"]["horizon"],horizon_unit=r["prediction"]["horizon_unit"],
-                       source_time=r["timing"]["as_of"],action=d["action"]) for _,r,d in latest.values()],use_container_width=True)
-    st.subheader("Agent decisions and maintenance recommendations")
-    st.dataframe([dict(sequence=row["sequence"],task=r["task"],action=d["action"],reason=d["reason"],
-                       prior_action=d["prior_action"],recommendation=d["recommendation"]) for row,r,d in reversed(items)],use_container_width=True)
-    st.subheader("Evidence and decision history")
-    st.json([dict(sequence=row["sequence"],received_at=row["received_at"],result=r,agent=d) for row,r,d in reversed(items)],expanded=False)
+def fmt(value,unit=""):
+    if value is None:
+        return "Unavailable"
+    if type(value) in (float,int):
+        return f"{value:.5g} {unit}".strip()
+    return str(value)
 
-@st.fragment(run_every="2s")
-def measurements_view():
-    st.subheader("Historical measurement streams")
-    with closing(connect(db_path)) as db:
-        init(db)
-        groups=db.execute("SELECT run_id,stream_id,COUNT(*) AS n FROM iot_measurements GROUP BY run_id,stream_id ORDER BY MAX(received_at) DESC").fetchall()
-        if not groups:
-            st.info("No measurement messages received yet.")
-            return
-        options={(r["run_id"],r["stream_id"]):r["n"] for r in groups}
-        run,stream=st.selectbox("Measurement source",list(options),format_func=lambda k:f"{k[1]} · {k[0][:8]} ({options[k]} records)",key="measurement_source")
-        rows=[json.loads(r["payload"]) for r in db.execute("SELECT payload FROM iot_measurements WHERE run_id=? AND stream_id=? ORDER BY sequence DESC LIMIT 500",(run,stream))]
-    rows.reverse()
-    st.caption(f"{rows[-1]['representation']} · {rows[-1]['clock_basis']} · no new inference")
-    channel=st.selectbox("Measurement channel",list(rows[-1]["measurements"]),key="measurement_channel")
-    st.line_chart([r["measurements"][channel] for r in rows])
-    st.caption("Horizontal axis: replay record order, not a shared physical timeline.")
-    st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],**r["measurements"]) for r in rows[-50:]],use_container_width=True)
-    st.json(rows[-1]["provenance"],expanded=False)
+def export(rows):
+    # Only the visible, bounded task/horizon selection is exported.
+    return json.dumps(rows,ensure_ascii=False,indent=2,allow_nan=False).encode("utf-8")
 
-@st.fragment(run_every="2s")
-def inference_view():
-    st.subheader("New frozen-model inference")
-    with closing(connect(db_path)) as db:
-        init_inference(db)
-        groups=db.execute("SELECT run_id,stream_id,COUNT(*) AS n FROM iot_inference GROUP BY run_id,stream_id ORDER BY MAX(computed_at) DESC").fetchall()
-        if not groups:
-            st.info("No fresh inference outputs yet. Start the inference worker with a verified archive and measurement run ID.")
-            return
-        options={(r["run_id"],r["stream_id"]):r["n"] for r in groups}
-        run,stream=st.selectbox("Inference stream",list(options),format_func=lambda k:f"{k[1]} · {k[0][:8]} ({options[k]} results)",key="inference_source")
-        rows=db.execute("SELECT * FROM iot_inference WHERE run_id=? AND stream_id=? ORDER BY sequence DESC LIMIT 500",(run,stream)).fetchall()
-    st.caption("New inference from accepted historical measurements; separate from archived model results.")
-    results=[(row,json.loads(row["result_json"]),json.loads(row["decision_json"])) for row in rows]
-    st.dataframe([dict(sequence=row["sequence"],task=r["task"],status=r["status"],observed=r["observation"]["value"],prediction=r["prediction"]["value"],unit=r["prediction"]["unit"],horizon=r["prediction"]["horizon"],horizon_unit=r["prediction"]["horizon_unit"],action=d["action"],recommendation=d["recommendation"]) for row,r,d in results],use_container_width=True)
-    latest=results[0][2]
-    st.subheader("Agent reassessment")
-    st.caption(latest.get("policy_version","legacy agent v1")+" · advisory only")
-    context=latest.get("context")
-    if context:
+def render_overview(db,mode):
+    counts=data.overview(db,mode)
+    st.caption("All recorded runs in this evidence mode • separate assets, not a single vehicle")
+    columns=st.columns(4)
+    columns[0].metric("Measurements" if mode==data.FRESH else "Components with results",
+                      f"{sum(x['measurements'] for x in counts.values()):,}" if mode==data.FRESH else str(sum(x["results"]>0 for x in counts.values())))
+    columns[1].metric("Model results",f"{sum(x['results'] for x in counts.values()):,}")
+    columns[2].metric("Model notifications",f"{sum(x['notifications'] for x in counts.values()):,}")
+    columns[3].metric("Open signal episodes",f"{sum(x['open_episodes'] for x in counts.values()):,}")
+    for col,component in zip(st.columns(5),data.COMPONENTS):
+        item=counts[component]
+        with col:
+            st.markdown("**"+LABELS[component]+"**")
+            st.metric("Results",f"{item['results']:,}",label_visibility="visible")
+            st.caption(f"{item['measurements']:,} measurements" if mode==data.FRESH else "Archived evidence")
+            if item["open_episodes"]:
+                st.caption(f"{item['open_episodes']} open signal episodes")
+            elif item["results"]:
+                st.caption("No open episodes recorded")
+            else:
+                st.caption("No model results yet")
+    st.caption("Counts are research records, not a health score. Legacy runs may lack advisory lifecycle records.")
+
+def render_measurements(rows):
+    st.subheader("Telemetry")
+    if not rows:
+        st.info("No measurements for this selection. Archived results do not include a raw telemetry stream.")
+        return
+    latest=rows[-1]
+    st.caption(f"{latest['representation']} • {latest['clock_basis']} • last {len(rows)} records")
+    channels=list(latest["measurements"])
+    channel=st.selectbox("Measurement channel",channels,key="channel_"+latest["source"])
+    st.metric(channel,fmt(latest["measurements"][channel]))
+    points=pd.DataFrame([dict(sequence=r["sequence"],value=r["measurements"][channel]) for r in rows]).set_index("sequence")
+    # Points retain gaps and do not suggest an interpolated physical signal.
+    st.scatter_chart(points,y="value")
+    st.caption("X: replay record sequence, not a shared vehicle timeline. Missing values are omitted, never zero-filled.")
+    with st.expander("Source records & provenance"):
+        st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],**r["measurements"]) for r in rows[-50:]],use_container_width=True,hide_index=True)
+        st.json(latest["provenance"])
+
+def render_results(rows,mode,run,stream,task,horizon,state,events):
+    result=rows[-1]["result"]
+    decision=rows[-1]["agent"]
+    p=result["prediction"]
+    ident=result["identity"]
+    st.caption(ident["evidence_domain"])
+    st.caption(f"Asset: {ident['asset_id']} · Source: {ident['source_id']}")
+    prediction_tab,agent_tab,history_tab=st.tabs(["Monitoring & prediction","Agent decisions","Evidence & history"])
+    with prediction_tab:
         a,b,c=st.columns(3)
-        a.metric("Recent observations",context["window_records"])
-        b.metric("Consecutive review flags",context["consecutive_reviews"])
-        c.metric("Unavailable observations",context["unavailable"])
-    st.write(latest["recommendation"])
-    st.json({"model_archive_sha256":rows[0]["model_archive_sha256"],"latest_result":results[0][1],"latest_agent_decision":latest},expanded=False)
+        a.metric("Latest observation",fmt(result["observation"]["value"],result["observation"]["unit"]))
+        b.metric("Model output",fmt(p["value"],p["unit"]))
+        c.metric("Forecast horizon",f"{p['horizon']} {p['horizon_unit']}")
+        st.caption(f"Source time: {result['timing']['as_of']} · {result['timing']['time_basis']} · {result['data_quality']}")
+        if result["status"]!="available":
+            st.warning("Model abstained: "+str(result["unavailable_reason"]))
+        if p["kind"]=="current_classification":
+            st.info("Categorical model output; no numeric forecast chart.")
+        else:
+            points=pd.DataFrame(data.chart_rows(rows)).set_index("sequence")
+            cols=[name for name in ("observed","prediction","lower","upper") if points[name].notna().any()]
+            if cols:
+                st.scatter_chart(points,y=cols)
+                st.caption("X: source record sequence. Predictions appear at their assessment/issue sequence; future targets are not observed here. Interval bounds are model-specific, not guaranteed coverage.")
+            else:
+                st.info("No numeric model values in the selected window.")
+        if result["event_probability"] is not None:
+            st.caption(result["event_probability"]["definition"])
+        st.caption("Research indicators only; not physical failure probability or vehicle diagnosis.")
+    with agent_tab:
+        st.subheader(ACTIONS.get(decision["action"],decision["action"]))
+        st.write(decision["recommendation"])
+        st.caption("Policy: "+decision.get("policy_version","legacy agent v1")+" · informational only")
+        context=decision.get("context")
+        if context:
+            a,b,c=st.columns(3)
+            a.metric("Recent records",context["window_records"])
+            b.metric("Consecutive review flags",context["consecutive_reviews"])
+            c.metric("Unavailable records",context["unavailable"])
+        if state:
+            s=state["state"]
+            st.markdown("**Signal lifecycle:** "+STATUS.get(s["status"],s["status"]))
+            st.caption(f"Last lifecycle sequence: {state['sequence']} · Episode start: {s['episode_start']} · Peak: {s['peak']}")
+        else:
+            st.info("Lifecycle history not recorded for this selection.")
+        if events:
+            st.dataframe([dict(sequence=e["sequence"],source_time=e["source_clock"],transition=e["transition"],status=e["status"],recommendation=e["detail"]["recommendation"]) for e in events],use_container_width=True,hide_index=True)
+        st.caption("Missing data never proves health. A subsided signal does not establish repair.")
+    with history_tab:
+        st.caption(f"Last {len(rows)} results for this task and horizon, within one source and run.")
+        st.dataframe([dict(sequence=r["sequence"],source_time=r["result"]["timing"]["as_of"],status=r["result"]["status"],prediction=str(r["result"]["prediction"]["value"]),action=r["agent"]["action"]) for r in reversed(rows)],use_container_width=True,hide_index=True)
+        with st.expander("Latest complete evidence"):
+            st.json({"result":result,"agent":decision})
+        st.download_button("Export visible result history (JSON)",export(rows),file_name="healthcar_selected_history.json",mime="application/json")
 
-@st.fragment(run_every="2s")
-def advisory_view():
-    st.subheader("Decision & Action Center")
-    st.caption("Advisory signal lifecycle · no vehicle control or proof of repair")
-    with closing(connect(db_path)) as db:
-        modes=db.execute("SELECT DISTINCT mode FROM iot_advisory_state ORDER BY mode").fetchall()
-        if not modes:
-            st.info("No advisory lifecycle records yet. Start a new replay or inference run.")
-            return
-        mode=st.selectbox("Evidence mode",[r[0] for r in modes],key="advisory_mode")
-        runs=db.execute("SELECT DISTINCT run_id FROM iot_advisory_state WHERE mode=? ORDER BY run_id",(mode,)).fetchall()
-        run=st.selectbox("Advisory run",[r[0] for r in runs],key="advisory_run")
-        states=db.execute("SELECT * FROM iot_advisory_state WHERE mode=? AND run_id=? ORDER BY stream_id,task,horizon",(mode,run)).fetchall()
-        events=db.execute("SELECT * FROM iot_advisory_log WHERE mode=? AND run_id=? ORDER BY recorded_at DESC,stream_id,sequence DESC LIMIT 200",(mode,run)).fetchall()
-    current=[(row,json.loads(row["state_json"])) for row in states]
-    a,b,c=st.columns(3)
-    a.metric("Open signal episodes",sum(s["episode_start"] is not None for _,s in current))
-    b.metric("Awaiting data",sum(s["data_gap"] for _,s in current))
-    c.metric("Open warning episodes",sum(s["episode_start"] is not None and s["peak"]=="warning" for _,s in current))
-    st.dataframe([dict(stream=row["stream_id"],task=row["task"],horizon=row["horizon"],status=s["status"],peak=s["peak"],last_action=s["last_action"],sequence=row["last_sequence"]) for row,s in current],use_container_width=True)
-    st.caption("Most recent 200 recorded transitions. A subsided signal does not establish component health.")
-    st.dataframe([dict(component=row["component"],stream=row["stream_id"],task=row["task"],source_clock=row["source_clock"],transition=row["transition"],status=row["status"],recommendation=json.loads(row["detail_json"])["recommendation"]) for row in events],use_container_width=True)
-    if events:
-        st.json(json.loads(events[0]["detail_json"]),expanded=False)
+def main():
+    st.set_page_config(page_title="HealthCar IoT",page_icon="⚡",layout="wide")
+    st.title("HealthCar")
+    st.caption("EV health monitoring · Research telemetry · Agentic AI")
+    st.info("Historical source replay, not a live connected vehicle. The five components use separate research assets.")
+    path=os.environ.get("HEALTHCAR_IOT_DB","healthcar_iot.sqlite3")
+    with closing(connect(path)) as db:
+        init(db)
+        init_inference(db)
+    mode=st.sidebar.radio("Evidence mode",[data.FRESH,data.ARCHIVED],format_func=MODE_LABELS.get)
+    component=st.sidebar.radio("Component",data.COMPONENTS,format_func=LABELS.get)
+    auto=st.sidebar.checkbox("Auto-refresh every 5 seconds",value=False)
+    st.sidebar.button("Refresh dashboard")
+    st.sidebar.caption("All controls are read-only with respect to research outputs.")
+    @st.fragment(run_every="5s" if auto else None)
+    def panel():
+        with closing(connect(path)) as db:
+            # A consistent read snapshot for counts, selections and history.
+            db.execute("BEGIN")
+            render_overview(db,mode)
+            st.divider()
+            st.header(LABELS[component])
+            groups=data.streams(db,mode,component)
+            if not groups:
+                st.info("No records for this component in the selected evidence mode.")
+                return
+            key=st.selectbox("Source stream / run",list(groups),format_func=lambda k:f"{k[1]} · run {k[0][:8]}",key="stream_"+mode+"_"+component)
+            run,stream=key
+            item=groups[key]
+            st.caption(f"{item['measurements']:,} measurements · {item['results']:,} model results")
+            render_measurements(data.measurement_rows(db,mode,run,stream))
+            tasks=data.task_options(db,mode,run,stream)
+            if not tasks:
+                st.info("No model results yet. Start the frozen inference worker for this measurement run.")
+                return
+            task,horizon=st.selectbox("Model task / horizon",tasks,format_func=lambda k:k[0].replace("_"," ")+" · horizon "+k[1],key="task_"+mode+"_"+run+"_"+stream)
+            rows=data.result_rows(db,mode,run,stream,task,horizon)
+            if not rows:
+                st.info("No result records for the selected task.")
+                return
+            state,events=data.advisories(db,mode,run,stream,task,horizon)
+            render_results(rows,mode,run,stream,task,horizon,state,events)
+    panel()
 
-measurements_view()
-inference_view()
-advisory_view()
-st.divider()
-st.subheader("Archived model-result playback")
-view()
+if __name__=="__main__":
+    main()
