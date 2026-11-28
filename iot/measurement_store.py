@@ -4,7 +4,7 @@ import math
 import re
 from datetime import datetime
 from iot.core import encode,require,utcnow,ID
-from iot.sensors import SCHEMA,TOPIC_PREFIX,SOURCES,MOTOR_SOURCES,component_for
+from iot.sensors import SCHEMA,TOPIC_PREFIX,SOURCES,MOTOR_SOURCES,component_for,inverter_manifest
 
 def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS iot_measurements (
@@ -17,7 +17,7 @@ def init(db):
 def ingest_measurement(db,msg,topic):
     require(isinstance(msg,dict),"invalid measurement envelope")
     expected={"schema_version","component","source","asset_id","stream_id","sequence","source_clock","clock_basis","representation","measurements","provenance","run_id","published_at"}
-    if msg.get("component")=="motor":
+    if msg.get("component") in {"motor","inverter"}:
         expected.add("context")
     require(set(msg)==expected,"invalid measurement envelope")
     require(msg["schema_version"]==SCHEMA,"invalid measurement schema")
@@ -31,7 +31,15 @@ def ingest_measurement(db,msg,topic):
     require(msg["stream_id"].startswith(msg["source"]+"_"),"source stream mismatch")
     require(type(msg["sequence"]) is int and msg["sequence"]>=1,"invalid sequence")
     clock=msg["source_clock"]
-    if source=="paderborn":
+    if source=="igbt":
+        ctx=msg["context"]
+        require(isinstance(ctx,dict) and set(ctx)=={"device_id","session_id","source_member","switching_capture"} and ctx["switching_capture"] is True,"invalid IGBT context")
+        manifest=inverter_manifest()
+        session=next((s for s in manifest["sessions"] if s["session_id"]==ctx["session_id"]),None)
+        require(session is not None and ctx["device_id"]==session["device_id"] and ctx["source_member"]==session["source_member"],"invalid IGBT source identity")
+        require(msg["asset_id"]=="NASA_IGBT_"+session["device_id"] and msg["stream_id"]=="igbt_"+session["session_id"].replace(" ","_"),"invalid IGBT stream")
+        require(type(clock) in (int,float) and math.isfinite(clock) and clock>=0,"invalid IGBT clock")
+    elif source=="paderborn":
         ctx=msg["context"]
         require(isinstance(ctx,dict) and set(ctx)=={"source_member","condition_id","source_datetime"} and all(isinstance(v,str) and v for v in ctx.values()),"invalid motor context")
         require(isinstance(clock,str) and datetime.strptime(ctx["source_datetime"],"%d.%m.%Y %H:%M:%S").isoformat()==clock,"invalid source clock")
@@ -48,6 +56,10 @@ def ingest_measurement(db,msg,topic):
     require(isinstance(values,dict) and set(values)==set(fields) and all(type(v) in (float,int) and math.isfinite(v) for v in values.values()),"invalid measurement channels")
     p=msg["provenance"]
     require(isinstance(p,dict) and set(p)=={"path","sha256","line"} and p["path"]==path and isinstance(p["sha256"],str) and re.fullmatch("[a-f0-9]{64}",p["sha256"]) and type(p["line"]) is int and p["line"]>=2,"invalid provenance")
+    if source=="igbt":
+        require(p["sha256"]==manifest["files_sha256"][path],"unpinned IGBT source hash")
+        require(values["capture_index"]>=0 and float(values["capture_index"]).is_integer(),"invalid capture index")
+        require(clock==values["epoch"]-session["start_epoch"] and 0<=values["epoch"]-values["setting_epoch"]<=60,"inconsistent IGBT clocks")
     key=(msg["run_id"],msg["stream_id"],msg["sequence"])
     identity=encode([msg["source"],msg["asset_id"],basis,representation,p["sha256"]])
     fingerprint=hashlib.sha256(encode({k:v for k,v in msg.items() if k!="published_at"}).encode()).hexdigest()
@@ -68,5 +80,7 @@ def ingest_measurement(db,msg,topic):
                 require(not db.execute("SELECT 1 FROM iot_measurements WHERE run_id=? AND stream_id=? AND json_extract(payload,'$.context.source_member')=?",(key[0],key[1],msg["context"]["source_member"])).fetchone(),"duplicate source member")
             else:
                 require(clock>last["source_clock"],"measurement clock conflict")
+        if source=="igbt":
+            require(not db.execute("SELECT 1 FROM iot_measurements WHERE run_id=? AND stream_id=? AND json_extract(payload,'$.measurements.capture_index')=?",(key[0],key[1],values["capture_index"])).fetchone(),"duplicate IGBT capture")
         db.execute("INSERT INTO iot_measurements VALUES (?,?,?,?,?,?,?,?)",(*key,msg["source_clock"],identity,fingerprint,utcnow(),encode(msg)))
     return True

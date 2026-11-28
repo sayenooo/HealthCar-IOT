@@ -12,6 +12,7 @@ import threading
 import time
 import uuid
 from iot.core import encode, utcnow, require
+from iot.packages import VerifiedArchive, sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPIC_PREFIX = "healthcar/v1/measurements/"
@@ -20,7 +21,10 @@ SCHEMA = "healthcar.iot.measurement.v1"
 BMW_FIELDS = ("current_a","soc_pct","battery_temp_c","ambient_temp_c","speed_kmh","accel_mps2","voltage_v")
 PADERBORN_FIELDS = tuple(f"{signal}_{stat}" for signal in ("phase_current_1","phase_current_2","vibration_1") for stat in ("centered_rms","kurtosis","crest_factor","band_0_1000_fraction","band_1000_5000_fraction","band_5000_20000_fraction")) + ("nominal_rpm","nominal_torque_nm","nominal_force_n")
 PRONOSTIA_FIELDS = ("horizontal_centered_rms","vertical_centered_rms","horizontal_kurtosis","vertical_kurtosis","horizontal_crest_factor","vertical_crest_factor","rpm","force_n")
-MOTOR_SOURCES = {"paderborn","pronostia"}
+MOTOR_IGBT_FIELDS=("setting_supplyVoltage","setting_gateVoltage","setting_switchingFrequency","setting_dutyCycle","setting_highTemp","gate_q05","gate_q95","on_fraction","vce_on_median","epoch","setting_epoch","capture_index")
+IGBT_PATH="results/modeling_cohort.csv"
+SOURCES = {
+    "igbt": (IGBT_PATH,"session_elapsed_seconds","audited_igbt_capture_features",IGBT_FIELDS),"paderborn","pronostia"}
 SOURCES = {
     "paderborn": ("components/motor/results/full_ingestion/paderborn_features.csv.gz","source_measurement_datetime","completed_4s_record_features",PADERBORN_FIELDS),
     "pronostia": ("components/motor/results/full_ingestion/pronostia_features.csv.gz","test_elapsed_seconds","completed_vibration_record_features",PRONOSTIA_FIELDS),
@@ -34,7 +38,7 @@ def number(raw):
     return value
 
 def component_for(source):
-    return "motor" if source in MOTOR_SOURCES else "battery"
+    return "inverter" if source=="igbt" else "motor" if source in MOTOR_SOURCES else "battery"
 
 def motor_records(source, root=ROOT):
     relative,basis,representation,fields = SOURCES[source]
@@ -69,7 +73,44 @@ def motor_records(source, root=ROOT):
                    clock_basis=basis,representation=representation,measurements={f:number(row[f]) for f in fields},
                    context=context,provenance=dict(path=relative,sha256=digest,line=line))
 
-def records(source, root=ROOT):
+def inverter_manifest(root=ROOT):
+    return json.loads((Path(root)/"components/inverter/reference/runtime_sources.json").read_text())
+
+def inverter_records(archive,root=ROOT):
+    manifest=inverter_manifest(root)
+    relative,basis,representation,fields=SOURCES["igbt"]
+    with VerifiedArchive("inverter",archive,root) as package:
+        raw=package.read(relative,manifest["files_sha256"][relative])
+    sessions={x["session_id"]:x for x in manifest["sessions"]}
+    rows=[]
+    for line,row in enumerate(csv.DictReader(io.StringIO(raw.decode("utf-8"))),2):
+        session=sessions[row["session_id"]]
+        require(row["device_id"]==session["device_id"] and row["source_member"]==session["source_member"],"IGBT source identity mismatch")
+        require(row["switching_capture"]=="True","unsupported capture")
+        values={field:number(row[field]) for field in fields}
+        require(values["capture_index"].is_integer() and values["capture_index"]>=0,"invalid capture index")
+        clock=values["epoch"]-session["start_epoch"]
+        require(clock>=0 and 0<=values["epoch"]-values["setting_epoch"]<=60,"invalid capture clocks")
+        rows.append((row["session_id"],clock,line,row,values))
+    previous,counters,seen={},{},set()
+    for session_id,clock,line,row,values in sorted(rows,key=lambda r:r[:3]):
+        require(clock>previous.get(session_id,-1),"non-increasing IGBT source clock")
+        key=(session_id,values["capture_index"])
+        require(key not in seen,"duplicate capture index")
+        seen.add(key)
+        previous[session_id]=clock
+        counters[session_id]=counters.get(session_id,0)+1
+        yield dict(schema_version=SCHEMA,component="inverter",source="igbt",asset_id="NASA_IGBT_"+row["device_id"],
+                   stream_id="igbt_"+session_id.replace(" ","_"),sequence=counters[session_id],
+                   source_clock=clock,clock_basis=basis,representation=representation,measurements=values,
+                   context=dict(device_id=row["device_id"],session_id=session_id,source_member=row["source_member"],switching_capture=True),
+                   provenance=dict(path=relative,sha256=sha256(raw),line=line))
+
+def records(source, root=ROOT, archive=None):
+    if source=="igbt":
+        require(archive is not None,"original Inverter ZIP required")
+        yield from inverter_records(archive,root)
+        return
     if source in MOTOR_SOURCES:
         yield from motor_records(source, root)
         return
@@ -103,10 +144,11 @@ def main():
     p.add_argument("--port",type=int,default=1883)
     p.add_argument("--delay",type=float,default=.1)
     p.add_argument("--limit",type=int)
+    p.add_argument("--archive",type=Path,help="Original hash-pinned ZIP for IGBT source")
     args=p.parse_args()
     if args.delay<0 or (args.limit is not None and args.limit<1):
         p.error("invalid delay or limit")
-    rows=list(records(args.source))
+    rows=list(records(args.source,archive=args.archive))
     if args.limit:
         rows=rows[:args.limit]
     client=mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
