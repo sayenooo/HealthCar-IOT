@@ -9,6 +9,7 @@ import io
 import math
 from pathlib import Path
 import threading
+import sqlite3
 import time
 import uuid
 from iot.core import encode, utcnow, require
@@ -155,6 +156,20 @@ def records(source, root=ROOT, archive=None):
                    clock_basis=basis,representation=representation,measurements=measurements,
                    provenance=dict(path=relative,sha256=digest,line=line))
 
+def wait_for_receipt(db_path,run_id,stream_id,sequence,timeout=30):
+    """Acceptance-only backpressure: wait for the actual committed MQTT receipt."""
+    deadline=time.monotonic()+timeout
+    db=sqlite3.connect(str(db_path),timeout=5)
+    try:
+        while True:
+            if db.execute("SELECT 1 FROM iot_measurements WHERE run_id=? AND stream_id=? AND sequence=?",(run_id,stream_id,sequence)).fetchone():
+                return
+            if time.monotonic()>=deadline:
+                raise RuntimeError(f"MQTT receipt missing: run={run_id} stream={stream_id} sequence={sequence}; inspect subscriber.log")
+            time.sleep(.02)
+    finally:
+        db.close()
+
 def main():
     import paho.mqtt.client as mqtt
     p=argparse.ArgumentParser(description=__doc__)
@@ -164,7 +179,10 @@ def main():
     p.add_argument("--delay",type=float,default=.1)
     p.add_argument("--limit",type=int)
     p.add_argument("--archive",type=Path,help="Original hash-pinned ZIP for IGBT source")
+    p.add_argument("--acceptance-db",type=Path,help="Validation only: wait for committed subscriber receipts every 50 messages")
     args=p.parse_args()
+    if args.acceptance_db is not None and not args.acceptance_db.is_file():
+        p.error("acceptance database must already exist")
     if args.delay<0 or (args.limit is not None and args.limit<1):
         p.error("invalid delay or limit")
     from itertools import islice
@@ -190,7 +208,11 @@ def main():
             if not info.is_published():
                 raise RuntimeError("publish not acknowledged")
             count+=1
+            if args.acceptance_db is not None and count%50==0:
+                wait_for_receipt(args.acceptance_db,run_id,row["stream_id"],row["sequence"])
             time.sleep(args.delay)
+        if args.acceptance_db is not None and count:
+            wait_for_receipt(args.acceptance_db,run_id,row["stream_id"],row["sequence"])
         print(f"Published {count} source measurements; run_id={run_id}")
     finally:
         client.disconnect()

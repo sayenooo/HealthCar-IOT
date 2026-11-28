@@ -28,6 +28,7 @@ def main():
         else:
             logging.info("READY: subscribed to %s+", TOPIC)
     def on_message(client, userdata, msg):
+        payload=None
         try:
             if len(msg.payload) > 1024*1024:
                 raise ValueError("oversized message")
@@ -35,7 +36,8 @@ def main():
             inserted = ingest_measurement(db,payload,msg.topic) if msg.topic.startswith(MEASUREMENT_PREFIX) else ingest(db,payload,msg.topic)
             logging.info("%s %s", "stored" if inserted else "duplicate", msg.topic)
         except Exception:
-            logging.exception("REJECTED: event not accepted; inspect the source and subscriber logs")
+            identity={k:payload.get(k) for k in ("run_id","stream_id","sequence","source_clock")} if isinstance(payload,dict) else {}
+            logging.exception("REJECTED: %s %s",msg.topic,identity)
     client.on_connect, client.on_subscribe, client.on_message = on_connect, on_subscribe, on_message
     try:
         client.connect(args.host,args.port,30)

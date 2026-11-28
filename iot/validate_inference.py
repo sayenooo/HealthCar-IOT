@@ -88,10 +88,12 @@ def references(source,archive,keys=None):
         item=json.loads(line)
         if not reference_selected(source,item):
             continue
-        # Avoid normalizing and retaining hundreds of thousands of unrelated\n        # reference records during a short prefix gate.\n        if keys is not None:\n            clock=item["as_of"]\n            if source=="charging_grid" and isinstance(clock,(int,float)):\n                clock=round(clock,9)\n            if (item["asset_id"],item["source_id"],item["task"],clock,item["horizon"]) not in keys:\n                continue\n        r=adapt_result(item)
-        key=result_key(r,source)
+        normalized=adapt_result(item)
+        key=result_key(normalized,source)
+        if keys is not None and key not in keys:
+            continue
         require(key not in result,"duplicate reference")
-        result[key]=r
+        result[key]=normalized
     return result
 
 def verify_db(db_path,run_id,source,archive):
@@ -218,7 +220,7 @@ def run(source,archive,host,port,work,timeout=7200,limit=None):
             else:
                 raise RuntimeError("subscriber not ready")
             prefix_args=("--limit",limit) if limit is not None else ()
-            stdout=invoke("iot.sensors","--source",source,"--archive",archive,"--host",host,"--port",port,"--delay",0,*prefix_args)
+            stdout=invoke("iot.sensors","--source",source,"--archive",archive,"--host",host,"--port",port,"--delay",0,"--acceptance-db",db,*prefix_args)
             run_id=re.search(r"run_id=([a-f0-9]+)",stdout)
             require(run_id is not None,"missing run id")
             run_id=run_id.group(1)
@@ -232,7 +234,7 @@ def run(source,archive,host,port,work,timeout=7200,limit=None):
                     break
                 time.sleep(.1)
             else:
-                raise RuntimeError("incomplete MQTT delivery")
+                raise RuntimeError(f"incomplete MQTT delivery: {n}/{target}; inspect {log}")
             require("REJECTED" not in log.read_text(encoding="utf-8"),"subscriber rejected a message")
             args=("--db",db,"--source",source,"--archive",archive,"--run-id",run_id,"--once")
             if limit is not None:
