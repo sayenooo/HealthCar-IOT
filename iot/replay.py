@@ -3,6 +3,7 @@ import argparse
 import json
 import tempfile
 import time
+import threading
 import uuid
 from pathlib import Path
 from healthcar.research_replay import run, digest, require
@@ -37,9 +38,16 @@ def main():
     events = list(records(args.manifest))
     run_id = uuid.uuid4().hex
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+    ready = threading.Event()
+    def on_connect(client, userdata, flags, reason, properties):
+        if not reason.is_failure:
+            ready.set()
+    client.on_connect = on_connect
     client.connect(args.host, args.port, 30)
     client.loop_start()
     try:
+        if not ready.wait(10):
+            raise RuntimeError('broker connection not acknowledged')
         for stream, seq, event in events:
             msg = envelope(run_id,stream,seq,event)
             info = client.publish(TOPIC + event["component"], encode(msg), qos=1, retain=False)

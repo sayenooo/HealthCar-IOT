@@ -1,4 +1,5 @@
 """Single dashboard for saved-result IoT research playback."""
+from contextlib import closing
 import os
 import json
 import streamlit as st
@@ -12,15 +13,13 @@ db_path = os.environ.get("HEALTHCAR_IOT_DB","healthcar_iot.sqlite3")
 
 @st.fragment(run_every="2s")
 def view():
-    with connect(db_path) as db:
+    with closing(connect(db_path)) as db:
         runs = [row[0] for row in db.execute("SELECT run_id FROM iot_events GROUP BY run_id ORDER BY MAX(received_at) DESC")]
         if not runs:
             st.info("Waiting for MQTT telemetry. Start the subscriber, then the replay publisher.")
-            db.close()
             return
         run_id = st.selectbox("Replay run",runs,key="run")
         rows = db.execute("SELECT * FROM iot_events WHERE run_id=? ORDER BY received_at,stream_id,sequence",(run_id,)).fetchall()
-        db.close()
     results = [(row,json.loads(row["result_json"]),json.loads(row["decision_json"])) for row in rows]
     a,b,c = st.columns(3)
     a.metric("Received records",len(results))
