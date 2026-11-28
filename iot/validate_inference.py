@@ -39,7 +39,7 @@ def compare(actual,reference,path="result"):
         for key in reference:
             compare(actual[key],reference[key],path+"."+key)
     elif type(reference) in (int,float):
-        require(type(actual) in (int,float) and math.isclose(actual,reference,rel_tol=0,abs_tol=1e-9),path+": numeric mismatch")
+        require(type(actual) in (int,float) and math.isclose(actual,reference,rel_tol=0,abs_tol=1e-9),path+f": numeric mismatch: actual={actual!r}, reference={reference!r}")
     else:
         require(type(actual) is type(reference) and actual==reference,path+": value mismatch")
 
@@ -114,7 +114,7 @@ def verify_db(db_path,run_id,source,archive):
             decision=json.loads(row["decision_json"])
             key=result_key(result,source)
             if key in refs:
-                compare(result,refs.pop(key))
+                compare(result,refs.pop(key),path=f"result[{key!r}]")
                 counts["reference_matches"]+=1
             else:
                 check_unmatched(source,result)
@@ -169,7 +169,7 @@ def verify_prefix_db(db_path,run_id,source,archive,limit):
             require(key not in seen,"duplicate prefix result key")
             seen.add(key)
             if key in refs:
-                compare(result,refs[key])
+                compare(result,refs[key],path=f"result[{key!r}]")
                 counts["matches"]+=1
             else:
                 check_unmatched(source,result)
