@@ -5,6 +5,7 @@ import re
 from datetime import datetime
 from iot.core import encode,require,utcnow,ID
 from iot.sensors import SCHEMA,TOPIC_PREFIX,SOURCES,MOTOR_SOURCES,component_for,inverter_manifest
+from iot.grid_sensors import GRID_SOURCES,validate_grid
 
 def init(db):
     db.execute("""CREATE TABLE IF NOT EXISTS iot_measurements (
@@ -17,7 +18,7 @@ def init(db):
 def ingest_measurement(db,msg,topic):
     require(isinstance(msg,dict),"invalid measurement envelope")
     expected={"schema_version","component","source","asset_id","stream_id","sequence","source_clock","clock_basis","representation","measurements","provenance","run_id","published_at"}
-    if msg.get("component") in {"motor","inverter"}:
+    if msg.get("component") in {"motor","inverter","thermal","charging"}:
         expected.add("context")
     require(set(msg)==expected,"invalid measurement envelope")
     require(msg["schema_version"]==SCHEMA,"invalid measurement schema")
@@ -31,7 +32,9 @@ def ingest_measurement(db,msg,topic):
     require(msg["stream_id"].startswith(msg["source"]+"_"),"source stream mismatch")
     require(type(msg["sequence"]) is int and msg["sequence"]>=1,"invalid sequence")
     clock=msg["source_clock"]
-    if source=="igbt":
+    if source in GRID_SOURCES:
+        pass # source-specific clock and context checked below
+    elif source=="igbt":
         ctx=msg["context"]
         require(isinstance(ctx,dict) and set(ctx)=={"device_id","session_id","source_member","switching_capture"} and ctx["switching_capture"] is True,"invalid IGBT context")
         manifest=inverter_manifest()
@@ -53,9 +56,12 @@ def ingest_measurement(db,msg,topic):
             require(msg["asset_id"]=="PRONOSTIA_"+msg["stream_id"].removeprefix("pronostia_"),"invalid motor identity")
     require(isinstance(msg["published_at"],str) and datetime.fromisoformat(msg["published_at"]).utcoffset() is not None,"invalid publish timestamp")
     values=msg["measurements"]
-    require(isinstance(values,dict) and set(values)==set(fields) and all(type(v) in (float,int) and math.isfinite(v) for v in values.values()),"invalid measurement channels")
+    if source not in GRID_SOURCES:
+        require(isinstance(values,dict) and set(values)==set(fields) and all(type(v) in (float,int) and math.isfinite(v) for v in values.values()),"invalid measurement channels")
     p=msg["provenance"]
     require(isinstance(p,dict) and set(p)=={"path","sha256","line"} and p["path"]==path and isinstance(p["sha256"],str) and re.fullmatch("[a-f0-9]{64}",p["sha256"]) and type(p["line"]) is int and p["line"]>=2,"invalid provenance")
+    if source in GRID_SOURCES:
+        validate_grid(msg)
     if source=="igbt":
         require(p["sha256"]==manifest["files_sha256"][path],"unpinned IGBT source hash")
         require(values["capture_index"]>=0 and float(values["capture_index"]).is_integer(),"invalid capture index")

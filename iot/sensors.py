@@ -13,6 +13,7 @@ import time
 import uuid
 from iot.core import encode, utcnow, require
 from iot.packages import VerifiedArchive, sha256
+from iot.grid_sensors import GRID_SOURCES, grid_records
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPIC_PREFIX = "healthcar/v1/measurements/"
@@ -32,12 +33,16 @@ SOURCES = {
     "nasa": ("components/battery/data/processed/nasa_capacity.csv","recorded_discharge_cycle","laboratory_capacity_measurement",("capacity_ah",)),
 }
 
+SOURCES.update({k:v[1:] for k,v in GRID_SOURCES.items()})
+
 def number(raw):
     value = float(raw)
     require(math.isfinite(value),"nonfinite measurement")
     return value
 
 def component_for(source):
+    if source in GRID_SOURCES:
+        return GRID_SOURCES[source][0]
     return "inverter" if source=="igbt" else "motor" if source in MOTOR_SOURCES else "battery"
 
 def motor_records(source, root=ROOT):
@@ -107,6 +112,10 @@ def inverter_records(archive,root=ROOT):
                    provenance=dict(path=relative,sha256=sha256(raw),line=line))
 
 def records(source, root=ROOT, archive=None):
+    if source in GRID_SOURCES:
+        require(archive is not None,"original research ZIP required")
+        yield from grid_records(source,archive,root)
+        return
     if source=="igbt":
         require(archive is not None,"original Inverter ZIP required")
         yield from inverter_records(archive,root)
@@ -148,9 +157,9 @@ def main():
     args=p.parse_args()
     if args.delay<0 or (args.limit is not None and args.limit<1):
         p.error("invalid delay or limit")
-    rows=list(records(args.source,archive=args.archive))
-    if args.limit:
-        rows=rows[:args.limit]
+    from itertools import islice
+    source_rows=records(args.source,archive=args.archive)
+    rows=list(islice(source_rows,args.limit)) if args.limit else source_rows
     client=mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
     ready=threading.Event()
     def on_connect(client,userdata,flags,reason,properties):
@@ -160,6 +169,7 @@ def main():
     client.connect(args.host,args.port,30)
     client.loop_start()
     run_id=uuid.uuid4().hex
+    count=0
     try:
         if not ready.wait(10):
             raise RuntimeError("broker connection not acknowledged")
@@ -169,8 +179,9 @@ def main():
             info.wait_for_publish(timeout=10)
             if not info.is_published():
                 raise RuntimeError("publish not acknowledged")
+            count+=1
             time.sleep(args.delay)
-        print(f"Published {len(rows)} source measurements; run_id={run_id}")
+        print(f"Published {count} source measurements; run_id={run_id}")
     finally:
         client.disconnect()
         client.loop_stop()
