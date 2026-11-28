@@ -13,6 +13,9 @@ from iot import dashboard_data as data
 from iot.dashboard_bundle import AcceptanceBundle
 
 LABELS={"battery":"Battery","motor":"Motor","inverter":"Inverter","thermal":"Thermal","charging":"Charging"}
+VIEWS=("Overview","Monitoring","AI Agent","History")
+DESCRIPTIONS={"battery":"Voltage & battery state of health","motor":"Bearing classification & vibration forecast","inverter":"Vce monitoring & forecast","thermal":"Coolant temperature monitoring & forecast","charging":"Current response & session risk"}
+ICONS={"battery":"🔋","motor":"⚙️","inverter":"⚡","thermal":"🌡️","charging":"🔌"}
 MODE_LABELS={data.FRESH:"Measurements & new inference",data.ARCHIVED:"Archived result playback"}
 STATUS={"monitoring":"Monitoring","warning":"Warning signal","review":"Review required","awaiting_data":"Awaiting data","reassessing":"Reassessing"}
 ACTIONS={"continue_monitoring":"Continue monitoring","recommend_inspection":"Recommend inspection","early_warning":"Early warning","request_observations":"Request observations"}
@@ -48,36 +51,50 @@ def point_chart(points,columns,probability=False):
         x=alt.X("sequence:Q",title="Source record",scale=alt.Scale(zero=False),axis=alt.Axis(tickMinStep=1)),
         y=alt.Y("plot_value:Q",title="Probability (%)" if probability else "Value (source units)",
                 scale=alt.Scale(domain=[0,100]) if probability else alt.Scale(zero=False)),
-        color=alt.Color("series:N",title=None,legend=alt.Legend(orient="bottom")),
+        color=alt.Color("series:N",title=None,scale=alt.Scale(
+            domain=list(names.values()),range=["#A8B8CD","#4CE0AD","#7C91AD","#C2A5E8","#4CE0AD"]),
+            legend=alt.Legend(orient="bottom")),
         tooltip=[alt.Tooltip("sequence:Q",title="Record"),alt.Tooltip("series:N",title="Series"),alt.Tooltip("plot_value:Q",format=".5g",title="Value")]).properties(height=260)
 
 def export(rows):
     # Only the visible, bounded task/horizon selection is exported.
     return json.dumps(rows,ensure_ascii=False,indent=2,allow_nan=False).encode("utf-8")
 
+def open_component(component):
+    st.session_state["healthcar_component"]=component
+    st.session_state["healthcar_view"]="Monitoring"
+
 def render_overview(db,mode,counts=None):
     if counts is None:
         counts=data.overview(db,mode)
-    st.caption("Selected evidence collection • separate assets, not a single vehicle")
-    columns=st.columns(4)
-    columns[0].metric("Measurements" if mode==data.FRESH else "Components with results",
-                      f"{sum(x['measurements'] for x in counts.values()):,}" if mode==data.FRESH else str(sum(x["results"]>0 for x in counts.values())))
-    columns[1].metric("Model results",f"{sum(x['results'] for x in counts.values()):,}")
-    columns[2].metric("Model notifications",f"{sum(x['notifications'] for x in counts.values()):,}")
-    columns[3].metric("Open signal episodes",f"{sum(x['open_episodes'] for x in counts.values()):,}")
-    for col,component in zip(st.columns(5),data.COMPONENTS):
-        item=counts[component]
+    st.header("System overview")
+    st.caption("Historical research records across five separate component domains.")
+    cols=st.columns(4)
+    metrics=[
+        ("Measurements" if mode==data.FRESH else "Components with results",
+         f"{sum(x['measurements'] for x in counts.values()):,}" if mode==data.FRESH else str(sum(x["results"]>0 for x in counts.values()))),
+        ("Model results",f"{sum(x['results'] for x in counts.values()):,}"),
+        ("Model notifications",f"{sum(x['notifications'] for x in counts.values()):,}"),
+        ("Open signal episodes",f"{sum(x['open_episodes'] for x in counts.values()):,}")]
+    for col,(label,value) in zip(cols,metrics):
         with col,st.container(border=True):
-            st.markdown("**"+LABELS[component]+"**")
-            st.metric("Results",f"{item['results']:,}",label_visibility="visible")
-            st.caption(f"{item['measurements']:,} measurements" if mode==data.FRESH else "Archived evidence")
-            if item["open_episodes"]:
-                st.caption(f"{item['open_episodes']} open signal episodes")
-            elif item["results"]:
-                st.caption("No open episodes recorded")
-            else:
-                st.caption("No model results yet")
-    st.caption("Counts are research records, not a health score. Legacy runs may lack advisory lifecycle records.")
+            st.metric(label,value)
+    st.subheader("Component systems")
+    for components in (data.COMPONENTS[:3],data.COMPONENTS[3:]):
+        for col,component in zip(st.columns(3),components):
+            item=counts[component]
+            with col,st.container(border=True):
+                st.markdown("### "+ICONS[component]+" "+LABELS[component])
+                st.caption(DESCRIPTIONS[component])
+                st.metric("Model results",f"{item['results']:,}")
+                if item["open_episodes"]:
+                    st.markdown(f"**{item['open_episodes']:,}** open signal episodes")
+                elif item["results"]:
+                    st.caption("No open episodes recorded")
+                else:
+                    st.caption("No results yet")
+                st.button("Open "+LABELS[component],key="open_"+component,on_click=open_component,args=(component,),use_container_width=True)
+    st.caption("Counts are evidence coverage, not health scores. No open episode does not establish health.")
 
 def render_measurements(rows):
     st.subheader("Telemetry")
@@ -106,7 +123,7 @@ def render_measurements(rows):
         st.dataframe([dict(sequence=r["sequence"],source_clock=r["source_clock"],**r["measurements"]) for r in rows[-50:]],use_container_width=True,hide_index=True)
         st.json(latest["provenance"])
 
-def render_results(rows,mode,run,stream,task,horizon,state,events):
+def render_results(rows,mode,run,stream,task,horizon,state,events,view):
     result=rows[-1]["result"]
     decision=rows[-1]["agent"]
     p=result["prediction"]
@@ -125,8 +142,8 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
         if state:
             st.caption("Signal lifecycle: "+STATUS.get(state["state"]["status"],state["state"]["status"]))
         st.caption("Historical evidence only · informational recommendation")
-    prediction_tab,agent_tab,history_tab=st.tabs(["Monitoring & prediction","Agent decisions","Evidence & history"])
-    with prediction_tab:
+    if view=="Monitoring":
+        st.subheader("Monitoring & prediction")
         a,b,c=st.columns(3)
         a.metric("Observation in result",fmt(result["observation"]["value"],result["observation"]["unit"]) if result["observation"]["value"] is not None else "Not provided")
         b.metric("Model output",fmt(p["value"],p["unit"]))
@@ -147,9 +164,8 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
         if result["event_probability"] is not None:
             st.caption(result["event_probability"]["definition"])
         st.caption("Research indicators only; not physical failure probability or vehicle diagnosis.")
-    with agent_tab:
-        st.subheader(ACTIONS.get(decision["action"],decision["action"]))
-        st.write(decision["recommendation"])
+    elif view=="AI Agent":
+        st.subheader("Agent decisions")
         st.caption("Policy: "+decision.get("policy_version","legacy agent v1")+" · informational only")
         context=decision.get("context")
         if context:
@@ -166,7 +182,8 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
         if events:
             st.dataframe([dict(sequence=e["sequence"],source_time=e["source_clock"],transition=e["transition"],status=e["status"],recommendation=e["detail"]["recommendation"]) for e in events],use_container_width=True,hide_index=True)
         st.caption("Missing data never proves health. A subsided signal does not establish repair.")
-    with history_tab:
+    elif view=="History":
+        st.subheader("Evidence & history")
         st.caption(ident["evidence_domain"])
         st.caption(f"Asset: {ident['asset_id']} · Source: {ident['source_id']}")
         st.caption(f"Last {len(rows)} results for this task and horizon, within one source and run.")
@@ -175,13 +192,15 @@ def render_results(rows,mode,run,stream,task,horizon,state,events):
             st.json({"result":result,"agent":decision})
         st.download_button("Export visible result history (JSON)",export(rows),file_name="healthcar_selected_history.json",mime="application/json")
 
-def render_selection(db_for_run,mode,component,groups):
-    st.divider()
-    st.header(LABELS[component])
+def render_selection(db_for_run,mode,component,groups,view):
+    st.header(ICONS[component]+" "+LABELS[component])
+    st.caption(DESCRIPTIONS[component])
     if not groups:
         st.info("No records for this component in the selected evidence mode.")
         return
-    key=st.selectbox("Source stream / run",list(groups),format_func=lambda k:f"{k[1]} · run {k[0][:8]}",key="stream_"+mode+"_"+component)
+    left,right=st.columns([3,2])
+    with left:
+        key=st.selectbox("Research asset / stream",list(groups),format_func=lambda k:f"{k[1]} · {k[0][:8]}",key="stream_"+mode+"_"+component)
     run,stream=key
     db=db_for_run(run)
     item=groups[key]
@@ -191,51 +210,64 @@ def render_selection(db_for_run,mode,component,groups):
         st.info("No model results yet. Start the frozen inference worker for this measurement run.")
         render_measurements(data.measurement_rows(db,mode,run,stream))
         return
-    task,horizon=st.selectbox("Model task / horizon",tasks,format_func=lambda k:k[0].replace("_"," ")+" · horizon "+k[1],key="task_"+mode+"_"+run+"_"+stream)
+    with right:
+        task,horizon=st.selectbox("Model task / horizon",tasks,format_func=lambda k:k[0].replace("_"," ").capitalize()+" · "+k[1],key="task_"+mode+"_"+run+"_"+stream)
     rows=data.result_rows(db,mode,run,stream,task,horizon)
     if not rows:
         st.info("No result records for the selected task.")
         return
     state,events=data.advisories(db,mode,run,stream,task,horizon)
-    render_results(rows,mode,run,stream,task,horizon,state,events)
-    with st.container(border=True):
-        show_telemetry=st.checkbox("Show sensor telemetry & source data",value=False,key="telemetry_"+mode+"_"+run+"_"+stream)
-    if show_telemetry:
-        render_measurements(data.measurement_rows(db,mode,run,stream))
+    render_results(rows,mode,run,stream,task,horizon,state,events,view)
+    if view=="Monitoring":
+        with st.container(border=True):
+            show_telemetry=st.checkbox("Show sensor telemetry & source data",value=False,key="telemetry_"+mode+"_"+run+"_"+stream)
+        if show_telemetry:
+            render_measurements(data.measurement_rows(db,mode,run,stream))
+
+def navigation():
+    st.sidebar.title("HealthCar")
+    st.sidebar.caption("EV intelligence / Research")
+    view=st.sidebar.radio("Navigation",VIEWS,key="healthcar_view")
+    component=st.sidebar.radio("Component",data.COMPONENTS,format_func=LABELS.get,key="healthcar_component")
+    st.sidebar.divider()
+    return view,component
 
 def main():
-    st.set_page_config(page_title="HealthCar IoT",page_icon="⚡",layout="wide")
+    st.set_page_config(page_title="HealthCar IoT",page_icon="⚡",layout="wide",initial_sidebar_state="expanded")
     st.title("HealthCar")
-    st.caption("EV health monitoring · Research telemetry · Agentic AI")
-    st.info("Historical source replay, not a live connected vehicle. The five components use separate research assets.")
+    st.caption("EV health monitoring · Predictive maintenance · Agentic AI")
+    st.caption("RESEARCH MODE  /  Historical data from separate assets — not a live vehicle.")
     directory=os.environ.get("HEALTHCAR_IOT_ACCEPTANCE_DIR")
+    view,component=navigation()
     if directory:
         st.sidebar.caption("Completed acceptance · read-only")
-        component=st.sidebar.radio("Component",data.COMPONENTS,format_func=LABELS.get)
         st.sidebar.button("Refresh dashboard")
         try:
             with AcceptanceBundle(directory) as bundle:
-                st.caption("Full acceptance report: 8/8 source gates passed · revision "+bundle.report["revision"][:7])
-                render_overview(None,data.FRESH,bundle.overview())
-                render_selection(bundle.connection,data.FRESH,component,bundle.streams(component))
+                st.caption("Full acceptance: 8/8 source gates passed · revision "+bundle.report["revision"][:7])
+                if view=="Overview":
+                    render_overview(None,data.FRESH,bundle.overview())
+                else:
+                    render_selection(bundle.connection,data.FRESH,component,bundle.streams(component),view)
         except (OSError,ValueError,sqlite3.Error) as exc:
-            st.error("Unable to open verified acceptance bundle: "+str(exc))
+            st.error("Unable to read acceptance data: "+str(exc))
         return
     path=os.environ.get("HEALTHCAR_IOT_DB","healthcar_iot.sqlite3")
     with closing(connect(path)) as db:
         init(db)
         init_inference(db)
-    mode=st.sidebar.radio("Evidence mode",[data.FRESH,data.ARCHIVED],format_func=MODE_LABELS.get)
-    component=st.sidebar.radio("Component",data.COMPONENTS,format_func=LABELS.get)
+    mode=st.sidebar.radio("Evidence mode",[data.FRESH,data.ARCHIVED],format_func=MODE_LABELS.get,key="healthcar_mode")
     auto=st.sidebar.checkbox("Auto-refresh every 5 seconds",value=False)
     st.sidebar.button("Refresh dashboard")
-    st.sidebar.caption("All controls are read-only with respect to research outputs.")
+    st.sidebar.caption("Read-only research controls.")
     @st.fragment(run_every="5s" if auto else None)
     def panel():
         with closing(connect(path)) as db:
             db.execute("BEGIN")
-            render_overview(db,mode)
-            render_selection(lambda run:db,mode,component,data.streams(db,mode,component))
+            if view=="Overview":
+                render_overview(db,mode)
+            else:
+                render_selection(lambda run:db,mode,component,data.streams(db,mode,component),view)
     panel()
 
 if __name__=="__main__":
