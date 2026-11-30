@@ -4,9 +4,9 @@ IoT + AI course submission hub. The course-alignment branch adds M09–M14 mater
 
 | Deliverable | Location / status |
 |---|---|
-| Final report draft (English) | [FINAL_REPORT.md](FINAL_REPORT.md) — export and student review pending |
+| Final academic report (English) | [Download DOCX](HealthCar_IOT_Final_Report.docx) · [Markdown source](FINAL_REPORT.md) — student review pending |
 | Updated architecture | [Course extension diagram](COURSE_ARCHITECTURE.md), [original architecture](../iot/SYSTEM_ARCHITECTURE.md) |
-| Presentation | [Updated slide source](COURSE_SLIDES.md); [earlier PPTX](presentation.pptx) predates M09–M13 |
+| Final project presentation (English) | [Download PPTX](HealthCar_IOT_Final_Presentation.pptx) · [Slide source](COURSE_SLIDES.md) · [Earlier PPTX](presentation.pptx) |
 | Three-minute demo | [DEMO_3_MIN.md](DEMO_3_MIN.md) — rehearsal pending |
 | Video | [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) — recording pending |
 | Defense Q&A | [DEFENSE.md](DEFENSE.md) — original scope; consult course extensions |
@@ -17,4 +17,4 @@ IoT + AI course submission hub. The course-alignment branch adds M09–M14 mater
 | Historical baseline | [IoT quick start](../iot/README.md), [validation](../iot/FULL_ACCEPTANCE_2026-11-28.md), [dashboard](../iot/DASHBOARD_V3.md) |
 | Original academic diagram | [SVG](HealthCar_Academic_Architecture.svg) — ChatGPT-generated, confirm instructor tool requirement |
 
-Keep private student fields and original licensed archives/local databases out of the public repository. Official classroom contract is still unavailable. The final report, updated binary slides, video and classroom acceptance should be completed/verified before submission.
+Keep private student fields and original licensed archives/local databases out of the public repository. Official classroom contract is still unavailable. Final DOCX and PPTX exports are included. Complete private student fields, review the AI-use disclosure, rehearse the timed demo, record the video and verify classroom acceptance before submission.
