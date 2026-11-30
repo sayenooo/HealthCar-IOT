@@ -1,6 +1,6 @@
 # Three-minute non-technical demo — rehearsal script
 
-**Preparation:** start the research dashboard and the course receiver/operator console for an isolated fresh run. Rehearse the actual archive-backed simultaneous sensor, inference and course sender path before claiming it is live. The old bounded acceptance script runs sensor replay and inference sequentially, so forwarding its completed results is not a simultaneous live demo. Do not replace the original validation directory. Keep an offline fallback labeled recorded evidence.
+**Preparation:** start the research dashboard and the course receiver/operator console for an isolated fresh run. The bounded simultaneous sensor, inference and course sender path passed on 30 November; use a fresh run for the presentation and confirm it succeeds. The old bounded acceptance script runs sensor replay and inference sequentially, so forwarding its completed results is not a simultaneous live demo. Do not replace the original validation directory. Keep an offline fallback labeled recorded evidence.
 
 | Time | Show | Say |
 |---|---|---|
@@ -13,4 +13,4 @@
 
 If live run is not successful, show the previous verified research dashboard and fixture-based course tests, clearly label each, and report the failure instead of claiming PASS.
 
-Before recording: confirm fresh source archive availability, actual run ID, receiver acknowledgements, approve/reject evidence, and instructor contract. The 3-minute schedule is a rehearsal target, not an achieved timing result.
+Before recording: confirm fresh source archive availability, actual run ID, receiver acknowledgements, approve/reject evidence, and instructor contract. The local browser approval rehearsal passed separately. The 3-minute schedule is a rehearsal target, not an achieved timing result.

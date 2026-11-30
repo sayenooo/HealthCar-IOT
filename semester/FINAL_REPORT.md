@@ -58,7 +58,7 @@ The course interface defines versioned message/ACK schemas and a configurable na
 
 ## 6. Reproducibility and validation
 
-The [original runbook](../iot/DEMO_RUNBOOK.md) reproduces the 30-record Paderborn baseline with the authorized Motor archive. Course CI includes unit, schema, fixture-based broker, duplicate-delivery and approval tests. The 30 November simultaneous archive-backed Paderborn course prefix passed in 46.188 seconds, with 30 matching results, 30 advisory actions, two approval requests, an ACK before replay ended, inference restart and delivery retry parity, and automated approval safety. See [run evidence](../iot/COURSE_ACCEPTANCE_2026-11-30.md). Manual operator browser rehearsal and classroom acceptance remain open. Original source archives and private local logs are not redistributed.
+The [original runbook](../iot/DEMO_RUNBOOK.md) reproduces the 30-record Paderborn baseline with the authorized Motor archive. Course CI includes unit, schema, fixture-based broker, duplicate-delivery and approval tests. The 30 November simultaneous archive-backed Paderborn course prefix passed in 46.188 seconds, with 30 matching results, 30 advisory actions, two approval requests, an ACK before replay ended, inference restart and delivery retry parity, and automated approval safety. See [run evidence](../iot/COURSE_ACCEPTANCE_2026-11-30.md). A separate fresh 30-record manual rehearsal prepared two pending requests. The operator browser showed one approved acknowledged simulated ticket, one rejected unexecuted ticket, zero pending requests, and zero additional executions on the final dispatch. See [manual browser evidence](../iot/COURSE_MANUAL_2026-11-30.md). Classroom acceptance remains open. Original source archives and private local logs are not redistributed.
 
 ## 7. Limitations and future work
 
@@ -76,4 +76,4 @@ ChatGPT assisted with architecture discussion, software development, test design
 - [MQTT transport](../iot/COURSE_LOOP.md), [approval](../iot/COURSE_APPROVAL.md), [contract](../iot/COURSE_CONTRACT.md)
 - [Course rubric and outstanding gates](../iot/COURSE_RUBRIC.md)
 
-Before submission: fill private student/course fields, verify manual operator and classroom acceptance, check required file format, export final report, rehearse and record video. This draft must not be presented as a fully accepted classroom deployment.
+Before submission: fill private student/course fields, verify classroom acceptance, check required file format, export final report, rehearse and record video. This draft must not be presented as a fully accepted classroom deployment.

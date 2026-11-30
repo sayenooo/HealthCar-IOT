@@ -26,4 +26,4 @@ flowchart TD
   R -->|Execution receipt + ACK| O
 ```
 
-The original seven-layer architecture is retained. The course sender is an opt-in sidecar; it does not change frozen models or the historical acceptance databases. The broker can be configured, but official classroom compatibility is unverified. No physical actuation. Simultaneous archive-backed rehearsal is a pending gate.
+The original seven-layer architecture is retained. The course sender is an opt-in sidecar; it does not change frozen models or the historical acceptance databases. The broker can be configured, but official classroom compatibility is unverified. No physical actuation. A [bounded simultaneous archive-backed rehearsal](../iot/COURSE_ACCEPTANCE_2026-11-30.md) and [manual operator rehearsal](../iot/COURSE_MANUAL_2026-11-30.md) passed.

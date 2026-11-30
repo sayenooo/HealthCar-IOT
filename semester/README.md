@@ -1,6 +1,6 @@
 # HealthCar-IOT — Semester Project
 
-IoT + AI course submission hub. The course-alignment branch adds M09–M14 materials. Bounded simultaneous course loop passed; final manual and classroom acceptance remain open.
+IoT + AI course submission hub. The course-alignment branch adds M09–M14 materials. Bounded simultaneous course loop and scoped manual operator browser rehearsal passed; classroom acceptance remains open.
 
 | Deliverable | Location / status |
 |---|---|
@@ -13,8 +13,8 @@ IoT + AI course submission hub. The course-alignment branch adds M09–M14 mater
 | Rubric | [COURSE_RUBRIC.md](../iot/COURSE_RUBRIC.md) |
 | Data & detection | [COURSE_EVALUATION.md](../iot/COURSE_EVALUATION.md) |
 | Course setup | [MQTT loop](../iot/COURSE_LOOP.md), [approval](../iot/COURSE_APPROVAL.md), [contract](../iot/COURSE_CONTRACT.md) |
-| Course live acceptance | [30 November evidence](../iot/COURSE_ACCEPTANCE_2026-11-30.md) · [manual rehearsal](../iot/COURSE_ACCEPTANCE.md) |
+| Course live acceptance | [30 November evidence](../iot/COURSE_ACCEPTANCE_2026-11-30.md) · [manual browser evidence](../iot/COURSE_MANUAL_2026-11-30.md) |
 | Historical baseline | [IoT quick start](../iot/README.md), [validation](../iot/FULL_ACCEPTANCE_2026-11-28.md), [dashboard](../iot/DASHBOARD_V3.md) |
 | Original academic diagram | [SVG](HealthCar_Academic_Architecture.svg) — ChatGPT-generated, confirm instructor tool requirement |
 
-Keep private student fields and original licensed archives/local databases out of the public repository. Official classroom contract is still unavailable. The final report, updated binary slides, video and manual operator acceptance should be completed/verified before submission.
+Keep private student fields and original licensed archives/local databases out of the public repository. Official classroom contract is still unavailable. The final report, updated binary slides, video and classroom acceptance should be completed/verified before submission.

@@ -12,7 +12,7 @@ The gate starts subscriber, inference, course receiver and sender before publish
 
 Success is course_prefix_passed, not full eight-source acceptance, human browser acceptance or instructor contract acceptance. A failed gate writes diagnostics; never rename a failed run to PASS. For a separate manual operator rehearsal, use a fresh run (do not reuse the already decided fixture tickets) and the course operator instructions. The runner stops its own workers; Mosquitto remains running.
 
-Open gates: separate manual dashboard/approval rehearsal, official classroom contract, timed demo and final exports/video.
+A separate [scoped manual browser rehearsal](COURSE_MANUAL_2026-11-30.md) passed. Open gates: official classroom contract, timed demo and final exports/video.
 
 ## Manual browser rehearsal
 
