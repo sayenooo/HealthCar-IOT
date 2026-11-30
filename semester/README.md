@@ -1,32 +1,19 @@
 # HealthCar-IOT — Semester Project
 
-Project submission hub for the course. Open the architecture, implementation and validation evidence from this page.
+IoT + AI course submission hub. The course-alignment branch adds M09–M14 materials. Final acceptance remains open.
 
-## Deliverables
-
-| Material | Location / status |
+| Deliverable | Location / status |
 |---|---|
-| System architecture (GitHub-rendered Mermaid) | [Implemented architecture](../iot/SYSTEM_ARCHITECTURE.md) |
-| Academic architecture image | [SVG — view or download](HealthCar_Academic_Architecture.svg); PNG prepared separately |
-| Final report (DOCX) | Prepared separately; upload to this folder |
-| Final presentation (PPTX) | [Download presentation](presentation.pptx) |
-| Defense speech and Q&A | [DEFENSE.md](DEFENSE.md) |
-| Implementation and quick start | [IoT README](../iot/README.md) |
-| Full E2E evidence summary | [FULL_ACCEPTANCE_2026-11-28.md](../iot/FULL_ACCEPTANCE_2026-11-28.md) |
-| Dashboard browser evidence | [DASHBOARD_V3.md](../iot/DASHBOARD_V3.md) |
-| Live demo and rehearsal evidence | [DEMO_RUNBOOK.md](../iot/DEMO_RUNBOOK.md) |
+| Final report draft (English) | [FINAL_REPORT.md](FINAL_REPORT.md) — export and student review pending |
+| Updated architecture | [Course extension diagram](COURSE_ARCHITECTURE.md), [original architecture](../iot/SYSTEM_ARCHITECTURE.md) |
+| Presentation | [Updated slide source](COURSE_SLIDES.md); [earlier PPTX](presentation.pptx) predates M09–M13 |
+| Three-minute demo | [DEMO_3_MIN.md](DEMO_3_MIN.md) — rehearsal pending |
+| Video | [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) — recording pending |
+| Defense Q&A | [DEFENSE.md](DEFENSE.md) — original scope; consult course extensions |
+| Rubric | [COURSE_RUBRIC.md](../iot/COURSE_RUBRIC.md) |
+| Data & detection | [COURSE_EVALUATION.md](../iot/COURSE_EVALUATION.md) |
+| Course setup | [MQTT loop](../iot/COURSE_LOOP.md), [approval](../iot/COURSE_APPROVAL.md), [contract](../iot/COURSE_CONTRACT.md) |
+| Historical baseline | [IoT quick start](../iot/README.md), [validation](../iot/FULL_ACCEPTANCE_2026-11-28.md), [dashboard](../iot/DASHBOARD_V3.md) |
+| Original academic diagram | [SVG](HealthCar_Academic_Architecture.svg) — ChatGPT-generated, confirm instructor tool requirement |
 
-## Academic architecture preview
-
-![HealthCar academic system architecture](HealthCar_Academic_Architecture.svg)
-
-## Submission files to add
-
-- `HealthCar_Academic_Architecture.png`
-- `HealthCar_IOT_Final_Report_Academic.docx`
-
-The academic illustration was produced in ChatGPT, not Gemini. Confirm whether the course accepts that substitution. Review the report and presentation and complete any required student information in the private submission copy; avoid publishing student IDs on this public repository.
-
-Do not upload the five original research ZIPs or local SQLite databases and logs. Their hashes and authorized source requirements are documented in the research registry. Store local evidence separately.
-
-The software is a validated historical-data research prototype, not a validated connected-vehicle diagnostic product.
+Keep private student fields and original licensed archives/local databases out of the public repository. Official classroom contract is still unavailable. The final report, updated binary slides, video and archive-backed live acceptance should be completed/verified before submission.
