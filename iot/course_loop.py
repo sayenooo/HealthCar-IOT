@@ -8,8 +8,8 @@ import sqlite3
 import threading
 import time
 from iot.agent_tools import build_plan
+from iot.course_contract import namespace, broker_settings, validate_envelope
 
-ROOT = "healthcar/course/v1"
 SCHEMA = "healthcar.course.message.v1"
 STAGES = {"event", "decision", "action", "approval_request", "approved_action"}
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -28,7 +28,7 @@ def require(condition, message):
 def topic(run, stage):
     require(isinstance(run, str) and RUN.fullmatch(run), "invalid run")
     require(stage in STAGES | {"ack"}, "invalid stage")
-    return f"{ROOT}/{run}/{stage}"
+    return f"{namespace()}/{run}/{stage}"
 
 def message(run, event_id, stage, payload):
     topic(run, stage)
@@ -62,6 +62,7 @@ def init_receiver(db):
     db.commit()
 
 def receive(db, run, received_topic, msg):
+    validate_envelope(msg)
     require(isinstance(msg, dict) and set(msg) ==
             {"schema", "run_id", "event_id", "stage", "payload", "message_id"}, "invalid message")
     require(msg["schema"] == SCHEMA and msg["run_id"] == run, "schema/run mismatch")
@@ -118,7 +119,13 @@ class Link:
         import paho.mqtt.client as mqtt
         self.inbox = queue.Queue(maxsize=1000)
         self.ready = threading.Event()
+        settings = broker_settings(host, port)
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+        if settings["username"] is not None:
+            self.client.username_pw_set(settings["username"], settings["password"])
+        if settings["tls"]:
+            self.client.tls_set(ca_certs=settings["ca_file"])
+            self.client.tls_insecure_set(False)
         def on_connect(client, userdata, flags, reason, properties):
             self.ready.clear()
             if not reason.is_failure:
@@ -176,7 +183,7 @@ def receiver(args):
     init_receiver(db)
     link = None
     try:
-        link = Link(args.host, args.port, f"{ROOT}/{args.run_id}/+")
+        link = Link(args.host, args.port, f"{namespace()}/{args.run_id}/+")
         print("READY: course action receiver", flush=True)
         while True:
             destination, raw = link.inbox.get()
@@ -198,7 +205,11 @@ def sender(args):
     db = open_db(args.db)
     db.execute("""CREATE TABLE IF NOT EXISTS course_sender_cursor
                   (run_id TEXT PRIMARY KEY, last_rowid INTEGER NOT NULL)""")
-    db.commit()
+    db.execute("""CREATE TABLE IF NOT EXISTS course_sender_namespace
+                  (run_id TEXT PRIMARY KEY, prefix TEXT NOT NULL)""")
+    with db:
+        db.execute("INSERT OR IGNORE INTO course_sender_namespace VALUES (?,?)", (args.run_id, namespace()))
+        require(db.execute("SELECT prefix FROM course_sender_namespace WHERE run_id=?", (args.run_id,)).fetchone()[0] == namespace(), "run already bound to different MQTT namespace; use fresh run/database")
     cursor_row = db.execute("SELECT last_rowid FROM course_sender_cursor WHERE run_id=?",
                             (args.run_id,)).fetchone()
     cursor = cursor_row[0] if cursor_row else 0

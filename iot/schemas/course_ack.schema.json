@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HealthCar provisional receiver acknowledgement",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "healthcar.course.ack.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "stage": {
+      "enum": [
+        "event",
+        "decision",
+        "action",
+        "approval_request",
+        "approved_action"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "const": "stored"
+    }
+  },
+  "required": [
+    "schema",
+    "run_id",
+    "event_id",
+    "stage",
+    "message_id",
+    "status"
+  ],
+  "additionalProperties": false
+}
