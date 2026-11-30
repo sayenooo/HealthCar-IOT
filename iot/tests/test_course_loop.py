@@ -93,6 +93,22 @@ class CourseDelivery(unittest.TestCase):
                     db.close()
                     self.assertEqual(counts, {"event": 1, "decision": 1, "action": 1, "approval_request": 1})
                     self.assertNotIn("REJECTED", Path(log).read_text())
+                    from iot.course_approval import requests, decide, dispatch
+                    db = open_db(target)
+                    try:
+                        pending = list(requests(db, run))
+                        self.assertEqual(len(pending), 1)
+                        self.assertIsNone(pending[0]["review"])
+                        self.assertEqual(dispatch(db, run), 0)
+                        decide(db, run, pending[0]["proposal"]["action_id"],
+                               "approve", "test operator", "reviewed fixture evidence")
+                        self.assertEqual(dispatch(db, run), 1)
+                        self.assertEqual(dispatch(db, run), 0)
+                        self.assertEqual(db.execute("SELECT COUNT(*) FROM course_receipts WHERE stage='approved_action'").fetchone()[0], 1)
+                        self.assertEqual(list(requests(db, run))[0]["review"]["executed"], 1)
+                    finally:
+                        db.close()
+                    self.assertNotIn("REJECTED", Path(log).read_text())
                 finally:
                     proc.terminate()
                     proc.wait(timeout=10)
