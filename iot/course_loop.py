@@ -11,7 +11,7 @@ from iot.agent_tools import build_plan
 
 ROOT = "healthcar/course/v1"
 SCHEMA = "healthcar.course.message.v1"
-STAGES = {"event", "decision", "action", "approval_request"}
+STAGES = {"event", "decision", "action", "approval_request", "approved_action"}
 HEX = re.compile(r"[0-9a-f]{64}")
 RUN = re.compile(r"[A-Za-z0-9_-]{1,100}")
 
@@ -57,6 +57,8 @@ def init_receiver(db):
         stage TEXT NOT NULL, body TEXT NOT NULL)""")
     db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS course_single_stage
         ON course_receipts(run_id,event_id,stage) WHERE stage IN ('event','decision')""")
+    from iot.course_approval import init_approvals
+    init_approvals(db)
     db.commit()
 
 def receive(db, run, received_topic, msg):
@@ -92,6 +94,9 @@ def receive(db, run, received_topic, msg):
                                       run_id=run, stream_id=key["stream_id"], sequence=key["sequence"])
                 require(expected == payload["plan"] and expected["event_id"] == event,
                         "decision plan mismatch")
+            elif stage == "approved_action":
+                from iot.course_approval import validate_execution
+                validate_execution(db, run, event, payload)
             else:
                 proposals = prior("decision")["plan"]["proposals"]
                 require(payload in proposals, "action not proposed")
@@ -103,6 +108,8 @@ def receive(db, run, received_topic, msg):
                     require(payload["risk"] == "HIGH" and payload["approval_required"] is True and
                             payload["status"] == "pending_approval", "invalid approval request")
             db.execute("INSERT INTO course_receipts VALUES (?,?,?,?,?)", (mid, run, event, stage, body))
+            if stage == "approved_action":
+                db.execute("UPDATE course_approvals SET executed=1 WHERE action_id=?", (payload["action_id"],))
     return {"schema": "healthcar.course.ack.v1", "run_id": run, "message_id": mid,
             "event_id": event, "stage": stage, "status": "stored"}
 
