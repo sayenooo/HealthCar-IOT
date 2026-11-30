@@ -206,6 +206,7 @@ def main():
     cursor=0
     try:
         with FrozenModels(args.source,args.archive) as models:
+            print("READY: inference", flush=True)
             while True:
                 rows=db.execute("SELECT rowid,payload FROM iot_measurements WHERE run_id=? AND rowid>? ORDER BY rowid LIMIT 256",(args.run_id,cursor)).fetchall()
                 for row in rows:

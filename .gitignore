@@ -21,3 +21,4 @@ components/battery/ev_validation/data/processed/brand1_snippet_features.npz
 /healthcar_iot.sqlite3-wal
 /healthcar_iot.sqlite3-shm
 /healthcar_selected_history.json
+/course-live-*/

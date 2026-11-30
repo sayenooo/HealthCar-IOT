@@ -12,7 +12,7 @@ import threading
 import sqlite3
 import time
 import uuid
-from iot.core import encode, utcnow, require
+from iot.core import encode, utcnow, require, ID
 from iot.packages import VerifiedArchive, sha256
 from iot.grid_sensors import GRID_SOURCES, grid_records
 from iot import session_sensors as sessions
@@ -178,9 +178,12 @@ def main():
     p.add_argument("--port",type=int,default=1883)
     p.add_argument("--delay",type=float,default=.1)
     p.add_argument("--limit",type=int)
+    p.add_argument("--run-id",help="Explicit fresh run identifier for simultaneous course demo")
     p.add_argument("--archive",type=Path,help="Original hash-pinned ZIP for IGBT source")
     p.add_argument("--acceptance-db",type=Path,help="Validation only: wait for committed subscriber receipts every 50 messages")
     args=p.parse_args()
+    if args.run_id is not None and not ID.fullmatch(args.run_id):
+        p.error("invalid run ID")
     if args.acceptance_db is not None and not args.acceptance_db.is_file():
         p.error("acceptance database must already exist")
     if args.delay<0 or (args.limit is not None and args.limit<1):
@@ -196,7 +199,7 @@ def main():
     client.on_connect=on_connect
     client.connect(args.host,args.port,30)
     client.loop_start()
-    run_id=uuid.uuid4().hex
+    run_id=args.run_id or uuid.uuid4().hex
     count=0
     try:
         if not ready.wait(10):
