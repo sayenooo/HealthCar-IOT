@@ -44,7 +44,7 @@ def verify_receipts(source, target, run):
             "unexpected Paderborn prefix action inventory")
     return counts
 
-def run(archive, work, timeout=180, port=1883, delay=1.0):
+def run(archive, work, timeout=180, port=1883, delay=1.0, manual=False):
     require(archive.is_file(), "original Motor archive missing")
     require(timeout > 0 and delay > 0, "positive timeout and replay delay required")
     work.mkdir(parents=True, exist_ok=False)
@@ -156,6 +156,17 @@ def run(archive, work, timeout=180, port=1883, delay=1.0):
         completed("sender-retry")
         require(verify_receipts(source,target,run_id)==summary["receipts"],"delivery retry changed receipts")
         summary["delivery_retry_parity"] = True
+        if manual:
+            db = open_db(target)
+            try:
+                entries = list(requests(db,run_id))
+                require(len(entries)==2 and all(x["review"] is None for x in entries),
+                        "manual rehearsal requires two untouched requests")
+            finally:
+                db.close()
+            summary.update(status="manual_ready", automated_approval_test=False,
+                           manual_operator_browser=False, classroom_contract_verified=False)
+            return summary
         # Automated acceptance exercises the same approval API as the UI.
         # These decisions are explicitly test fixtures, not human decisions.
         stop("receiver")
@@ -203,8 +214,9 @@ def main():
     p.add_argument("--timeout",type=int,default=180)
     p.add_argument("--port",type=int,default=1883)
     p.add_argument("--delay",type=float,default=1.0)
+    p.add_argument("--manual",action="store_true",help="Leave approval requests pending for separate human browser rehearsal")
     args=p.parse_args()
-    print(json.dumps(run(args.archive.resolve(),args.work_dir.resolve(),args.timeout,args.port,args.delay),indent=2))
+    print(json.dumps(run(args.archive.resolve(),args.work_dir.resolve(),args.timeout,args.port,args.delay,args.manual),indent=2))
 
 if __name__=="__main__":
     main()

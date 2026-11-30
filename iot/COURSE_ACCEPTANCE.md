@@ -1,6 +1,6 @@
 # M15 — bounded simultaneous archive-backed acceptance
 
-This is a new acceptance runner; it has not yet been executed against the original Motor archive in this branch. The original 8/8 historical acceptance is preserved separately.
+The first bounded archive-backed run passed on 30 November; see [transcribed evidence](COURSE_ACCEPTANCE_2026-11-30.md). The original 8/8 historical acceptance is preserved separately.
 
 From Windows PowerShell in the repository root, with Docker Desktop running, the existing .venv-iot and original authorized Motor ZIP in Downloads:
 
@@ -12,4 +12,8 @@ The gate starts subscriber, inference, course receiver and sender before publish
 
 Success is course_prefix_passed, not full eight-source acceptance, human browser acceptance or instructor contract acceptance. A failed gate writes diagnostics; never rename a failed run to PASS. For a separate manual operator rehearsal, use a fresh run (do not reuse the already decided fixture tickets) and the course operator instructions. The runner stops its own workers; Mosquitto remains running.
 
-Open gates: actual execution with original archive, separate manual dashboard/approval rehearsal, official classroom contract, timed demo and final exports/video.
+Open gates: separate manual dashboard/approval rehearsal, official classroom contract, timed demo and final exports/video.
+
+## Manual browser rehearsal
+
+Run the same script with -Manual. The new isolated course-live-* directory ends in manual_ready with two pending approval requests. All worker processes are stopped on return, so restart the receiver separately using the printed run ID and its course-receiver.sqlite3. Use the operator console from COURSE_APPROVAL.md. Approve one, reject the other, then dispatch. Verify one acknowledged simulated execution and one rejected unexecuted request. Do not use the already-decided automated acceptance database. The manual_ready summary is not manual PASS.
