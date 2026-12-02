@@ -11,6 +11,9 @@ def load_profiles(path):
     if path is None:
         return {}
     doc=json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    return validate_profiles(doc)
+
+def validate_profiles(doc):
     if not isinstance(doc,dict) or set(doc)!={"profiles"} or not isinstance(doc["profiles"],list):
         raise ValueError("Expected a profiles array")
     profiles={}
