@@ -9,6 +9,7 @@ def main():
     p.add_argument("--port",type=int,default=8513)
     p.add_argument("--db",type=Path,default=Path.home()/".healthcar"/"vehicle.sqlite3")
     p.add_argument("--profiles",type=Path,help="Reviewed vehicle-specific advisory profiles")
+    p.add_argument("--open-browser",action="store_true",help="Open local website after successful bind")
     a=p.parse_args()
     a.token=os.environ.get("HEALTHCAR_PILOT_TOKEN","")
     if len(a.token)<24:
