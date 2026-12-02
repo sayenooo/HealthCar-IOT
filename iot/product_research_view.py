@@ -15,11 +15,15 @@ def research_state(root):
         path=work/"iot.sqlite3"
         ledger=Path(root)/(source+".json")
         status=None
+        error=None
         if ledger.is_file():
-            try: status=json.loads(ledger.read_text(encoding="utf-8"))["status"]
+            try:
+                metadata=json.loads(ledger.read_text(encoding="utf-8"))
+                status=metadata["status"]
+                error=metadata.get("error")
             except (OSError,ValueError,KeyError): status="initializing"
         if not path.is_file():
-            if status: sources.append(dict(source=source,status=status,recent=[],alerts=[]))
+            if status: sources.append(dict(source=source,status=status,error=error,recent=[],alerts=[]))
             continue
         try:
             with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True,timeout=2)) as db:
@@ -35,7 +39,7 @@ def research_state(root):
                 recent=items("")
                 alerts=items("WHERE json_extract(result_json,'$.decision.notification')=1")
             complete=(work/"complete.json").is_file()
-            sources.append(dict(source=source,status=status or ("computed" if complete else "partial / not confirmed complete"),received=received,results=count,notifications=warnings,recent=recent,alerts=alerts))
+            sources.append(dict(source=source,status=status or ("computed" if complete else "partial / not confirmed complete"),error=error,received=received,results=count,notifications=warnings,recent=recent,alerts=alerts))
         except (sqlite3.Error,ValueError,OSError):
-            sources.append(dict(source=source,status=status or "initializing or unavailable",recent=[],alerts=[]))
+            sources.append(dict(source=source,status="failed" if status=="failed" else "initializing or unavailable",error=error,recent=[],alerts=[]))
     return {"enabled":True,"scope":"Independent historical assets; freshly executed research models, not vehicle fault diagnosis","sources":sources}
