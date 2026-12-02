@@ -474,10 +474,10 @@ const filters = [["", "All systems"], ...Object.entries(components).map(([key, e
 const scopeNote = (heading, body) => `<div class="scope-note"><span class="component-icon">${icon("research")}</span><div><strong>${heading}</strong><p>${body}</p></div></div>`;
 
 function pageContent(id) {
-  if (id === "overview") return `${title("Vehicle overview", "Monitor your electric vehicle’s telemetry and advisories.", sourceControls())}
+  if (id === "overview") return `${title("Vehicle overview", "Measurements and maintenance advisories in one place.", sourceControls())}
     <div class="hero-layout">${visual()}<section class="panel advisories-panel">${panelTitle("Advisories", "", icon("alerts"))}<div id="overview-advisories"></div>
     ${link("alerts", "View advisory history", "button subtle full")}</section></div>
-    <div class="section-heading"><div><h2>Vehicle systems</h2><p>Latest measurements by component</p></div>${link("sources", "Data sources")}</div>
+    <div class="section-heading"><div><h2>Vehicle systems</h2><p>Select a system to see more.</p></div>${link("sources", "Data sources")}</div>
     <div class="system-tiles" id="overview-systems"></div>`;
   if (id === "twin") return `${title("Digital twin", "Explore the EV cutaway and inspect its five monitored systems.", sourceControls())}
     <div class="hero-layout">${visual(true)}<section class="panel twin-detail" id="twin-detail" aria-live="polite"></section></div>`;
@@ -596,12 +596,12 @@ function route(focus = true) {
 
 function theme(themeName) {
   document.documentElement.dataset.theme = themeName;
-  localStorage.setItem("healthcar-v3-theme", themeName);
+  localStorage.setItem("healthcar-v3-neutral-theme", themeName);
   const light = themeName === "light";
   $("theme").innerHTML = icon(light ? "moon" : "sun");
   $("theme").setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
   $("theme").title = $("theme").getAttribute("aria-label");
-  document.querySelector('meta[name="theme-color"]').content = light ? "#f5f7fa" : "#0b1018";
+  document.querySelector('meta[name="theme-color"]').content = light ? "#ffffff" : "#141414";
 }
 
 function toggleMenu(open) {
@@ -655,6 +655,6 @@ document.addEventListener("click", (event) => {
   }
 });
 window.addEventListener("hashchange", () => route());
-theme(localStorage.getItem("healthcar-v3-theme") === "light" ? "light" : "dark");
+theme(localStorage.getItem("healthcar-v3-neutral-theme") === "dark" ? "dark" : "light");
 route(false);
 refresh();
