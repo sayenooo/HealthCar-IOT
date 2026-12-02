@@ -359,3 +359,14 @@ class CockpitAcceptance(unittest.TestCase):
         self.wait_for_source(mobile)
         expect(mobile.locator(".summary-advisory").first).to_be_visible()
         mobile.screenshot(path=folder / "HealthCar-Overview-Mobile.png", full_page=True, animations="disabled")
+
+        page.goto(f"{self.base}/v3/drive/")
+        expect(page.get_by_label("Data source")).to_have_value("bench/bench-healthcar")
+        page.screenshot(path=folder / "HealthCar-Driver-Desktop.png", full_page=True, animations="disabled")
+        page.get_by_role("link", name="Course demo", exact=True).click()
+        for name in ("Start replay", "Show agent decision", "Show delivery", "Show operator decision"):
+            page.get_by_role("button", name=name, exact=True).click()
+        page.screenshot(path=folder / "HealthCar-Course-Demo.png", full_page=True, animations="disabled")
+        mobile.goto(f"{self.base}/v3/drive/")
+        expect(mobile.get_by_label("Data source")).to_have_value("bench/bench-healthcar")
+        mobile.screenshot(path=folder / "HealthCar-Driver-Mobile.png", full_page=True, animations="disabled")
