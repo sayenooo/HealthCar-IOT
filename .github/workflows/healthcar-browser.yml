@@ -1,0 +1,31 @@
+name: HealthCar browser acceptance
+on:
+  push:
+    paths: ['iot/**', '.github/workflows/healthcar-browser.yml']
+  pull_request:
+    paths: ['iot/**', '.github/workflows/healthcar-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src:.
+      HEALTHCAR_SCREENSHOTS: browser-screenshots
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest discover -s iot/v3/tests -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: healthcar-browser-screenshots
+          path: browser-screenshots/
+          if-no-files-found: ignore
+          retention-days: 14
