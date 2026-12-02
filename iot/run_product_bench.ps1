@@ -78,6 +78,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Vehicle settings tests failed." }
     & $Python -m unittest discover -s iot/tests -p test_product_gateway.py -v
     if ($LASTEXITCODE -ne 0) { throw "External gateway tests failed." }
+    & $Python -m unittest discover -s iot/tests -p test_product_live.py -v
+    if ($LASTEXITCODE -ne 0) { throw "Gateway-only persistence tests failed." }
     $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
     $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -WindowStyle Hidden -RedirectStandardOutput "$db.server.stdout.log" -RedirectStandardError "$db.server.stderr.log" -PassThru
     $url = "http://127.0.0.1:$Port"
