@@ -65,11 +65,13 @@ def assess(signal,mode,rule):
     return result("within_range",f"{label} is within the configured range. This does not establish component health.")
 
 def enrich(state,profiles):
+    from iot.product_context import analyze
     for asset in state["assets"]:
         rules=profiles.get((asset["asset"],asset["mode"]),{})
         for signal in asset["signals"]:
             signal["assessment"]=assess(signal,asset["mode"],rules.get(signal["channel"]))
         asset["profile_configured"]=bool(rules)
+        asset["agent_summary"]=analyze(asset)
     state["agent_status"]="Deterministic evidence-based advisory; no LLM or vehicle commands"
-    state["model_status"]="Experimental temperature trend only; original ML models are source-specific and not enabled for gateway input"
+    state["model_status"]="Experimental temperature trend and shadow regression; original ML models are source-specific and not enabled for gateway input"
     return state
