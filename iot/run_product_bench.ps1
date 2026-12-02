@@ -2,11 +2,12 @@
 [CmdletBinding()]
 param(
     [string]$Python = (Join-Path $HOME "Documents/HealthCar-IOT/.venv-iot/Scripts/python.exe"),
-    [int]$Port = 8508,
+    [int]$Port = 8513,
     [string]$Packages = (Join-Path $HOME "Downloads"),
     [switch]$OriginalMotor,
     [switch]$OriginalAll,
-    [switch]$CopyOperatorToken
+    [switch]$CopyOperatorToken,
+    [switch]$VerifySettings
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -29,6 +30,7 @@ if ($OriginalAll) {
     $archive = Join-Path $Packages $registry.packages.motor.file
     if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Original motor archive missing: $archive" }
 }
+$proc = $null
 Push-Location $Root
 try {
     & $Python -m unittest discover -s iot/tests -p test_vehicle_pilot.py -v
@@ -42,7 +44,7 @@ try {
     & $Python -m unittest discover -s iot/tests -p test_product_settings.py -v
     if ($LASTEXITCODE -ne 0) { throw "Vehicle settings tests failed." }
     $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
-    $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -PassThru
+    $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -WindowStyle Hidden -RedirectStandardOutput "$db.server.stdout.log" -RedirectStandardError "$db.server.stderr.log" -PassThru
     $url = "http://127.0.0.1:$Port"
     $ready = $false
     for ($i=0; $i -lt 40; $i++) {
@@ -54,7 +56,6 @@ try {
         Start-Sleep -Milliseconds 250
     }
     if (-not $ready) { throw "Product API did not start." }
-    Start-Process "$url/"
     & $Python -m iot.product_bench --port $Port
     if ($LASTEXITCODE -ne 0) { throw "Synthetic bench failed." }
     $state = Invoke-RestMethod -Uri "$url/api/state"
@@ -67,6 +68,17 @@ try {
     $open = @($history.notifications | Where-Object { $_.asset -eq "bench-healthcar" -and $_.mode -eq "bench" -and $_.lifecycle -eq "open" })
     if (@($open | Where-Object { $_.channel -eq "battery_soc_pct" }).Count -ne 1 -or @($open | Where-Object { $_.channel -eq "coolant_temp_c" }).Count -ne 1) { throw "Notification episode checks failed." }
     Write-Host "PRODUCT BENCH PASS (synthetic only)" -ForegroundColor Green
+    if ($VerifySettings) {
+        $body = @{asset="bench-healthcar"; mode="bench"; channel="battery_soc_pct"; rule=@{target_min=70}} | ConvertTo-Json -Depth 4
+        $headers = @{Authorization=("Bearer " + $env:HEALTHCAR_OPERATOR_TOKEN)}
+        $saved = Invoke-RestMethod -Uri "$url/api/settings" -Method Post -ContentType "application/json" -Headers $headers -Body $body
+        $updated = Invoke-RestMethod -Uri "$url/api/state"
+        $bench = $updated.assets | Where-Object { $_.asset -eq "bench-healthcar" -and $_.mode -eq "bench" }
+        $charge = $bench.signals | Where-Object { $_.channel -eq "battery_soc_pct" }
+        if (-not $saved.saved -or $bench.limits.battery_soc_pct.target_min -ne 70 -or $charge.assessment.rule.target_min -ne 70 -or $charge.assessment.status -ne "target_below") { throw "Settings API verification failed." }
+        Write-Host "VEHICLE SETTINGS API PASS (bench target: 70%)" -ForegroundColor Green
+    }
+    Start-Process "$url/"
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
     Write-Host "Research directory: $research"
@@ -82,8 +94,11 @@ try {
         $researchArgs = '-m iot.product_research --source paderborn --archive "' + $archive + '" --work-dir "' + $research + '" --limit 30 --delay 0.5'
         Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
     }
-    Write-Host "Continuous synthetic feed; Ctrl+C stops the sender. The server remains running."
+    Write-Host "Continuous synthetic feed; Ctrl+C stops this bench and its server."
     & $Python -m iot.product_bench --port $Port --follow --start-seq 8
 } finally {
+    if ($proc -and -not $proc.HasExited) {
+        & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null
+    }
     Pop-Location
 }
