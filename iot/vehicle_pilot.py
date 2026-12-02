@@ -1,0 +1,200 @@
+"""Local vehicle telemetry pilot, isolated from validated research runs.
+
+Receives normalized measurements from a trusted local gateway. No vehicle
+commands, diagnostic-bus access, or claims of a validated physical fault model.
+"""
+import argparse
+from collections import defaultdict
+from contextlib import closing
+from datetime import datetime, timezone
+import csv
+import hmac
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+import os
+from pathlib import Path
+import re
+import secrets
+import sqlite3
+import statistics
+import time
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+ROOT=Path(__file__).resolve().parents[1]
+CHANNELS={
+ "battery_voltage_v":("battery","Pack voltage","V",0,2000),
+ "battery_current_a":("battery","Pack current","A",-3000,3000),
+ "battery_soc_pct":("battery","State of charge","%",0,100),
+ "battery_soh_pct":("battery","Reported state of health","%",0,100),
+ "battery_temp_c":("battery","Battery temperature","°C",-80,200),
+ "motor_rpm":("motor","Motor speed","rpm",-100000,100000),
+ "motor_temp_c":("motor","Motor temperature","°C",-80,300),
+ "motor_vibration_rms_mps2":("motor","Vibration RMS","m/s²",0,100000),
+ "inverter_temp_c":("inverter","Inverter temperature","°C",-80,300),
+ "inverter_dc_voltage_v":("inverter","DC link voltage","V",0,2000),
+ "coolant_temp_c":("thermal","Coolant temperature","°C",-80,200),
+ "charging_current_a":("charging","Charging current","A",-3000,3000),
+ "charging_power_kw":("charging","Charging power","kW",-2000,2000),
+}
+# Broad input plausibility checks only; these are NOT safe operating limits.
+COMPONENTS=("battery","motor","inverter","thermal","charging")
+ID=re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
+MODES={"replay","bench","gateway"}
+def now(): return datetime.now(timezone.utc).timestamp()
+def connect(path):
+    db=sqlite3.connect(path,timeout=10)
+    db.row_factory=sqlite3.Row
+    return db
+def init(db):
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("""CREATE TABLE IF NOT EXISTS pilot_samples(
+        asset TEXT NOT NULL, mode TEXT NOT NULL, seq INTEGER NOT NULL,
+        source_time REAL NOT NULL, received_at REAL NOT NULL, signals TEXT NOT NULL,
+        PRIMARY KEY(asset,mode,seq))""")
+    db.commit()
+def finite(v): return type(v) in (int,float) and math.isfinite(v)
+def validate(msg):
+    if not isinstance(msg,dict) or set(msg)!={"asset","mode","seq","timestamp","signals"}:
+        raise ValueError("Expected asset, mode, seq, timestamp, signals")
+    if not isinstance(msg["asset"],str) or not ID.fullmatch(msg["asset"]):
+        raise ValueError("Invalid asset alias")
+    if not isinstance(msg["mode"],str) or msg["mode"] not in MODES: raise ValueError("Invalid source mode")
+    if type(msg["seq"]) is not int or not 1<=msg["seq"]<=2**53-1: raise ValueError("Invalid sequence")
+    ts=msg["timestamp"]
+    if not finite(ts) or not 0<=ts<=now()+60: raise ValueError("Invalid UTC epoch timestamp")
+    signals=msg["signals"]
+    if not isinstance(signals,dict) or not signals or not set(signals)<=set(CHANNELS):
+        raise ValueError("Unknown or missing signals")
+    for k,v in signals.items():
+        *_,lo,hi=CHANNELS[k]
+        if not finite(v) or not lo<=v<=hi: raise ValueError("Invalid signal: "+k)
+    return msg
+def ingest(db,msg):
+    m=validate(msg)
+    key=(m["asset"],m["mode"],m["seq"])
+    signals=json.dumps(m["signals"],sort_keys=True,allow_nan=False)
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        old=db.execute("SELECT source_time,signals FROM pilot_samples WHERE asset=? AND mode=? AND seq=?",key).fetchone()
+        if old:
+            if old["source_time"]!=m["timestamp"] or old["signals"]!=signals: raise ValueError("Conflicting duplicate")
+            return False
+        last=db.execute("SELECT seq,source_time FROM pilot_samples WHERE asset=? AND mode=? ORDER BY seq DESC LIMIT 1",key[:2]).fetchone()
+        if last and (m["seq"]<=last["seq"] or m["timestamp"]<=last["source_time"]):
+            raise ValueError("Out-of-order sample")
+        db.execute("INSERT INTO pilot_samples VALUES (?,?,?,?,?,?)",(*key,m["timestamp"],now(),signals))
+    return True
+def trend(points,horizon=30):
+    """Ordinary least-squares trend; experimental, not the frozen ML models."""
+    if len(points)<5: return None
+    points=points[-30:]
+    t0=points[-1][0]
+    xs=[t-t0 for t,v in points]; ys=[v for t,v in points]
+    span=-xs[0]
+    if span<10 or horizon>span or any(b-a>60 for a,b in zip(xs,xs[1:])): return None
+    xbar,ybar=statistics.mean(xs),statistics.mean(ys)
+    denom=sum((x-xbar)**2 for x in xs)
+    if not denom: return None
+    slope=sum((x-xbar)*(y-ybar) for x,y in zip(xs,ys))/denom
+    pred=ybar+slope*(horizon-xbar)
+    if not finite(pred): return None
+    return {"value":pred,"horizon_seconds":horizon,"slope_per_second":slope,
+            "sample_count":len(points),"method":"local linear trend, not validated for vehicle faults"}
+def snapshot(db):
+    assets=[]
+    for key in db.execute("SELECT asset,mode,COUNT(*) AS n,MAX(received_at) AS stamp FROM pilot_samples GROUP BY asset,mode ORDER BY stamp DESC").fetchall():
+        rows=db.execute("SELECT * FROM pilot_samples WHERE asset=? AND mode=? ORDER BY seq DESC LIMIT 120",(key["asset"],key["mode"])).fetchall()
+        series=defaultdict(list)
+        for row in reversed(rows):
+            for name,value in json.loads(row["signals"]).items():
+                series[name].append((row["source_time"],value,row["received_at"]))
+        items=[]
+        for name,(component,label,unit,lo,hi) in CHANNELS.items():
+            pts=series[name]
+            if not pts: continue
+            t,v,received=pts[-1]
+            stale=now()-received>30 or (key["mode"]!="replay" and now()-t>30)
+            # Do not predict SOC/SOH, charging status or rapid operating changes
+            # as if a time trend established component health.
+            model=trend([(x,y) for x,y,_ in pts]) if not stale and name.endswith("_temp_c") else None
+            if model and not lo<=model["value"]<=hi: model=None
+            items.append({"component":component,"channel":name,"label":label,"unit":unit,
+               "value":v,"source_time":t,"age_seconds":max(0,now()-received),
+               "stale":stale,"forecast":model,"history":[[x,y] for x,y,_ in pts[-60:]]})
+        assets.append({"asset":key["asset"],"mode":key["mode"],"count":key["n"],
+          "receiving":now()-key["stamp"]<=30,"signals":items})
+    return {"assets":assets,"server_time":now(),"model_status":"Pilot temperature trend only; no validated vehicle fault models"}
+def replay(args):
+    path=ROOT/"components/battery/data/processed/bmw_battery_10s.csv"
+    mapping={"voltage_v":"battery_voltage_v","current_a":"battery_current_a","soc_pct":"battery_soc_pct","battery_temp_c":"battery_temp_c"}
+    if not args.token: raise ValueError("Set HEALTHCAR_PILOT_TOKEN")
+    alias=args.asset or "bmw-replay-"+secrets.token_hex(4)
+    seq=0; previous=None; trip=None
+    with path.open(encoding="utf-8-sig",newline="") as stream:
+        for row in csv.DictReader(stream):
+            if trip is None: trip=row["trip_id"]
+            if row["trip_id"]!=trip: continue
+            t=float(row["window_end_s"])
+            if previous is not None and t<=previous: continue
+            previous=t; seq+=1
+            msg={"asset":alias,"mode":"replay","seq":seq,"timestamp":t,
+                 "signals":{dst:float(row[src]) for src,dst in mapping.items()}}
+            req=Request("http://127.0.0.1:"+str(args.port)+"/api/telemetry",
+                data=json.dumps(msg).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+args.token},method="POST")
+            with urlopen(req,timeout=10) as response: response.read()
+            print(f"{alias} · sample {seq}",flush=True)
+            if seq>=args.limit: break
+            time.sleep(args.delay)
+    print(f"Replay complete: {seq} samples. Source timestamps remain historical elapsed seconds.",flush=True)
+def serve(args):
+    if not args.token or len(args.token)<24: raise ValueError("Set HEALTHCAR_PILOT_TOKEN to at least 24 characters")
+    path=Path(args.db)
+    # Refuse to point this pilot at an existing research database.
+    if path.exists():
+        with closing(connect(path)) as db:
+            names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if names-{"pilot_samples"}: raise ValueError("Choose an isolated pilot database")
+    with closing(connect(path)) as db: init(db)
+    html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
+    class Handler(BaseHTTPRequestHandler):
+        def reply(self,status,data,kind="application/json"):
+            body=data if isinstance(data,bytes) else json.dumps(data,allow_nan=False).encode()
+            self.send_response(status);self.send_header("Content-Type",kind)
+            self.send_header("Content-Length",str(len(body)));self.send_header("Cache-Control","no-store")
+            self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(body)
+        def do_GET(self):
+            p=urlsplit(self.path).path
+            if p=="/": self.reply(200,html,"text/html; charset=utf-8")
+            elif p=="/api/state":
+                with closing(connect(path)) as db: self.reply(200,snapshot(db))
+            else: self.reply(404,{"error":"Not found"})
+        def do_POST(self):
+            if urlsplit(self.path).path!="/api/telemetry": self.reply(404,{"error":"Not found"});return
+            if not hmac.compare_digest(self.headers.get("Authorization","").encode(),("Bearer "+args.token).encode()):
+                self.reply(401,{"error":"Unauthorized"});return
+            try:
+                size=int(self.headers.get("Content-Length","0"))
+                if not 0<size<=8192: raise ValueError("Invalid body size")
+                m=json.loads(self.rfile.read(size))
+                with closing(connect(path)) as db: inserted=ingest(db,m)
+                self.reply(200,{"stored":inserted})
+            except (ValueError,TypeError,OverflowError) as e: self.reply(400,{"error":str(e)})
+    with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
+        print(f"HealthCar vehicle pilot: http://127.0.0.1:{args.port}/",flush=True)
+        try: server.serve_forever()
+        except KeyboardInterrupt: pass
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("command",choices=("serve","replay"))
+    p.add_argument("--db",default="healthcar-pilot.sqlite3")
+    p.add_argument("--port",type=int,default=8506)
+    p.add_argument("--asset")
+    p.add_argument("--limit",type=int,default=60)
+    p.add_argument("--delay",type=float,default=.75)
+    p.add_argument("--token",default=os.environ.get("HEALTHCAR_PILOT_TOKEN"))
+    a=p.parse_args()
+    if a.limit<1 or a.delay<0: p.error("Invalid replay limit/delay")
+    (serve if a.command=="serve" else replay)(a)
+if __name__=="__main__": main()
