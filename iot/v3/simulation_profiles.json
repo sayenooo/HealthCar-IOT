@@ -1,0 +1,21 @@
+{
+  "profiles": [
+    {
+      "asset": "bench-healthcar",
+      "mode": "bench",
+      "limits": {
+        "battery_soc_pct": {"target_min": 80},
+        "coolant_temp_c": {"max": 40},
+        "inverter_temp_c": {"max": 51}
+      }
+    },
+    {
+      "asset": "bench-fast-charge",
+      "mode": "bench",
+      "limits": {
+        "battery_soc_pct": {"target_min": 80},
+        "coolant_temp_c": {"max": 40}
+      }
+    }
+  ]
+}

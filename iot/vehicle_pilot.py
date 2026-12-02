@@ -184,6 +184,7 @@ def serve(args):
     if operator and (len(operator)<24 or operator==args.token): raise ValueError("Use a distinct operator token of at least 24 characters")
     html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
     driver_html=Path(__file__).with_name("driver_dashboard.html").read_bytes()
+    from iot.v3.assets import FILES as cockpit_assets, read_asset
     class Handler(BaseHTTPRequestHandler):
         def reply(self,status,data,kind="application/json"):
             body=data if isinstance(data,bytes) else json.dumps(data,allow_nan=False).encode()
@@ -197,6 +198,15 @@ def serve(args):
             p=urlsplit(self.path).path
             if p=="/": self.reply(200,driver_html,"text/html; charset=utf-8")
             elif p=="/service": self.reply(200,html,"text/html; charset=utf-8")
+            elif p=="/v3":
+                self.send_response(308); self.send_header("Location","/v3/"); self.end_headers()
+            elif p in cockpit_assets:
+                try:
+                    body, kind = read_asset(p)
+                except OSError:
+                    self.reply(503, {"error": "Cockpit asset unavailable"})
+                else:
+                    self.reply(200, body, kind)
             elif p=="/api/state":
                 with closing(connect(path)) as db:
                     db.execute("BEGIN")
@@ -233,6 +243,8 @@ def serve(args):
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
         url=f"http://127.0.0.1:{args.port}/"
         print(f"HealthCar vehicle pilot: {url}",flush=True)
+        if on_ready := getattr(args,"on_ready",None):
+            on_ready()
         if getattr(args,"open_browser",False):
             import webbrowser
             try:

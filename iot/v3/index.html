@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HealthCar 3.0 electric vehicle telemetry and research cockpit">
+  <meta name="theme-color" content="#0b1018">
+  <title>HealthCar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./cockpit.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace sidebar">
+    <a class="brand" href="#overview" aria-label="HealthCar overview">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M5 15h5l3-7 4 12 2.5-5H23" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>HealthCar<small>VEHICLE INTELLIGENCE</small></span>
+    </a>
+    <nav id="navigation" aria-label="Main navigation"></nav>
+    <div class="side-foot">
+      <a href="/" id="classic" class="classic-link"></a>
+      <span class="foot-version">HEALTHCAR 3.0</span>
+    </div>
+  </aside>
+  <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"></button>
+      <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong id="crumb">Vehicle overview</strong></div>
+      <div class="top-actions">
+        <a href="#sources" class="status-pill" id="mode"></a>
+        <button type="button" class="icon-button" id="theme"></button>
+      </div>
+    </header>
+    <div class="connection-banner" id="connection-banner" role="status" hidden></div>
+    <main id="workspace" tabindex="-1"></main>
+  </div>
+</body>
+</html>

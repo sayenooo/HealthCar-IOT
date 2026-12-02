@@ -8,11 +8,22 @@ HealthCar is a semester research project and a local browser-based software MVP.
 
 | Track | Purpose | Entry point |
 |---|---|---|
-| HealthCar Product | Driver overview, monitoring, experimental prediction, alerts and settings | [Product guide](iot/PRODUCT.md) · [Product acceptance](iot/PRODUCT_ACCEPTANCE_2026-12-02.md) |
+| HealthCar 3.0 | New vehicle cockpit, synthetic scenarios and gateway mode | [Windows launch and demo guide](iot/HEALTHCAR_V3.md) · [Audit](iot/HEALTHCAR_V3_AUDIT.md) · [Test report](iot/HEALTHCAR_V3_TEST_REPORT.md) |
+| HealthCar Product (classic) | Driver overview, monitoring, experimental prediction, alerts and settings | [Product guide](iot/PRODUCT.md) · [Product acceptance](iot/PRODUCT_ACCEPTANCE_2026-12-02.md) |
 | IoT + AI course | MQTT virtual sensor loop, agent tools, receiver ACK and human approval of simulated actions | [Submission hub](semester/README.md) · [Course acceptance](iot/COURSE_ACCEPTANCE_2026-11-30.md) |
 | Original research | Eight independent historical feeds, pinned models and reproducibility | [Original architecture](iot/SYSTEM_ARCHITECTURE.md) · [Held-out metrics](iot/COURSE_EVALUATION.md) |
 
-### Run the new website (Windows)
+### Run the HealthCar 3.0 cockpit (Windows)
+
+From the `feat/healthcar-v3` checkout with Python 3.10 or newer:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_healthcar_v3.ps1
+```
+
+Open [http://127.0.0.1:8513/v3/](http://127.0.0.1:8513/v3/). The [demo guide](iot/HEALTHCAR_V3.md) covers switching to gateway-only mode, connecting an exporter, and viewing bounded original-model runs.
+
+### Run the classic product (Windows)
 
 From the product checkout with the existing Python environment (override with `-Python` if needed):
 
