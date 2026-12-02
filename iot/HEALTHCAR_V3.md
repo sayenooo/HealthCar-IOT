@@ -7,7 +7,7 @@ The new vehicle cockpit runs at `/v3/`. The classic driver overview is at `/` an
 Install Python 3.10 or newer. Simulation and gateway mode use the standard library. Node, Docker, MQTT, and original research ZIPs are optional for separate workflows.
 
 ```powershell
-git clone --branch feat/healthcar-v3 --single-branch https://github.com/sayenooo/HealthCar-IOT.git HealthCar-V3
+git clone https://github.com/sayenooo/HealthCar-IOT.git HealthCar-V3
 Set-Location .\HealthCar-V3
 powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_healthcar_v3.ps1
 ```

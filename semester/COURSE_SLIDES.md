@@ -1,6 +1,6 @@
 # Technical presentation outline — IoT + AI
 
-This outline supports the [ten-slide technical overview](HealthCar_IOT_Final_Presentation.pptx). Use the [three-slide defense deck](defense/README.md) for the timed presentation.
+Use the [three-slide defense deck](defense/README.md) for the timed presentation.
 
 | Slide | Title | Content / visual |
 |---|---|---|

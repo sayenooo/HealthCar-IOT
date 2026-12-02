@@ -2,7 +2,7 @@
 
 ## Defense materials
 
-Open the [three-minute defense guide](defense/README.md) for the three-slide PowerPoint, timed walkthrough, offline evidence and Blender project.
+Open the [three-minute defense guide](defense/README.md) for the three-slide PowerPoint, timed walkthrough and Blender project.
 
 ## Academic submission
 
@@ -18,8 +18,6 @@ The bounded course loop and manual approval rehearsal passed in separate recorde
 
 ## Extended reference
 
-- [Ten-slide technical overview](HealthCar_IOT_Final_Presentation.pptx) and [slide outline](COURSE_SLIDES.md)
 - [Live-demo rehearsal](DEMO_3_MIN.md), [defense Q&A](DEFENSE.md) and [original video script](VIDEO_SCRIPT.md)
-- [Archived fourteen-slide draft](https://github.com/sayenooo/HealthCar-IOT/blob/539b201ed20c424e68511203f8b7cbc0f6c43e1d/semester/presentation.pptx)
 
 Before submitting, review the final report and AI-use disclosure, complete student fields in your private copy and check the instructor's submission requirements.
