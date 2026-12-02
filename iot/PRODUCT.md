@@ -68,3 +68,7 @@ gateway-shaped fixture, not the persistent pilot database.
   calibration and physical validation remain open.
 - The driver overview is informational only; motion detection and enforced
   parked-state gating are not implemented. Do not interact while driving.
+
+## Adaptive prediction (experimental shadow mode)
+
+The service Prediction & Agent panel now exposes a separate `ml_shadow` result for each normalized signal. A direct ridge regression fits the current level and previous change to a 30-second future change using only completed targets. The most recent eight chronological forecast origins are evaluated against last-value persistence; no estimate is exposed unless MAE improves by more than 10%. A zero-error persistence baseline, stale readings, insufficient contiguous history, unsupported cadence, or out-of-bounds estimates suppress the prediction. Recent evaluation origins can overlap, and this small rolling backtest is not independent validation. The model uses at most 120 observations and approximately regular 1–15 second sampling; actual evaluation target timestamps must be within 1.5 seconds of the horizon. No historical assets are used for online training. No new model output triggers an alert or vehicle command. Existing temperature trend and advisory rules remain separate. Vehicle-specific operational context, independent validation and calibrated fault models are still required before promoting shadow forecasts to maintenance decisions. The standard bench launcher runs the new regression tests automatically.
