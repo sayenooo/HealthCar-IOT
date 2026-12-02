@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import time
+import shutil
 
 from playwright.sync_api import expect, sync_playwright
 from test_browser import local_server
@@ -20,7 +21,7 @@ def main():
             reduced_motion="reduce",
         )
         page = context.new_page()
-        video = page.video
+        video_path = Path(page.video.path())
         start = time.monotonic()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -72,7 +73,7 @@ def main():
         finally:
             context.close()
             browser.close()
-        video.save_as(str(out / "HealthCar-Demo.webm"))
+        shutil.copyfile(video_path, out / "HealthCar-Demo.webm")
 
     def stamp(seconds):
         ms = int(seconds * 1000)
