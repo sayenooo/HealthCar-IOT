@@ -231,7 +231,14 @@ def serve(args):
                 self.reply(200,result)
             except (ValueError,TypeError,OverflowError) as e: self.reply(400,{"error":str(e)})
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
-        print(f"HealthCar vehicle pilot: http://127.0.0.1:{args.port}/",flush=True)
+        url=f"http://127.0.0.1:{args.port}/"
+        print(f"HealthCar vehicle pilot: {url}",flush=True)
+        if getattr(args,"open_browser",False):
+            import webbrowser
+            try:
+                if not webbrowser.open(url): print("Open the URL above in your browser.",flush=True)
+            except (OSError,webbrowser.Error):
+                print("Open the URL above in your browser.",flush=True)
         try: server.serve_forever()
         except KeyboardInterrupt: pass
 def main():
