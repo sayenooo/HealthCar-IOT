@@ -104,6 +104,11 @@ function render(){
  const d=$("detail");d.replaceChildren();add(d,"h2",names[selected]+(module==="monitor"?" · Monitoring":" · Prediction & advisory agent"));
  const chosen=sourceFor(selected),items=chosen?chosen.signals.filter(s=>s.component===selected):[];
  if(chosen)add(d,"p","Source: "+key(chosen),"muted");
+ if(module==="predict"&&chosen?.agent_summary&&chosen.mode!=="replay"){
+   const group=chosen.agent_summary.components.find(x=>x.component===selected);
+   if(group){const c=add(d,"div",undefined,"card");add(c,"h3","Component evidence");add(c,"p",group.fresh+" fresh signals · "+group.assessed+" with applicable rules · "+group.advisories+" current advisories · "+group.shadow_forecasts+" experimental ML forecasts");add(c,"p","Coverage of received signals only. Component health remains unknown.","muted");}
+ }
+
  if(!items.length){const c=add(d,"div",undefined,"card");add(c,"h3","Waiting for compatible measurements");add(c,"p","No sensor data for this component. Health and prediction are unknown. Check whether the gateway exposes the required signals.");return;}
  const g=add(d,"div",undefined,"signals");
  for(const s of items){
@@ -131,6 +136,21 @@ function render(){
  const warning=advice&&["target_below","warning","forecast_warning"].includes(advice.status);const note=add(c,"div",undefined,"agent-note"+(warning?" warning":""));add(note,"div","HEALTHCAR ASSISTANT · RULE-BASED","label");
  if(advice){add(note,"h3",advice.status.replaceAll("_"," ").toUpperCase(),warning?"warn":"muted");add(note,"p",advice.comment);if(advice.rule)add(note,"p","Configured rule: "+Object.entries(advice.rule).map(([k,v])=>k+" "+fmt(v,s.unit)).join(" · "),"muted");}
  else add(note,"p","No assessment available.");
+ const ctx=s.agent_context;
+ if(ctx){
+   add(note,"div","CONTEXT & EVIDENCE","label");
+   if(ctx.data_status!=="fresh")add(note,"p","No current inference: "+ctx.data_status+".","muted");
+   else{
+     const h=ctx.history;
+     if(h)add(note,"p","Observed change: "+fmt(h.change,h.unit)+" over "+Math.round(h.elapsed_seconds)+" seconds · "+h.samples+" readings. Operating context is not established.","muted");
+     else add(note,"p","Insufficient contiguous history to describe change.","muted");
+     const m=ctx.model;
+     if(m?.status==="experimental_forecast"&&m.outside_configured_range!==null){
+       add(note,"p",m.outside_configured_range?"Shadow estimate crosses a configured advisory boundary. Review only; no new alert was generated.":"Shadow estimate stays within the configured advisory boundary. This is not a health clearance.","muted");
+     }
+   }
+ }
+
  }
 }
 $("monitor").onclick=()=>{module="monitor";render();};$("predict").onclick=()=>{module="predict";render();};
