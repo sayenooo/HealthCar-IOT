@@ -28,7 +28,9 @@ class VehiclePilotTests(unittest.TestCase):
         ingest(self.db,self.sample(2))
         with self.assertRaises(ValueError): ingest(self.db,self.sample(1))
     def test_stale_no_forecast(self):
-        for n in range(1,7): ingest(self.db,self.sample(n,20+n))
+        for n in range(1,7):
+            m=self.sample(n,20+n,mode="bench"); m["timestamp"]=now()-60+n*10
+            ingest(self.db,m)
         self.db.execute("UPDATE pilot_samples SET received_at=0")
         self.assertIsNone(snapshot(self.db)["assets"][0]["signals"][0]["forecast"])
     def test_no_short_history_forecast(self):
