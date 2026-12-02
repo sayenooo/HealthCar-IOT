@@ -18,3 +18,8 @@ IoT + AI course submission hub. The course-alignment branch adds M09–M14 mater
 | Original academic diagram | [SVG](HealthCar_Academic_Architecture.svg) — ChatGPT-generated, confirm instructor tool requirement |
 
 Keep private student fields and original licensed archives/local databases out of the public repository. Official classroom contract is still unavailable. Final DOCX and PPTX exports are included. Complete private student fields, review the AI-use disclosure, rehearse the timed demo, record the video and verify classroom acceptance before submission.
+
+
+## 2 December product extension
+
+The browser-based HealthCar product is a separate local software MVP, not a replacement for the MQTT course loop. See [product guide](../iot/PRODUCT.md), [47 cumulative automated tests and API evidence](../iot/PRODUCT_ACCEPTANCE_2026-12-02.md), and [product architecture / run commands](../README.md#product-architecture). The academic report and PPTX retain their earlier course scope; the product extension must be identified separately during defense. Do not claim physical vehicle acceptance or classroom contract compliance. The product agent is deterministic and shadow forecasts are not alert triggers.
