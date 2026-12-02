@@ -24,14 +24,18 @@ def run(source,archive,root,limit,delay):
         expected=index_source(source,archive,limit)
         if len(expected)!=limit:
             raise ValueError("Source prefix too short or duplicate source identities")
+        total=0
         with FrozenModels(source,archive) as models:
             for i,raw in enumerate(expected.values(),1):
                 msg=dict(json.loads(raw),run_id=run_id,published_at=utcnow())
                 ingest_measurement(db,msg,TOPIC_PREFIX+msg["component"])
                 n=accept(db,msg,models,expected)
+                total+=n
                 print(f"{source} {i}/{limit}: {n} newly calculated results",flush=True)
                 if delay: time.sleep(delay)
-        (work/"complete.json").write_text(json.dumps(dict(run_id=run_id,received=limit,status="computed",scope="historical research; not vehicle inference")),encoding="utf-8")
+        if total==0:
+            raise ValueError("No inference outputs in this prefix")
+        (work/"complete.json").write_text(json.dumps(dict(run_id=run_id,received=limit,results=total,status="computed",scope="historical research; not vehicle inference")),encoding="utf-8")
     finally:
         db.close()
 
