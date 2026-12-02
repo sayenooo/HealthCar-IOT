@@ -163,6 +163,7 @@ def serve(args):
     with closing(connect(path)) as db: init(db)
     from iot.product_policy import load_profiles, enrich
     profiles=load_profiles(getattr(args,"profiles",None))
+    from iot.product_research_view import research_state
     html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
     class Handler(BaseHTTPRequestHandler):
         def reply(self,status,data,kind="application/json"):
@@ -178,6 +179,7 @@ def serve(args):
             if p=="/": self.reply(200,html,"text/html; charset=utf-8")
             elif p=="/api/state":
                 with closing(connect(path)) as db: self.reply(200,enrich(snapshot(db),profiles))
+            elif p=="/api/research": self.reply(200,research_state(getattr(args,"research_dir",None)))
             else: self.reply(404,{"error":"Not found"})
         def do_POST(self):
             if not self.local_host(): self.reply(403,{"error":"Local host only"});return
@@ -201,6 +203,7 @@ def main():
     p.add_argument("--db",default="healthcar-pilot.sqlite3")
     p.add_argument("--port",type=int,default=8506)
     p.add_argument("--asset")
+    p.add_argument("--research-dir",type=Path,help="Dedicated fresh product research run directory")
     p.add_argument("--profiles",type=Path,help="Explicit per-asset advisory profile JSON")
     p.add_argument("--limit",type=int,default=60)
     p.add_argument("--delay",type=float,default=.75)
