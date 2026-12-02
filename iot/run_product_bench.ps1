@@ -64,6 +64,7 @@ if ($OriginalAll) {
     if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Original motor archive missing: $archive" }
 }
 $proc = $null
+$researchProc = $null
 Push-Location $Root
 try {
     & $Python -m unittest discover -s iot/tests -p test_vehicle_pilot.py -v
@@ -121,7 +122,7 @@ try {
     }
     $homePage = Invoke-WebRequest -Uri "$url/" -UseBasicParsing
     $servicePage = Invoke-WebRequest -Uri "$url/service" -UseBasicParsing
-    if ($homePage.Content -notmatch 'id="overview"' -or $servicePage.Content -notmatch 'id="settings-panel"') { throw "Driver/service route verification failed." }
+    if ($homePage.Content -notmatch 'id="overview"' -or ($servicePage.Content -notmatch 'id="settings-panel"' -or $servicePage.Content -notmatch 'id="models"')) { throw "Driver/service route verification failed." }
     Write-Host "DRIVER + SERVICE ROUTES PASS" -ForegroundColor Green
     Start-Process "$url/"
     Write-Host "Website: $url/"
@@ -134,14 +135,17 @@ try {
     }
     if ($OriginalAll) {
         $researchArgs = '-m iot.product_research_all --packages "' + $Packages + '" --work-dir "' + $research + '"'
-        Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
+        $researchProc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs -WindowStyle Hidden -RedirectStandardOutput "$research.stdout.log" -RedirectStandardError "$research.stderr.log" -PassThru
     } elseif ($OriginalMotor) {
         $researchArgs = '-m iot.product_research --source paderborn --archive "' + $archive + '" --work-dir "' + $research + '" --limit 30 --delay 0.5'
-        Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
+        $researchProc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs -WindowStyle Hidden -RedirectStandardOutput "$research.stdout.log" -RedirectStandardError "$research.stderr.log" -PassThru
     }
     Write-Host "Continuous synthetic feed; Ctrl+C stops this bench and its server."
     & $Python -m iot.product_bench --port $Port --follow --start-seq 8
 } finally {
+    if ($researchProc -and -not $researchProc.HasExited) {
+        & taskkill.exe /PID $researchProc.Id /T /F 2>$null | Out-Null
+    }
     if ($proc -and -not $proc.HasExited) {
         & taskkill.exe /PID $proc.Id /T /F 2>$null | Out-Null
     }
