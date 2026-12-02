@@ -14,6 +14,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_healthcar_v3.ps1
 
 Open [http://127.0.0.1:8513/v3/](http://127.0.0.1:8513/v3/) if the browser does not open. Stop with Ctrl+C. Use `-Port 8514` if the default port is occupied, `-NoBrowser` for a headless run, or `-Python C:\path\to\python.exe` to choose an interpreter. The equivalent cross-platform command is `python -m iot.v3.launch`.
 
+### Driver view and course demo
+
+Open [Driver view](http://127.0.0.1:8513/v3/drive/) for a plain-language advisory, recent history and charge level when the selected source supplies it. Use the data source menu to switch between the available scenarios or gateway assets.
+
+Open [Course demo](http://127.0.0.1:8513/v3/drive/#demo) and select **Start replay** to review sensor input, the agent decision, MQTT delivery and operator review. The walkthrough summarizes the [recorded manual Paderborn course run](COURSE_MANUAL_2026-11-30.md). It issues no commands, does not publish MQTT messages, and does not require the original database. The record is independent of the selected live or synthetic driver source.
+
 ### Presentation walkthrough
 
 1. Open **Vehicle overview** in the Road drive scenario. Coolant temperature and state of charge illustrate configurable advisory rules.

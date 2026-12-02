@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c151c">
+<title>HealthCar Driver</title>
+<link rel="stylesheet" href="./driver.css">
+<script defer src="./driver.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="#drive"><span aria-hidden="true">+</span> HealthCar</a>
+  <nav aria-label="Driver navigation"><a id="drive-link" href="#drive">Vehicle status</a><a id="demo-link" href="#demo">Course demo</a></nav>
+</header>
+<main>
+  <section id="drive" aria-labelledby="driver-title" hidden>
+    <div class="heading"><div><p class="kicker">DRIVER VIEW</p><h1 id="driver-title">Your vehicle</h1></div>
+      <label id="source-control" hidden>Data source <select id="sources" aria-label="Data source"></select></label></div>
+    <div class="split">
+      <figure class="vehicle"><img src="../electric-twin.webp" alt="Illustrative electric vehicle cutaway"><figcaption id="source-label">Checking telemetry</figcaption></figure>
+      <section class="focus" aria-labelledby="driver-status">
+        <p class="kicker" id="driver-level">VEHICLE STATUS</p><h2 id="driver-status">Checking the data source</h2>
+        <p id="driver-explanation" role="status">Waiting for the local HealthCar service.</p>
+        <p id="driver-charge" class="charge" hidden></p>
+      </section>
+    </div>
+    <section class="details"><h2>Recent advisories</h2><ul id="advisories"></ul><p id="history-state"></p></section>
+    <footer><a id="cockpit-link" href="../">Open the telemetry cockpit <span aria-hidden="true">↗</span></a></footer>
+  </section>
+  <section id="demo" aria-labelledby="demo-title" hidden>
+    <div class="heading"><div><p class="kicker">RECORDED COURSE RUN</p><h1 id="demo-title">From measurement to driver alert</h1></div>
+      <span class="source-tag">Paderborn laboratory data</span></div>
+    <div class="split">
+      <figure class="vehicle demo-vehicle"><img src="../electric-twin.webp" alt="Illustrative electric vehicle cutaway"><figcaption>Vehicle illustration</figcaption></figure>
+      <section class="focus" aria-labelledby="demo-status">
+        <p id="demo-level" class="kicker">DRIVER ADVISORY PREVIEW</p><h2 id="demo-status">Ready to replay</h2>
+        <p id="demo-explanation" aria-live="polite">See how a recorded lab measurement led to a driver advisory and a simulated inspection request.</p>
+        <div class="controls"><button id="advance" type="button">Start replay</button><button id="reset" type="button" class="secondary" hidden>Restart</button></div>
+      </section>
+    </div>
+    <section class="details" aria-labelledby="log-title">
+      <div class="log-heading"><h2 id="log-title">Decision log</h2><span id="progress">0 of 4 steps</span></div>
+      <ol id="records" aria-live="polite"></ol>
+      <p id="log-empty">Start the replay to see each step and its recorded evidence.</p>
+      <p id="approval-note" hidden>The operator handled the simulated inspection requests. The advisory was sent automatically.</p>
+    </section>
+    <footer><a href="https://github.com/sayenooo/HealthCar-IOT/blob/feat/healthcar-v3/iot/COURSE_MANUAL_2026-11-30.md" target="_blank" rel="noopener">Recorded manual run <span aria-hidden="true">↗</span></a> <a href="https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter" target="_blank" rel="noopener">Dataset and attribution <span aria-hidden="true">↗</span></a></footer>
+  </section>
+</main>
+</body>
+</html>
