@@ -1,49 +1,56 @@
-# HealthCar product — first working integration
+# HealthCar product
 
-Two modules in the existing local web application: Monitoring and Prediction & Agent.
-The original historical research pipeline, models and evidence are unchanged.
+Local browser application: driver overview at /, parked-use technical tools at /service.
+Original historical research models and validation evidence remain separate.
 
-## Local bench
+## Local acceptance
 
-From a separate worktree, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_product_bench.ps1`.
-Uses the existing HealthCar-IOT virtual environment, runs unit tests, starts a new
-loopback-only server on port 8508 with a unique temporary database, opens the browser,
-sends seven synthetic frames and checks the SOC and thermal assessments immediately.
-Readings become stale 30 seconds after the final fresh frame. This is intentional.
-Close the server console to stop it; choose a different port if already occupied.
+From the product worktree:
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_product_bench.ps1 -VerifySettings -RestartExisting -VerifyGateway`
 
-## Vehicle adapter contract
+The launcher checks unit tests, starts a loopback-only server on port 8513,
+creates a fresh temporary bench database, verifies advisory settings and
+notification episodes, checks the external adapter using synthetic JSONL,
+and opens the site. Stop the bench with Ctrl+C. Old databases are preserved.
+The external adapter fixture is a separate bench asset and becomes stale
+when its finite stream ends; select bench-healthcar for the continuous feed.
+Use -OriginalAll for separate bounded original-model research execution.
+This does not establish live vehicle model compatibility.
 
-The adapter is not included. It must map authorized read-only vehicle data to
-normalized channels with correct units, source identity and timestamps.
-POST /api/telemetry on 127.0.0.1:8508 with Content-Type: application/json and
-Authorization: Bearer followed by the configured HEALTHCAR_PILOT_TOKEN.
-Example structure (replace timestamp with current UTC Unix seconds and use real
-measurements, not the illustrative numbers):
+## External telemetry bridge
 
+`python -m iot.product_gateway --mapping verified-mapping.json --port 8513`
+reads JSON Lines from stdin; use --input to read a finite JSONL file.
+Provide HEALTHCAR_PILOT_TOKEN through the trusted local process environment.
+Never publish credentials or expose this local server to the internet.
+
+Each record has seq, timestamp (UTC Unix seconds from source), and measurements.
+Example synthetic input:
 ```json
-{"asset":"vehicle-001","mode":"gateway","seq":1,"timestamp":1796198400,"signals":{"battery_soc_pct":55,"battery_voltage_v":374}}
+{"seq":1,"timestamp":1796198400,"measurements":{"soc_fraction":{"value":0.55,"unit":"fraction"},"pack_mv":{"value":374000,"unit":"mV"}}}
 ```
+For live input use actual source timestamp, sequence and measurements.
+The example mapping iot/product_gateway_bench.json is explicitly bench-only.
+For an authorized physical exporter, create a separate reviewed mapping with
+mode gateway, unique asset alias, actual field names, verified input units,
+scale and offset for each supported normalized channel. Mapping is not a
+validation of signal semantics or a license to assume unsupported channels.
+The bridge rejects wrong units, invalid measurements and research-only channels,
+omits missing fields, preserves source time and sequence, and sends no commands.
+The server rejects conflicting duplicates and out-of-order records. Exact retries
+are idempotent; the bridge currently fails on connection errors rather than
+buffering or silently changing timestamps. Exporter sequencing must survive
+restarts when reusing a database.
 
-Only send channels actually available; see CHANNELS in vehicle_pilot.py.
-Sequence and source time must increase for each asset/mode. Exact duplicates
-are idempotent; conflicting or out-of-order data are rejected.
-The server binds only to loopback; the adapter must run locally. Do not expose
-this prototype or its token to the internet. No vehicle commands.
+## Remaining gates
 
-GET /api/state returns per-asset observations, history, experimental temperature
-forecasts and deterministic advisory assessments. Missing or stale data must not
-be treated as healthy. Profiles are explicit per asset and mode; no default
-physical vehicle operating limits are assumed. The included profile is bench-only.
-A charge target is a preference, not a fault threshold.
-
-## Scope and open gates
-
-- Normalized telemetry ingestion, monitoring and configurable advisory comments.
-- Experimental local temperature trend; not the original frozen research ML.
-- No trained fault classifier for arbitrary gateway data, no LLM, no persistent
-  notification lifecycle, no production authentication or transport security.
-- Next: original source-specific ML integration in a clearly separate historical
-  mode; compatible vehicle signal mappings, calibration, and independent physical
-  validation before any vehicle-specific model deployment.
-- No evidence of real-vehicle connection or safety certification.
+- Vehicle-specific authorized read-only exporter / hardware and actual vehicle
+  signal coverage have not been established. No CAN/OBD control is implemented.
+- Gateway forecasts currently use experimental temperature trends, not a validated
+  vehicle fault model. Source-specific historical ML results remain separate.
+- Advisory settings and notification history work locally; the bench launcher
+  deliberately creates a new database for each test. Production persistence,
+  device authentication, encrypted transport, connection recovery, model
+  calibration and physical validation remain open.
+- The driver overview is informational only; motion detection and enforced
+  parked-state gating are not implemented. Do not interact while driving.
