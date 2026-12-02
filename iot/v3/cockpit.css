@@ -327,52 +327,55 @@ td small, th small, .study summary small { display: block; color: var(--secondar
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
-/* HealthCar Demo Day: service workspace, shared emerald identity with Driver Mode. */
+
+/* Neutral product design: white by default, optional graphite dark mode. */
 :root {
-  --bg: #111816; --sidebar: #151e1b; --surface: #1a2421; --stage: #192723;
-  --edge: #35443e; --edge-quiet: #2b3933; --text: #f0f5f2;
-  --secondary: #bccbc3; --muted: #a0b2a8;
-  --accent: #80d7b3; --accent-strong: #a5eacb;
-  --accent-surface: #223f34; --accent-border: #416e59;
-  --amber: #ffd08e; --amber-surface: #3c2e20;
-  --green: #9ce4b6; --green-surface: #203e2e; --grid: #263731;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --bg:#141414; --sidebar:#1a1a1a; --surface:#202020; --stage:#252525;
+  --edge:#404040; --edge-quiet:#333; --text:#f6f6f6;
+  --secondary:#bdbdbd; --muted:#aaa; --accent:#b5ccf0;
+  --accent-strong:#d4e2fa; --accent-surface:#303843; --accent-border:#546378;
+  --amber:#ffc88a; --amber-surface:#392b20;
+  --green:#a8d9b4; --green-surface:#29352d; --grid:#333;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --rail:224px;
 }
 :root[data-theme="light"] {
-  --bg: #f4f5f3; --sidebar: #fff; --surface: #fff; --stage: #e5ebe7;
-  --edge: #d7e0da; --edge-quiet: #e1e7e2; --text: #15231f;
-  --secondary: #475d53; --muted: #50635b;
-  --accent: #086a50; --accent-strong: #07553e;
-  --accent-surface: #e6f2eb; --accent-border: #bad9ca;
-  --amber: #85500e; --amber-surface: #fff0dd;
-  --green: #17654d; --green-surface: #e0f5ec; --grid: #dce5df;
+  --bg:#fff; --sidebar:#fff; --surface:#fff; --stage:#f7f7f8;
+  --edge:#dedfe2; --edge-quiet:#e9eaec; --text:#17191c;
+  --secondary:#515760; --muted:#626975; --accent:#2258a7;
+  --accent-strong:#204b8b; --accent-surface:#f0f3f8; --accent-border:#d5ddea;
+  --amber:#8c4800; --amber-surface:#fff5e6;
+  --green:#226441; --green-surface:#eff7f0; --grid:#e9eaec;
 }
-.brand-mark { color: #113d31; background: #a5eacb; border-radius: 11px; }
-:root[data-theme="light"] .brand-mark { background: #113d31; color: #fff; }
-.brand { font-weight: 780; letter-spacing: -.055em; }
-.brand small { font-size: 9px; letter-spacing: 1.05px; }
-.nav-group a { border-radius: 10px; }
-.nav-group a[aria-current="page"] { font-weight: 680; }
-.classic-link.driver-switch { border: 1px solid var(--accent-border); color: var(--accent-strong); background: var(--accent-surface); padding: 10px; border-radius: 10px; font-weight: 650; }
-.topbar { background: var(--sidebar); }
-.page-heading h1 { font-weight: 680; }
-.vehicle-stage, .panel { border-radius: 22px; box-shadow: 0 8px 26px #00000009; }
-.vehicle-stage { background-image: radial-gradient(ellipse at 50% 40%, #31433d44, transparent 76%); }
-:root[data-theme="light"] .vehicle-stage { background-image: radial-gradient(ellipse at 50% 40%, #ffffffb3, transparent 76%); }
-.hotspot { border-color: #a5eacb; background: #408b6f99; box-shadow: 0 0 0 3px #102c2280; }
-.hotspot span { background: #d0ffe9; box-shadow: 0 0 9px #a5eacbaf; }
-.hotspot:hover, .hotspot[aria-pressed="true"] { background: #146d50; box-shadow: 0 0 0 5px #8ae2bb66; }
-.system-tile { border-radius: 16px; padding: 14px 12px; }
-.component-icon, .alert-icon { border-radius: 11px; }
-.button, .control :is(select,input), .icon-button { border-radius: 10px; }
-.panel-title h2, .section-heading h2 { letter-spacing: -.035em; }
-.advisory-count strong { font-weight: 650; }
-.plot-line { stroke-width: 2.4; }
-.assistant-answer { border-radius: 14px; }
-@media (max-width: 590px) {
-  .vehicle-stage, .panel { border-radius: 16px; }
-  .system-tile { padding: 12px 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .system-tile:hover { transform: none; }
+.brand-mark { background:#26282b; color:white; border-radius:10px; }
+:root:not([data-theme="light"]) .brand-mark { background:#f4f4f4; color:#242424; }
+.brand { font-weight:750; letter-spacing:-.055em; }
+.brand small { font-size:9px; letter-spacing:1px; }
+.nav-group a { border-radius:8px; font-size:13px; }
+.nav-group a[aria-current="page"] { font-weight:650; }
+:root[data-theme="light"] .nav-group a[aria-current="page"] { color:#17191c; background:#f2f3f5; border-color:#e3e5e8; }
+.classic-link.driver-switch { border:1px solid var(--edge); padding:10px; border-radius:8px; color:var(--text); font-weight:650; }
+.topbar { background:var(--sidebar); }
+.page-heading h1 { font-weight:660; }
+.vehicle-stage,.panel { border-radius:16px; box-shadow:none; }
+.vehicle-stage { background-image:none; }
+.vehicle-art img { filter:drop-shadow(0 8px 10px #0003); }
+:root[data-theme="light"] .vehicle-art img { filter:drop-shadow(0 8px 10px #0002); }
+.hotspot { border-color:#fff; background:#426faa9c; box-shadow:0 0 0 3px #1d4d8d44; }
+.hotspot span { background:#fff; box-shadow:none; }
+.hotspot:hover,.hotspot[aria-pressed="true"] { background:#2258a7; box-shadow:0 0 0 5px #5889d344; }
+.system-tile { border-radius:12px; padding:15px 12px; }
+.system-tile:hover { transform:none; }
+.component-icon,.alert-icon { border-radius:9px; }
+.button,.control :is(select,input),.icon-button { border-radius:8px; }
+.advisory-count strong { font-weight:650; }
+.plot-line { stroke-width:2; }
+.assistant-answer { border-radius:12px; }
+:root[data-theme="light"] .status-pill { background:#f5f6f7; border-color:#e1e3e6; color:#3d4651; }
+:root[data-theme="light"] .button.primary { background:#25282c; color:#fff; border-color:#25282c; }
+:root[data-theme="light"] .button.primary:hover { background:#41454a; color:#fff; }
+@media(max-width:1100px) { :root { --rail:189px; } }
+@media(max-width:590px) {
+  .system-tile { padding:12px 10px; }
+  .vehicle-stage,.panel { border-radius:12px; }
 }
