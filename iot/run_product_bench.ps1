@@ -1,0 +1,49 @@
+# Launch the local product bench without touching previous research databases.
+[CmdletBinding()]
+param(
+    [string]$Python = (Join-Path $HOME "Documents/HealthCar-IOT/.venv-iot/Scripts/python.exe"),
+    [int]$Port = 8508
+)
+$ErrorActionPreference = "Stop"
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) { throw "Python environment not found: $Python" }
+if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) { throw "Port $Port is occupied. Choose another -Port." }
+$env:PYTHONPATH = "$Root/src;$Root"
+$env:HEALTHCAR_PILOT_TOKEN = [Guid]::NewGuid().ToString("N")
+$db = Join-Path $env:TEMP ("healthcar-product-" + [Guid]::NewGuid().ToString("N") + ".sqlite3")
+$profile = Join-Path $Root "iot/product_bench_profiles.json"
+Push-Location $Root
+try {
+    & $Python -m unittest discover -s iot/tests -p test_vehicle_pilot.py -v
+    if ($LASTEXITCODE -ne 0) { throw "Vehicle pilot tests failed." }
+    & $Python -m unittest discover -s iot/tests -p test_product_policy.py -v
+    if ($LASTEXITCODE -ne 0) { throw "Product policy tests failed." }
+    $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '"'
+    $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -PassThru
+    $url = "http://127.0.0.1:$Port"
+    $ready = $false
+    for ($i=0; $i -lt 40; $i++) {
+        if ($proc.HasExited) { throw "Product server exited." }
+        try {
+            $state = Invoke-RestMethod -Uri "$url/api/state" -TimeoutSec 1
+            if ($state.agent_status) { $ready=$true; break }
+        } catch { }
+        Start-Sleep -Milliseconds 250
+    }
+    if (-not $ready) { throw "Product API did not start." }
+    Start-Process "$url/"
+    & $Python -m iot.product_bench --port $Port
+    if ($LASTEXITCODE -ne 0) { throw "Synthetic bench failed." }
+    $state = Invoke-RestMethod -Uri "$url/api/state"
+    $asset = $state.assets | Where-Object { $_.asset -eq "bench-healthcar" -and $_.mode -eq "bench" }
+    if (-not $asset -or $asset.count -ne 7) { throw "Missing bench data." }
+    $soc = $asset.signals | Where-Object { $_.channel -eq "battery_soc_pct" }
+    $thermal = $asset.signals | Where-Object { $_.channel -eq "coolant_temp_c" }
+    if ($soc.value -ne 55 -or $soc.assessment.status -ne "target_below" -or $thermal.assessment.status -ne "forecast_warning") { throw "Bench assessments did not match expected scenario." }
+    Write-Host "PRODUCT BENCH PASS (synthetic only)" -ForegroundColor Green
+    Write-Host "Website: $url/"
+    Write-Host "Database: $db"
+    Write-Host "Readings become stale after 30 seconds without fresh data."
+} finally {
+    Pop-Location
+}
