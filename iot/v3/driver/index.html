@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c151c">
-<title>HealthCar Driver</title>
+<meta name="theme-color" content="#f4f5f3">
+<title>HealthCar | Driver mode</title>
 <link rel="stylesheet" href="./driver.css">
 <script defer src="./driver.js"></script>
 </head>
 <body>
 <header class="masthead">
   <a class="brand" href="#drive"><span aria-hidden="true">+</span> HealthCar</a>
-  <nav aria-label="Driver navigation"><a id="drive-link" href="#drive">Vehicle status</a><a id="demo-link" href="#demo">Course demo</a></nav>
+  <nav aria-label="Driver navigation"><a id="drive-link" href="#drive">Driver mode</a><a id="demo-link" href="#demo">Course demo</a><a class="service-link" href="../">Service mode ↗</a></nav>
 </header>
 <main>
   <section id="drive" aria-labelledby="driver-title" hidden>
@@ -26,7 +26,7 @@
       </section>
     </div>
     <section class="details"><h2>Recent advisories</h2><ul id="advisories"></ul><p id="history-state"></p></section>
-    <footer><a id="cockpit-link" href="../">Open the telemetry cockpit <span aria-hidden="true">↗</span></a></footer>
+    <footer><a id="cockpit-link" href="../">Explore service mode <span aria-hidden="true">↗</span></a></footer>
   </section>
   <section id="demo" aria-labelledby="demo-title" hidden>
     <div class="heading"><div><p class="kicker">RECORDED COURSE RUN</p><h1 id="demo-title">From measurement to driver alert</h1></div>
