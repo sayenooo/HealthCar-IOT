@@ -16,7 +16,7 @@ header{position:sticky;top:0;z-index:5}.bar{padding-block:12px}main{max-width:12
 @media(max-width:950px){.dashboard-grid{grid-template-columns:1fr}.overview-side{grid-template-rows:auto auto}.car-art{max-height:175px}.components{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.bar{padding:10px 16px;gap:8px}.bar nav{overflow-x:auto;justify-content:flex-start;gap:2px}nav a,nav button{padding:9px 12px;flex:1;font-size:13px;white-space:nowrap;justify-content:center}.service{min-height:44px;padding:9px 12px}main{padding:20px 16px}.dashboard-grid .hero{padding:20px}.dashboard-grid .assistant{padding:18px}.overview-side .metric{padding:15px;min-height:145px}.components{grid-template-columns:repeat(2,minmax(0,1fr))}.systems-section .section-title{align-items:end}.text-link{font-size:13px}.car-art{max-height:160px}}
 @media(max-width:380px){.overview-side .metrics{grid-template-columns:1fr}.components{grid-template-columns:1fr}.section-title{flex-wrap:wrap}}
-@media(prefers-color-scheme:dark){:root{--bg:#101b17;--card:#1c2924;--ink:#f0f5f1;--muted:#b8c9bf;--line:#3a4d43;--green:#87dfb3;--soft:#2b4438;--amber:#ffd18a;--amberbg:#4b3922}}</style>
+@media(prefers-color-scheme:dark){:root{--bg:#101b17;--card:#1c2924;--ink:#f0f5f1;--muted:#b8c9bf;--line:#3a4d43;--green:#87dfb3;--soft:#2b4438;--amber:#ffd18a;--amberbg:#4b3922}}.component-link{display:block;color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s}.component-link:hover{border-color:var(--green)}.component-arrow{margin-left:auto;font-size:23px;line-height:1;color:var(--muted)}.component-top h3{min-width:0;overflow-wrap:anywhere}.component-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}@media(prefers-reduced-motion:reduce){.component-link{transition:none}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +35,8 @@ const names={battery:"Battery",motor:"Motor",inverter:"Inverter",thermal:"Therma
 const activeStatuses=new Set(["target_below","warning","forecast_warning"]);
 const componentIcons={"battery":"<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M22 10v4M7 12h8\"/>","motor":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v4m0 8v4M4 12h4m8 0h4\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","inverter":"<path d=\"M13 2 4 14h7l-1 8 10-13h-7z\"/>","thermal":"<path d=\"M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 8v9\"/>","charging":"<path d=\"M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-7 7v4m-7-11v-3\"/>"};
 const primaryChannels={battery:"battery_soc_pct",motor:"motor_rpm",inverter:"inverter_temp_c",thermal:"coolant_temp_c",charging:"charging_current_a"};
-let data={assets:[]},notifications=[],assetKey="",page="home",online=false,historyOK=false,busy=false;
+const entrySource=new URLSearchParams(location.search).get("source")||"";
+let data={assets:[]},notifications=[],assetKey=entrySource,page="home",online=false,historyOK=false,busy=false;
 function key(a){return a.asset+" / "+a.mode;}
 function add(p,t,v,c){const n=document.createElement(t);if(v!==undefined)n.textContent=String(v);if(c)n.className=c;p.append(n);return n;}
 function fmt(v,u){return Number(v).toLocaleString("en-US",{maximumFractionDigits:1})+" "+u;}
@@ -139,9 +140,9 @@ function metric(parent,s,label,isBattery){
 }
 function render(){
  const assets=data.assets||[],sel=$("source");
- if(!assets.some(a=>key(a)===assetKey)){const initial=assets.find(a=>a.asset==="bench-healthcar"&&a.mode==="bench")||assets[0];assetKey=initial?key(initial):"";}
+ if(!assetKey&&assets.length){const initial=assets.find(a=>a.asset==="bench-healthcar"&&a.mode==="bench")||assets[0];assetKey=key(initial);}
  const options=assets.map(key);if(JSON.stringify(Array.from(sel.options).map(o=>o.value))!==JSON.stringify(options)){sel.replaceChildren();for(const a of assets){const o=add(sel,"option",a.asset+" · "+(a.mode==="bench"?"Simulation":a.mode==="replay"?"Historical":"Gateway"));o.value=key(a);}}
- if(assetKey)sel.value=assetKey;sel.disabled=!online||assets.length<2;
+ if(assetKey&&!assets.some(a=>key(a)===assetKey)){if(!Array.from(sel.options).some(o=>o.value==="")){const o=add(sel,"option","Selected source unavailable — choose a source");o.value="";}sel.value="";}else if(assetKey)sel.value=assetKey;sel.disabled=!online||!assets.length||(assets.length<2&&!!selected());
  const a=selected(),signals=a?.signals||[],current=signals.filter(fresh),warnings=current.filter(s=>activeStatuses.has(s.assessment?.status)).sort((x,y)=>rank(x.assessment.status)-rank(y.assessment.status));
  const relevant=notifications.filter(n=>a&&n.asset===a.asset&&n.mode===a.mode),open=relevant.filter(n=>n.lifecycle==="open"),unverified=open.filter(n=>!current.some(s=>s.channel===n.channel&&activeStatuses.has(s.assessment?.status)));
  updateVoice(a,online,signals);
@@ -157,7 +158,9 @@ function render(){
  $("status-symbol").classList.toggle("warn",status.classList.contains("warn"));
  $("advice-note").textContent=(pending?pending+" signals without limits · ":"")+"Advisory only";
  const m=$("metrics");m.replaceChildren();metric(m,signals.find(s=>s.channel==="battery_soc_pct"),"Battery charge",true);metric(m,signals.find(s=>s.channel==="coolant_temp_c"),"Coolant temperature",false);
- const c=$("components");c.replaceChildren();for(const [id,name] of Object.entries(names)){const box=add(c,"div",undefined,"component");const top=add(box,"div",undefined,"component-top");const icon=add(top,"span",undefined,"component-icon");icon.setAttribute("aria-hidden","true");icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+componentIcons[id]+'</svg>';add(top,"h3",name);const list=current.filter(s=>s.component===id),w=list.filter(s=>activeStatuses.has(s.assessment?.status));const reading=list.find(s=>s.channel===primaryChannels[id]);add(box,"strong",reading?fmt(reading.value,reading.unit):"—","component-value");add(box,"div",reading?reading.label:"Primary measurement unavailable","small");add(box,"p",!list.length?"No fresh data":w.length?w.length+" "+(w.length===1?"advisory":"advisories"):list.some(s=>!s.assessment||["unconfigured","research_only"].includes(s.assessment.status))?"Monitoring · limits missing":"No current configured alerts",w.length?"amber":"small");}
+ const c=$("components");for(const [id,name] of Object.entries(names)){let box=c.querySelector('[data-component="'+id+'"]');if(!box){box=add(c,"a",undefined,"component component-link");box.dataset.component=id;box.dataset.module="monitor";box.setAttribute("aria-label","Open "+name+" monitoring when parked");box.onclick=openParked;}
+ box.href=serviceURL("monitor",id);box.replaceChildren();const top=add(box,"div",undefined,"component-top");const icon=add(top,"span",undefined,"component-icon");icon.setAttribute("aria-hidden","true");icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+componentIcons[id]+'</svg>';add(top,"h3",name);const arrow=add(top,"span","›","component-arrow");arrow.setAttribute("aria-hidden","true");const list=current.filter(s=>s.component===id),w=list.filter(s=>activeStatuses.has(s.assessment?.status));const reading=list.find(s=>s.channel===primaryChannels[id]);add(box,"strong",reading?fmt(reading.value,reading.unit):"—","component-value");add(box,"div",reading?reading.label:"Primary measurement unavailable","small");add(box,"p",!list.length?"No fresh data":w.length?w.length+" "+(w.length===1?"advisory":"advisories"):list.some(s=>!s.assessment||["unconfigured","research_only"].includes(s.assessment.status))?"Monitoring · limits missing":"No current configured alerts",w.length?"amber":"small");}
+ for(const link of document.querySelectorAll(".parked-link,#service-link"))link.href=serviceURL(link.dataset.module||"monitor");
  $("home").classList.toggle("active",page==="home");$("alerts").classList.toggle("active",page==="alerts");for(const id of ["home","alerts"]){if(page===id)$(id).setAttribute("aria-current","page");else $(id).removeAttribute("aria-current");}
  $("alerts").textContent="Alerts"+(online&&historyOK&&open.length?" ("+open.length+")":"");
  $("heading").textContent=page==="home"?"Your vehicle":"Vehicle alerts";$("subtitle").textContent=page==="home"?"Monitor your vehicle at a glance.":"Review recommendations when safely parked.";
@@ -173,11 +176,13 @@ function render(){
  }
  }
 }
-$("source").onchange=()=>{voiceEnabled=false;cancelVoice();voiceControls();$("voice-status").textContent="Source changed. Enable voice again when parked.";assetKey=$("source").value;render();};
+$("source").onchange=()=>{voiceEnabled=false;cancelVoice();voiceControls();$("voice-status").textContent="Source changed. Enable voice again when parked.";if($("source").value)assetKey=$("source").value;render();};
 $("home").onclick=()=>{page="home";render();window.scrollTo(0,0);};
 $("alerts").onclick=()=>{page="alerts";render();window.scrollTo(0,0);};
 $("view-alerts").onclick=$("alerts").onclick;
-for(const link of document.querySelectorAll(".parked-link,#service-link"))link.onclick=e=>{e.preventDefault();if(!window.confirm("Open service tools only when safely parked. Are you parked?"))return;const a=selected();const params=new URLSearchParams({module:link.dataset.module||"monitor"});if(a)params.set("source",key(a));window.location.assign("/service?"+params.toString());};
+function serviceURL(module,component){const params=new URLSearchParams({module});if(assetKey)params.set("source",assetKey);if(component)params.set("component",component);return "/service?"+params.toString();}
+function openParked(e){e.preventDefault();if(!window.confirm("Open service tools only when safely parked. Are you parked?"))return;window.location.assign(this.href);}
+for(const link of document.querySelectorAll(".parked-link,#service-link"))link.onclick=openParked;
 async function refresh(){if(busy)return;busy=true;try{const r=await fetch("/api/state",{cache:"no-store",signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error("Unavailable");data=await r.json();online=true;try{const q=await fetch("/api/notifications",{cache:"no-store",signal:AbortSignal.timeout(3000)});if(!q.ok)throw Error("Unavailable");notifications=(await q.json()).notifications;historyOK=true;}catch{historyOK=false;notifications=[];}}catch{online=false;historyOK=false;notifications=[];}finally{busy=false;render();}}
 render();refresh();setInterval(refresh,1500);
 </script></body></html>
