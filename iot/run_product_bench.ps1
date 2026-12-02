@@ -5,7 +5,8 @@ param(
     [int]$Port = 8508,
     [string]$Packages = (Join-Path $HOME "Downloads"),
     [switch]$OriginalMotor,
-    [switch]$OriginalAll
+    [switch]$OriginalAll,
+    [switch]$CopyOperatorToken
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -70,6 +71,10 @@ try {
     Write-Host "Database: $db"
     Write-Host "Research directory: $research"
     Write-Host "Local operator token (private; paste only into Vehicle Settings): $env:HEALTHCAR_OPERATOR_TOKEN"
+    if ($CopyOperatorToken) {
+        Set-Clipboard -Value $env:HEALTHCAR_OPERATOR_TOKEN
+        Write-Host "Operator token copied. Paste only into Vehicle Settings." -ForegroundColor Green
+    }
     if ($OriginalAll) {
         $researchArgs = '-m iot.product_research_all --packages "' + $Packages + '" --work-dir "' + $research + '"'
         Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
