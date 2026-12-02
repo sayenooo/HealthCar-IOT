@@ -311,6 +311,28 @@ class CockpitAcceptance(unittest.TestCase):
                 expect(study.locator("pre")).to_contain_text("browser_fixture")
                 self.assertEqual(db.read_bytes(), before)
 
+    def test_driver_historical_evidence_is_separate_and_read_only(self):
+        page = self.page()
+        page.goto(f"{self.base}/v3/drive/#demo")
+        expect(page.locator("#research-status")).to_contain_text("No historical runtime configured")
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            research_fixture(root)
+            db = root / "paderborn" / "iot.sqlite3"
+            before = db.read_bytes()
+            with local_server("--mode", "gateway", "--research-dir", path) as (base, _):
+                page = self.page(base)
+                page.goto(f"{base}/v3/drive/#demo")
+                expect(page.locator("#research-status")).to_contain_text("separate assets")
+                expect(page.locator("#research-results")).to_contain_text("Paderborn bearing condition")
+                expect(page.locator("#research-results")).to_contain_text("Agent: early warning")
+                expect(page.locator("#progress")).to_have_text("0 of 4 steps")
+                page.route("**/api/research", lambda request: request.fulfill(status=503))
+                page.get_by_role("button", name="Refresh results").click()
+                expect(page.locator("#research-status")).to_contain_text("Historical runtime unavailable")
+                expect(page.locator("#research-results li")).to_have_count(0)
+                self.assertEqual(db.read_bytes(), before)
+
     def test_driver_service_navigation_and_recorded_replay(self):
         page = self.page(width=1440, height=900)
         page.get_by_role("link", name="Switch to Driver mode", exact=False).click()
