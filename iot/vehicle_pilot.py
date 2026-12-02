@@ -116,6 +116,7 @@ def trend(points,horizon=30):
     return {"value":pred,"horizon_seconds":horizon,"slope_per_second":slope,
             "sample_count":len(points),"method":"local linear trend, not validated for vehicle faults"}
 def snapshot(db):
+    from iot.product_prediction import evaluate
     assets=[]
     for key in db.execute("SELECT asset,mode,COUNT(*) AS n,MAX(received_at) AS stamp FROM pilot_samples GROUP BY asset,mode ORDER BY stamp DESC").fetchall():
         rows=db.execute("SELECT * FROM pilot_samples WHERE asset=? AND mode=? ORDER BY seq DESC LIMIT 120",(key["asset"],key["mode"])).fetchall()
@@ -135,7 +136,8 @@ def snapshot(db):
             if model and not lo<=model["value"]<=hi: model=None
             items.append({"component":component,"channel":name,"label":label,"unit":unit,
                "value":v,"source_time":t,"age_seconds":max(0,now()-received),
-               "stale":stale,"forecast":model,"history":[[x,y] for x,y,_ in pts[-60:]]})
+               "stale":stale,"forecast":model,"history":[[x,y] for x,y,_ in pts[-60:]],
+               "ml_shadow":evaluate([(x,y) for x,y,_ in pts],lo,hi,stale=stale,mode=key["mode"])})
         assets.append({"asset":key["asset"],"mode":key["mode"],"count":key["n"],
           "receiving":now()-key["stamp"]<=30,"signals":items})
     return {"assets":assets,"server_time":now(),"model_status":"Pilot temperature trend only; no validated vehicle fault models"}
