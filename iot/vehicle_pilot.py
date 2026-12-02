@@ -178,6 +178,7 @@ def serve(args):
     operator=os.environ.get("HEALTHCAR_OPERATOR_TOKEN","")
     if operator and (len(operator)<24 or operator==args.token): raise ValueError("Use a distinct operator token of at least 24 characters")
     html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
+    driver_html=Path(__file__).with_name("driver_dashboard.html").read_bytes()
     class Handler(BaseHTTPRequestHandler):
         def reply(self,status,data,kind="application/json"):
             body=data if isinstance(data,bytes) else json.dumps(data,allow_nan=False).encode()
@@ -189,7 +190,8 @@ def serve(args):
         def do_GET(self):
             if not self.local_host(): self.reply(403,{"error":"Local host only"});return
             p=urlsplit(self.path).path
-            if p=="/": self.reply(200,html,"text/html; charset=utf-8")
+            if p=="/": self.reply(200,driver_html,"text/html; charset=utf-8")
+            elif p=="/service": self.reply(200,html,"text/html; charset=utf-8")
             elif p=="/api/state":
                 with closing(connect(path)) as db:
                     db.execute("BEGIN")
