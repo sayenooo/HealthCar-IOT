@@ -13,6 +13,7 @@ if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) { throw "Python enviro
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) { throw "Port $Port is occupied. Choose another -Port." }
 $env:PYTHONPATH = "$Root/src;$Root"
 $env:HEALTHCAR_PILOT_TOKEN = [Guid]::NewGuid().ToString("N")
+$env:HEALTHCAR_OPERATOR_TOKEN = [Guid]::NewGuid().ToString("N")
 $db = Join-Path $env:TEMP ("healthcar-product-" + [Guid]::NewGuid().ToString("N") + ".sqlite3")
 $profile = Join-Path $Root "iot/product_bench_profiles.json"
 $research = Join-Path $env:TEMP ("healthcar-product-research-" + [Guid]::NewGuid().ToString("N"))
@@ -37,6 +38,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Research view tests failed." }
     & $Python -m unittest discover -s iot/tests -p test_product_notifications.py -v
     if ($LASTEXITCODE -ne 0) { throw "Notification tests failed." }
+    & $Python -m unittest discover -s iot/tests -p test_product_settings.py -v
+    if ($LASTEXITCODE -ne 0) { throw "Vehicle settings tests failed." }
     $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
     $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -PassThru
     $url = "http://127.0.0.1:$Port"
@@ -66,6 +69,7 @@ try {
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
     Write-Host "Research directory: $research"
+    Write-Host "Local operator token (private; paste only into Vehicle Settings): $env:HEALTHCAR_OPERATOR_TOKEN"
     if ($OriginalAll) {
         $researchArgs = '-m iot.product_research_all --packages "' + $Packages + '" --work-dir "' + $research + '"'
         Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
