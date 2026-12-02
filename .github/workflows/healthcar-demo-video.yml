@@ -1,0 +1,38 @@
+name: HealthCar competition demo video
+on:
+  push:
+    paths:
+      - 'iot/v3/tests/record_demo.py'
+      - '.github/workflows/healthcar-demo-video.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python iot/v3/tests/record_demo.py
+      - name: Encode captioned presentation video
+        shell: bash
+        run: |
+          cd demo-video
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 HealthCar-Demo.webm)
+          factor=$(python -c 'import sys; d=float(sys.argv[1]); print(min(1.0, 59.0/d))' "$duration")
+          ffmpeg -hide_banner -loglevel error -y -i HealthCar-Demo.webm -vf "pad=1600:900:80:0:color=0x111816,subtitles=HealthCar-Demo.srt:force_style='FontName=DejaVu Sans,FontSize=18,PrimaryColour=&H00FFFFFF,OutlineColour=&H00111816,Outline=1,Shadow=0,MarginV=10',setpts=${factor}*PTS" -an -r 25 -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p -movflags +faststart HealthCar-Demo.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height -of json HealthCar-Demo.mp4
+          python -c 'import subprocess; d=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1","HealthCar-Demo.mp4"])); assert 49 <= d <= 60, d'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HealthCar-competition-demo
+          path: demo-video/HealthCar-Demo.mp4
+          if-no-files-found: error
+          retention-days: 30
