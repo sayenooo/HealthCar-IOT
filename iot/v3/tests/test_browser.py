@@ -311,6 +311,30 @@ class CockpitAcceptance(unittest.TestCase):
                 expect(study.locator("pre")).to_contain_text("browser_fixture")
                 self.assertEqual(db.read_bytes(), before)
 
+    def test_driver_service_navigation_and_recorded_replay(self):
+        page = self.page(width=1440, height=900)
+        page.get_by_role("link", name="Switch to Driver mode", exact=False).click()
+        expect(page.get_by_role("heading", name="Your vehicle", exact=True)).to_be_visible()
+        expect(page.get_by_label("Data source")).to_have_value("bench/bench-healthcar")
+        expect(page.locator("#source-label")).to_have_text("Synthetic telemetry")
+        page.get_by_label("Data source").select_option("bench/bench-fast-charge")
+        expect(page.get_by_label("Data source")).to_have_value("bench/bench-fast-charge")
+        self.check_width(page)
+        page.get_by_role("link", name="Course demo", exact=True).click()
+        expect(page.locator("#progress")).to_have_text("0 of 4 steps")
+        for name in ("Start replay", "Show agent decision", "Show delivery", "Show operator decision"):
+            page.get_by_role("button", name=name, exact=True).click()
+        expect(page.locator("#progress")).to_have_text("4 of 4 steps")
+        expect(page.locator("#approval-note")).to_be_visible()
+        expect(page.locator("#records li")).to_have_count(4)
+        page.set_viewport_size({"width": 390, "height": 844})
+        self.check_width(page)
+        page.get_by_role("link", name="Driver mode", exact=True).click()
+        expect(page.locator("#driver-title")).to_be_visible()
+        self.check_width(page)
+        page.get_by_role("link", name="Service mode", exact=False).first.click()
+        expect(page.get_by_role("heading", name="Vehicle overview", exact=True)).to_be_visible()
+
     @unittest.skipUnless(os.environ.get("HEALTHCAR_SCREENSHOTS"), "Screenshot output directory not requested")
     def test_capture_presentation_screenshots(self):
         folder = Path(os.environ["HEALTHCAR_SCREENSHOTS"])
