@@ -28,10 +28,10 @@ CASES = {
     },
     "charging": {
         "monitor": ("charging_grid", 0, "Charging current response", "Controlled charging recordings"),
-        "predict": ("session_risk", 1800, "Technical termination-code risk", "Historical charging sessions"),
+        "predict": ("session_risk", 30, "Technical termination-code risk", "Historical charging sessions"),
     },
 }
-# Session horizon may be stored in minutes; fall back to the actual positive horizon.
+# Session risk horizon is stored in minutes; all labels come from the result.
 PREFERRED_STREAM = {"nasa":"nasa_B0018", "igbt":"igbt_Device5__1"}
 
 def get_case(full_dir, component, mode, selection="example"):
@@ -96,7 +96,7 @@ HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 </style></head><body>
 <header><div class="brand">Health<span>Car.</span></div><div class="topnav"><span class="label">RECORDED RESEARCH DATA</span><a href="/workflow">IoT / approval workflow →</a></div></header>
 <main><div class="hero"><div><div class="label accent">COMPONENT INTELLIGENCE</div><h1>Monitor. Predict. Act.</h1><p>Understand the current evidence, the next prediction and the recommended response.</p></div></div>
-<nav id="components" class="tabs" aria-label="Components"></nav><nav id="modes" class="modes" aria-label="Assessment mode"></nav>
+<nav id="components" class="tabs" aria-label="Components"></nav><nav id="modes" class="modes" aria-label="Assessment mode"></nav><nav id="cases" class="modes" aria-label="Recorded example"></nav>
 <div id="load" class="card">Loading recorded evidence…</div><div id="view" class="hidden"></div>
 <div class="foot">Historical measurements from separate research assets, not a live vehicle. Model flags are not confirmed faults. Recommendations are advisory; no vehicle control or new inference.</div></main>
 <script>
@@ -109,7 +109,7 @@ const pretty=s=>String(s||"").replaceAll("_"," ");
 const metric=(p,t,v,sub)=>{const c=add(p,"section",undefined,"card");add(c,"div",t,"label");add(c,"div",v,"value");if(sub)add(c,"div",sub,"unit");return c};
 const details=(p,t,data)=>{const d=add(p,"details");add(d,"summary",t);add(d,"pre",JSON.stringify(data,null,2))};
 const line=(p,k,v)=>{const r=add(p,"div",undefined,"line");add(r,"span",k,"muted");add(r,"strong",raw(v))};
-let component="battery", mode="predict", serial=0;
+let component="battery", mode="predict", selection="example", serial=0;
 const svgNS="http://www.w3.org/2000/svg";
 function plot(p,points,oUnit,pUnit){
  const same=oUnit===pUnit, prob=pUnit==="probability", factor=prob?100:1;
@@ -128,7 +128,7 @@ function plot(p,points,oUnit,pUnit){
  const legend=add(p,"div",undefined,"legend");for(const s of series){const l=add(legend,"span");const i=add(l,"i");i.style.background=s.color;l.append(document.createTextNode(s.name))}
  add(p,"p","Record sequence, not elapsed vehicle time. "+(mode==="predict"?"Forecasts are shown at their issue record, not as observed future outcomes. ":"")+(same?"":"Observation and model units differ; only model output is plotted."));
 }
-function nav(){for(const [id,items,current,callback] of [["components",Object.entries(names),component,x=>component=x],["modes",[["monitor","Monitoring · now"],["predict","Prediction · next"]],mode,x=>mode=x]]){const n=$(id);n.replaceChildren();for(const [k,t] of items){const b=add(n,"button",t,k===current?"active":"");b.setAttribute("aria-pressed",String(k===current));b.onclick=()=>{callback(k);load()}}}}
+function nav(){for(const [id,items,current,callback] of [["components",Object.entries(names),component,x=>component=x],["modes",[["monitor","Monitoring · now"],["predict","Prediction · next"]],mode,x=>mode=x],["cases",[["example","Representative record"],["warning","Show warning / review example"]],selection,x=>selection=x]]){const n=$(id);n.replaceChildren();for(const [k,t] of items){const b=add(n,"button",t,k===current?"active":"");b.setAttribute("aria-pressed",String(k===current));b.onclick=()=>{callback(k);load()}}}}
 function render(d){
  const p=$("view");p.replaceChildren();add(p,"h2",names[component]+" — "+d.label);add(p,"div",d.description+(d.available?" · "+d.stream+" · record "+d.sequence:""),"label");
  if(!d.available){add(p,"p",d.message);return}
@@ -136,19 +136,19 @@ function render(d){
  const s=add(p,"div",undefined,"summary");metric(s,"01 · OBSERVED",fmt(o.value,o.unit),"Recorded input / observation");
  const horizon=mode==="predict"?raw(f.horizon)+" "+pretty(f.horizon_unit):"Current assessment";
  metric(s,mode==="predict"?"02 · PREDICTED":"02 · MODEL ASSESSMENT",fmt(f.value,f.unit),horizon);
- const status=flagged?"Warning":review?"Review required":"No flag";
+ if(mode==="predict"&&o.unit===f.unit&&typeof o.value==="number"&&typeof f.value==="number"&&f.unit!=="probability"&&f.kind!=="current_classification"){const diff=f.value-o.value;add(s.children[1],"div","Change from observation: "+(diff>0?"+":"")+fmt(diff,f.unit),"unit")}const status=flagged?"Warning":review?"Review required":"No flag";
  const c=metric(s,"03 · MODEL SIGNAL",status,"Not a confirmed fault");if(flagged||review)c.querySelector(".value").classList.add("warn");
  const g=add(p,"div",undefined,"grid"),left=add(g,"section",undefined,"card"),right=add(g,"section",undefined,"card");
  add(left,"h3",mode==="predict"?"Recorded history & model forecast":"Recorded monitoring history");plot(left,d.points,o.unit,f.unit);
  if(r.event_probability?.definition)add(left,"p",r.event_probability.definition);
- add(right,"div","WHAT SHOULD WE DO?","label accent");add(right,"div",pretty(a.action),"status "+(flagged||review?"warn":"accent"));add(right,"div",a.recommendation,"recommendation");
+ add(right,"div","WHAT SHOULD WE DO?","label accent");const actionText={early_warning:"Review the warning",recommend_inspection:"Inspect the component",continue_monitoring:"Continue monitoring",request_observations:"Collect more valid measurements"};add(right,"div",actionText[a.action]||pretty(a.action),"status "+(flagged||review?"warn":"accent"));const reasons={early_warning:"The recorded model raised a notification. Review the evidence before authorizing any maintenance.",recommend_inspection:"The model flagged this record for review. An inspection is advised, not an automatic repair.",continue_monitoring:"No current review flag was recorded. This does not prove the component is healthy.",request_observations:"The evidence is insufficient. Collect valid observations before reassessing."};add(right,"div",reasons[a.action]||a.recommendation,"recommendation");add(right,"div","ORIGINAL POLICY RECOMMENDATION","label");add(right,"p",a.recommendation);
  line(right,"Decision reason",pretty(a.reason));line(right,"Recent evidence",a.context?.window_records);line(right,"Source time",r.timing.as_of);
  add(right,"p","This is the actual stored recommendation from the contextual policy, not an invented repair instruction.");
  details(left,"Sensor measurements",d.sensor);details(right,"Model and agent evidence",{result:r,agent:a});
- add(p,"div","Recorded evidence · "+fmt(d.source_results)+" results in this source · run "+d.run.slice(0,12),"foot");
+ if(selection==="warning"&&!flagged&&!review)add(p,"p","No warning or review flag was found for the available records in this mode.");add(p,"div","Recorded evidence · "+fmt(d.source_results)+" results in this source · run "+d.run.slice(0,12),"foot");
 }
 async function load(){nav();const token=++serial;$("view").classList.add("hidden");$("load").classList.remove("hidden");$("load").textContent="Loading recorded "+names[component]+" evidence…";
- try{const r=await fetch("/api/component?component="+encodeURIComponent(component)+"&mode="+mode);const d=await r.json();if(token!==serial)return;if(!r.ok)throw Error(d.error||"Unable to read evidence");render(d);$("view").classList.remove("hidden");$("load").classList.add("hidden")}catch(e){if(token===serial)$("load").textContent=e.message}}
+ try{const r=await fetch("/api/component?component="+encodeURIComponent(component)+"&mode="+mode+"&selection="+selection);const d=await r.json();if(token!==serial)return;if(!r.ok)throw Error(d.error||"Unable to read evidence");render(d);$("view").classList.remove("hidden");$("load").classList.add("hidden")}catch(e){if(token===serial)$("load").textContent=e.message}}
 load();
 </script></body></html>"""
 
@@ -159,9 +159,9 @@ def main():
     p.add_argument("--port",type=int,default=8505)
     args=p.parse_args()
     course=load_evidence(args.run_dir,args.full_dir)
-    @lru_cache(maxsize=10)
-    def component(c,m):
-        return get_case(args.full_dir,c,m)
+    @lru_cache(maxsize=20)
+    def component(c,m,s):
+        return get_case(args.full_dir,c,m,s)
     class Handler(BaseHTTPRequestHandler):
         def reply(self,status,body,kind):
             self.send_response(status)
@@ -176,17 +176,18 @@ def main():
         def do_GET(self):
             url=urlsplit(self.path)
             if url.path in ("/","/workflow"):
-                self.reply(200,(HTML if url.path=="/" else WORKFLOW_HTML).encode(),"text/html; charset=utf-8")
+                self.reply(200,(HTML if url.path=="/" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/\" style=\"color:#53e0bb\">← Back to monitoring and prediction</a></p>",1)).encode(),"text/html; charset=utf-8")
             elif url.path=="/api/evidence":
                 self.json_reply(200,course)
             elif url.path=="/api/component":
                 q=parse_qs(url.query)
                 c=q.get("component",[""])[0]
                 m=q.get("mode",[""])[0]
-                if c not in CASES or m not in CASES[c]:
+                s=q.get("selection",["example"])[0]
+                if c not in CASES or m not in CASES[c] or s not in ("example","warning"):
                     self.json_reply(400,{"error":"Unknown component or mode"});return
                 try:
-                    self.json_reply(200,component(c,m))
+                    self.json_reply(200,component(c,m,s))
                 except (OSError,ValueError,KeyError,TypeError,RuntimeError) as e:
                     self.json_reply(500,{"error":"Cannot load recorded component evidence: "+str(e)})
                 except Exception as e:
