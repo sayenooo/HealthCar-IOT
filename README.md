@@ -2,9 +2,9 @@
 
 HealthCar helps EV drivers understand unusual readings and decide what to check. The demo shows five vehicle systems and how historical sensor data leads to an advisory.
 
-- [Watch the 57-second Blender demo](semester/defense/cinematic/HealthCar-Cinematic-Preview.mp4)
-- [Download the three-slide PowerPoint with the video embedded](semester/defense/HealthCar-IoT-Defense.pptx)
-- [Download the editable Blender project](semester/defense/cinematic/HealthCar-Cinematic-Blender.zip)
+- [Watch the low-resolution Blender preview](semester/defense/cinematic/HealthCar-Cinematic-Preview.mp4)
+- [Download the three-slide PowerPoint with the preview embedded](semester/defense/HealthCar-IoT-Defense.pptx)
+- [Render Full HD and update the PowerPoint](semester/defense/cinematic/README.md)
 
 ## Run the website
 
