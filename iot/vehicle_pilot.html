@@ -23,28 +23,31 @@ function render(){
  sel.replaceChildren();for(const a of assets){const o=add(sel,"option",key(a));o.value=key(a);}}
  if(assetKey)sel.value=assetKey;
  const a=assets.find(a=>key(a)===assetKey),connection=$("connection");connection.replaceChildren();
+ const cohort=a&&a.mode==="replay"&&/^[a-z_]+-replay-[a-f0-9]{8}$/.test(a.asset)?assets.filter(x=>x.mode==="replay"&&x.asset.endsWith("-replay-"+a.asset.split("-").pop())):a?[a]:[];
+ const sourceFor=id=>cohort.find(x=>key(x)===assetKey&&x.signals.some(s=>s.component===id))||cohort.find(x=>x.signals.some(s=>s.component===id));
  add(connection,"h2",!a?"No data source yet":a.mode==="replay"?"Historical replay":a.mode==="bench"?"Bench input":"Gateway input (sender-reported)");
- add(connection,"div",a?(a.receiving?"Recent packets received":"No recent packets")+" · "+a.count+" stored samples":"Start the replay client or connect a trusted local telemetry adapter.",a&&a.receiving?"good":"warn");
- if(a&&a.mode==="replay")add(connection,"p","Recorded BMW measurements are sent again. Calculations update on arrival. Not live vehicle data.");
+ add(connection,"div",a?(a.receiving?"Recent packets received":a.mode==="replay"?"Replay paused / ended":"No recent packets")+" · "+a.count+" stored samples":"Start the replay client or connect a trusted local telemetry adapter.",a&&a.receiving?"good":"warn");
+ if(a&&a.mode==="replay")add(connection,"p","Historical measurements are sent again. Each component can come from a different research asset; they are not one vehicle. Calculations update on arrival.");
  const cards=$("components");cards.replaceChildren();
  for(const [id,name] of Object.entries(names)){
- const items=a?a.signals.filter(s=>s.component===id):[],fresh=items.filter(s=>!s.stale);
+ const src=sourceFor(id),items=src?src.signals.filter(s=>s.component===id):[],fresh=items.filter(s=>!s.stale);
  const b=add(cards,"button",undefined,"card"+(selected===id?" active":""));
- add(b,"h3",name);add(b,"div",fresh.length?fresh.length+" fresh channels":items.length?"Stale data":"No data",fresh.length?"good":"muted");
- b.onclick=()=>{selected=id;render();};
+ add(b,"h3",name);add(b,"div",fresh.length?fresh.length+" receiving channels":items.length?(src.mode==="replay"?"Recorded samples":"Stale data"):"No data",fresh.length?"good":"muted");
+ b.onclick=()=>{selected=id;if(src)assetKey=key(src);render();};
  }
  const d=$("detail");d.replaceChildren();add(d,"h2",names[selected]);
- const items=a?a.signals.filter(s=>s.component===selected):[];
+ const chosen=sourceFor(selected),items=chosen?chosen.signals.filter(s=>s.component===selected):[];
+ if(chosen)add(d,"p","Source: "+key(chosen),"muted");
  if(!items.length){const c=add(d,"div",undefined,"card");add(c,"h3","Waiting for compatible measurements");add(c,"p","No sensor data for this component. Health and prediction are unknown. Check whether the gateway exposes the required signals.");return;}
  const g=add(d,"div",undefined,"signals");
  for(const s of items){
  const c=add(g,"article",undefined,"card"),row=add(c,"div",undefined,"row");
- add(row,"h3",s.label);add(row,"span",s.stale?"Stale":"Recent sample",s.stale?"warn":"good");add(c,"div",fmt(s.value,s.unit),"big");plot(c,s);
- const f=add(c,"div",undefined,"rule");add(f,"div","NEXT 30 SECONDS · EXPERIMENTAL TREND","label");
- if(s.forecast){add(f,"div",fmt(s.forecast.value,s.unit),"big");add(f,"p","Based on "+s.forecast.sample_count+" observations. Not a validated fault or safety prediction.");}
+ add(row,"h3",s.label);add(row,"span",s.stale?(chosen.mode==="replay"?"Last replay sample":"Stale"):"Recent sample",s.stale?"warn":"good");add(c,"div",fmt(s.value,s.unit),"big");plot(c,s);
+ const f=add(c,"div",undefined,"rule");add(f,"div","NEXT 30 SECONDS · EXPERIMENTAL TEMPERATURE TREND","label");
+ if(s.forecast){add(f,"div",fmt(s.forecast.value,s.unit),"big");add(f,"p","Based on "+s.forecast.sample_count+" observations at the latest source record. Not a validated fault or safety prediction.");}
  else{add(f,"p",s.stale?"Wait for fresh measurements.":s.channel.endsWith("_temp_c")?"Collect enough time-ordered measurements for a trend.":"No validated online forecast for this channel.");}
  add(c,"div","NEXT STEP","label");
- add(c,"p",s.stale?"Verify the data connection and timestamps.":s.forecast?"Review the trend alongside manufacturer guidance; continue collecting data.":"Continue collecting data; component health is not established.");
+ add(c,"p",s.stale?(chosen.mode==="replay"?"Replay has no recent packets; restart it to continue.":"Verify the data connection and timestamps."):s.forecast?"Review the trend alongside manufacturer guidance; continue collecting data.":"Continue collecting data; component health is not established.");
  }
 }
 $("asset").onchange=()=>{assetKey=$("asset").value;render();};
