@@ -152,6 +152,62 @@ async function load(){nav();const token=++serial;$("view").classList.add("hidden
 load();
 </script></body></html>"""
 
+GUIDED_HTML = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HealthCar — Guided demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1421;--surface:#131f30;--border:#29384b;--text:#f3f7fb;--muted:#a8b7c9;--mint:#58dbb5;--amber:#ffc27a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:18px max(24px,5vw);border-bottom:1px solid var(--border);gap:16px}a{color:var(--muted);text-decoration:none;font-size:14px}a:hover{color:var(--mint)}.brand{font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--text)}.brand span{color:var(--mint)}.links{display:flex;gap:24px;flex-wrap:wrap}main{max-width:1100px;margin:auto;padding:30px 26px}h1{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-1.6px;margin:9px 0 10px}h2{font-size:23px;margin:0 0 8px;letter-spacing:-.5px}p{margin:5px 0 13px;color:var(--muted)}.kicker{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 24px}.steps button{display:flex;align-items:center;justify-content:center;gap:10px}button{font:inherit;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 17px}button[aria-current=step]{border-color:var(--mint);color:var(--mint);background:#16332f}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled{opacity:.4;cursor:default}.stepnum{font-size:12px;font-weight:700;opacity:.75}.panel{border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:26px;margin:16px 0}.label{font-size:13px;color:var(--muted);font-weight:600}.badge{display:inline-block;border:1px solid var(--border);border-radius:100px;padding:5px 12px;font-weight:700;font-size:13px;color:var(--muted)}.warn{color:var(--amber)}.mint{color:var(--mint)}.values{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin:25px 0 18px}.value{font-size:clamp(33px,5vw,56px);letter-spacing:-1.8px;font-weight:750;line-height:1.15;overflow-wrap:anywhere}.arrow{font-size:32px;color:var(--muted)}.explain{font-size:20px;font-weight:600;margin:14px 0;line-height:1.35}.action{border-left:3px solid var(--mint);padding:2px 0 2px 18px;margin:20px 0 0}.action h2{font-size:20px}.action p{margin:4px 0;color:var(--text)}.source{color:var(--muted);font-size:12px;margin-top:15px}.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:20px}.primary{background:var(--mint);border-color:var(--mint);color:#08251e;font-weight:750;min-width:160px}.foot{font-size:12px;color:var(--muted);margin-top:24px}.tickets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.ticket{padding:18px;border:1px solid var(--border);border-radius:12px}.ticket h2{font-size:21px}.ticket p{font-size:14px}.trend{display:block;width:100%;height:auto;max-height:90px;margin:12px 0 0}.chartnote{font-size:12px;color:var(--muted)}details{margin-top:14px;color:var(--muted);font-size:13px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}.hidden{display:none}.statusline{display:flex;align-items:center;justify-content:space-between;gap:10px}@media(max-width:640px){header{flex-wrap:wrap}main{padding:18px}.steps button{padding:10px 6px;font-size:13px;gap:4px}.values{gap:10px}.panel{padding:18px}.tickets{grid-template-columns:1fr}.links{gap:12px}.value{font-size:32px}}
+</style></head><body>
+<header><a href="/" class="brand">Health<span>Car</span>.</a><div class="links"><a href="/explore">Explore all 5 components</a><a href="/workflow">Technical evidence</a></div></header>
+<main><div class="kicker">Health monitoring &amp; predictive maintenance</div><h1>Know what needs attention.</h1><p>Detect unusual behavior, anticipate changes, and choose a safe next step.</p>
+<nav class="steps" id="steps" aria-label="Demo steps"></nav><section id="content" aria-live="polite"></section><div class="actions"><button id="back">← Back</button><span class="label" id="progress"></span><button class="primary" id="next">Next →</button></div>
+<p class="foot">Recorded research examples from separate assets. No live vehicle, new inference, confirmed fault diagnosis or real maintenance dispatch.</p></main>
+<script>
+const $=id=>document.getElementById(id);
+const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;parent.append(n);return n};
+const titles=["Detect","Predict","Act safely"];let index=0,version=0;
+const finite=v=>typeof v==="number"&&Number.isFinite(v);
+const fmt=(v,n=2)=>finite(v)?v.toFixed(n):v===null||v===undefined?"Unavailable":String(v);
+const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error("Recorded evidence unavailable");return r.json()};
+function values(p,a,av,b,bv){const row=add(p,"div",undefined,"values");for(const [i,[label,value]] of [[a,av],[b,bv]].entries()){if(i)add(row,"div","→","arrow");const c=add(row,"div");add(c,"div",label,"label");add(c,"div",value,"value")}}
+function action(p,heading,message){const x=add(p,"div",undefined,"action");add(x,"div","RECOMMENDED NEXT STEP","kicker");add(x,"h2",heading);add(x,"p",message)}
+function evidence(p,data){const d=add(p,"details");add(d,"summary","View original model and agent evidence");add(d,"pre",JSON.stringify(data,null,2))}
+function trend(p,points){const data=points.filter(x=>finite(x.observed));if(data.length<2)return;const lo=Math.min(...data.map(x=>x.observed)),hi=Math.max(...data.map(x=>x.observed)),first=data[0].sequence,last=data[data.length-1].sequence;const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 800 80");svg.setAttribute("class","trend");svg.setAttribute("role","img");svg.setAttribute("aria-label","Recorded battery state of health history");p.append(svg);for(const d of data){const c=document.createElementNS(svg.namespaceURI,"circle");c.setAttribute("cx",10+780*(d.sequence-first)/Math.max(1,last-first));c.setAttribute("cy",10+60*(hi-d.observed)/Math.max(.000001,hi-lo));c.setAttribute("r",2.4);c.setAttribute("fill","#58dbb5");svg.append(c)}add(p,"div","Recorded SOH history · cycles "+first+"–"+last+" · "+fmt(data[0].observed)+"% to "+fmt(data[data.length-1].observed)+"%","chartnote")}
+function nextStep(d){const r=d.result,a=d.agent;const map={early_warning:"Review the warning",recommend_inspection:"Arrange an inspection review",continue_monitoring:"Continue monitoring",request_observations:"Collect more measurements"};return [map[a.action]||String(a.action).replaceAll("_"," "),a.recommendation]}
+async function render(){const token=++version,p=$("content");p.replaceChildren();const nav=$("steps");nav.replaceChildren();titles.forEach((t,i)=>{const b=add(nav,"button");add(b,"span","0"+(i+1),"stepnum");add(b,"span",t);if(index===i)b.setAttribute("aria-current","step");b.onclick=()=>{index=i;render()}});$("back").disabled=index===0;$("next").textContent=index===2?"Restart demo":"Next →";$("progress").textContent=(index+1)+" / 3";
+ const wait=add(p,"p","Loading recorded evidence…","panel");
+ try{
+ if(index===0||index===1){
+ const detect=index===0,d=await get("/api/component?component=battery&mode="+(detect?"monitor&selection=warning":"predict&selection=example"));if(token!==version)return;p.replaceChildren();
+ if(!d.available){add(p,"p",d.message,"panel");return}
+ const r=d.result,a=d.agent,o=r.observation,f=r.prediction,signal=r.decision.notification?"Warning detected":r.decision.review?"Review required":"No model flag";
+ const panel=add(p,"section",undefined,"panel"),top=add(panel,"div",undefined,"statusline");
+ add(top,"div",detect?"CASE 01 · BATTERY VOLTAGE":"CASE 02 · BATTERY DEGRADATION","kicker");add(top,"span",signal,"badge "+(r.decision.notification||r.decision.review?"warn":""));
+ add(panel,"h2",detect?"Is the battery behaving as expected?":"How might battery health change?");
+ add(panel,"p",detect?"HealthCar compares recorded voltage with the model's expected voltage.":"HealthCar forecasts the next recorded cycle of a laboratory battery.");
+ const unit=detect?" V":"%",valid=finite(o.value)&&finite(f.value);
+ values(panel,detect?"Measured voltage":"Current state of health",(finite(o.value)?fmt(o.value)+unit:fmt(o.value)),detect?"Expected voltage":"Predicted state of health · "+f.horizon+" "+(f.horizon===1?"cycle":f.horizon_unit),(finite(f.value)?fmt(f.value)+unit:fmt(f.value)));
+ if(valid){const diff=f.value-o.value;let explanation;if(detect){explanation=Math.abs(diff).toFixed(2)+" V "+(diff>0?"below":diff<0?"above":"from")+" the model expectation."}else{explanation="The next-cycle forecast is "+Math.abs(diff).toFixed(2)+" percentage points "+(diff<0?"lower":diff>0?"higher":"different from")+" the recorded state."}add(panel,"div",explanation,"explain "+(detect&&r.decision.notification?"warn":""))}
+ if(!detect)trend(panel,d.points);
+ const [heading,message]=nextStep(d);action(panel,heading,message);
+ add(panel,"div",(detect?"BMW historical trip":"NASA laboratory cell")+" · "+d.stream+" · record "+d.sequence+" · "+(detect?"A model discrepancy is not a confirmed fault.":"A forecast is not a replacement date or proof of failure."),"source");
+ evidence(panel,{result:r,agent:a});
+ }else{
+ const d=await get("/api/evidence");if(token!==version)return;p.replaceChildren();const panel=add(p,"section",undefined,"panel");
+ add(panel,"div","CASE 03 · MOTOR BEARING WARNING","kicker");add(panel,"h2","The AI recommends. A human decides.");add(panel,"p","Separate Paderborn laboratory MQTT test. A warning can propose a simulated maintenance ticket, but cannot execute it without approval.");
+ const requests=d.events.flatMap(e=>e.requests.map(r=>({...r,event:e.id,sequence:e.sequence})));
+ const tickets=add(panel,"div",undefined,"tickets");
+ for(const r of requests){const c=add(tickets,"div",undefined,"ticket");add(c,"div","RECORDED HUMAN DECISION","label");add(c,"h2",r.decision==="approve"?"Approved":r.decision==="reject"?"Rejected":"Pending",r.executed?"mint":"warn");add(c,"p",r.reason||r.message);add(c,"strong",r.executed?"Simulated action acknowledged":r.decision==="reject"?"Not executed":"No stored execution")}
+ if(!requests.length)add(panel,"p","No recorded approval requests.");
+ action(panel,"Keep people in control","Warnings are informational. Only a human-approved simulated ticket can be dispatched.");
+ add(panel,"div","Recorded evidence · "+d.measurements+" measurements · "+d.results+" model results · "+(d.summary.live_ack_before_replay_end?"ACK recorded before replay ended.":"Live ACK not verified."),"source");
+ evidence(panel,{summary:d.summary,receipts:d.counts,requests});
+ }
+ }catch(e){if(token===version){p.replaceChildren();add(p,"p",e.message,"panel")}}
+}
+$("back").onclick=()=>{index=Math.max(0,index-1);render()};$("next").onclick=()=>{index=index===2?0:index+1;render()};render();
+</script></body></html>"""
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run-dir",type=Path,required=True)
@@ -175,8 +231,8 @@ def main():
             self.reply(status,json.dumps(obj,ensure_ascii=False,allow_nan=False).encode(),"application/json; charset=utf-8")
         def do_GET(self):
             url=urlsplit(self.path)
-            if url.path in ("/","/workflow"):
-                self.reply(200,(HTML if url.path=="/" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/\" style=\"color:#53e0bb\">← Back to monitoring and prediction</a></p>",1)).encode(),"text/html; charset=utf-8")
+            if url.path in ("/","/explore","/workflow"):
+                self.reply(200,(GUIDED_HTML if url.path=="/" else HTML if url.path=="/explore" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/\" style=\"color:#53e0bb\">← Back to guided demo</a></p>",1)).encode(),"text/html; charset=utf-8")
             elif url.path=="/api/evidence":
                 self.json_reply(200,course)
             elif url.path=="/api/component":
