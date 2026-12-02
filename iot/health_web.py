@@ -69,19 +69,21 @@ def get_case(full_dir, component, mode, selection="example"):
         result=json.loads(row["result_json"])
         agent=json.loads(row["decision_json"])
         key=(run,row["stream_id"],row["task"],row["horizon"],row["sequence"])
-        history=db.execute("""SELECT sequence,result_json FROM iot_inference
+        history=db.execute("""SELECT sequence,result_json,decision_json FROM iot_inference
             WHERE run_id=? AND stream_id=? AND task=? AND horizon=? AND sequence<=?
             ORDER BY sequence DESC LIMIT 60""",key).fetchall()
         points=[]
         for item in reversed(history):
             r=json.loads(item["result_json"])
+            decision=json.loads(item["decision_json"])
+            signal=("Unavailable" if r["status"]!="available" else "Warning" if r["decision"]["notification"] else "Review needed" if r["decision"]["review"] else "No model flag")
             if r["status"]!="available":
-                points.append({"sequence":item["sequence"],"observed":None,"forecast":None})
+                points.append({"sequence":item["sequence"],"observed":None,"forecast":None,"signal":signal,"action":decision["action"]})
                 continue
             o,p=r["observation"],r["prediction"]
             points.append({"sequence":item["sequence"],
-                "observed":o["value"] if type(o["value"]) in (int,float) else None,
-                "forecast":p["value"] if type(p["value"]) in (int,float) else None})
+                "observed":o["value"], "forecast":p["value"],
+                "signal":signal, "action":decision["action"]})
         m=db.execute("SELECT payload FROM iot_measurements WHERE run_id=? AND stream_id=? AND sequence=?",
                      (run,row["stream_id"],row["sequence"])).fetchone()
         sensor=json.loads(m["payload"]) if m else {}
@@ -247,6 +249,7 @@ def main():
     p.add_argument("--port",type=int,default=8505)
     args=p.parse_args()
     course=load_evidence(args.run_dir,args.full_dir)
+    app_html=Path(__file__).with_name("health_app.html").read_bytes()
     @lru_cache(maxsize=20)
     def component(c,m,s):
         return get_case(args.full_dir,c,m,s)
@@ -263,8 +266,10 @@ def main():
             self.reply(status,json.dumps(obj,ensure_ascii=False,allow_nan=False).encode(),"application/json; charset=utf-8")
         def do_GET(self):
             url=urlsplit(self.path)
-            if url.path in ("/","/guided","/explore","/workflow"):
-                self.reply(200,(HOME_HTML if url.path=="/" else GUIDED_HTML if url.path=="/guided" else HTML if url.path=="/explore" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/guided\" style=\"color:#53e0bb\">← Back to guided demo</a></p>",1)).encode(),"text/html; charset=utf-8")
+            if url.path=="/":
+                self.reply(200,app_html,"text/html; charset=utf-8")
+            elif url.path in ("/overview","/guided","/explore","/workflow"):
+                self.reply(200,(HOME_HTML if url.path=="/overview" else GUIDED_HTML if url.path=="/guided" else HTML if url.path=="/explore" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/guided\" style=\"color:#53e0bb\">← Back to guided demo</a></p>",1)).encode(),"text/html; charset=utf-8")
             elif url.path=="/api/overview":
                 try:
                     self.json_reply(200,overview_report(args.full_dir))
