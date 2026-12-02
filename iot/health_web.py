@@ -94,7 +94,7 @@ HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <style>
 :root{color-scheme:dark;--bg:#0c1420;--panel:#142031;--line:#2a3b4e;--ink:#f0f5fb;--muted:#9eafc2;--accent:#58dbb5;--warning:#ffbe76}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4vw;border-bottom:1px solid var(--line)}.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.brand span,.accent{color:var(--accent)}.label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.5px}.topnav{display:flex;gap:10px;align-items:center}a{color:var(--accent);text-decoration:none}main{max-width:1240px;margin:auto;padding:24px 26px 38px}h1{font-size:35px;letter-spacing:-1.4px;margin:0 0 5px}h2{font-size:22px;letter-spacing:-.5px;margin:0 0 9px}h3{font-size:15px;margin:0 0 8px}p{margin:5px 0 12px;color:var(--muted)}.tabs,.modes{display:flex;gap:8px;overflow:auto;margin:17px 0}button{background:#182639;color:var(--ink);border:1px solid var(--line);font:inherit;border-radius:10px;padding:11px 15px;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--accent)}button.active{background:var(--accent);color:#09241e;font-weight:700;border-color:var(--accent)}.tabs button{flex:1}.modes button{min-width:140px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.value{font-size:clamp(23px,3vw,36px);font-weight:750;letter-spacing:-.8px;overflow-wrap:anywhere}.unit{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}.status{font-weight:700;font-size:23px}.warn{color:var(--warning)}.muted{color:var(--muted)}.line{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}.recommendation{font-size:20px;line-height:1.4;margin:10px 0;color:var(--ink)}.chart{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.foot{font-size:12px;color:var(--muted);margin-top:18px}details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}summary{cursor:pointer;color:var(--accent)}pre{max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.hidden{display:none}#context{font-size:13px;color:var(--muted);margin-bottom:14px}#load{padding:24px}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:760px){.summary,.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.tabs button{flex:none}main{padding:18px}header{flex-wrap:wrap}}
 </style></head><body>
-<header><div class="brand">Health<span>Car.</span></div><div class="topnav"><span class="label">RECORDED RESEARCH DATA</span><a href="/workflow">IoT / approval workflow →</a></div></header>
+<header><div class="brand">Health<span>Car.</span></div><div class="topnav"><a href="/">← Overview</a><span class="label">RECORDED RESEARCH DATA</span><a href="/workflow">IoT / approval workflow →</a></div></header>
 <main><div class="hero"><div><div class="label accent">COMPONENT INTELLIGENCE</div><h1>Monitor. Predict. Act.</h1><p>Understand the current evidence, the next prediction and the recommended response.</p></div></div>
 <nav id="components" class="tabs" aria-label="Components"></nav><nav id="modes" class="modes" aria-label="Assessment mode"></nav><nav id="cases" class="modes" aria-label="Recorded example"></nav>
 <div id="load" class="card">Loading recorded evidence…</div><div id="view" class="hidden"></div>
@@ -109,7 +109,7 @@ const pretty=s=>String(s||"").replaceAll("_"," ");
 const metric=(p,t,v,sub)=>{const c=add(p,"section",undefined,"card");add(c,"div",t,"label");add(c,"div",v,"value");if(sub)add(c,"div",sub,"unit");return c};
 const details=(p,t,data)=>{const d=add(p,"details");add(d,"summary",t);add(d,"pre",JSON.stringify(data,null,2))};
 const line=(p,k,v)=>{const r=add(p,"div",undefined,"line");add(r,"span",k,"muted");add(r,"strong",raw(v))};
-let component="battery", mode="predict", selection="example", serial=0;
+const params=new URLSearchParams(location.search);let component=Object.hasOwn(names,params.get("component"))?params.get("component"):"battery", mode=params.get("mode")==="monitor"?"monitor":"predict", selection="example", serial=0;
 const svgNS="http://www.w3.org/2000/svg";
 function plot(p,points,oUnit,pUnit){
  const same=oUnit===pUnit, prob=pUnit==="probability", factor=prob?100:1;
@@ -165,7 +165,7 @@ GUIDED_HTML = """<!doctype html>
 <script>
 const $=id=>document.getElementById(id);
 const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;parent.append(n);return n};
-const titles=["Detect","Predict","Act safely"];let index=0,version=0;
+const titles=["Detect","Predict","Act safely"];let index=new URLSearchParams(location.search).get("step")==="2"?2:0,version=0;
 const finite=v=>typeof v==="number"&&Number.isFinite(v);
 const fmt=(v,n=2)=>finite(v)?v.toFixed(n):v===null||v===undefined?"Unavailable":String(v);
 const get=async url=>{const r=await fetch(url);if(!r.ok)throw Error("Recorded evidence unavailable");return r.json()};
@@ -208,6 +208,38 @@ async function render(){const token=++version,p=$("content");p.replaceChildren()
 $("back").onclick=()=>{index=Math.max(0,index-1);render()};$("next").onclick=()=>{index=index===2?0:index+1;render()};render();
 </script></body></html>"""
 
+HOME_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HealthCar — Overview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1421;--card:#142131;--border:#2b3c50;--muted:#a8b7c9;--ink:#f4f7fb;--mint:#58dbb5;--amber:#ffbd76}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}header{padding:17px max(24px,5vw);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px}a{color:var(--mint);text-decoration:none}.brand{font-size:27px;font-weight:800;letter-spacing:-1px;color:var(--ink)}.brand span{color:var(--mint)}.nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.nav a{font-size:13px;color:var(--muted)}main{max-width:1180px;margin:auto;padding:27px 24px 35px}h1{font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;margin:4px 0 5px}h2{font-size:20px;margin:0 0 6px}h3{font-size:18px;margin:0}p{color:var(--muted);margin:5px 0}.label{font-size:12px;color:var(--muted);font-weight:600}.kicker{font-size:12px;color:var(--mint);font-weight:700;letter-spacing:1.2px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:23px}.primary{background:var(--mint);color:#08251e;border-radius:10px;padding:13px 19px;font-weight:750;white-space:nowrap;display:inline-block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.card{border:1px solid var(--border);background:var(--card);border-radius:15px;padding:17px;min-width:0}.component{display:flex;flex-direction:column;gap:9px;min-height:170px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.mark{width:36px;height:36px;border:1px solid #365466;background:#182f3b;color:var(--mint);border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:19px}.title{display:flex;align-items:center;gap:10px}.number{font-size:25px;font-weight:750;letter-spacing:-.6px}.signal{color:var(--amber)}.bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;border-top:1px solid var(--border);padding-top:9px}.bottom a{font-weight:650;font-size:13px}.banner{border:1px solid #325d57;background:#112a2a;border-radius:15px;padding:17px 20px;display:flex;justify-content:space-between;gap:15px;align-items:center}.stats{display:flex;gap:25px;flex-wrap:wrap;margin:15px 0}.stats div{border-left:2px solid var(--border);padding-left:12px}.stats strong{display:block;font-size:22px}.foot{font-size:12px;margin-top:15px;color:var(--muted)}a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero,.banner{align-items:start;flex-direction:column}}@media(max-width:480px){.grid{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style></head><body><header><a class="brand" href="/">Health<span>Car.</span></a><nav class="nav"><a href="/guided">60-second demo</a><a href="/workflow">Technical evidence</a><span class="label">RESEARCH MODE</span></nav></header>
+<main><div class="hero"><div><div class="kicker">EV HEALTH INTELLIGENCE</div><h1>Know what needs attention.</h1><p>Monitor current behavior, anticipate changes and review maintenance advice.</p></div><a class="primary" href="/guided">Start guided demo →</a></div>
+<div class="top"><h2>Component overview</h2><span class="label">Recorded research signals</span></div>
+<p class="label">Five separate research domains, not one synchronized vehicle. Counts below refer to recorded model notifications, not confirmed faults or current health.</p>
+<section class="grid" id="components" aria-live="polite"></section>
+<div class="banner"><div><div class="kicker">AI MAINTENANCE ASSISTANT</div><h2>From a warning to a safe decision.</h2><p>Review a recorded motor warning and see how human approval controls simulated actions.</p></div><a href="/guided?step=2" class="primary">See decision →</a></div>
+<section id="stats" class="stats"></section><div class="foot">Historical software validation. No live vehicle data, autonomous repairs or verified physical-failure diagnosis.</div></main>
+<script>
+const el=(p,t,v,c)=>{const n=document.createElement(t);if(v!==undefined)n.textContent=String(v);if(c)n.className=c;p.append(n);return n};
+const data=[["battery","Battery","▣","Pack voltage","Next-cycle battery health"],["motor","Motor","⚙","Bearing condition","Future vibration"],["inverter","Inverter","ϟ","On-state voltage","Future on-state voltage"],["thermal","Thermal","°","Coolant temperature","Temperature in 120 seconds"],["charging","Charging","↯","Charging current","Session termination-code risk"]];
+const fmt=n=>typeof n==="number"?n.toLocaleString("en-US"):"Unavailable";
+function render(d){const p=document.getElementById("components");p.replaceChildren();for(const [id,name,icon,monitor,predict] of data){const c=el(p,"article",undefined,"card component"),top=el(c,"div",undefined,"top"),t=el(top,"div",undefined,"title");el(t,"span",icon,"mark");el(t,"h3",name);const m=d.components?.[id];el(c,"div",m?fmt(m.notifications)+" recorded notifications":"Evidence unavailable","number "+(m&&m.notifications>0?"signal":""));el(c,"div","Monitor: "+monitor,"label");el(c,"div","Predict: "+predict,"label");const b=el(c,"div",undefined,"bottom");el(b,"span",m?fmt(m.results)+" model results":"Historical research","label");const a=el(b,"a","View component →");a.href="/explore?component="+id+"&mode=monitor"}const s=document.getElementById("stats");s.replaceChildren();for(const [label,value] of [["Measurements",d.totals?.received],["Model results",d.totals?.results],["Source gates passed",d.gates]]){const x=el(s,"div");el(x,"strong",fmt(value)+(label==="Source gates passed"&&typeof value==="number"?"/8":""));el(x,"span",label,"label")}}
+fetch("/api/overview").then(async r=>{if(!r.ok)throw Error("Unable to load acceptance report");return r.json()}).then(render).catch(e=>{render({});el(document.getElementById("stats"),"p",e.message)});
+</script></body></html>"""
+
+def overview_report(full_dir):
+    report = read_json(full_dir/"acceptance.json")
+    if report.get("status") != "passed" or report.get("validation_mode") != "full":
+        raise ValueError("Completed full acceptance required.")
+    gates=report["gates"]
+    expected={spec[0] for modes in CASES.values() for spec in modes.values()}
+    if set(gates)!=expected:
+        raise ValueError("Unexpected source collection.")
+    parts={}
+    for c,modes in CASES.items():
+        keys={spec[0] for spec in modes.values()}
+        parts[c]={k:sum(gates[src][k] for src in keys) for k in ("received","results","notifications")}
+    return {"components":parts,"totals":{k:sum(g[k] for g in gates.values()) for k in ("received","results","notifications")},"gates":len(gates)}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run-dir",type=Path,required=True)
@@ -231,8 +263,13 @@ def main():
             self.reply(status,json.dumps(obj,ensure_ascii=False,allow_nan=False).encode(),"application/json; charset=utf-8")
         def do_GET(self):
             url=urlsplit(self.path)
-            if url.path in ("/","/explore","/workflow"):
-                self.reply(200,(GUIDED_HTML if url.path=="/" else HTML if url.path=="/explore" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/\" style=\"color:#53e0bb\">← Back to guided demo</a></p>",1)).encode(),"text/html; charset=utf-8")
+            if url.path in ("/","/guided","/explore","/workflow"):
+                self.reply(200,(HOME_HTML if url.path=="/" else GUIDED_HTML if url.path=="/guided" else HTML if url.path=="/explore" else WORKFLOW_HTML.replace("<main>","<main><p><a href=\"/guided\" style=\"color:#53e0bb\">← Back to guided demo</a></p>",1)).encode(),"text/html; charset=utf-8")
+            elif url.path=="/api/overview":
+                try:
+                    self.json_reply(200,overview_report(args.full_dir))
+                except (OSError,ValueError,KeyError,TypeError) as e:
+                    self.json_reply(500,{"error":str(e)})
             elif url.path=="/api/evidence":
                 self.json_reply(200,course)
             elif url.path=="/api/component":
