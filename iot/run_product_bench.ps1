@@ -43,7 +43,8 @@ try {
     Write-Host "PRODUCT BENCH PASS (synthetic only)" -ForegroundColor Green
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
-    Write-Host "Readings become stale after 30 seconds without fresh data."
+    Write-Host "Continuous synthetic feed; Ctrl+C stops the sender. The server remains running."
+    & $Python -m iot.product_bench --port $Port --follow --start-seq 8
 } finally {
     Pop-Location
 }
