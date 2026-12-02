@@ -35,6 +35,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Product policy tests failed." }
     & $Python -m unittest discover -s iot/tests -p test_product_research_view.py -v
     if ($LASTEXITCODE -ne 0) { throw "Research view tests failed." }
+    & $Python -m unittest discover -s iot/tests -p test_product_notifications.py -v
+    if ($LASTEXITCODE -ne 0) { throw "Notification tests failed." }
     $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
     $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -PassThru
     $url = "http://127.0.0.1:$Port"
@@ -57,6 +59,9 @@ try {
     $soc = $asset.signals | Where-Object { $_.channel -eq "battery_soc_pct" }
     $thermal = $asset.signals | Where-Object { $_.channel -eq "coolant_temp_c" }
     if ($soc.value -ne 55 -or $soc.assessment.status -ne "target_below" -or $thermal.assessment.status -ne "forecast_warning") { throw "Bench assessments did not match expected scenario." }
+    $history = Invoke-RestMethod -Uri "$url/api/notifications"
+    $open = @($history.notifications | Where-Object { $_.asset -eq "bench-healthcar" -and $_.mode -eq "bench" -and $_.lifecycle -eq "open" })
+    if (@($open | Where-Object { $_.channel -eq "battery_soc_pct" }).Count -ne 1 -or @($open | Where-Object { $_.channel -eq "coolant_temp_c" }).Count -ne 1) { throw "Notification episode checks failed." }
     Write-Host "PRODUCT BENCH PASS (synthetic only)" -ForegroundColor Green
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
