@@ -1,13 +1,20 @@
-# HealthCar IoT defense
+# Three-minute HealthCar defense
 
-| Material | What it shows |
+Use the [three-slide PowerPoint](HealthCar-IoT-Defense.pptx) for the talk. It includes English speaker notes and the embedded driver walkthrough on slide 3.
+
+| Time | Slide | What to show |
+|---|---|---|
+| 0:00–0:40 | Problem | Why a driver needs a clear explanation of an unusual signal. |
+| 0:40–1:55 | System architecture | Historical datasets as virtual sensors, MQTT, source-specific ML and the autonomous advisory agent. |
+| 1:55–3:00 | Driver demo | Introduce the driver view, start the embedded 50-second walkthrough at 2:00 and close with what the driver sees. |
+
+## Demo files
+
+| Download | Use |
 |---|---|
-| [Final slides](HealthCar-IoT-Defense.pptx) | Driver problem, original system architecture and the embedded driver walkthrough. English speaker notes follow the three-minute schedule. |
-| [Driver walkthrough](HealthCar-Driver-View-Walkthrough.mp4) | A 50-second capture of Driver View and the telemetry cockpit using synthetic telemetry. |
-| [Full project demo](HealthCar-Full-Project-Demo.html) | Offline filters for all five systems and eight historical feeds, the complete architecture and a recorded course decision. |
-| [Full project video](HealthCar-Full-Project-Demo.mp4) | A recorded overview of the historical replay evidence and the course decision workflow. |
-| [3D cinematic demo](cinematic/README.md) | Editable Blender project, narrated MP4 preview and rendered keyframes. |
+| [Cinematic demo and editable Blender project](cinematic/README.md) | A 57-second narrated sequence for slide 3, with a project ZIP and keyframes. |
+| [Driver walkthrough MP4](https://github.com/sayenooo/HealthCar-IOT/raw/539b201ed20c424e68511203f8b7cbc0f6c43e1d/semester/defense/HealthCar-Driver-View-Walkthrough.mp4) | Standalone copy of the video already embedded in the PowerPoint. |
+| [Offline full project demo](HealthCar-Full-Project-Demo.html) | Download and open locally to explore the architecture, five systems, eight feeds and a recorded course decision. |
+| [Full project evidence MP4](HealthCar-Full-Project-Demo.mp4) | A recorded overview of the historical replay evidence and course workflow for questions. |
 
-Start the driver video at 2:00. The full project video and interactive evidence are available for questions after the presentation.
-
-See the [full replay report](../../iot/FULL_ACCEPTANCE_2026-11-28.md) and [driver launch guide](../../iot/HEALTHCAR_V3.md).
+[Course report and architecture](../README.md) · [Launch the website](../../iot/HEALTHCAR_V3.md)

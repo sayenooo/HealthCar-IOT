@@ -70,7 +70,7 @@ ChatGPT assisted with architecture discussion, software development, test design
 
 ## References and submission evidence
 
-- [Original source/component references](../README.md#03--component-research)
+- [Original source/component references](../README.md#component-research)
 - [Full historical acceptance](../iot/FULL_ACCEPTANCE_2026-11-28.md)
 - [Evaluation report and underlying protocols](../iot/COURSE_EVALUATION.md)
 - [MQTT transport](../iot/COURSE_LOOP.md), [approval](../iot/COURSE_APPROVAL.md), [contract](../iot/COURSE_CONTRACT.md)

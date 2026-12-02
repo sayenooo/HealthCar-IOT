@@ -1,6 +1,6 @@
-# Updated presentation source — IoT + AI
+# Technical presentation outline — IoT + AI
 
-Use this slide-by-slide content to update the earlier PPTX. This Markdown is not an updated binary PowerPoint.
+This outline supports the [ten-slide technical overview](HealthCar_IOT_Final_Presentation.pptx). Use the [three-slide defense deck](defense/README.md) for the timed presentation.
 
 | Slide | Title | Content / visual |
 |---|---|---|
@@ -15,4 +15,4 @@ Use this slide-by-slide content to update the earlier PPTX. This Markdown is not
 | 9 | Live demonstration | Bounded Paderborn course prefix PASS: 30 matches, ACK before replay end; separate manual approval PASS; fresh presentation run still required |
 | 10 | Validation and conclusion | 8/8 historical gates, 900033 inputs; fixture CI vs physical validation; remaining classroom integration and AI disclosure |
 
-Use the full evaluation table and original source reports for questions. Do not claim 100/100, physical diagnosis or live-course PASS before the actual gates. Existing presentation.pptx predates M09–M13.
+Use the [evaluation table](../iot/COURSE_EVALUATION.md) and original source reports for questions. Report live-course results with the scope and conditions of the corresponding verification.
