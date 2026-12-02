@@ -164,11 +164,14 @@ def replay(args):
 def serve(args):
     if not args.token or len(args.token)<24: raise ValueError("Set HEALTHCAR_PILOT_TOKEN to at least 24 characters")
     path=Path(args.db)
+    gateway_only=getattr(args,"gateway_only",False)
     # Refuse to point this pilot at an existing research database.
     if path.exists():
         with closing(connect(path)) as db:
             names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if names-{"pilot_samples","pilot_notifications","pilot_profile_changes"}: raise ValueError("Choose an isolated pilot database")
+            if gateway_only and "pilot_samples" in names and db.execute("SELECT 1 FROM pilot_samples WHERE mode!='gateway' LIMIT 1").fetchone():
+                raise ValueError("Gateway-only mode requires a separate database without synthetic or replay samples")
     with closing(connect(path)) as db: init(db)
     from iot.product_policy import load_profiles, enrich
     profiles=load_profiles(getattr(args,"profiles",None))
@@ -200,6 +203,7 @@ def serve(args):
                     for asset in state["assets"]: asset["limits"]=rules.get((asset["asset"],asset["mode"]),{})
                     state["settings_catalog"]=catalog()
                     state["settings_enabled"]=bool(operator)
+                    state["gateway_only"]=gateway_only
                     self.reply(200,state)
             elif p=="/api/notifications":
                 with closing(connect(path)) as db: self.reply(200,{"notifications":history(db)})
@@ -218,6 +222,8 @@ def serve(args):
                 size=int(self.headers.get("Content-Length","0"))
                 if not 0<size<=8192: raise ValueError("Invalid body size")
                 m=json.loads(self.rfile.read(size))
+                if gateway_only and (not isinstance(m,dict) or m.get("mode")!="gateway"):
+                    raise ValueError("Gateway-only server accepts gateway sources only")
                 with closing(connect(path)) as db:
                     result=update(db,m) if endpoint=="/api/settings" else {"stored":ingest(db,m,profiles)}
                 self.reply(200,result)
@@ -232,6 +238,7 @@ def main():
     p.add_argument("--db",default="healthcar-pilot.sqlite3")
     p.add_argument("--port",type=int,default=8506)
     p.add_argument("--asset")
+    p.add_argument("--gateway-only",action="store_true",help="Serve only external gateway inputs in a separate persistent database")
     p.add_argument("--research-dir",type=Path,help="Dedicated fresh product research run directory")
     p.add_argument("--profiles",type=Path,help="Explicit per-asset advisory profile JSON")
     p.add_argument("--limit",type=int,default=60)
