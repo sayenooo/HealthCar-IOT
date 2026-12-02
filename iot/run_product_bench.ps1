@@ -78,6 +78,10 @@ try {
         if (-not $saved.saved -or $bench.limits.battery_soc_pct.target_min -ne 70 -or $charge.assessment.rule.target_min -ne 70 -or $charge.assessment.status -ne "target_below") { throw "Settings API verification failed." }
         Write-Host "VEHICLE SETTINGS API PASS (bench target: 70%)" -ForegroundColor Green
     }
+    $homePage = Invoke-WebRequest -Uri "$url/" -UseBasicParsing
+    $servicePage = Invoke-WebRequest -Uri "$url/service" -UseBasicParsing
+    if ($homePage.Content -notmatch 'id="overview"' -or $servicePage.Content -notmatch 'id="settings-panel"') { throw "Driver/service route verification failed." }
+    Write-Host "DRIVER + SERVICE ROUTES PASS" -ForegroundColor Green
     Start-Process "$url/"
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
