@@ -42,6 +42,20 @@ are idempotent; the bridge currently fails on connection errors rather than
 buffering or silently changing timestamps. Exporter sequencing must survive
 restarts when reusing a database.
 
+## Gateway-only local pilot
+
+After stopping the bench, use `python -m iot.product_live --port 8513`
+in the configured project environment. Set a private HEALTHCAR_PILOT_TOKEN
+(minimum 24 characters) in both trusted local processes before launch.
+Optionally provide a distinct HEALTHCAR_OPERATOR_TOKEN for settings, and
+a reviewed --profiles file. The launcher itself never sends data.
+The default database is ~/.healthcar/vehicle.sqlite3; override using --db.
+This mode refuses bench/replay writes and refuses a database already containing
+bench/replay samples. The website waits for an authorized exporter. Gateway
+labels are still sender assertions, not verified vehicle identity.
+The automated bench runs an isolated HTTP persistence test with a synthetic
+gateway-shaped fixture, not the persistent pilot database.
+
 ## Remaining gates
 
 - Vehicle-specific authorized read-only exporter / hardware and actual vehicle
