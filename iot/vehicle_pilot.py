@@ -57,6 +57,8 @@ def init(db):
         PRIMARY KEY(asset,mode,seq))""")
     from iot.product_notifications import init as init_notifications
     init_notifications(db)
+    from iot.product_settings import init as init_settings
+    init_settings(db)
     db.commit()
 def finite(v): return type(v) in (int,float) and math.isfinite(v)
 def validate(msg):
@@ -94,7 +96,8 @@ def ingest(db,msg,profiles=None):
         db.execute("INSERT INTO pilot_samples VALUES (?,?,?,?,?,?)",(*key,m["timestamp"],stamp,signals))
         if profiles is not None:
             from iot.product_notifications import record
-            record(db,m,profiles,stamp)
+            from iot.product_settings import profiles as effective_profiles
+            record(db,m,effective_profiles(db,profiles),stamp)
     return True
 def trend(points,horizon=30):
     """Ordinary least-squares trend; experimental, not the frozen ML models."""
@@ -165,12 +168,15 @@ def serve(args):
     if path.exists():
         with closing(connect(path)) as db:
             names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if names-{"pilot_samples","pilot_notifications"}: raise ValueError("Choose an isolated pilot database")
+            if names-{"pilot_samples","pilot_notifications","pilot_profile_changes"}: raise ValueError("Choose an isolated pilot database")
     with closing(connect(path)) as db: init(db)
     from iot.product_policy import load_profiles, enrich
     profiles=load_profiles(getattr(args,"profiles",None))
     from iot.product_research_view import research_state
     from iot.product_notifications import history
+    from iot.product_settings import profiles as effective_profiles, update, catalog
+    operator=os.environ.get("HEALTHCAR_OPERATOR_TOKEN","")
+    if operator and (len(operator)<24 or operator==args.token): raise ValueError("Use a distinct operator token of at least 24 characters")
     html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
     class Handler(BaseHTTPRequestHandler):
         def reply(self,status,data,kind="application/json"):
@@ -185,22 +191,34 @@ def serve(args):
             p=urlsplit(self.path).path
             if p=="/": self.reply(200,html,"text/html; charset=utf-8")
             elif p=="/api/state":
-                with closing(connect(path)) as db: self.reply(200,enrich(snapshot(db),profiles))
+                with closing(connect(path)) as db:
+                    db.execute("BEGIN")
+                    rules=effective_profiles(db,profiles)
+                    state=enrich(snapshot(db),rules)
+                    for asset in state["assets"]: asset["limits"]=rules.get((asset["asset"],asset["mode"]),{})
+                    state["settings_catalog"]=catalog()
+                    state["settings_enabled"]=bool(operator)
+                    self.reply(200,state)
             elif p=="/api/notifications":
                 with closing(connect(path)) as db: self.reply(200,{"notifications":history(db)})
             elif p=="/api/research": self.reply(200,research_state(getattr(args,"research_dir",None)))
             else: self.reply(404,{"error":"Not found"})
         def do_POST(self):
             if not self.local_host(): self.reply(403,{"error":"Local host only"});return
-            if urlsplit(self.path).path!="/api/telemetry": self.reply(404,{"error":"Not found"});return
-            if not hmac.compare_digest(self.headers.get("Authorization","").encode(),("Bearer "+args.token).encode()):
+            endpoint=urlsplit(self.path).path
+            if endpoint not in ("/api/telemetry","/api/settings"): self.reply(404,{"error":"Not found"});return
+            token=operator if endpoint=="/api/settings" else args.token
+            if endpoint=="/api/settings" and (not operator or self.headers.get("Origin") not in (None,f"http://127.0.0.1:{args.port}",f"http://localhost:{args.port}")):
+                self.reply(403,{"error":"Local operator settings unavailable"});return
+            if not hmac.compare_digest(self.headers.get("Authorization","").encode(),("Bearer "+token).encode()):
                 self.reply(401,{"error":"Unauthorized"});return
             try:
                 size=int(self.headers.get("Content-Length","0"))
                 if not 0<size<=8192: raise ValueError("Invalid body size")
                 m=json.loads(self.rfile.read(size))
-                with closing(connect(path)) as db: inserted=ingest(db,m,profiles)
-                self.reply(200,{"stored":inserted})
+                with closing(connect(path)) as db:
+                    result=update(db,m) if endpoint=="/api/settings" else {"stored":ingest(db,m,profiles)}
+                self.reply(200,result)
             except (ValueError,TypeError,OverflowError) as e: self.reply(400,{"error":str(e)})
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
         print(f"HealthCar vehicle pilot: http://127.0.0.1:{args.port}/",flush=True)
