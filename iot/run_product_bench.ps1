@@ -8,7 +8,8 @@ param(
     [switch]$OriginalAll,
     [switch]$CopyOperatorToken,
     [switch]$VerifySettings,
-    [switch]$RestartExisting
+    [switch]$RestartExisting,
+    [switch]$VerifyGateway
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -75,6 +76,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Notification tests failed." }
     & $Python -m unittest discover -s iot/tests -p test_product_settings.py -v
     if ($LASTEXITCODE -ne 0) { throw "Vehicle settings tests failed." }
+    & $Python -m unittest discover -s iot/tests -p test_product_gateway.py -v
+    if ($LASTEXITCODE -ne 0) { throw "External gateway tests failed." }
     $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
     $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -WindowStyle Hidden -RedirectStandardOutput "$db.server.stdout.log" -RedirectStandardError "$db.server.stderr.log" -PassThru
     $url = "http://127.0.0.1:$Port"
@@ -109,6 +112,10 @@ try {
         $charge = $bench.signals | Where-Object { $_.channel -eq "battery_soc_pct" }
         if (-not $saved.saved -or $bench.limits.battery_soc_pct.target_min -ne 70 -or $charge.assessment.rule.target_min -ne 70 -or $charge.assessment.status -ne "target_below") { throw "Settings API verification failed." }
         Write-Host "VEHICLE SETTINGS API PASS (bench target: 70%)" -ForegroundColor Green
+    }
+    if ($VerifyGateway) {
+        & $Python -m iot.product_gateway_demo --port $Port
+        if ($LASTEXITCODE -ne 0) { throw "External adapter verification failed." }
     }
     $homePage = Invoke-WebRequest -Uri "$url/" -UseBasicParsing
     $servicePage = Invoke-WebRequest -Uri "$url/service" -UseBasicParsing
