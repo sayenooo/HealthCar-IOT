@@ -26,6 +26,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Vehicle pilot tests failed." }
     & $Python -m unittest discover -s iot/tests -p test_product_policy.py -v
     if ($LASTEXITCODE -ne 0) { throw "Product policy tests failed." }
+    & $Python -m unittest discover -s iot/tests -p test_product_research_view.py -v
+    if ($LASTEXITCODE -ne 0) { throw "Research view tests failed." }
     $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
     $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -PassThru
     $url = "http://127.0.0.1:$Port"
