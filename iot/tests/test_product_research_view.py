@@ -12,6 +12,12 @@ class ProductResearchViewTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             self.assertEqual(research_state(root)["sources"],[])
 
+    def test_pending_and_failed_worker_without_database(self):
+        with tempfile.TemporaryDirectory() as root:
+            for source,status in (("bmw","pending"),("igbt","failed")):
+                (Path(root)/(source+".json")).write_text(json.dumps({"status":status}))
+            self.assertEqual({x["source"]:x["status"] for x in research_state(root)["sources"]},{"bmw":"pending","igbt":"failed"})
+
     def test_reads_only_named_source_and_warning_history(self):
         with tempfile.TemporaryDirectory() as root:
             work=Path(root)/"paderborn"
