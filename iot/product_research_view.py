@@ -1,0 +1,35 @@
+"""Read-only product research panel; never associates a lab asset with gateway input."""
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+
+SOURCES=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid","session_risk")
+
+def research_state(root):
+    if root is None:
+        return {"enabled":False,"sources":[]}
+    sources=[]
+    for source in SOURCES:
+        work=Path(root)/source
+        path=work/"iot.sqlite3"
+        if not path.is_file():
+            continue
+        try:
+            with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True,timeout=2)) as db:
+                db.row_factory=sqlite3.Row
+                db.execute("PRAGMA query_only=ON")
+                db.execute("BEGIN")
+                count=db.execute("SELECT COUNT(*) FROM iot_inference").fetchone()[0]
+                received=db.execute("SELECT COUNT(*) FROM iot_measurements").fetchone()[0]
+                warnings=db.execute("SELECT COUNT(*) FROM iot_inference WHERE json_extract(result_json,'$.decision.notification')=1").fetchone()[0]
+                def items(condition):
+                    rows=db.execute("SELECT stream_id,sequence,result_json,decision_json,computed_at FROM iot_inference "+condition+" ORDER BY rowid DESC LIMIT 12").fetchall()
+                    return [dict(stream=r["stream_id"],sequence=r["sequence"],result=json.loads(r["result_json"]),agent=json.loads(r["decision_json"]),computed_at=r["computed_at"]) for r in rows]
+                recent=items("")
+                alerts=items("WHERE json_extract(result_json,'$.decision.notification')=1")
+            complete=(work/"complete.json").is_file()
+            sources.append(dict(source=source,status="computed" if complete else "partial / not confirmed complete",received=received,results=count,notifications=warnings,recent=recent,alerts=alerts))
+        except (sqlite3.Error,ValueError,OSError):
+            sources.append(dict(source=source,status="initializing or unavailable",recent=[],alerts=[]))
+    return {"enabled":True,"scope":"Independent historical assets; freshly executed research models, not vehicle fault diagnosis","sources":sources}
