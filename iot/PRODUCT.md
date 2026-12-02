@@ -3,10 +3,12 @@
 Local browser application: driver overview at /, parked-use technical tools at /service.
 Original historical research models and validation evidence remain separate.
 
+[Product acceptance — 2 December 2026](PRODUCT_ACCEPTANCE_2026-12-02.md) · [Vehicle preflight](VEHICLE_PREFLIGHT.md) · [Course submission hub](../semester/README.md)
+
 ## Local acceptance
 
 From the product worktree:
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_product_bench.ps1 -VerifySettings -RestartExisting -VerifyGateway`
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_product_bench.ps1 -VerifySettings -RestartExisting -VerifyGateway -VerifyAdaptive`
 
 The launcher checks unit tests, starts a loopback-only server on port 8513,
 creates a fresh temporary bench database, verifies advisory settings and
@@ -44,11 +46,20 @@ restarts when reusing a database.
 
 ## Gateway-only local pilot
 
-After stopping the bench, use `python -m iot.product_live --port 8513`
-in the configured project environment. Set a private HEALTHCAR_PILOT_TOKEN
-(minimum 24 characters) in both trusted local processes before launch.
-Optionally provide a distinct HEALTHCAR_OPERATOR_TOKEN for settings, and
-a reviewed --profiles file. The launcher itself never sends data.
+After stopping the bench, run on Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_product_live.ps1
+```
+
+The launcher opens the local browser after the server binds. With no exporter
+the site shows unknown status and no measurements. It generates a private
+ingestion token for that launch if one is not supplied, and never prints it.
+For external ingestion, provision the same private HEALTHCAR_PILOT_TOKEN
+(minimum 24 characters) to the trusted exporter and launcher beforehand.
+Settings are disabled by default; use -EnableSettings only with a separate
+private HEALTHCAR_OPERATOR_TOKEN. Optional -Profiles accepts reviewed rules.
+The launcher itself never sends data.
 The default database is ~/.healthcar/vehicle.sqlite3; override using --db.
 This mode refuses bench/replay writes and refuses a database already containing
 bench/replay samples. The website waits for an authorized exporter. Gateway
@@ -60,7 +71,7 @@ gateway-shaped fixture, not the persistent pilot database.
 
 - Vehicle-specific authorized read-only exporter / hardware and actual vehicle
   signal coverage have not been established. No CAN/OBD control is implemented.
-- Gateway forecasts currently use experimental temperature trends, not a validated
+- Gateway forecasts use experimental temperature trends and shadow regression, not a validated
   vehicle fault model. Source-specific historical ML results remain separate.
 - Advisory settings and notification history work locally; the bench launcher
   deliberately creates a new database for each test. Production persistence,
