@@ -1,4 +1,5 @@
 import json
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -16,11 +17,12 @@ class ProductResearchViewTests(unittest.TestCase):
             work=Path(root)/"paderborn"
             work.mkdir()
             path=work/"iot.sqlite3"
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db:
                 db.execute("CREATE TABLE iot_measurements (payload TEXT)")
                 db.execute("INSERT INTO iot_measurements VALUES ('{}')")
                 db.execute("CREATE TABLE iot_inference (stream_id TEXT,sequence INTEGER,result_json TEXT,decision_json TEXT,computed_at TEXT)")
                 db.execute("INSERT INTO iot_inference VALUES (?,?,?,?,?)",("paderborn_test",1,json.dumps({"decision":{"notification":True}}),json.dumps({"action":"early_warning"}),"test"))
+                db.commit()
             state=research_state(root)
             src=state["sources"][0]
             self.assertEqual(src["source"],"paderborn")
