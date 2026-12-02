@@ -2,7 +2,9 @@
 [CmdletBinding()]
 param(
     [string]$Python = (Join-Path $HOME "Documents/HealthCar-IOT/.venv-iot/Scripts/python.exe"),
-    [int]$Port = 8508
+    [int]$Port = 8508,
+    [string]$Packages = (Join-Path $HOME "Downloads"),
+    [switch]$OriginalMotor
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -12,13 +14,19 @@ $env:PYTHONPATH = "$Root/src;$Root"
 $env:HEALTHCAR_PILOT_TOKEN = [Guid]::NewGuid().ToString("N")
 $db = Join-Path $env:TEMP ("healthcar-product-" + [Guid]::NewGuid().ToString("N") + ".sqlite3")
 $profile = Join-Path $Root "iot/product_bench_profiles.json"
+$research = Join-Path $env:TEMP ("healthcar-product-research-" + [Guid]::NewGuid().ToString("N"))
+if ($OriginalMotor) {
+    $registry = Get-Content (Join-Path $Root "components/research_packages.json") -Raw | ConvertFrom-Json
+    $archive = Join-Path $Packages $registry.packages.motor.file
+    if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Original motor archive missing: $archive" }
+}
 Push-Location $Root
 try {
     & $Python -m unittest discover -s iot/tests -p test_vehicle_pilot.py -v
     if ($LASTEXITCODE -ne 0) { throw "Vehicle pilot tests failed." }
     & $Python -m unittest discover -s iot/tests -p test_product_policy.py -v
     if ($LASTEXITCODE -ne 0) { throw "Product policy tests failed." }
-    $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '"'
+    $argsLine = '-m iot.vehicle_pilot serve --port ' + $Port + ' --db "' + $db + '" --profiles "' + $profile + '" --research-dir "' + $research + '"'
     $proc = Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $argsLine -PassThru
     $url = "http://127.0.0.1:$Port"
     $ready = $false
@@ -43,6 +51,11 @@ try {
     Write-Host "PRODUCT BENCH PASS (synthetic only)" -ForegroundColor Green
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
+    Write-Host "Research directory: $research"
+    if ($OriginalMotor) {
+        $researchArgs = '-m iot.product_research --source paderborn --archive "' + $archive + '" --work-dir "' + $research + '" --limit 30 --delay 0.5'
+        Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
+    }
     Write-Host "Continuous synthetic feed; Ctrl+C stops the sender. The server remains running."
     & $Python -m iot.product_bench --port $Port --follow --start-seq 8
 } finally {
