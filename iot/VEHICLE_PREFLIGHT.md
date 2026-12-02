@@ -27,3 +27,17 @@ The mapping schema is illustrated by [product_gateway_bench.json](product_gatewa
 Review observed coverage per component before enabling any configured advisory. An offline regression result is evaluated at the final recorded origin and is not a live forecast. The report never transmits packets or writes databases.
 
 Next gates: independently verify exporter identity and signal semantics, run isolated gateway-only ingestion with new credentials, measure missingness and latency, validate predictive performance with real held-out measurements and appropriate labels, and verify advisory behavior. The original frozen research models remain separate until their input contracts and external validity are established. Do not use the website while driving or as a substitute for manufacturer warnings or qualified service.
+
+
+## Isolated gateway pipeline acceptance
+
+Run this before any physical vehicle trial:
+
+```powershell
+$Python = Join-Path $HOME "Documents/HealthCar-IOT/.venv-iot/Scripts/python.exe"
+& $Python -m unittest discover -s iot/tests -p test_product_gateway_pipeline.py -v
+```
+
+The test starts a private loopback gateway-only server on an available port using a temporary database and random credentials. It sends synthetic JSONL through the actual external adapter, verifies five shadow-model forecasts and contextual advisory evidence, checks duplicate and invalid-unit handling, confirms that older data is stale, and restarts the server to check persistence. Synthetic gateway-contract fixtures are never sent to a normal product server or persistent vehicle database. A pass does not establish real vehicle connectivity or model validity.
+
+For a future authorized exporter, use `python -m iot.product_live` for the local gateway-only server, a separate verified mapping, and `python -m iot.product_gateway` for the external adapter. Do not rebase recorded timestamps to make old data appear live. Use distinct private ingestion and operator credentials if settings are enabled. Never share either token. A real pilot still requires a specific EV, verified signal semantics and independently collected measurements.
