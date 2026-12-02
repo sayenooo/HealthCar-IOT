@@ -9,7 +9,8 @@ param(
     [switch]$CopyOperatorToken,
     [switch]$VerifySettings,
     [switch]$RestartExisting,
-    [switch]$VerifyGateway
+    [switch]$VerifyGateway,
+    [switch]$VerifyAdaptive
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -125,6 +126,10 @@ try {
     if ($VerifyGateway) {
         & $Python -m iot.product_gateway_demo --port $Port
         if ($LASTEXITCODE -ne 0) { throw "External adapter verification failed." }
+    }
+    if ($VerifyAdaptive) {
+        & $Python -m iot.product_prediction_demo --port $Port
+        if ($LASTEXITCODE -ne 0) { throw "Adaptive ML API verification failed." }
     }
     $homePage = Invoke-WebRequest -Uri "$url/" -UseBasicParsing
     $servicePage = Invoke-WebRequest -Uri "$url/service" -UseBasicParsing
