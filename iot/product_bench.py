@@ -9,12 +9,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port",type=int,default=8508)
     p.add_argument("--follow",action="store_true",help="Continue synthetic frames until Ctrl+C")
+    p.add_argument("--start-seq",type=int,default=1)
     a=p.parse_args()
+    if a.start_seq<1 or (a.start_seq!=1 and not a.follow): p.error("Invalid starting sequence")
     token=os.environ.get("HEALTHCAR_PILOT_TOKEN")
     if not token:
         p.error("Set HEALTHCAR_PILOT_TOKEN")
     end=time.time()
-    n=0
+    n=a.start_seq-1
     while a.follow or n<7:
         n+=1
         phase=(n-1)%7+1
