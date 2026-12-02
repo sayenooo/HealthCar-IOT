@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import sqlite3
+from urllib.parse import urlsplit
 
 SOURCES = {"bmw":"Battery","nasa":"Battery","paderborn":"Motor","pronostia":"Motor",
            "igbt":"Inverter","thermal_grid":"Thermal","thermal":"Thermal",
@@ -170,10 +171,15 @@ def main():
     payload=json.dumps(evidence,ensure_ascii=False,allow_nan=False).encode("utf-8")
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path=="/":
+            path = urlsplit(self.path).path
+            if path=="/":
                 body=HTML.encode("utf-8"); content_type="text/html; charset=utf-8"
-            elif self.path=="/api/evidence":
+            elif path=="/api/evidence":
                 body=payload; content_type="application/json; charset=utf-8"
+            elif path=="/favicon.ico":
+                self.send_response(204)
+                self.end_headers()
+                return
             else:
                 self.send_error(404);return
             self.send_response(200)
