@@ -63,7 +63,8 @@ def validate(msg):
     if not isinstance(msg["mode"],str) or msg["mode"] not in MODES: raise ValueError("Invalid source mode")
     if type(msg["seq"]) is not int or not 1<=msg["seq"]<=2**53-1: raise ValueError("Invalid sequence")
     ts=msg["timestamp"]
-    if not finite(ts) or not 0<=ts<=now()+60: raise ValueError("Invalid UTC epoch timestamp")
+    if not finite(ts) or not 0<=ts<=now()+60: raise ValueError("Invalid source timestamp")
+    if msg["mode"]!="replay" and ts<946684800: raise ValueError("Gateway and bench timestamps must be UTC Unix seconds")
     signals=msg["signals"]
     if not isinstance(signals,dict) or not signals or not set(signals)<=set(CHANNELS):
         raise ValueError("Unknown or missing signals")
@@ -164,13 +165,17 @@ def serve(args):
             self.send_response(status);self.send_header("Content-Type",kind)
             self.send_header("Content-Length",str(len(body)));self.send_header("Cache-Control","no-store")
             self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(body)
+        def local_host(self):
+            return self.headers.get("Host") in {f"127.0.0.1:{args.port}",f"localhost:{args.port}"}
         def do_GET(self):
+            if not self.local_host(): self.reply(403,{"error":"Local host only"});return
             p=urlsplit(self.path).path
             if p=="/": self.reply(200,html,"text/html; charset=utf-8")
             elif p=="/api/state":
                 with closing(connect(path)) as db: self.reply(200,snapshot(db))
             else: self.reply(404,{"error":"Not found"})
         def do_POST(self):
+            if not self.local_host(): self.reply(403,{"error":"Local host only"});return
             if urlsplit(self.path).path!="/api/telemetry": self.reply(404,{"error":"Not found"});return
             if not hmac.compare_digest(self.headers.get("Authorization","").encode(),("Bearer "+args.token).encode()):
                 self.reply(401,{"error":"Unauthorized"});return
