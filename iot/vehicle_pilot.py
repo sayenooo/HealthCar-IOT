@@ -55,6 +55,8 @@ def init(db):
         asset TEXT NOT NULL, mode TEXT NOT NULL, seq INTEGER NOT NULL,
         source_time REAL NOT NULL, received_at REAL NOT NULL, signals TEXT NOT NULL,
         PRIMARY KEY(asset,mode,seq))""")
+    from iot.product_notifications import init as init_notifications
+    init_notifications(db)
     db.commit()
 def finite(v): return type(v) in (int,float) and math.isfinite(v)
 def validate(msg):
@@ -75,7 +77,7 @@ def validate(msg):
         *_,lo,hi=CHANNELS[k]
         if not finite(v) or not lo<=v<=hi: raise ValueError("Invalid signal: "+k)
     return msg
-def ingest(db,msg):
+def ingest(db,msg,profiles=None):
     m=validate(msg)
     key=(m["asset"],m["mode"],m["seq"])
     signals=json.dumps(m["signals"],sort_keys=True,allow_nan=False)
@@ -88,7 +90,11 @@ def ingest(db,msg):
         last=db.execute("SELECT seq,source_time FROM pilot_samples WHERE asset=? AND mode=? ORDER BY seq DESC LIMIT 1",key[:2]).fetchone()
         if last and (m["seq"]<=last["seq"] or m["timestamp"]<=last["source_time"]):
             raise ValueError("Out-of-order sample")
-        db.execute("INSERT INTO pilot_samples VALUES (?,?,?,?,?,?)",(*key,m["timestamp"],now(),signals))
+        stamp=now()
+        db.execute("INSERT INTO pilot_samples VALUES (?,?,?,?,?,?)",(*key,m["timestamp"],stamp,signals))
+        if profiles is not None:
+            from iot.product_notifications import record
+            record(db,m,profiles,stamp)
     return True
 def trend(points,horizon=30):
     """Ordinary least-squares trend; experimental, not the frozen ML models."""
@@ -159,11 +165,12 @@ def serve(args):
     if path.exists():
         with closing(connect(path)) as db:
             names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if names-{"pilot_samples"}: raise ValueError("Choose an isolated pilot database")
+            if names-{"pilot_samples","pilot_notifications"}: raise ValueError("Choose an isolated pilot database")
     with closing(connect(path)) as db: init(db)
     from iot.product_policy import load_profiles, enrich
     profiles=load_profiles(getattr(args,"profiles",None))
     from iot.product_research_view import research_state
+    from iot.product_notifications import history
     html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
     class Handler(BaseHTTPRequestHandler):
         def reply(self,status,data,kind="application/json"):
@@ -179,6 +186,8 @@ def serve(args):
             if p=="/": self.reply(200,html,"text/html; charset=utf-8")
             elif p=="/api/state":
                 with closing(connect(path)) as db: self.reply(200,enrich(snapshot(db),profiles))
+            elif p=="/api/notifications":
+                with closing(connect(path)) as db: self.reply(200,{"notifications":history(db)})
             elif p=="/api/research": self.reply(200,research_state(getattr(args,"research_dir",None)))
             else: self.reply(404,{"error":"Not found"})
         def do_POST(self):
@@ -190,7 +199,7 @@ def serve(args):
                 size=int(self.headers.get("Content-Length","0"))
                 if not 0<size<=8192: raise ValueError("Invalid body size")
                 m=json.loads(self.rfile.read(size))
-                with closing(connect(path)) as db: inserted=ingest(db,m)
+                with closing(connect(path)) as db: inserted=ingest(db,m,profiles)
                 self.reply(200,{"stored":inserted})
             except (ValueError,TypeError,OverflowError) as e: self.reply(400,{"error":str(e)})
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
