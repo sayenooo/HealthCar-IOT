@@ -37,6 +37,8 @@ CHANNELS={
  "coolant_temp_c":("thermal","Coolant temperature","°C",-80,200),
  "charging_current_a":("charging","Charging current","A",-3000,3000),
  "charging_power_kw":("charging","Charging power","kW",-2000,2000),
+ "research_motor_vibration_rms":("motor","Laboratory vibration RMS","source units",0,1e9),
+ "research_inverter_vce_v":("inverter","Laboratory on-state voltage (Vce)","V", -2000,2000),
 }
 # Broad input plausibility checks only; these are NOT safe operating limits.
 COMPONENTS=("battery","motor","inverter","thermal","charging")
@@ -69,6 +71,7 @@ def validate(msg):
     if not isinstance(signals,dict) or not signals or not set(signals)<=set(CHANNELS):
         raise ValueError("Unknown or missing signals")
     for k,v in signals.items():
+        if k.startswith("research_") and msg["mode"]!="replay": raise ValueError("Research-only channel")
         *_,lo,hi=CHANNELS[k]
         if not finite(v) or not lo<=v<=hi: raise ValueError("Invalid signal: "+k)
     return msg
@@ -119,7 +122,7 @@ def snapshot(db):
             stale=now()-received>30 or (key["mode"]!="replay" and now()-t>30)
             # Do not predict SOC/SOH, charging status or rapid operating changes
             # as if a time trend established component health.
-            model=trend([(x,y) for x,y,_ in pts]) if not stale and name.endswith("_temp_c") else None
+            model=trend([(x,y) for x,y,_ in pts]) if (not stale or key["mode"]=="replay") and name.endswith("_temp_c") else None
             if model and not lo<=model["value"]<=hi: model=None
             items.append({"component":component,"channel":name,"label":label,"unit":unit,
                "value":v,"source_time":t,"age_seconds":max(0,now()-received),
