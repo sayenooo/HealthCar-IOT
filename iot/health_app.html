@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HealthCar | EV Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1421;--side:#101c2a;--surface:#142233;--line:#293c50;--muted:#a4b6c9;--text:#f0f5fa;--mint:#5fe2bc;--amber:#ffbe79;--blue:#89bfff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}button,a,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}button:hover,a:hover{border-color:var(--mint);color:var(--mint)}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{text-decoration:none;color:var(--mint)}.shell{display:grid;grid-template-columns:222px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column;gap:22px}.brand{font-size:29px;letter-spacing:-1.5px;font-weight:800;padding:0 10px}.brand span{color:var(--mint)}.section-label{color:var(--muted);font-size:11px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;margin:4px 10px 8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;border-color:transparent;padding:10px 12px;font-weight:550}.nav button.active{background:#1c3838;color:var(--mint);border-color:#345b59}.nav button span:first-child{width:21px;text-align:center;font-size:17px}.sidebar .bottom{margin-top:auto;padding:12px 9px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.main{min-width:0}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 30px}.mode{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;background:var(--blue);border-radius:50%;display:inline-block}.content{max-width:1330px;margin:auto;padding:26px 30px 35px}h1{font-size:clamp(26px,3.3vw,37px);margin:0 0 7px;letter-spacing:-1.1px;line-height:1.17}h2{font-size:20px;margin:0 0 7px;letter-spacing:-.3px}h3{font-size:16px;margin:0 0 7px}p{color:var(--muted);margin:4px 0 10px}.caption{color:var(--muted);font-size:12px}.eyebrow{font-size:11px;color:var(--mint);font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.primary{background:var(--mint);color:#08251e;border-color:var(--mint);font-weight:750;border-radius:10px;display:inline-block;padding:11px 16px;white-space:nowrap}.primary:hover{color:#08251e;background:#83edcf}.grid{display:grid;gap:12px}.components{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 22px}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.three{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.component{display:flex;flex-direction:column;gap:9px;align-items:start;text-align:left;width:100%}.component:hover{background:#1a2e40}.mark{color:var(--mint);background:#183441;border:1px solid #35576a;width:38px;height:38px;display:grid;place-items:center;font-size:22px;border-radius:10px}.metric{font-size:clamp(24px,2.6vw,35px);font-weight:750;letter-spacing:-.7px;overflow-wrap:anywhere;line-height:1.18}.smallmetric{font-size:22px;font-weight:700}.status{font-weight:650;font-size:13px}.warning{color:var(--amber)}.good{color:var(--mint)}.neutral{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.rule{border-top:1px solid var(--line);padding-top:11px;margin-top:11px}.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:17px 0}.arrow{color:var(--muted);font-size:24px}.rec{border-left:3px solid var(--mint);padding-left:12px;margin:14px 0 0}.rec p{color:var(--text);font-size:14px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tabs button{white-space:nowrap}.tabs button.active{background:#1c3838;border-color:#456e65;color:var(--mint);font-weight:650}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.toolbar button.active{color:var(--mint);border-color:var(--mint)}.chart{display:block;width:100%;height:auto;max-height:215px;margin-top:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.source{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.pill{border:1px solid var(--line);padding:4px 9px;border-radius:100px;font-size:12px;white-space:nowrap}.list{display:grid;gap:10px}.listitem{display:grid;grid-template-columns:minmax(110px,1fr) minmax(160px,2fr) auto;gap:12px;align-items:center}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}details{margin-top:12px;color:var(--muted);font-size:13px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}footer{margin-top:22px;font-size:12px;color:var(--muted)}.load{padding:20px;color:var(--muted)}.hidden{display:none}.error{color:var(--amber)}.sourcebox{background:#101d2c;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.spacer{flex:1}.linkbutton{background:transparent;color:var(--mint);border:1px solid var(--line);display:inline-block;border-radius:10px;padding:10px 14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 20px}.statrow>div{border-left:2px solid var(--line);padding-left:12px}
+@media(max-width:1100px){.components{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:static;padding:12px;gap:8px}.sidebar .bottom,.sidebar .section-label{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.topbar{padding:0 16px;height:52px}.content{padding:18px}.two,.three{grid-template-columns:1fr}.components{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:start;flex-direction:column}.listitem{grid-template-columns:1fr}.statrow{gap:8px}.metric{font-size:25px}}
+</style></head><body><div class="shell">
+<aside class="sidebar"><a href="/" class="brand">Health<span>Car</span>.</a><div><div class="section-label">Workspace</div><nav id="nav" class="nav" aria-label="Main navigation"></nav></div><div><div class="section-label">Presentation</div><div class="nav"><a class="linkbutton" href="/guided">▶ Guided demo</a><a class="linkbutton" href="/workflow">IoT workflow ↗</a></div></div><div class="bottom"><span class="dot"></span> Recorded research mode<br>Local · Read-only evidence</div></aside>
+<div class="main"><header class="topbar"><strong id="crumb">Overview</strong><div class="mode"><span class="dot"></span> Historical data · No live vehicle</div></header><main class="content" id="main" aria-live="polite"></main></div></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const add=(p,t,v,c)=>{const n=document.createElement(t);if(v!==undefined)n.textContent=String(v);if(c)n.className=c;p.append(n);return n};
+const defs={battery:{name:"Battery",icon:"▣",monitor:"Pack voltage",predict:"Battery degradation"},motor:{name:"Motor",icon:"⚙",monitor:"Bearing condition",predict:"Vibration forecast"},inverter:{name:"Inverter",icon:"ϟ",monitor:"On-state voltage",predict:"Future voltage"},thermal:{name:"Thermal",icon:"°",monitor:"Coolant temperature",predict:"Temperature forecast"},charging:{name:"Charging",icon:"↯",monitor:"Charging current",predict:"Session termination risk"}};
+const menus={overview:["◫","Overview"],monitor:["⌁","Monitoring"],predict:["↗","Predictions"],alerts:["!","Alerts"],assistant:["✦","AI assistant"],history:["≡","History"]};
+const p0=new URLSearchParams(location.search);
+let page=Object.hasOwn(menus,p0.get("page"))?p0.get("page"):"overview",component=Object.hasOwn(defs,p0.get("component"))?p0.get("component"):"battery",selection="example",historyMode="predict",epoch=0;
+const cache=new Map();
+async function api(url){if(!cache.has(url)){const task=fetch(url).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||"Evidence unavailable");return d});cache.set(url,task);task.catch(()=>cache.delete(url))}return cache.get(url)}
+const overview=()=>api("/api/overview");
+const getCase=(c,m,s="example")=>api("/api/component?component="+c+"&mode="+m+"&selection="+s);
+const fmt=n=>typeof n==="number"?n.toLocaleString("en-US"):"Unavailable";
+const finite=n=>typeof n==="number"&&Number.isFinite(n);
+const pretty=s=>String(s??"Unavailable").replaceAll("_"," ");
+const val=(v,u)=>v==null?"Unavailable":finite(v)?(u==="probability"?(v*100).toFixed(2)+"%":v.toLocaleString("en-US",{maximumFractionDigits:2})+({SOH_percent:"%",degC:" °C",V_source_recorded:" V",V:" V",A:" A",source_acceleration_RMS:" RMS"}[u]||(u?" "+pretty(u):""))):pretty(v);
+const actionNames={early_warning:"Review the warning",recommend_inspection:"Review for inspection",continue_monitoring:"Continue monitoring",request_observations:"Collect more valid data"};
+const signal=d=>!d.available?["No evidence","neutral"]:d.result.decision.notification?["Warning","warning"]:d.result.decision.review?["Review needed","warning"]:["No model flag","neutral"];
+function button(p,text,fn,cls){const b=add(p,"button",text,cls);b.type="button";b.onclick=fn;return b}
+function link(p,text,href,cls){const a=add(p,"a",text,cls);a.href=href;return a}
+function setPage(p,c=component){page=p;component=c;selection="example";history.replaceState(null,"","/?page="+p+"&component="+c);render()}
+function title(p,t,s,extra){const h=add(p,"div",undefined,"hero"),l=add(h,"div");add(l,"h1",t);add(l,"p",s);if(extra)extra(h)}
+function tabs(p){const t=add(p,"div",undefined,"tabs");for(const [c,d] of Object.entries(defs))button(t,d.name,()=>{component=c;render()},c===component?"active":"")}
+function evidence(p,d){const x=add(p,"details");add(x,"summary","Technical evidence & source");add(x,"pre",JSON.stringify({source:d.source,stream:d.stream,sequence:d.sequence,result:d.result,agent:d.agent,sensor:d.sensor},null,2))}
+function source(p,d){add(p,"p",d.description+" · "+d.stream+" · record "+d.sequence,"source")}
+function action(p,d){const a=add(p,"div",undefined,"rec");add(a,"div","RECOMMENDED ACTION","eyebrow");add(a,"h3",actionNames[d.agent.action]||pretty(d.agent.action));add(a,"p",d.agent.recommendation)}
+function download(name,obj){const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function chart(p,d){
+ const pts=d.points||[],r=d.result,o=r.observation,f=r.prediction,same=o.unit===f.unit;
+ const series=[{k:"forecast",name:d.mode==="predict"?"Model forecast at issue record":"Model output",color:"#5fe2bc"}];if(same)series.unshift({k:"observed",name:"Recorded observation",color:"#a9bdd3"});
+ const factor=f.unit==="probability"?100:1,all=pts.flatMap(x=>series.map(y=>x[y.k]).filter(finite).map(v=>v*factor));
+ if(!all.length){add(p,"p","Categorical result or no numerical history. See the assessment above.");return}
+ let lo=Math.min(...all),hi=Math.max(...all);if(hi===lo){lo-=Math.max(.001,Math.abs(lo)*.01);hi+=Math.max(.001,Math.abs(hi)*.01)}
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 620 200");svg.setAttribute("class","chart");svg.setAttribute("role","img");svg.setAttribute("aria-label","Model history by recorded sequence");p.append(svg);
+ function draw(t,attr,txt){const n=document.createElementNS(svg.namespaceURI,t);Object.entries(attr).forEach(([k,v])=>n.setAttribute(k,v));if(txt!==undefined)n.textContent=txt;svg.append(n)}
+ const a=pts[0].sequence,b=pts.at(-1).sequence;const px=x=>63+535*(x-a)/Math.max(1,b-a),py=y=>12+150*(hi-y)/(hi-lo);
+ for(let i=0;i<4;i++){const y=12+i*50;draw("line",{x1:63,y1:y,x2:598,y2:y,stroke:"#293c50"});draw("text",{x:56,y:y+4,fill:"#a4b6c9","font-size":11,"text-anchor":"end"},(hi-(hi-lo)*i/3).toPrecision(4))}
+ for(const s of series)for(const pt of pts){if(finite(pt[s.k]))draw("circle",{cx:px(pt.sequence),cy:py(pt[s.k]*factor),r:2.6,fill:s.color})}
+ draw("text",{x:63,y:187,fill:"#a4b6c9","font-size":11},a);draw("text",{x:598,y:187,fill:"#a4b6c9","font-size":11,"text-anchor":"end"},b);
+ const l=add(p,"div",undefined,"legend");for(const s of series){const t=add(l,"span");add(t,"i").style.background=s.color;t.append(document.createTextNode(s.name))}
+ add(p,"p","Recorded sequence · "+pretty(f.unit)+(d.mode==="predict"?" · Forecast shown at its issue record, not future ground truth.":"")+(same?"":" · Different observation units are not plotted together."),"caption");
+}
+function detailCard(p,d,compact=false){
+ const c=add(p,"section",undefined,"card");if(!d.available){add(c,"h2",d.label);add(c,"p",d.message);return c}
+ const r=d.result,o=r.observation,f=r.prediction,[status,style]=signal(d),head=add(c,"div",undefined,"row");add(head,"h2",d.label);add(head,"span",status,"pill "+style);source(c,d);
+ const pair=add(c,"div",undefined,"pair"),l=add(pair,"div");add(l,"div",d.mode==="predict"?"Recorded observation":"Observed value","caption");add(l,"div",val(o.value,o.unit),"metric");add(pair,"div","→","arrow");const right=add(pair,"div");add(right,"div",d.mode==="predict"?"Predicted value":"Model assessment","caption");add(right,"div",val(f.value,f.unit),"metric");
+ if(d.mode==="predict")add(c,"p","Forecast horizon: "+f.horizon+" "+pretty(f.horizon_unit),"caption");
+ if(finite(o.value)&&finite(f.value)&&o.unit===f.unit&&f.unit!=="probability"){
+ const diff=f.value-o.value,unit=o.unit==="SOH_percent"?"percentage points":pretty(o.unit);
+ add(c,"div",(d.mode==="predict"?"Predicted change: ":"Model output minus observation: ")+(diff>0?"+":"")+diff.toFixed(2)+" "+unit,"status "+style)}
+ if(r.event_probability?.definition)add(c,"p",r.event_probability.definition,"caption");
+ action(c,d);if(!compact){add(c,"div",undefined,"rule");add(c,"h3","Recorded history");chart(c,d);evidence(c,d);button(c,"Export this evidence",()=>download("healthcar-"+d.component+"-"+d.mode+".json",d))}
+ return c
+}
+function wait(p){return add(p,"div","Loading recorded evidence…","load card")}
+async function renderOverview(p,t){
+ title(p,"Vehicle component intelligence","Know what needs attention, what may change, and what to do next.",h=>link(h,"Start 60-second demo →","/guided","primary"));
+ add(p,"h2","Component systems");add(p,"p","Five independent research domains. Notifications are historical model signals, not current vehicle faults.","caption");
+ const g=add(p,"div",undefined,"grid components");const pending=wait(p);
+ const o=await overview();if(t!==epoch)return;pending.remove();
+ for(const [id,d] of Object.entries(defs)){const c=button(g,"",()=>setPage("monitor",id),"card component"),m=o.components[id];add(c,"div",d.icon,"mark");add(c,"h3",d.name);add(c,"div",fmt(m.notifications),"smallmetric "+(m.notifications?"warning":"neutral"));add(c,"div","Recorded notifications","caption");add(c,"div",d.monitor,"caption");add(c,"span","View component →","good status")}
+ const x=add(p,"div",undefined,"statrow");for(const [k,v] of [["Measurements",o.totals.received],["Model outputs",o.totals.results],["Source checks",o.gates+"/8"]]){const c=add(x,"div");add(c,"div",typeof v==="string"?v:fmt(v),"smallmetric");add(c,"div",k,"caption")}
+ add(p,"h2","Two ways HealthCar helps");const cases=add(p,"div",undefined,"grid two");
+ const loading=wait(cases);
+ const res=await Promise.allSettled([getCase("battery","monitor","warning"),getCase("thermal","predict")]);if(t!==epoch)return;loading.remove();
+ for(let i=0;i<res.length;i++){const r=res[i];if(r.status==="fulfilled"){const c=detailCard(cases,r.value,true);button(c,i===0?"Explore monitoring →":"Explore forecasts →",()=>setPage(i===0?"monitor":"predict",i===0?"battery":"thermal"))}else{add(cases,"p","Example unavailable: "+r.reason.message,"card error")}}
+}
+async function renderComponent(p,t){
+ const mode=page,other=mode==="monitor"?"predict":"monitor";
+ title(p,mode==="monitor"?"Component monitoring":"Component predictions",mode==="monitor"?"Compare recorded behavior with the model's current assessment.":"See what the recorded model predicts and the corresponding advisory.");
+ tabs(p);const bar=add(p,"div",undefined,"toolbar");button(bar,"Example",()=>{selection="example";render()},selection==="example"?"active":"");button(bar,"Warning / review example",()=>{selection="warning";render()},selection==="warning"?"active":"");button(bar,mode==="monitor"?"View prediction →":"View monitoring →",()=>setPage(other));
+ const loading=wait(p);const d=await getCase(component,mode,selection);if(t!==epoch)return;loading.remove();detailCard(p,d);if(selection==="warning"&&d.available&&!d.result.decision.notification&&!d.result.decision.review)add(p,"p","No flagged available record was found for this mode. Showing an available example.","caption");
+ add(p,"p","Monitoring and prediction can use different assets and targets; switching modes does not continue the same physical vehicle timeline.","sourcebox caption")
+}
+async function renderAlerts(p,t){
+ title(p,"Alerts & review queue","Examples of recorded model notifications and review flags — not a live incident queue.");
+ const o=await overview();if(t!==epoch)return;const g=add(p,"div",undefined,"grid components");
+ for(const [id,d] of Object.entries(defs)){const c=button(g,"",()=>{component=id;render()},"card component");add(c,"h3",d.name);add(c,"div",fmt(o.components[id].notifications),"smallmetric warning");add(c,"div","Historical notifications","caption");if(component===id)c.style.borderColor="var(--mint)"}
+ const l=wait(p),results=await Promise.allSettled(["monitor","predict"].map(m=>getCase(component,m,"warning")));if(t!==epoch)return;l.remove();add(p,"h2",defs[component].name+" — selected warning examples");const grid=add(p,"div",undefined,"grid two");let shown=0;
+ for(const r of results){if(r.status==="fulfilled"&&r.value.available&&(r.value.result.decision.notification||r.value.result.decision.review)){detailCard(grid,r.value,true);shown++}else if(r.status==="rejected"){add(grid,"p",r.reason.message,"card error");shown++}}
+ if(!shown)add(grid,"p","No flagged available example in these two assessment modes.","card");
+ add(p,"p","Counts cover full historical sources; the cards show at most one selected example per mode, not every warning.","caption")
+}
+async function renderAssistant(p,t){
+ title(p,"AI maintenance assistant","Evidence-based recommendations from the deterministic contextual agent. It is not an LLM and does not control a vehicle.");tabs(p);
+ const g=add(p,"div",undefined,"grid two"),w=wait(g);
+ const res=await Promise.allSettled([getCase(component,"monitor","warning"),getCase(component,"predict"),api("/api/evidence")]);if(t!==epoch)return;w.remove();
+ for(let i=0;i<2;i++){if(res[i].status==="fulfilled")detailCard(g,res[i].value,true);else add(g,"p",res[i].reason.message,"card error")}
+ add(p,"h2","Human approval history");if(res[2].status==="rejected"){add(p,"p",res[2].reason.message,"error");return}
+ const data=res[2].value;add(p,"p","Separate recorded Paderborn motor test · simulated tickets only.");
+ const tickets=add(p,"div",undefined,"grid two");
+ for(const r of data.events.flatMap(e=>e.requests)){const c=add(tickets,"div",undefined,"card");add(c,"div","SIMULATED REQUEST · HIGH ACTION RISK","eyebrow");add(c,"h2",r.decision==="approve"?"Approved":r.decision==="reject"?"Rejected":"Pending",r.executed?"good":"warning");add(c,"p",r.reason||r.message);add(c,"strong",r.executed?"Stored execution / acknowledged":"Not executed");add(c,"p","Request "+r.id.slice(0,12),"caption")}
+ link(p,"Open MQTT and approval evidence →","/workflow","linkbutton")
+}
+async function renderHistory(p,t){
+ title(p,"History & evidence","Inspect a bounded historical sequence for one source, task and prediction horizon.");tabs(p);const b=add(p,"div",undefined,"toolbar");for(const m of ["monitor","predict"])button(b,m==="monitor"?"Monitoring":"Predictions",()=>{historyMode=m;render()},historyMode===m?"active":"");
+ const w=wait(p);const d=await getCase(component,historyMode);if(t!==epoch)return;w.remove();if(!d.available){add(p,"p",d.message,"card");return}
+ const c=add(p,"section",undefined,"card");add(c,"h2",d.label);source(c,d);chart(c,d);const tw=add(c,"div",undefined,"tablewrap"),table=add(tw,"table"),head=add(table,"thead"),hr=add(head,"tr");for(const v of ["Source record","Observation","Model output","Model signal","Agent action"])add(hr,"th",v);const body=add(table,"tbody");
+ for(const r of [...d.points].reverse()){const tr=add(body,"tr");for(const v of [r.sequence,val(r.observed,d.result.observation.unit),val(r.forecast,d.result.prediction.unit),r.signal??"Not recorded here",r.action?pretty(r.action):"Not recorded here"])add(tr,"td",v)}
+ button(c,"Export selected history (JSON)",()=>download("healthcar-history-"+component+"-"+historyMode+".json",d));add(c,"p","Up to 60 records from the same stream, task and horizon; not the entire dataset.","caption")
+}
+async function render(){const t=++epoch,p=$("main");p.replaceChildren();$("crumb").textContent=menus[page][1];const nav=$("nav");nav.replaceChildren();for(const [id,[icon,name]] of Object.entries(menus)){const b=button(nav,"",()=>setPage(id),id===page?"active":"");add(b,"span",icon);add(b,"span",name);if(id===page)b.setAttribute("aria-current","page")}
+ try{if(page==="overview")await renderOverview(p,t);else if(page==="monitor"||page==="predict")await renderComponent(p,t);else if(page==="alerts")await renderAlerts(p,t);else if(page==="assistant")await renderAssistant(p,t);else await renderHistory(p,t)}catch(e){if(t===epoch)add(p,"p","Unable to load evidence: "+e.message,"card error")}
+ if(t===epoch)add(p,"footer","HealthCar research prototype · Recorded historical measurements from separate assets · Advisory use only · No confirmed physical fault diagnosis, new inference or vehicle control.")
+}
+render();
+</script></body></html>
