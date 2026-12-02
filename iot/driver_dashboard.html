@@ -53,12 +53,12 @@ function metric(parent,s,label,isBattery){
  const c=add(parent,"div",undefined,"panel metric");add(c,"div",label,"eyebrow");
  add(c,"strong",fresh(s)?fmt(s.value,s.unit):"—");
  if(!fresh(s)){add(c,"p","No fresh measurement");return;}
- if(isBattery){const track=add(c,"div",undefined,"track"),bar=add(track,"span");bar.style.width=Math.max(0,Math.min(100,s.value))+"%";if(s.assessment?.status==="target_below")bar.className="warn";}
+ if(isBattery){const track=add(c,"div",undefined,"track"),bar=add(track,"span");bar.style.width=Math.max(0,Math.min(100,s.value))+"%";if(s.assessment?.status==="target_below")bar.className="warn";else if(!s.assessment||s.assessment.status==="unconfigured")bar.style.background="var(--muted)";}
  const a=s.assessment;add(c,"p",a?.status==="target_below"?"Below charge target":a?.status==="within_target"?"Meets charge target":a?.status==="warning"?"Outside configured range":a?.status==="forecast_warning"?"Predicted deviation":a?.status==="within_range"?"Within configured range":"No applicable advisory limit",activeStatuses.has(a?.status)?"amber":"small");
 }
 function render(){
  const assets=data.assets||[],sel=$("source");
- if(!assets.some(a=>key(a)===assetKey))assetKey=assets.length?key(assets[0]):"";
+ if(!assets.some(a=>key(a)===assetKey)){const initial=assets.find(a=>a.asset==="bench-healthcar"&&a.mode==="bench")||assets[0];assetKey=initial?key(initial):"";}
  const options=assets.map(key);if(JSON.stringify(Array.from(sel.options).map(o=>o.value))!==JSON.stringify(options)){sel.replaceChildren();for(const a of assets){const o=add(sel,"option",a.asset+" · "+(a.mode==="bench"?"Simulation":a.mode==="replay"?"Historical":"Gateway"));o.value=key(a);}}
  if(assetKey)sel.value=assetKey;sel.disabled=!online||assets.length<2;
  const a=selected(),signals=a?.signals||[],current=signals.filter(fresh),warnings=current.filter(s=>activeStatuses.has(s.assessment?.status)).sort((x,y)=>rank(x.assessment.status)-rank(y.assessment.status));
@@ -70,6 +70,7 @@ function render(){
  if(!online||!current.length){status.textContent="Data unavailable";headline.textContent="Vehicle status unknown";summary.textContent="Fresh measurements are required.";title.textContent="Check connection when parked";advice.textContent="HealthCar cannot assess the vehicle without current data.";}
  else if(warnings.length){status.className="pill warn";status.textContent=warnings.length+" current "+(warnings.length===1?"advisory":"advisories");headline.textContent="Attention recommended";summary.textContent=warnings.map(s=>names[s.component]).filter((v,i,a)=>a.indexOf(v)===i).join(" · ")+" — review when parked.";const rec=recommendation(warnings[0]);title.textContent=rec[0];advice.textContent=rec[1];}
  else if(unverified.length){status.className="pill warn";status.textContent="Previous advisories";headline.textContent="Status needs review";summary.textContent="Previous open events require fresh evidence to resolve.";title.textContent="Review alerts when parked";advice.textContent="Some earlier advisories cannot currently be reassessed.";}
+ else if(pending===current.length){status.className="pill neutral";status.textContent="Advisory limits not configured";headline.textContent="Receiving measurements";summary.textContent="No configured limits for these readings. Vehicle health is unknown.";title.textContent="Set up vehicle profile when parked";advice.textContent="Monitoring works, but recommendations require verified vehicle-specific settings.";}
  else{status.className="pill neutral";status.textContent="No current configured alerts";headline.textContent="Monitoring active";summary.textContent="No configured advisory is triggered on fresh readings. This is not a health or safety clearance.";title.textContent="Continue monitoring";advice.textContent="Review detailed data when parked if you need more information.";}
  $("advice-note").textContent=(pending?pending+" fresh signals without applicable limits · ":"")+"Advisory only · Not a safety system";
  const m=$("metrics");m.replaceChildren();metric(m,signals.find(s=>s.channel==="battery_soc_pct"),"Battery charge",true);metric(m,signals.find(s=>s.channel==="coolant_temp_c"),"Coolant temperature",false);
