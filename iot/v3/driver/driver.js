@@ -130,6 +130,54 @@ async function refresh() {
   refreshTimer = setTimeout(refresh, 3500);
 }
 
+
+let researchVersion = 0;
+let researchTimer;
+const researchLabels = {bmw:"BMW pack voltage",nasa:"NASA battery SOH",paderborn:"Paderborn bearing condition",pronostia:"PRONOSTIA vibration",igbt:"NASA IGBT",thermal_grid:"CUPRA Born thermal",charging_grid:"Charging current",session_risk:"Charging session code"};
+
+async function refreshResearch() {
+  clearTimeout(researchTimer);
+  const version = ++researchVersion;
+  const list = el("research-results");
+  if (portable) {
+    el("research-status").textContent = "Historical runtime requires the local server. The recorded walkthrough above remains available.";
+    return;
+  }
+  try {
+    const data = await read("/api/research");
+    if (version !== researchVersion || activeView !== "demo") return;
+    list.replaceChildren();
+    if (!data.enabled) {
+      el("research-status").textContent = "No historical runtime configured. Start HealthCar with a dedicated research directory to see computed results.";
+    } else if (!data.sources?.length) {
+      el("research-status").textContent = "Waiting for historical worker output.";
+    } else {
+      el("research-status").textContent = "Historical runtime output · separate assets, not live vehicle readings.";
+      for (const source of data.sources) {
+        const name = researchLabels[source.source] || source.source;
+        const counts = Number.isInteger(source.results) ? " · " + source.results + " results · " + source.notifications + " model notification flags" : "";
+        item(list, name, String(source.status) + counts);
+        const recent = source.alerts?.[0] || source.recent?.[0];
+        if (!recent) continue;
+        const result = recent.result || {};
+        const agent = recent.agent || {};
+        const details = [];
+        if (result.status) details.push("Result: " + result.status);
+        if (result.observation?.value != null) details.push("Observation: " + result.observation.value + " " + (result.observation.unit || ""));
+        if (result.decision?.notification === true) details.push("Model notification flag");
+        if (agent.action) details.push("Agent: " + String(agent.action).replaceAll("_", " "));
+        if (agent.recommendation) details.push(agent.recommendation);
+        item(list, "Historical sample " + recent.sequence, details.join(" · ") || "No additional evidence fields available.");
+      }
+    }
+  } catch {
+    if (version !== researchVersion || activeView !== "demo") return;
+    list.replaceChildren();
+    el("research-status").textContent = "Historical runtime unavailable. No model or agent result can be inferred.";
+  }
+  researchTimer = setTimeout(refreshResearch, 5000);
+}
+
 function route() {
   activeView = location.hash === "#demo" || portable ? "demo" : "drive";
   ["drive", "demo"].forEach((name) => {
@@ -137,19 +185,24 @@ function route() {
     if (name === activeView) el(name + "-link").setAttribute("aria-current", "page");
     else el(name + "-link").removeAttribute("aria-current");
   });
-  if (activeView === "drive") refresh();
+  if (activeView === "drive") { clearTimeout(researchTimer); ++researchVersion; refresh(); }
   else {
     clearTimeout(refreshTimer);
     ++updateVersion;
     renderReplay();
+    refreshResearch();
   }
 }
 
+el("research-refresh").addEventListener("click", refreshResearch);
 el("sources").addEventListener("change", (event) => { selected = event.target.value; refresh(); });
 el("advance").addEventListener("click", () => { step = step === replay.length ? 1 : step + 1; renderReplay(); });
 el("reset").addEventListener("click", () => { step = 0; renderReplay(); el("advance").focus(); });
 if (portable) {
   el("drive-link").hidden = true;
+  document.querySelector(".service-link").hidden = true;
+  el("research-refresh").hidden = true;
+  el("research-panel").querySelector("footer").hidden = true;
   document.querySelector(".brand").href = "#demo";
 }
 window.addEventListener("hashchange", route);
