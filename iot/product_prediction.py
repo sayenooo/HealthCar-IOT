@@ -36,7 +36,7 @@ def evaluate(points, lo, hi, *, stale=False, mode="bench"):
     if any(not math.isfinite(g) or g<=0 for g in gaps): return result("irregular_sampling")
     # Determine recent cadence, then use only the contiguous recent segment.
     dt=median(gaps[-8:])
-    if not 0.5<=dt<=15: return result("unsupported_cadence")
+    if not 1<=dt<=15: return result("unsupported_cadence")
     start=len(points)-1
     while start>0 and abs(gaps[start-1]-dt)<=dt*.15: start-=1
     points=points[start:]
