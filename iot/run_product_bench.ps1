@@ -4,7 +4,8 @@ param(
     [string]$Python = (Join-Path $HOME "Documents/HealthCar-IOT/.venv-iot/Scripts/python.exe"),
     [int]$Port = 8508,
     [string]$Packages = (Join-Path $HOME "Downloads"),
-    [switch]$OriginalMotor
+    [switch]$OriginalMotor,
+    [switch]$OriginalAll
 )
 $ErrorActionPreference = "Stop"
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -15,7 +16,13 @@ $env:HEALTHCAR_PILOT_TOKEN = [Guid]::NewGuid().ToString("N")
 $db = Join-Path $env:TEMP ("healthcar-product-" + [Guid]::NewGuid().ToString("N") + ".sqlite3")
 $profile = Join-Path $Root "iot/product_bench_profiles.json"
 $research = Join-Path $env:TEMP ("healthcar-product-research-" + [Guid]::NewGuid().ToString("N"))
-if ($OriginalMotor) {
+if ($OriginalAll) {
+    $registry = Get-Content (Join-Path $Root "components/research_packages.json") -Raw | ConvertFrom-Json
+    foreach ($entry in $registry.packages.PSObject.Properties) {
+        $file = Join-Path $Packages $entry.Value.file
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Original archive missing: $file" }
+    }
+} elseif ($OriginalMotor) {
     $registry = Get-Content (Join-Path $Root "components/research_packages.json") -Raw | ConvertFrom-Json
     $archive = Join-Path $Packages $registry.packages.motor.file
     if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Original motor archive missing: $archive" }
@@ -54,7 +61,10 @@ try {
     Write-Host "Website: $url/"
     Write-Host "Database: $db"
     Write-Host "Research directory: $research"
-    if ($OriginalMotor) {
+    if ($OriginalAll) {
+        $researchArgs = '-m iot.product_research_all --packages "' + $Packages + '" --work-dir "' + $research + '"'
+        Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
+    } elseif ($OriginalMotor) {
         $researchArgs = '-m iot.product_research --source paderborn --archive "' + $archive + '" --work-dir "' + $research + '" --limit 30 --delay 0.5'
         Start-Process -FilePath $Python -WorkingDirectory $Root -ArgumentList $researchArgs
     }
