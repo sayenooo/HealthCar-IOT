@@ -15,9 +15,11 @@ class GatewayOnlyTests(unittest.TestCase):
     def test_gateway_only_and_persistence(self):
         with tempfile.TemporaryDirectory() as root:
             db=Path(root)/"vehicle.sqlite3"
-            with socket.socket() as sock:
-                sock.bind(("127.0.0.1",0))
-                port=sock.getsockname()[1]
+            def free_port():
+                with socket.socket() as sock:
+                    sock.bind(("127.0.0.1",0))
+                    return sock.getsockname()[1]
+            port=free_port()
             base=f"http://127.0.0.1:{port}"
             token="fixture-token-not-for-deployment-0001"
             env=dict(os.environ,HEALTHCAR_PILOT_TOKEN=token,HEALTHCAR_OPERATOR_TOKEN="")
@@ -60,6 +62,8 @@ class GatewayOnlyTests(unittest.TestCase):
                 self.assertFalse(post(packet)["stored"])
                 self.assertEqual(state()["assets"][0]["count"],1)
             finally: stop(proc)
+            port=free_port()
+            base=f"http://127.0.0.1:{port}"
             proc=start()
             try:
                 restored=ready(proc)
