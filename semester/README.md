@@ -2,7 +2,7 @@
 
 ## Defense materials
 
-Open the [three-minute defense guide](defense/README.md) for the three-slide PowerPoint, timed walkthrough and Blender project.
+Open the [three-minute defense guide](defense/README.md) for the three-slide PowerPoint, timed walkthrough, approved sketch publication status and historical cinematic assets.
 
 ## Academic submission
 
