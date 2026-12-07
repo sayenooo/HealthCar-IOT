@@ -42,7 +42,7 @@ On Windows, with Docker Desktop running, the existing prepared `.venv-iot` envir
 powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.ps1
 ```
 
-Open http://127.0.0.1:8514/v3/#research and expand **Paderborn**. This launcher runs the existing bounded historical course acceptance and shows actual model outputs, agent evidence, receiver-stage receipt counts and final verification flags in HealthCar 3.0. It does not route laboratory data into the synthetic vehicle overview. The operator approval is an automated test fixture in this mode; manual review is a separate local rehearsal.
+Open http://127.0.0.1:8514/v3/#research and expand **Paderborn**. This launcher runs the existing bounded historical course acceptance and shows actual model outputs, agent evidence, receiver-stage receipt counts and final verification flags in HealthCar 3.0. It does not route laboratory data into the synthetic vehicle overview. The operator approval is an automated test fixture in this mode. To run human review in the cockpit instead, add `-Manual` to the command and open http://127.0.0.1:8514/v3/review/ after the manual receiver is ready. Use the private review token printed in the terminal.
 
 The new combined launcher and UI projection require fresh validation before release; the original bounded course runner passed separately on 30 November. The official classroom broker contract remains unverified. See [defense live guide](iot/DEFENSE_LIVE.md).
 
@@ -97,6 +97,16 @@ These are reproduction and coverage counts, not model accuracy. The historical f
 Selected held-out findings include NASA battery +1-cycle MAE of 0.469 percentage points versus 0.566 for persistence, thermal +120 s MAE of 0.602 °C versus 0.914 °C, and charging session-risk ROC-AUC of 0.804. Some models underperform their baselines; see the full evaluation for limitations.
 
 [Historical acceptance report](iot/FULL_ACCEPTANCE_2026-11-28.md) · [Held-out evaluation](iot/COURSE_EVALUATION.md) · [Cockpit test report](iot/HEALTHCAR_V3_TEST_REPORT.md)
+
+### Verified candidate CI — 7 December 2026
+
+All three workflows passed at [candidate revision 8c82be5](https://github.com/sayenooo/HealthCar-IOT/commit/8c82be55ef07456115d71987e1576dbe7791c3c5):
+
+- [IoT smoke tests](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455773).
+- [Research integrity checks](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455687).
+- [Chromium browser acceptance: 10/10](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455759), including manual review, authentication, persistence and screenshot capture.
+
+Five real cockpit screenshots are available in the browser run's `healthcar-cockpit-screenshots` artifact (expires 21 December 2026). They show the synthetic cockpit and research library, not an archive-backed live run. Browser acceptance uses isolated fixtures; the integrated archive-backed Windows rehearsal is still required.
 
 ## 5. Course submission and demonstration
 
