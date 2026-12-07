@@ -54,5 +54,42 @@ class DefenseReviewTests(unittest.TestCase):
             self.assertEqual(dispatch.call_args.kwargs, {"host": "127.0.0.1", "port": 1884})
 
 
+    def test_real_receiver_database_rejects_override_and_unapproved_execution(self):
+        from contextlib import closing
+        from iot.course_loop import open_db, init_receiver, receive, messages, message, topic
+        from iot.course_approval import requests, execution_payload
+        from iot.agent import decide_context
+        from test_course_loop import fixture
+        run = "fixture"
+        with closing(open_db(self.target)) as db:
+            init_receiver(db)
+            result = fixture()
+            for seq in (1, 2):
+                for msg in messages(result, decide_context(result), run_id=run,
+                                    stream_id="s", sequence=seq):
+                    receive(db, run, topic(run, msg["stage"]), msg)
+            entries = list(requests(db, run))
+        self.assertEqual(len(entries), 2)
+        for entry, decision in zip(entries, ("approve", "reject")):
+            payload = {"operation": "review", "run_id": run,
+                       "action_id": entry["proposal"]["action_id"], "decision": decision,
+                       "operator": "student", "reason": "reviewed test evidence"}
+            self.assertEqual(operate(self.root, payload, 1883), {"recorded": True})
+            with self.assertRaises(ValueError):
+                operate(self.root, payload, 1883)
+        with closing(open_db(self.target)) as db:
+            approved, rejected = list(requests(db, run))
+            def execute(entry):
+                msg = message(run, entry["event_id"], "approved_action",
+                              execution_payload(entry["review"]))
+                return receive(db, run, topic(run, "approved_action"), msg)
+            with self.assertRaises(ValueError):
+                execute(rejected)
+            self.assertEqual(execute(approved), execute(approved))
+            self.assertEqual([r["review"]["executed"] for r in requests(db, run)], [1, 0])
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM course_receipts WHERE stage='approved_action'").fetchone()[0], 1)
+        self.assertEqual(operate(self.root, {"operation": "dispatch", "run_id": run}, 1883),
+                         {"acknowledged": 0})
+
 if __name__ == "__main__":
     unittest.main()
