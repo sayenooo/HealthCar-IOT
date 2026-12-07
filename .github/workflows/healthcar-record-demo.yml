@@ -1,0 +1,111 @@
+name: HealthCar browser demo video
+on:
+  push:
+    branches: [demo/healthcar-browser-video-20261207]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install capture dependencies
+        run: |
+          python -m pip install -r iot/requirements.txt playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Record actual browser interactions
+        run: |
+          cat > record_demo.py <<'PY'
+          import os, sys, subprocess, tempfile, time, json, html
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+          sys.path.insert(0, str(Path("iot/v3/tests").resolve()))
+          from test_browser import local_server, HEADINGS
+          out=Path("artifacts"); out.mkdir(exist_ok=True)
+          tmp=Path(tempfile.mkdtemp())
+          segments=[
+          (20,"HealthCar is an electric vehicle monitoring and predictive maintenance research prototype. The overview brings the battery, motor, inverter, thermal and charging systems together. This product demonstration uses explicitly labelled synthetic telemetry, not measurements from a connected car."),
+          (22,"The digital twin makes each component easy to explore. Select a hotspot to see its latest measurement, then open the corresponding monitoring page. The five systems have separate signals and are not assumed to share a single physical research asset."),
+          (24,"On the battery and charging pages, the user can inspect measurements over time, choose a signal and change the time window. The road drive and fast charge scenarios demonstrate how the same interface behaves under different operating conditions. Measurements can also be exported as C S V."),
+          (24,"The predictions workspace displays short horizon estimates and comparisons with a persistence baseline. These experimental synthetic telemetry estimates are distinct from the independently evaluated historical research models. The interface shows the available evidence instead of claiming a prediction for every signal."),
+          (25,"The HealthCar assistant uses a deterministic contextual policy. It explains the current measurements, configured advisory rules, and recent changes. For example, a low charge level recommends charging rather than diagnosing a battery fault. Advisory history records the corresponding episodes and lets the user inspect their context."),
+          (25,"The original research library contains eight historical feeds across the five component domains. Historical datasets serve as virtual sensors in the separate M Q T T pipeline. The library reports held out model results, comparisons, and limitations, including the Paderborn laboratory bearing classification experiment."),
+          (24,"Here is the documented Windows acceptance evidence from December seventh. Thirty historical inputs generated thirty model results and thirty agent decisions. Two simulated inspection requests were recorded. The local operator approved one and rejected the other. Only the approved action was executed and acknowledged by the M Q T T receiver."),
+          (16,"HealthCar integrates monitoring, predictive models, M Q T T communication, contextual decisions and human oversight. The documented local rehearsal passed eight evidence checks. Classroom broker compatibility and physical vehicle validation remain open. Thank you.")]
+          def run(*cmd): subprocess.run(cmd,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+          def goto(page, slug):
+              page.locator(f'nav a[href="#{slug}"]').first.click()
+              expect(page.locator("h1")).to_have_text(HEADINGS[slug])
+          def pause(page,ms=1000): page.wait_for_timeout(ms)
+          def click(page, locator):
+              b=locator.bounding_box()
+              if b: page.mouse.move(b["x"]+b["width"]/2,b["y"]+b["height"]/2,steps=12)
+              pause(page,200); locator.click(); pause(page,900)
+          def actions(page,i):
+              if i==0:
+                  page.mouse.move(800,410,steps=20);pause(page,3800)
+              elif i==1:
+                  goto(page,"twin")
+                  for name in ["Battery","Motor","Inverter","Thermal","Charging"]:
+                      click(page,page.get_by_role("button",name=name+" hotspot"))
+              elif i==2:
+                  goto(page,"battery");pause(page,1800)
+                  page.get_by_label("Active source").select_option("bench/bench-fast-charge");pause(page,1400)
+                  goto(page,"charging");page.get_by_label("Signal",exact=True).select_option("charging_power_kw");pause(page,1000)
+                  page.get_by_label("Time window").select_option("30");pause(page,1500)
+              elif i==3:
+                  goto(page,"predictions");pause(page,2200)
+                  page.get_by_label("System").select_option("thermal");pause(page,1400)
+                  page.get_by_label("System").select_option("all");pause(page,1500)
+              elif i==4:
+                  goto(page,"assistant");click(page,page.get_by_role("button",name="Review battery"));click(page,page.get_by_role("button",name="Review thermal"))
+                  goto(page,"alerts");pause(page,1800)
+                  row=page.locator(".advisory-row summary").first
+                  if row.count(): click(page,row)
+              elif i==5:
+                  goto(page,"research");click(page,page.locator('details[data-source="paderborn"] summary'))
+                  pause(page,2400)
+              elif i==6:
+                  report=Path("iot/DEFENSE_ACCEPTANCE_2026-12-07.md").read_text()
+                  data=json.loads(report.split("```json",1)[1].split("```",1)[0])
+                  rows=[("Historical measurements",data["counts"]["received"]),("Model results",data["counts"]["results"]),("Model notifications",data["counts"]["notifications"]),("Agent decisions",data["receipts"]["decision"]),("MQTT action receipts",data["receipts"]["action"]),("Approval requests",data["receipts"]["approval_request"]),("Approved actions executed",data["receipts"]["approved_action"]),("Recorded evidence checks",str(sum(data["checks"].values()))+"/"+str(len(data["checks"])))]
+                  page.set_content('<html><body style="background:#0c1420;color:#e9f3ff;font:24px Arial;padding:65px 95px"><div style="color:#90c6ff;font-size:20px;letter-spacing:3px">HEALTHCAR · PUBLISHED ACCEPTANCE EVIDENCE</div><h1 style="font-size:42px">Historical MQTT & human oversight</h1><p>Student-reported Windows manual run · 7 December 2026</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px">'+''.join(f'<div style="padding:24px;border:1px solid #344861;background:#152437;border-radius:13px"><div style="font-size:19px">{html.escape(k)}</div><div style="font-size:48px;color:#a5dbff;margin-top:12px">{v}</div></div>' for k,v in rows)+'</div><p style="font-size:18px;margin-top:35px;color:#bdcadd">Recorded evidence, not a live replay in this video. One rejected action remained unexecuted.</p><p style="font-size:16px;color:#93a5bd">Source: iot/DEFENSE_ACCEPTANCE_2026-12-07.md · Classroom contract not verified</p></body></html>')
+                  pause(page,5000)
+              else:
+                  goto(page,"overview");pause(page,3500)
+          with local_server() as (base,_), sync_playwright() as p:
+              browser=p.chromium.launch(args=["--disable-gpu"])
+              for i,(duration,narration) in enumerate(segments):
+                  context=browser.new_context(viewport={"width":1600,"height":900},record_video_dir=str(tmp),record_video_size={"width":1600,"height":900})
+                  page=context.new_page()
+                  page.add_init_script("""document.addEventListener('DOMContentLoaded',()=>{let e=document.createElement('div');e.style='position:fixed;width:18px;height:18px;border:2px solid #a6d5ff;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 8px #4a9fea';document.body.append(e);document.addEventListener('mousemove',v=>{e.style.left=v.clientX+'px';e.style.top=v.clientY+'px'});});""")
+                  page.goto(base+"/v3/");expect(page.get_by_label("Active source")).to_have_value("bench/bench-healthcar")
+                  pause(page,700)
+                  actions(page,i)
+                  pause(page,1000)
+                  v=page.video
+                  context.close()
+                  path=v.path()
+                  wav=tmp/f"{i}.wav"
+                  run("espeak-ng","-v","en-us","-s","155","-w",str(wav),narration)
+                  segment=tmp/f"{i}.mp4"
+                  run("ffmpeg","-y","-i",str(path),"-i",str(wav),"-vf",f"fps=15,tpad=stop_mode=clone:stop_duration={duration},trim=duration={duration},setpts=PTS-STARTPTS","-af","apad","-t",str(duration),"-c:v","libx264","-preset","ultrafast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-ar","48000","-ac","2",str(segment))
+                  print("Captured scene",i,flush=True)
+              browser.close()
+          concat=tmp/"concat.txt";concat.write_text("".join("file '"+str(tmp/f"{i}.mp4")+"'\n" for i in range(len(segments))))
+          run("ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(out/"HealthCar_3_Actual_Browser_Demo.mp4"))
+          
+          PY
+          python record_demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: healthcar-browser-demo
+          path: artifacts/HealthCar_3_Actual_Browser_Demo.mp4
+          if-no-files-found: error
+          retention-days: 14
