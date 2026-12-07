@@ -33,6 +33,19 @@ Cross-platform alternative (from the repository root): `python -m iot.v3.launch`
 
 These are local addresses, not public hosted links. Stop the server with Ctrl+C. See the [full setup guide](iot/HEALTHCAR_V3.md).
 
+
+### Real historical MQTT demonstration (candidate release)
+
+On Windows, with Docker Desktop running, the existing prepared `.venv-iot` environment and the authorized original Motor ZIP in Downloads:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.ps1
+```
+
+Open http://127.0.0.1:8514/v3/#research and expand **Paderborn**. This launcher runs the existing bounded historical course acceptance and shows actual model outputs, agent evidence, receiver-stage receipt counts and final verification flags in HealthCar 3.0. It does not route laboratory data into the synthetic vehicle overview. The operator approval is an automated test fixture in this mode; manual review is a separate local rehearsal.
+
+The new combined launcher and UI projection require fresh validation before release; the original bounded course runner passed separately on 30 November. The official classroom broker contract remains unverified. See [defense live guide](iot/DEFENSE_LIVE.md).
+
 ## 2. Current product
 
 The cockpit presents a vehicle cutaway with interactive component hotspots and a consistent interface for all five EV domains.
