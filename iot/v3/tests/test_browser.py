@@ -31,7 +31,7 @@ GATEWAY_TOKEN = "test-gateway-token-for-isolated-browser-acceptance"
 
 
 @contextmanager
-def local_server(*args):
+def local_server(*args, review_token=""):
     with socket.socket() as reservation, tempfile.TemporaryDirectory() as root:
         reservation.bind(("127.0.0.1", 0))
         port = reservation.getsockname()[1]
@@ -40,7 +40,8 @@ def local_server(*args):
         log = Path(root) / "server.log"
         isolated_db = ["--db", str(Path(root) / "gateway.sqlite3")] if "gateway" in args else []
         env = dict(os.environ, HEALTHCAR_PILOT_TOKEN=GATEWAY_TOKEN, HEALTHCAR_OPERATOR_TOKEN="",
-                   TEMP=root, TMP=root, TMPDIR=root)
+                   TEMP=root, TMP=root, TMPDIR=root,
+                   HEALTHCAR_DEFENSE_REVIEW_TOKEN=review_token, HEALTHCAR_DEFENSE_BROKER_PORT="1883")
         with log.open("wb") as output:
             process = subprocess.Popen(
                 [sys.executable, "-m", "iot.v3.launch", "--port", str(port), "--no-browser", *isolated_db, *args],
@@ -284,6 +285,57 @@ class CockpitAcceptance(unittest.TestCase):
             self.go(page, "sources")
             expect(page.get_by_text("Physical connectivity is unverified.", exact=False)).to_be_visible()
             expect(page.locator(".source-row")).to_have_count(1)
+
+    def test_manual_review_browser_and_authentication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            research_fixture(root)
+            work = root / "paderborn"
+            (root / "paderborn.json").write_text(json.dumps(
+                {"kind": "course_mqtt", "status": "manual_ready"}))
+            (work / "course-summary.json").write_text(json.dumps({
+                "status": "manual_ready", "run_id": "browser-fixture",
+                "automated_approval_test": False, "live_ack_before_replay_end": True,
+                "inference_restart_parity": True, "delivery_retry_parity": True}))
+            from contextlib import closing
+            with closing(sqlite3.connect(work / "course-receiver.sqlite3")) as db, db:
+                db.execute("CREATE TABLE course_receipts (message_id TEXT, run_id TEXT, event_id TEXT, stage TEXT, body TEXT)")
+                db.execute("""CREATE TABLE course_approvals (action_id TEXT PRIMARY KEY,
+                    run_id TEXT, event_id TEXT, decision TEXT, operator TEXT, reason TEXT,
+                    decided_at TEXT, executed INTEGER DEFAULT 0)""")
+                for i in range(2):
+                    body = json.dumps({"payload": {"action_id": str(i), "tool": "simulate_maintenance_ticket",
+                                                   "risk": "HIGH", "message": "Browser fixture request " + str(i)}})
+                    db.execute("INSERT INTO course_receipts VALUES (?,?,?,?,?)",
+                               (str(i), "browser-fixture", str(i), "approval_request", body))
+            token = "isolated-browser-review-token-32-characters"
+            with local_server("--research-dir", str(root), review_token=token) as (base, _):
+                page = self.page(base)
+                page.goto(base + "/v3/review/")
+                expect(page.get_by_text("2 simulated requests", exact=False)).to_be_visible()
+                endpoint = base + "/api/course/review"
+                payload = {"operation": "review", "run_id": "browser-fixture", "action_id": "0",
+                           "decision": "reject", "operator": "fixture", "reason": "review"}
+                self.assertEqual(page.request.post(endpoint, data=payload).status, 403)
+                self.assertEqual(page.request.post(endpoint, headers={"Origin": base}, data=payload).status, 401)
+                self.assertEqual(page.request.post(endpoint, headers={"Origin": "https://example.invalid",
+                    "Authorization": "Bearer " + token}, data=payload).status, 403)
+                page.get_by_label("Private review token").fill(token)
+                page.get_by_label("Operator audit label").fill("Student fixture")
+                article = page.locator("article").filter(has_text="Browser fixture request 0")
+                article.locator("textarea").fill("Insufficient evidence")
+                article.get_by_role("button", name="Reject", exact=True).click()
+                expect(article.get_by_text("reject · Not executed", exact=True)).to_be_visible()
+                expect(article.get_by_text("Insufficient evidence", exact=False)).to_be_visible()
+                page.reload()
+                expect(article.get_by_text("reject · Not executed", exact=True)).to_be_visible()
+                expect(page.get_by_label("Private review token")).to_have_value("")
+                headers = {"Origin": base, "Authorization": "Bearer " + token}
+                self.assertEqual(page.request.post(endpoint, headers=headers, data=payload).status, 400)
+                response = page.request.post(endpoint, headers=headers,
+                    data={"operation": "dispatch", "run_id": "browser-fixture"})
+                self.assertTrue(response.ok)
+                self.assertEqual(response.json()["acknowledged"], 0)
 
     def test_research_library_and_optional_read_only_runtime(self):
         page = self.page()
