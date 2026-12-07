@@ -182,6 +182,11 @@ def serve(args):
     from iot.product_settings import profiles as effective_profiles, update, catalog
     operator=os.environ.get("HEALTHCAR_OPERATOR_TOKEN","")
     if operator and (len(operator)<24 or operator==args.token): raise ValueError("Use a distinct operator token of at least 24 characters")
+    review_token=os.environ.get("HEALTHCAR_DEFENSE_REVIEW_TOKEN","")
+    if review_token and (gateway_only or not getattr(args,"research_dir",None) or len(review_token)<24 or review_token in (operator,args.token)):
+        raise ValueError("Invalid isolated defense review configuration")
+    review_port=int(os.environ.get("HEALTHCAR_DEFENSE_BROKER_PORT","1883")) if review_token else 1883
+    if not 1<=review_port<=65535: raise ValueError("Invalid review broker port")
     html=Path(__file__).with_name("vehicle_pilot.html").read_bytes()
     driver_html=Path(__file__).with_name("driver_dashboard.html").read_bytes()
     from iot.v3.assets import FILES as cockpit_assets, read_asset
@@ -224,6 +229,20 @@ def serve(args):
         def do_POST(self):
             if not self.local_host(): self.reply(403,{"error":"Local host only"});return
             endpoint=urlsplit(self.path).path
+            if endpoint == "/api/course/review":
+                if not review_token or self.headers.get("Origin") not in (f"http://127.0.0.1:{args.port}",f"http://localhost:{args.port}"):
+                    self.reply(403,{"error":"Local manual review unavailable"});return
+                if not hmac.compare_digest(self.headers.get("Authorization","").encode(),("Bearer "+review_token).encode()):
+                    self.reply(401,{"error":"Unauthorized"});return
+                try:
+                    size=int(self.headers.get("Content-Length","0"))
+                    if not 0<size<=8192: raise ValueError("Invalid body size")
+                    from iot.defense_review import operate
+                    result=operate(args.research_dir,json.loads(self.rfile.read(size)),review_port)
+                    self.reply(200,result)
+                except (ValueError,TypeError,OverflowError,KeyError) as e: self.reply(400,{"error":str(e)})
+                except (OSError,RuntimeError,sqlite3.Error): self.reply(503,{"error":"Review operation failed; refresh evidence before retry"})
+                return
             if endpoint not in ("/api/telemetry","/api/settings"): self.reply(404,{"error":"Not found"});return
             token=operator if endpoint=="/api/settings" else args.token
             if endpoint=="/api/settings" and (not operator or self.headers.get("Origin") not in (None,f"http://127.0.0.1:{args.port}",f"http://localhost:{args.port}")):
