@@ -445,6 +445,11 @@ function courseEvidence(course) {
     <p>${escape(course.status || "Run in progress / final summary unavailable")}</p>
     ${counts ? `<p>${stages.map(stage => `${escape(stage)}: ${number(counts[stage] || 0, 0)}`).join(" · ")}</p>` : "<p>Receiver evidence not available yet.</p>"}
     ${complete ? `<p>ACK before replay ended: ${course.live_ack_before_replay_end ? "verified" : "not verified"} · Inference restart parity: ${course.inference_restart_parity ? "verified" : "not verified"} · Delivery retry parity: ${course.delivery_retry_parity ? "verified" : "not verified"}</p>` : ""}
+    ${(course.actions || []).length ? `<h3>Agent action proposals</h3><div class="table-scroll"><table><thead><tr><th>Risk / stage</th><th>Recommendation</th><th>Review</th></tr></thead><tbody>${course.actions.map(action => {
+      const review = (course.reviews || []).find(row => row.action_id === action.action_id);
+      const status = review ? `${review.decision} · ${review.executed ? "simulated execution recorded" : "not executed"}` : action.stage === "approval_request" ? "Pending / no decision recorded" : "Advisory receipt";
+      return `<tr><td>${escape(action.risk || "Unknown")} · ${escape(action.stage)}</td><td>${escape(action.message || action.tool || "No message")}${review ? `<small>${escape(review.reason || "")}</small>` : ""}</td><td>${escape(status)}</td></tr>`;
+    }).join("")}</tbody></table></div>` : ""}
     <p>Approval execution is an automated test fixture when reported, not a human decision. Official classroom contract is not verified.</p>
     ${course.run_id ? `<p>Run ID: ${escape(course.run_id)}</p>` : ""}`;
 }
