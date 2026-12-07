@@ -5,6 +5,7 @@ from pathlib import Path
 import sqlite3
 
 SOURCES=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid","session_risk")
+COURSE_RECEIPTS = {"event": 30, "decision": 30, "action": 30, "approval_request": 2, "approved_action": 1}
 
 def course_evidence(work):
     """Read evidence only from the isolated course output, never write its databases."""
@@ -44,7 +45,18 @@ def course_evidence(work):
                     reviews.append(dict(row))
         except (sqlite3.Error, ValueError, KeyError, TypeError):
             pass
+    prefix = summary.get("prefix")
+    if not isinstance(prefix, dict):
+        prefix = {}
+    verified = (summary.get("status") == "course_prefix_passed"
+                and all(summary.get(key) is True for key in (
+                    "live_ack_before_replay_end", "inference_restart_parity",
+                    "delivery_retry_parity", "automated_approval_test"))
+                and all(prefix.get(key) == 30 for key in ("received", "results", "reference_matches"))
+                and prefix.get("notifications") == 2 and receipts == COURSE_RECEIPTS
+                and sorted((r["decision"], r["executed"]) for r in reviews) == [("approve", 1), ("reject", 0)])
     return {
+        "verified": verified,
         "scope": "Historical laboratory bearing MQTT course run; not vehicle telemetry",
         "receipts": receipts,
         "actions": actions,
@@ -79,7 +91,10 @@ def research_state(root):
                 error=metadata.get("error")
             except (OSError,ValueError,KeyError): status="initializing"
         if not path.is_file():
-            if status: sources.append(dict(source=source,status=status,error=error,recent=[],alerts=[]))
+            if status:
+                if course and status == "course_prefix_passed":
+                    status = "acceptance evidence incomplete"
+                sources.append(dict(source=source,status=status,error=error,recent=[],alerts=[]))
             continue
         try:
             with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True,timeout=2)) as db:
@@ -99,5 +114,11 @@ def research_state(root):
         except (sqlite3.Error,ValueError,OSError):
             sources.append(dict(source=source,status="failed" if status=="failed" else "initializing or unavailable",error=error,recent=[],alerts=[]))
         if course and sources and sources[-1]["source"] == source:
-            sources[-1]["course"] = course_evidence(work)
+            entry = sources[-1]
+            evidence = course_evidence(work)
+            evidence["verified"] = bool(evidence["verified"] and entry.get("received") == 30
+                                        and entry.get("results") == 30 and entry.get("notifications") == 2)
+            entry["course"] = evidence
+            if entry["status"] == "course_prefix_passed" and not evidence["verified"]:
+                entry["status"] = "acceptance evidence incomplete"
     return {"enabled":True,"scope":"Independent historical assets; freshly executed research models, not vehicle fault diagnosis","sources":sources}
