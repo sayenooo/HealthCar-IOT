@@ -438,11 +438,11 @@ function sources(asset) {
 function courseEvidence(course) {
   if (!course) return "";
   const counts = course.receipts;
-  const complete = course.status === "course_prefix_passed";
+  const complete = course.verified === true;
   const stages = ["event", "decision", "action", "approval_request", "approved_action"];
   return `<h3>Historical MQTT course evidence</h3>
     <p>${escape(course.scope)}</p>
-    <p>${escape(course.status || "Run in progress / final summary unavailable")}</p>
+    <p>${escape(complete ? "Verified local course replay" : course.status === "course_prefix_passed" ? "Acceptance evidence incomplete" : course.status || "Run in progress / final summary unavailable")}</p>
     ${counts ? `<p>${stages.map(stage => `${escape(stage)}: ${number(counts[stage] || 0, 0)}`).join(" · ")}</p>` : "<p>Receiver evidence not available yet.</p>"}
     ${complete ? `<p>ACK before replay ended: ${course.live_ack_before_replay_end ? "verified" : "not verified"} · Inference restart parity: ${course.inference_restart_parity ? "verified" : "not verified"} · Delivery retry parity: ${course.delivery_retry_parity ? "verified" : "not verified"}</p>` : ""}
     ${(course.actions || []).length ? `<h3>Agent action proposals</h3><div class="table-scroll"><table><thead><tr><th>Risk / stage</th><th>Recommendation</th><th>Review</th></tr></thead><tbody>${course.actions.map(action => {
@@ -464,7 +464,7 @@ function researchDetails() {
     const samples = run?.recent || [];
     return `<details class="study" data-source="${id}" ${open.has(id) ? "open" : ""}><summary>
       <span class="component-icon">${icon(component)}</span><span><strong>${source}</strong><small>${task}</small></span>
-      ${badge(stateLabel, ["computed", "course_prefix_passed"].includes(run?.status) && !issues.research ? "green" : "")}</summary>
+      ${badge(stateLabel, (run?.status === "computed" || (run?.status === "course_prefix_passed" && run?.course?.verified === true)) && !issues.research ? "green" : "")}</summary>
       <div class="study-body"><p>${cohort}</p>
       <div class="table-scroll"><table><thead><tr><th>Held-out metric</th><th>Result</th><th>Comparator / scope</th></tr></thead><tbody>
       ${metrics.map(([metric, value, limit]) => `<tr><th scope="row">${metric}</th><td>${value}</td><td>${limit}</td></tr>`).join("")}</tbody></table></div>
