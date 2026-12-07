@@ -3,6 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FILES = {
+    "/v3/review/": ("review.html", "text/html; charset=utf-8"),
+    "/v3/review/review.js": ("review.js", "text/javascript; charset=utf-8"),
     "/v3/": ("index.html", "text/html; charset=utf-8"),
     "/v3/cockpit.css": ("cockpit.css", "text/css; charset=utf-8"),
     "/v3/app.js": ("app.js", "text/javascript; charset=utf-8"),

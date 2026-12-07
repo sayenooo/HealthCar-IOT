@@ -435,6 +435,26 @@ function sources(asset) {
   updateRegion("pause-feed", `${icon(paused ? "play" : "pause")} ${paused ? "Resume updates" : "Pause updates"}`);
 }
 
+function courseEvidence(course) {
+  if (!course) return "";
+  const counts = course.receipts;
+  const complete = course.verified === true;
+  const stages = ["event", "decision", "action", "approval_request", "approved_action"];
+  return `<h3>Historical MQTT course evidence</h3>
+    <p>${escape(course.scope)}</p>
+    <p>${escape(complete ? "Verified local course replay" : course.status === "course_prefix_passed" ? "Acceptance evidence incomplete" : course.status || "Run in progress / final summary unavailable")}</p>
+    ${counts ? `<p>${stages.map(stage => `${escape(stage)}: ${number(counts[stage] || 0, 0)}`).join(" · ")}</p>` : "<p>Receiver evidence not available yet.</p>"}
+    ${complete ? `<p>ACK before replay ended: ${course.live_ack_before_replay_end ? "verified" : "not verified"} · Inference restart parity: ${course.inference_restart_parity ? "verified" : "not verified"} · Delivery retry parity: ${course.delivery_retry_parity ? "verified" : "not verified"}</p>` : ""}
+    ${(course.actions || []).length ? `<h3>Agent action proposals</h3><div class="table-scroll"><table><thead><tr><th>Risk / stage</th><th>Recommendation</th><th>Review</th></tr></thead><tbody>${course.actions.map(action => {
+      const review = (course.reviews || []).find(row => row.action_id === action.action_id);
+      const status = review ? `${review.decision} · ${review.executed ? "simulated execution recorded" : "not executed"}` : action.stage === "approval_request" ? "Pending / no decision recorded" : "Advisory receipt";
+      return `<tr><td>${escape(action.risk || "Unknown")} · ${escape(action.stage)}</td><td>${escape(action.message || action.tool || "No message")}${review ? `<small>${escape(review.reason || "")}</small>` : ""}</td><td>${escape(status)}</td></tr>`;
+    }).join("")}</tbody></table></div>` : ""}
+    ${course.status === "manual_ready" ? `<p><a href="/v3/review/">Open local human review</a> · Manual rehearsal, not automated acceptance.</p>` : "<p>Approval execution in automated acceptance is a test fixture, not a human decision.</p>"}
+    <p>Official classroom contract is not verified.</p>
+    ${course.run_id ? `<p>Run ID: ${escape(course.run_id)}</p>` : ""}`;
+}
+
 function researchDetails() {
   const filter = $("research-filter").value;
   const rows = studies.filter(([, component]) => !filter || component === filter);
@@ -445,12 +465,13 @@ function researchDetails() {
     const samples = run?.recent || [];
     return `<details class="study" data-source="${id}" ${open.has(id) ? "open" : ""}><summary>
       <span class="component-icon">${icon(component)}</span><span><strong>${source}</strong><small>${task}</small></span>
-      ${badge(stateLabel, run?.status === "computed" && !issues.research ? "green" : "")}</summary>
+      ${badge(stateLabel, (run?.status === "computed" || (run?.status === "course_prefix_passed" && run?.course?.verified === true)) && !issues.research ? "green" : "")}</summary>
       <div class="study-body"><p>${cohort}</p>
       <div class="table-scroll"><table><thead><tr><th>Held-out metric</th><th>Result</th><th>Comparator / scope</th></tr></thead><tbody>
       ${metrics.map(([metric, value, limit]) => `<tr><th scope="row">${metric}</th><td>${value}</td><td>${limit}</td></tr>`).join("")}</tbody></table></div>
       ${run && !issues.research ? `<h3>Bounded historical run</h3><p>${escape(run.error || "")}</p>
         <p>${number(run.received, 0)} inputs · ${number(run.results, 0)} results · ${number(run.notifications, 0)} model notifications</p>
+        ${courseEvidence(run.course)}
         ${samples.length ? `<details><summary>Inspect ${samples.length} recent model results</summary><pre>${escape(JSON.stringify(samples, null, 2))}</pre></details>` : ""}` : ""}
       </div></details>`;
   }).join(""));

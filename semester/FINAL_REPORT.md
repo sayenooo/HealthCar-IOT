@@ -1,6 +1,6 @@
 # HealthCar: IoT and Agentic AI-Based EV Health Monitoring and Predictive Maintenance
 
-Final report draft | IoT + AI semester project | 30 November 2026
+Final report — release candidate | IoT + AI semester project | 7 December 2026
 
 ## Abstract
 
@@ -30,7 +30,7 @@ Historical measurements are replayed as virtual sensors. Original model artifact
 4. Contextual agent examines up to five compatible observations, chooses an advisory and records its evidence and reason. Its deterministic tool adapter reads current health evidence, bounded history and predictions.
 5. Course sender forwards committed inference as event, decision and action messages via MQTT. Low/medium advisory actions are stored by the receiver before application-level ACK; high-risk simulated ticket requests enter a pending approval state.
 6. Local operator approves or rejects with a reason. Only approved simulated actions can be dispatched; receiver checks matching approval and commits execution receipt atomically. Repeated delivery is idempotent.
-7. Streamlit research dashboard and separate operator console display evidence and approval state.
+7. The original Streamlit research dashboard and operator console display evidence and approval state. HealthCar 3.0 adds a unified browser cockpit, with a separate historical research panel. The defense candidate projects actual bounded-course SQLite inference and MQTT receiver evidence into that panel and adds a local manual review page using the existing approval and dispatch functions. The default vehicle overview uses separate synthetic scenarios.
 
 See [original architecture](../iot/SYSTEM_ARCHITECTURE.md) and [course extension architecture](COURSE_ARCHITECTURE.md). The sidecar can run alongside inference; a simultaneous 30-record archive-backed Paderborn course run passed on 30 November.
 
@@ -60,6 +60,10 @@ The course interface defines versioned message/ACK schemas and a configurable na
 
 The [original runbook](../iot/DEMO_RUNBOOK.md) reproduces the 30-record Paderborn baseline with the authorized Motor archive. Course CI includes unit, schema, fixture-based broker, duplicate-delivery and approval tests. The 30 November simultaneous archive-backed Paderborn course prefix passed in 46.188 seconds, with 30 matching results, 30 advisory actions, two approval requests, an ACK before replay ended, inference restart and delivery retry parity, and automated approval safety. See [run evidence](../iot/COURSE_ACCEPTANCE_2026-11-30.md). A separate fresh 30-record manual rehearsal prepared two pending requests. The operator browser showed one approved acknowledged simulated ticket, one rejected unexecuted ticket, zero pending requests, and zero additional executions on the final dispatch. See [manual browser evidence](../iot/COURSE_MANUAL_2026-11-30.md). Classroom acceptance remains open. Original source archives and private local logs are not redistributed.
 
+### HealthCar 3.0 candidate verification (7 December)
+
+At candidate revision `8c82be55ef07456115d71987e1576dbe7791c3c5`, the IoT, research integrity and Chromium browser workflows passed. The browser suite completed 10/10 tests, including review persistence, unauthorized requests, navigation, mobile layout and screenshot capture. See [browser evidence](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455759) and [IoT CI](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455773). The browser review uses a constructed fixture; it is not a new archive-backed MQTT acceptance. On 7 December the student reported a new archive-backed integrated manual Windows run using native Mosquitto, not Docker. All eight recorded-evidence checks matched: 30 measurements, 30 results, two notifications, 30 event/decision/action receipts, two approval requests and one executed approved action; the rejected action remained unexecuted. See [local acceptance evidence](../iot/DEFENSE_ACCEPTANCE_2026-12-07.md). This is student-reported evidence, with final run-specific visual capture still outstanding. See the [integrated demo runbook](../iot/DEFENSE_LIVE.md).
+
 ## 7. Limitations and future work
 
 Separate physical assets, small cohorts, historical rather than prospective tests, absent confirmed physical fault labels, known charging stations and incomplete field validation limit generalization. Some predictive methods underperform baselines. A dedicated official classroom integration test and new field data are needed. No real-time physical sensor acquisition or production security claim is made.
@@ -70,10 +74,10 @@ ChatGPT assisted with architecture discussion, software development, test design
 
 ## References and submission evidence
 
-- [Original source/component references](../README.md#component-research)
+- [Original source/component references](../components/README.md)
 - [Full historical acceptance](../iot/FULL_ACCEPTANCE_2026-11-28.md)
 - [Evaluation report and underlying protocols](../iot/COURSE_EVALUATION.md)
 - [MQTT transport](../iot/COURSE_LOOP.md), [approval](../iot/COURSE_APPROVAL.md), [contract](../iot/COURSE_CONTRACT.md)
 - [Course rubric and outstanding gates](../iot/COURSE_RUBRIC.md)
 
-Before submission: fill private student/course fields, verify classroom acceptance, check required file format, export final report, rehearse and record video. This draft must not be presented as a fully accepted classroom deployment.
+Before submission: fill private student/course fields, verify classroom acceptance, check required file format, export final report, rehearse and record video. This release candidate must not be presented as a fully accepted classroom deployment. The existing DOCX export predates this Markdown revision and should be replaced before submission.

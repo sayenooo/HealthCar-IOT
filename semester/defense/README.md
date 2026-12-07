@@ -18,7 +18,9 @@ These URLs are local; the application must be running. See [setup guide](../../i
 
 ## Detailed three-minute demonstration
 
-Recommended recording sequence for the instructor's requested additional demo:
+Use the [final recording script and English narration](DEMO_SCRIPT.md), which supersedes the earlier outline below. The integrated native Windows mode is documented in [DEFENSE_LIVE.md](../../iot/DEFENSE_LIVE.md).
+
+Earlier recording outline (reference):
 
 | Time | Show | Explain |
 |---|---|---|
