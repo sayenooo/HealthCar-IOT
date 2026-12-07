@@ -34,4 +34,26 @@ The cockpit reads isolated historical databases in SQLite read-only mode. Synthe
 
 ## Manual review mode (candidate)
 
-Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\\iot\\run_defense_live.ps1 -Manual`. Once `manual_ready` is printed, open http://127.0.0.1:8514/v3/review/ and enter the private token shown in the terminal. Review the two proposals with an audit label and reason; approve one, reject the other, and dispatch approved simulated tickets. The receiver must acknowledge the execution. Refresh to inspect the recorded outcome. This is not the automated acceptance mode. Never share the token or expose the local server publicly. Full Windows/browser verification remains pending.
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.ps1 -Manual`. Once `manual_ready` is printed, open http://127.0.0.1:8514/v3/review/ and enter the private token shown in the terminal. Review the two proposals with an audit label and reason; approve one, reject the other, and dispatch approved simulated tickets. The receiver must acknowledge the execution. Refresh to inspect the recorded outcome. This is not the automated acceptance mode. Never share the token or expose the local server publicly. Full Windows/browser verification remains pending.
+
+## Acceptance sequence before submission
+
+1. In the candidate branch, run the automatic mode and confirm 30 inputs, 30 results, two notifications, verified MQTT receipts and the green verified course replay status.
+2. Stop it and start manual mode. Verify that two requests appear, approve one and reject one with distinct reasons.
+3. Dispatch the approved simulated ticket. Require a receiver acknowledgement for exactly one execution. Refresh the page: approval must remain recorded; rejection must remain unexecuted. A second dispatch must not create another execution.
+4. Check wrong-token and cross-origin rejection. The browser tests use isolated fixtures; only the archive-backed run can establish the live course demonstration.
+5. Record the browser only after entering the private token; avoid showing the token, private paths, credentials or local databases in the video.
+6. Keep the historical research metrics separate from synthetic cockpit forecasts. Do not claim official classroom contract acceptance without instructor verification.
+
+### Three-minute recording
+
+| Time | Screen |
+|---|---|
+| 0:00–0:25 | Vehicle overview and real-world maintenance problem; identify synthetic telemetry |
+| 0:25–0:50 | Digital twin and component monitoring |
+| 0:50–1:30 | Original research / Paderborn: historical inputs, model results and MQTT evidence |
+| 1:30–2:15 | Local human review: approve one, reject one, dispatch and inspect ACK |
+| 2:15–2:45 | Held-out thermal and charging metrics, model limitations |
+| 2:45–3:00 | GitHub, reproducibility and no physical vehicle actuation |
+
+The manual run may be prepared before recording; do not describe prepared outputs as newly produced on camera. Browser and Windows validation are required before release.
