@@ -24,17 +24,18 @@
 | Agentic AI | Contextual deterministic agent, evidence tools, action proposals and human approval for simulated high-risk tickets |
 | Single UI | HealthCar 3.0 cockpit; the new candidate displays historical MQTT evidence and includes a local operator review page |
 
-The default cockpit uses synthetic telemetry. The integrated demo uses an authorized Paderborn archive and a local broker; it is a separate historical laboratory workflow, not a physical vehicle. The new integration is pending archive-backed Windows/browser acceptance. The agent is deterministic, not an LLM.
+The default cockpit uses synthetic telemetry. The integrated demo uses an authorized Paderborn archive and a local broker; it is a separate historical laboratory workflow, not a physical vehicle. The student-reported 7 December integrated manual historical run matched all eight recorded-evidence checks; final run-specific browser capture remains pending. The agent is deterministic, not an LLM.
 
 ## What has been verified
 
 - The recorded 28 November historical run passed eight source gates and restart parity, processing 900,033 measurements and 934,836 results. These are coverage counts, not predictive accuracy.
 - The recorded 30 November local course run passed a bounded 30-record historical prefix, including MQTT acknowledgements and automated approval checks. A separate manual operator rehearsal was documented.
+- The student-reported 7 December native Windows manual run matched all eight recorded-evidence checks, including one executed approved ticket and one unexecuted rejected ticket. See [local acceptance evidence](../iot/DEFENSE_ACCEPTANCE_2026-12-07.md).
 - Candidate CI checks run against fixtures and source integrity. See [Actions](https://github.com/sayenooo/HealthCar-IOT/actions) and the [candidate pull request](https://github.com/sayenooo/HealthCar-IOT/pull/3) for revision-specific results.
 
 ## Remaining submission items
 
-- Validate the new integrated launcher and manual review with the original archive on Windows; inspect the actual browser and receiver acknowledgements.
+- Capture final run-specific browser evidence and confirm the exact checkout revision for the recorded manual run.
 - Verify the official classroom broker contract if required by the instructor.
 - Record and publish the requested three-minute real application demonstration; replace outdated presentation binaries with the final approved versions.
 - Confirm student details, AI-use disclosure and final report export.
