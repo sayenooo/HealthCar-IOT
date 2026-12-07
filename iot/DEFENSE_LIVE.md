@@ -57,3 +57,13 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.
 | 2:45–3:00 | GitHub, reproducibility and no physical vehicle actuation |
 
 The manual run may be prepared before recording; do not describe prepared outputs as newly produced on camera. Browser and Windows validation are required before release.
+
+## Shareable evidence summary
+
+In another PowerShell window at the repository root, substitute the exact Evidence directory printed by the launcher:
+
+```powershell
+.\.venv-iot\Scripts\python.exe -m iot.defense_evidence_export --run-dir "C:\path\to\course-run" --mode automatic
+```
+
+Use `--mode manual` after completing human review and dispatch. Share the JSON output, not the private token, SQLite files, archives, or console logs. RECORDED_EVIDENCE_MATCH means the recorded local counts and outcomes match the bounded demonstration; it does not prove physical EV validation or official classroom acceptance. Manual browser observation is still required.
