@@ -62,7 +62,7 @@ jobs:
               elif i==3:
                   goto(page,"predictions");pause(page,2200)
                   page.get_by_label("System").select_option("thermal");pause(page,1400)
-                  page.get_by_label("System").select_option("all");pause(page,1500)
+                  page.get_by_label("System").select_option("");pause(page,1500)
               elif i==4:
                   goto(page,"assistant");click(page,page.get_by_role("button",name="Review battery"));click(page,page.get_by_role("button",name="Review thermal"))
                   goto(page,"alerts");pause(page,1800)
