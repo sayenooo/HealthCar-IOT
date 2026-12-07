@@ -6,6 +6,38 @@ import sqlite3
 
 SOURCES=("bmw","nasa","paderborn","pronostia","igbt","thermal_grid","charging_grid","session_risk")
 
+def course_evidence(work):
+    """Read evidence only from the isolated course output, never write its databases."""
+    summary = {}
+    try:
+        summary = json.loads((work / "course-summary.json").read_text(encoding="utf-8"))
+        if not isinstance(summary, dict):
+            summary = {}
+    except (OSError, ValueError):
+        pass
+    receipts = None
+    path = work / "course-receiver.sqlite3"
+    if path.is_file():
+        try:
+            with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True, timeout=2)) as db:
+                db.execute("PRAGMA query_only=ON")
+                receipts = {stage: count for stage, count in db.execute(
+                    "SELECT stage, COUNT(*) FROM course_receipts GROUP BY stage")}
+        except sqlite3.Error:
+            pass
+    return {
+        "scope": "Historical laboratory bearing MQTT course run; not vehicle telemetry",
+        "receipts": receipts,
+        "status": summary.get("status"),
+        "run_id": summary.get("run_id"),
+        "live_ack_before_replay_end": summary.get("live_ack_before_replay_end") is True,
+        "inference_restart_parity": summary.get("inference_restart_parity") is True,
+        "delivery_retry_parity": summary.get("delivery_retry_parity") is True,
+        "automated_approval_test": summary.get("automated_approval_test") is True,
+        "classroom_contract_verified": summary.get("classroom_contract_verified") is True,
+    }
+
+
 def research_state(root):
     if root is None:
         return {"enabled":False,"sources":[]}
@@ -16,9 +48,11 @@ def research_state(root):
         ledger=Path(root)/(source+".json")
         status=None
         error=None
+        course=False
         if ledger.is_file():
             try:
                 metadata=json.loads(ledger.read_text(encoding="utf-8"))
+                course=metadata.get("kind")=="course_mqtt"
                 status=metadata["status"]
                 error=metadata.get("error")
             except (OSError,ValueError,KeyError): status="initializing"
@@ -42,4 +76,6 @@ def research_state(root):
             sources.append(dict(source=source,status=status or ("computed" if complete else "partial / not confirmed complete"),error=error,received=received,results=count,notifications=warnings,recent=recent,alerts=alerts))
         except (sqlite3.Error,ValueError,OSError):
             sources.append(dict(source=source,status="failed" if status=="failed" else "initializing or unavailable",error=error,recent=[],alerts=[]))
+        if course and sources and sources[-1]["source"] == source:
+            sources[-1]["course"] = course_evidence(work)
     return {"enabled":True,"scope":"Independent historical assets; freshly executed research models, not vehicle fault diagnosis","sources":sources}
