@@ -31,3 +31,7 @@ The cockpit reads isolated historical databases in SQLite read-only mode. Synthe
 - Compare the cockpit counts to course-summary.json and receiver DB; inspect one actual agent decision.
 - Check that the older cockpit still works and no private artifacts enter Git.
 - Record the actual running cockpit for the requested three-minute video.
+
+## Manual review mode (candidate)
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\\iot\\run_defense_live.ps1 -Manual`. Once `manual_ready` is printed, open http://127.0.0.1:8514/v3/review/ and enter the private token shown in the terminal. Review the two proposals with an audit label and reason; approve one, reject the other, and dispatch approved simulated tickets. The receiver must acknowledge the execution. Refresh to inspect the recorded outcome. This is not the automated acceptance mode. Never share the token or expose the local server publicly. Full Windows/browser verification remains pending.
