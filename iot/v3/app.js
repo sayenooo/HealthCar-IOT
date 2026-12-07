@@ -450,7 +450,8 @@ function courseEvidence(course) {
       const status = review ? `${review.decision} · ${review.executed ? "simulated execution recorded" : "not executed"}` : action.stage === "approval_request" ? "Pending / no decision recorded" : "Advisory receipt";
       return `<tr><td>${escape(action.risk || "Unknown")} · ${escape(action.stage)}</td><td>${escape(action.message || action.tool || "No message")}${review ? `<small>${escape(review.reason || "")}</small>` : ""}</td><td>${escape(status)}</td></tr>`;
     }).join("")}</tbody></table></div>` : ""}
-    <p>Approval execution is an automated test fixture when reported, not a human decision. Official classroom contract is not verified.</p>
+    ${course.status === "manual_ready" ? `<p><a href="/v3/review/">Open local human review</a> · Manual rehearsal, not automated acceptance.</p>` : "<p>Approval execution in automated acceptance is a test fixture, not a human decision.</p>"}
+    <p>Official classroom contract is not verified.</p>
     ${course.run_id ? `<p>Run ID: ${escape(course.run_id)}</p>` : ""}`;
 }
 
