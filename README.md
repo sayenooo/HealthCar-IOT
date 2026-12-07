@@ -7,7 +7,7 @@ HealthCar is a research prototype for monitoring electric-vehicle components, pr
 
 ## 1. Start the current website
 
-**HealthCar 3.0 is the current application on the `main` branch.** The older green interface is retained only as a classic fallback.
+**HealthCar 3.0 is the current application.** The integrated historical demonstration is included in this release candidate. The older green interface is retained only as a classic fallback.
 
 Requirements: Python 3.10+ and Git. The standard demonstration uses Python's standard library; Node, Docker, MQTT and research archives are not required for this mode.
 
@@ -36,15 +36,18 @@ These are local addresses, not public hosted links. Stop the server with Ctrl+C.
 
 ### Real historical MQTT demonstration (candidate release)
 
-On Windows, with Docker Desktop running, the existing prepared `.venv-iot` environment and the authorized original Motor ZIP in Downloads:
+On Windows, with a local Mosquitto broker running on port 1883, a prepared `.venv-iot` environment and the authorized original Motor ZIP in Downloads:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.ps1
+$env:PYTHONPATH = "$PWD\src;$PWD"
+.\.venv-iot\Scripts\python.exe -m iot.defense_live
 ```
 
-Open http://127.0.0.1:8514/v3/#research and expand **Paderborn**. This launcher runs the existing bounded historical course acceptance and shows actual model outputs, agent evidence, receiver-stage receipt counts and final verification flags in HealthCar 3.0. It does not route laboratory data into the synthetic vehicle overview. The operator approval is an automated test fixture in this mode. To run human review in the cockpit instead, add `-Manual` to the command and open http://127.0.0.1:8514/v3/review/ after the manual receiver is ready. Use the private review token printed in the terminal.
+Docker is optional. Install the research dependencies with `python -m pip install -r iot/requirements.txt -r requirements-integration.txt` using the prepared environment. The Docker-specific wrapper remains available as an alternative.
 
-The original bounded course runner passed separately on 30 November. On 7 December, the student reported a fresh integrated manual run with all eight evidence checks matched, using native Windows Mosquitto instead of Docker. See [local acceptance evidence](iot/DEFENSE_ACCEPTANCE_2026-12-07.md). Final run-specific browser capture remains pending. The official classroom broker contract remains unverified. See [defense live guide](iot/DEFENSE_LIVE.md).
+Open http://127.0.0.1:8514/v3/#research and expand **Paderborn**. This launcher runs the existing bounded historical course acceptance and shows actual model outputs, agent evidence, receiver-stage receipt counts and final verification flags in HealthCar 3.0. It does not route laboratory data into the synthetic vehicle overview. The operator approval is an automated test fixture in this mode. To run human review in the cockpit instead, add `--manual` to the Python command and open http://127.0.0.1:8514/v3/review/ after the manual receiver is ready. Use the private review token printed in the terminal.
+
+The original bounded course runner passed separately on 30 November. On 7 December, the student reported a fresh integrated manual run with all eight evidence checks matched, using native Windows Mosquitto instead of Docker. See [local acceptance evidence](iot/DEFENSE_ACCEPTANCE_2026-12-07.md). Nine student screenshots document the synthetic cockpit; no additional run-specific screenshot is included. The official classroom broker contract remains unverified. See [defense live guide](iot/DEFENSE_LIVE.md).
 
 ## 2. Current product
 
@@ -100,13 +103,13 @@ Selected held-out findings include NASA battery +1-cycle MAE of 0.469 percentage
 
 ### Verified candidate CI — 7 December 2026
 
-All three workflows passed at [candidate revision 8c82be5](https://github.com/sayenooo/HealthCar-IOT/commit/8c82be55ef07456115d71987e1576dbe7791c3c5):
+All three workflows passed at [candidate revision 614c35d](https://github.com/sayenooo/HealthCar-IOT/commit/614c35d60cf4dd1b295e795bc517308b4e6ebc83):
 
-- [IoT smoke tests](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455773).
-- [Research integrity checks](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455687).
-- [Chromium browser acceptance: 10/10](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455759), including manual review, authentication, persistence and screenshot capture.
+- [IoT smoke tests](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47787769253).
+- [Research integrity checks](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47787769022).
+- [Chromium browser acceptance: 10/10](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47787769006), including manual review, authentication, persistence and screenshot capture.
 
-Five real cockpit screenshots are available in the browser run's `healthcar-cockpit-screenshots` artifact (expires 21 December 2026). They show the synthetic cockpit and research library, not an archive-backed live run. Browser acceptance uses isolated fixtures. The subsequent student-reported archive-backed manual Windows run matched all eight recorded-evidence checks; see the local acceptance evidence above.
+Five real cockpit screenshots are available in the browser run's `healthcar-cockpit-screenshots` artifact (subject to GitHub artifact retention). They show the synthetic cockpit and research library, not an archive-backed live run. Browser acceptance uses isolated fixtures. The subsequent student-reported archive-backed manual Windows run matched all eight recorded-evidence checks; see the local acceptance evidence above.
 
 ## 5. Course submission and demonstration
 
@@ -118,7 +121,8 @@ Five real cockpit screenshots are available in the browser run's `healthcar-cock
 | Website setup | [HealthCar 3.0 guide](iot/HEALTHCAR_V3.md) |
 | Defense and demo materials | [Defense guide](semester/defense/README.md) |
 | Recorded MQTT course run | [Course acceptance](iot/COURSE_ACCEPTANCE_2026-11-30.md) |
-| Approval workflow evidence | [Manual browser rehearsal](iot/COURSE_MANUAL_2026-11-30.md) |
+| Approval workflow evidence | [7 December local acceptance](iot/DEFENSE_ACCEPTANCE_2026-12-07.md) |
+| Three-minute narration | [Recording script](semester/defense/DEMO_SCRIPT.md) |
 
 For a live demonstration, open the current cockpit first. The repository PowerPoint and Blender preview are older presentation assets. The final sketch and newer detailed three-minute video are not yet published in this repository; see the defense guide for status.
 
