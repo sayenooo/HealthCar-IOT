@@ -16,6 +16,8 @@ def course_evidence(work):
     except (OSError, ValueError):
         pass
     receipts = None
+    actions = []
+    reviews = []
     path = work / "course-receiver.sqlite3"
     if path.is_file():
         try:
@@ -25,9 +27,28 @@ def course_evidence(work):
                     "SELECT stage, COUNT(*) FROM course_receipts GROUP BY stage")}
         except sqlite3.Error:
             pass
+        try:
+            with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True, timeout=2)) as db:
+                db.execute("PRAGMA query_only=ON")
+                db.row_factory = sqlite3.Row
+                rows = db.execute("""SELECT stage, event_id, body FROM course_receipts
+                    WHERE stage IN ('approval_request','action')
+                    ORDER BY (stage='approval_request') DESC, rowid DESC LIMIT 8""").fetchall()
+                for row in rows:
+                    payload = json.loads(row["body"])["payload"]
+                    actions.append(dict(stage=row["stage"], event_id=row["event_id"],
+                        action_id=payload.get("action_id"), tool=payload.get("tool"),
+                        risk=payload.get("risk"), message=payload.get("message")))
+                for row in db.execute("""SELECT action_id,decision,operator,reason,executed
+                        FROM course_approvals ORDER BY rowid LIMIT 8"""):
+                    reviews.append(dict(row))
+        except (sqlite3.Error, ValueError, KeyError, TypeError):
+            pass
     return {
         "scope": "Historical laboratory bearing MQTT course run; not vehicle telemetry",
         "receipts": receipts,
+        "actions": actions,
+        "reviews": reviews,
         "status": summary.get("status"),
         "run_id": summary.get("run_id"),
         "live_ack_before_replay_end": summary.get("live_ack_before_replay_end") is True,
@@ -52,6 +73,7 @@ def research_state(root):
         if ledger.is_file():
             try:
                 metadata=json.loads(ledger.read_text(encoding="utf-8"))
+                if not isinstance(metadata, dict): raise ValueError("Invalid ledger")
                 course=metadata.get("kind")=="course_mqtt"
                 status=metadata["status"]
                 error=metadata.get("error")
