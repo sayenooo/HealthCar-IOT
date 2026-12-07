@@ -26,9 +26,16 @@ class CourseEvidenceTests(unittest.TestCase):
                            ("lab", 1, '{"decision":{"notification":1}}', '{}', "time"))
             db.close()
             with sqlite3.connect(receiver) as db:
-                db.execute("CREATE TABLE course_receipts (stage TEXT)")
-                db.executemany("INSERT INTO course_receipts VALUES (?)",
-                               [("event",), ("decision",), ("action",), ("approval_request",)])
+                db.execute("CREATE TABLE course_receipts (stage TEXT, event_id TEXT, body TEXT)")
+                for stage in ("event", "decision", "action", "approval_request"):
+                    payload = {"action_id": stage, "tool": "test_tool",
+                               "risk": "HIGH" if stage == "approval_request" else "LOW",
+                               "message": "Fixture recommendation"}
+                    db.execute("INSERT INTO course_receipts VALUES (?,?,?)",
+                               (stage, "fixture-event", json.dumps({"payload": payload})))
+                db.execute("CREATE TABLE course_approvals (action_id TEXT, decision TEXT, operator TEXT, reason TEXT, executed INTEGER)")
+                db.execute("INSERT INTO course_approvals VALUES (?,?,?,?,?)",
+                           ("approval_request", "reject", "fixture", "Insufficient evidence", 0))
             db.close()
             (work / "course-summary.json").write_text(json.dumps({
                 "status": "course_prefix_passed", "run_id": "test-fixture",
@@ -38,6 +45,9 @@ class CourseEvidenceTests(unittest.TestCase):
             entry = research_state(root)["sources"][0]
             self.assertEqual(entry["results"], 1)
             self.assertEqual(entry["course"]["receipts"]["action"], 1)
+            self.assertEqual(entry["course"]["actions"][0]["risk"], "HIGH")
+            self.assertEqual(entry["course"]["reviews"][0]["decision"], "reject")
+            self.assertEqual(entry["course"]["reviews"][0]["executed"], 0)
             self.assertTrue(entry["course"]["live_ack_before_replay_end"])
             self.assertFalse(entry["course"]["classroom_contract_verified"])
             self.assertEqual(before, (source.read_bytes(), receiver.read_bytes()))
