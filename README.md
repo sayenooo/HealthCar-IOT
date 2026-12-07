@@ -1,34 +1,114 @@
-# HealthCar IoT
+# HealthCar 3.0
+### IoT and Agentic AI-Based EV Health Monitoring and Predictive Maintenance
 
-EV health monitoring and predictive maintenance — historical sensor feeds, MQTT, machine-learning detection, agentic advisories, and a driver-facing interface.
+HealthCar is a research prototype for monitoring electric-vehicle components, predicting selected future signals, and providing evidence-based maintenance advisories through a unified browser interface.
 
-## Presentation & demo
+**IoT + AI semester project | Sejong University**
 
-- [Defense materials and playback guide](semester/defense/README.md)
-- [Current repository PowerPoint (Blender preview)](semester/defense/HealthCar-IoT-Defense.pptx)
-- [Previous cinematic demo assets](semester/defense/cinematic/README.md)
+## 1. Start the current website
 
-The approved 57-second Sketch Edition is prepared for publication; its MP4 and updated PowerPoint are not yet stored in this repository.
+**HealthCar 3.0 is the current application on the `main` branch.** The older green interface is retained only as a classic fallback.
 
-## System and results
+Requirements: Python 3.10+ and Git. The standard demonstration uses Python's standard library; Node, Docker, MQTT and research archives are not required for this mode.
 
-- [Course overview](semester/README.md)
-- [Final report](semester/FINAL_REPORT.md)
-- [System architecture](semester/COURSE_ARCHITECTURE.md)
-- [Historical replay results](iot/FULL_ACCEPTANCE_2026-11-28.md)
-- [IoT implementation](iot/README.md)
-- [Component models](components/README.md)
-
-## Run the website
-
-Install Python 3.10 or newer. Open PowerShell in the repository folder and run:
+Open PowerShell:
 
 ```powershell
+git clone https://github.com/sayenooo/HealthCar-IOT.git
+cd HealthCar-IOT
 powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_healthcar_v3.ps1
 ```
 
-Open [the driver view](http://127.0.0.1:8513/v3/drive/) or [the full cockpit](http://127.0.0.1:8513/v3/). The website starts with synthetic telemetry.
+Already cloned? Open the repository, update `main` if appropriate, and run the last command. Preserve any local changes first.
 
-[Setup details](iot/HEALTHCAR_V3.md)
+Cross-platform alternative (from the repository root): `python -m iot.v3.launch`.
 
-The project is a research prototype. Historical replay and illustrative demonstrations are not evidence of validated performance on a live EV.
+| Interface | Local URL |
+|---|---|
+| **HealthCar 3.0 — main cockpit** | **http://127.0.0.1:8513/v3/** |
+| Driver view | http://127.0.0.1:8513/v3/drive/ |
+| Course demo walkthrough | http://127.0.0.1:8513/v3/drive/#demo |
+| Legacy driver interface | http://127.0.0.1:8513/ |
+| Legacy service workspace | http://127.0.0.1:8513/service |
+
+These are local addresses, not public hosted links. Stop the server with Ctrl+C. See the [full setup guide](iot/HEALTHCAR_V3.md).
+
+## 2. Current product
+
+The cockpit presents a vehicle cutaway with interactive component hotspots and a consistent interface for all five EV domains.
+
+| Feature | Purpose |
+|---|---|
+| Vehicle overview & digital twin | Vehicle status, component hotspots and open advisories |
+| Battery, motor, inverter, thermal, charging | Source-specific signals, history, charts and CSV export |
+| Predictions | Experimental 30-second predictions and persistence comparison |
+| AI assistant | Deterministic, evidence-based answers and recommendations |
+| Advisory history | Open/resolved advisory episodes and supporting details |
+| Original research | Published held-out results across eight independent historical feeds |
+| Data sources & vehicle settings | Source selection, freshness, connection and configurable rules |
+
+**Demo data:** Road drive and DC fast charge are independent synthetic scenarios. The Original research page shows separate historical research evidence. The recorded course walkthrough illustrates a previous MQTT run; it does not publish messages itself.
+
+## 3. System architecture
+
+```mermaid
+flowchart LR
+  S["Historical datasets / virtual sensors"] --> M["MQTT broker"]
+  M --> V["Validated ingestion"]
+  V --> P["Source-specific ML inference"]
+  P --> A["Contextual advisory agent"]
+  A --> D["SQLite / evidence"]
+  D --> U["HealthCar cockpit / research views"]
+  A --> R["Course MQTT action workflow"]
+  R --> H["Human approval for high-risk simulated tickets"]
+```
+
+The diagram summarizes the research and course workflow; the default cockpit simulation uses its own telemetry ingress, not the full historical MQTT replay. The agent uses deterministic tools and policies, not an LLM. No physical vehicle actuation is supported.
+
+[Detailed course architecture](semester/COURSE_ARCHITECTURE.md) · [IoT implementation](iot/README.md) · [Component research](components/README.md)
+
+## 4. Results and validation
+
+Recorded full historical replay (28 November 2026):
+
+| Metric | Recorded result |
+|---|---:|
+| Historical measurement events | 900,033 |
+| Model outputs | 934,836 |
+| Reference matches (absolute tolerance 1e-9) | 738,838 |
+| Model notification flags | 15,328 |
+| Source gates and restart parity | 8/8 |
+
+These are reproduction and coverage counts, not model accuracy. The historical feeds represent independent assets and do not constitute a single real EV.
+
+Selected held-out findings include NASA battery +1-cycle MAE of 0.469 percentage points versus 0.566 for persistence, thermal +120 s MAE of 0.602 °C versus 0.914 °C, and charging session-risk ROC-AUC of 0.804. Some models underperform their baselines; see the full evaluation for limitations.
+
+[Historical acceptance report](iot/FULL_ACCEPTANCE_2026-11-28.md) · [Held-out evaluation](iot/COURSE_EVALUATION.md) · [Cockpit test report](iot/HEALTHCAR_V3_TEST_REPORT.md)
+
+## 5. Course submission and demonstration
+
+| Material | Link |
+|---|---|
+| Course submission index | [semester/README.md](semester/README.md) |
+| Technical final report | [Final report](semester/FINAL_REPORT.md) |
+| Architecture | [Course architecture](semester/COURSE_ARCHITECTURE.md) |
+| Website setup | [HealthCar 3.0 guide](iot/HEALTHCAR_V3.md) |
+| Defense and demo materials | [Defense guide](semester/defense/README.md) |
+| Recorded MQTT course run | [Course acceptance](iot/COURSE_ACCEPTANCE_2026-11-30.md) |
+| Approval workflow evidence | [Manual browser rehearsal](iot/COURSE_MANUAL_2026-11-30.md) |
+
+For a live demonstration, open the current cockpit first. The repository PowerPoint and Blender preview are older presentation assets. The final sketch and newer detailed three-minute video are not yet published in this repository; see the defense guide for status.
+
+## 6. Repository navigation
+
+| Path | Contents |
+|---|---|
+| `iot/v3/` | Current HealthCar 3.0 cockpit and launcher |
+| `iot/` | IoT integration, agent, research runtime and tests |
+| `components/` | Five-component model research and evidence |
+| `semester/` | Course report, architecture and defense materials |
+
+## 7. Scope and limitations
+
+HealthCar is an academic research prototype, not a certified diagnostic system or a physical vehicle controller. Synthetic telemetry, historical replay and recorded demonstrations are not prospective live-EV validation. Classroom broker compatibility remains unverified. See the final report for the complete evaluation and safety limitations.
+
