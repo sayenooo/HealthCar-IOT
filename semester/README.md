@@ -9,11 +9,11 @@
 | Project and quick start | [Main README](../README.md) |
 | Current website | [HealthCar 3.0 setup](../iot/HEALTHCAR_V3.md) |
 | Actual historical MQTT + ML + agent demonstration | [Integrated demo guide (candidate)](../iot/DEFENSE_LIVE.md) |
-| Three-minute recording and presentation | [Defense guide](defense/README.md) |
-| Technical report | [Markdown report](FINAL_REPORT.md) · [Existing English DOCX](HealthCar_IOT_Final_Report.docx) |
+| Three-minute recording and presentation | [Defense guide](defense/README.md) · [Three-minute narration](defense/DEMO_SCRIPT.md) |
+| Technical report | [Markdown report](FINAL_REPORT.md) · [Earlier English DOCX (reference only)](HealthCar_IOT_Final_Report.docx) |
 | Architecture | [Course workflow](COURSE_ARCHITECTURE.md) · [Original pipeline](../iot/SYSTEM_ARCHITECTURE.md) |
 | Experimental results | [Held-out evaluation](../iot/COURSE_EVALUATION.md) |
-| Acceptance evidence | [Full historical replay](../iot/FULL_ACCEPTANCE_2026-11-28.md) · [Bounded MQTT run](../iot/COURSE_ACCEPTANCE_2026-11-30.md) · [Manual review rehearsal](../iot/COURSE_MANUAL_2026-11-30.md) |
+| Acceptance evidence | [Full historical replay](../iot/FULL_ACCEPTANCE_2026-11-28.md) · [Bounded MQTT run](../iot/COURSE_ACCEPTANCE_2026-11-30.md) · [Manual review rehearsal](../iot/COURSE_MANUAL_2026-11-30.md) · [7 December integrated acceptance](../iot/DEFENSE_ACCEPTANCE_2026-12-07.md) |
 
 ## Instructor criteria and evidence
 
@@ -24,7 +24,7 @@
 | Agentic AI | Contextual deterministic agent, evidence tools, action proposals and human approval for simulated high-risk tickets |
 | Single UI | HealthCar 3.0 cockpit; the new candidate displays historical MQTT evidence and includes a local operator review page |
 
-The default cockpit uses synthetic telemetry. The integrated demo uses an authorized Paderborn archive and a local broker; it is a separate historical laboratory workflow, not a physical vehicle. The student-reported 7 December integrated manual historical run matched all eight recorded-evidence checks; final run-specific browser capture remains pending. The agent is deterministic, not an LLM.
+The default cockpit uses synthetic telemetry. The integrated demo uses an authorized Paderborn archive and a local broker; it is a separate historical laboratory workflow, not a physical vehicle. The student-reported 7 December integrated manual historical run matched all eight recorded-evidence checks; nine student-provided synthetic cockpit screenshots were reviewed visually, but do not show the historical runtime. The agent is deterministic, not an LLM.
 
 ## What has been verified
 
@@ -35,7 +35,7 @@ The default cockpit uses synthetic telemetry. The integrated demo uses an author
 
 ## Remaining submission items
 
-- Capture final run-specific browser evidence and confirm the exact checkout revision for the recorded manual run.
+- Run-specific screenshots were not collected; retain the student-supplied JSON as evidence and identify the recorded checkout revision as reported, not independently attested. No additional standalone screenshot capture is planned.
 - Verify the official classroom broker contract if required by the instructor.
 - Record and publish the requested three-minute real application demonstration; replace outdated presentation binaries with the final approved versions.
 - Confirm student details, AI-use disclosure and final report export.
