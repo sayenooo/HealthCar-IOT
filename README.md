@@ -44,7 +44,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.ps1
 
 Open http://127.0.0.1:8514/v3/#research and expand **Paderborn**. This launcher runs the existing bounded historical course acceptance and shows actual model outputs, agent evidence, receiver-stage receipt counts and final verification flags in HealthCar 3.0. It does not route laboratory data into the synthetic vehicle overview. The operator approval is an automated test fixture in this mode. To run human review in the cockpit instead, add `-Manual` to the command and open http://127.0.0.1:8514/v3/review/ after the manual receiver is ready. Use the private review token printed in the terminal.
 
-The new combined launcher and UI projection require fresh validation before release; the original bounded course runner passed separately on 30 November. The official classroom broker contract remains unverified. See [defense live guide](iot/DEFENSE_LIVE.md).
+The original bounded course runner passed separately on 30 November. On 7 December, the student reported a fresh integrated manual run with all eight evidence checks matched, using native Windows Mosquitto instead of Docker. See [local acceptance evidence](iot/DEFENSE_ACCEPTANCE_2026-12-07.md). Final run-specific browser capture remains pending. The official classroom broker contract remains unverified. See [defense live guide](iot/DEFENSE_LIVE.md).
 
 ## 2. Current product
 
@@ -106,7 +106,7 @@ All three workflows passed at [candidate revision 8c82be5](https://github.com/sa
 - [Research integrity checks](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455687).
 - [Chromium browser acceptance: 10/10](https://github.com/sayenooo/HealthCar-IOT/actions/runs/47779455759), including manual review, authentication, persistence and screenshot capture.
 
-Five real cockpit screenshots are available in the browser run's `healthcar-cockpit-screenshots` artifact (expires 21 December 2026). They show the synthetic cockpit and research library, not an archive-backed live run. Browser acceptance uses isolated fixtures; the integrated archive-backed Windows rehearsal is still required.
+Five real cockpit screenshots are available in the browser run's `healthcar-cockpit-screenshots` artifact (expires 21 December 2026). They show the synthetic cockpit and research library, not an archive-backed live run. Browser acceptance uses isolated fixtures. The subsequent student-reported archive-backed manual Windows run matched all eight recorded-evidence checks; see the local acceptance evidence above.
 
 ## 5. Course submission and demonstration
 
