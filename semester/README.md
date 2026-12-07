@@ -1,23 +1,46 @@
-# HealthCar-IOT course submission
+# HealthCar 3.0 — IoT + AI course submission
 
-## Defense materials
+**Sejong University | EV health monitoring and predictive maintenance**
 
-Open the [three-minute defense guide](defense/README.md) for the three-slide PowerPoint, timed walkthrough, approved sketch publication status and historical cinematic assets.
+## Start here
 
-## Academic submission
-
-| Deliverable | Files |
+| What to review | Material |
 |---|---|
-| Report | [English DOCX](HealthCar_IOT_Final_Report.docx) · [Markdown source](FINAL_REPORT.md) |
-| System architecture | [Course workflow](COURSE_ARCHITECTURE.md) · [Original pipeline](../iot/SYSTEM_ARCHITECTURE.md) · [Academic diagram SVG](HealthCar_Academic_Architecture.svg) |
-| Rubric and results | [Course rubric](../iot/COURSE_RUBRIC.md) · [Held-out evaluation](../iot/COURSE_EVALUATION.md) |
-| Workflow reproduction | [MQTT loop](../iot/COURSE_LOOP.md) · [Human approval](../iot/COURSE_APPROVAL.md) · [Integration contract](../iot/COURSE_CONTRACT.md) |
-| Recorded verification | [Bounded live course run](../iot/COURSE_ACCEPTANCE_2026-11-30.md) · [Manual browser rehearsal](../iot/COURSE_MANUAL_2026-11-30.md) · [Full historical replay](../iot/FULL_ACCEPTANCE_2026-11-28.md) |
+| Project and quick start | [Main README](../README.md) |
+| Current website | [HealthCar 3.0 setup](../iot/HEALTHCAR_V3.md) |
+| Actual historical MQTT + ML + agent demonstration | [Integrated demo guide (candidate)](../iot/DEFENSE_LIVE.md) |
+| Three-minute recording and presentation | [Defense guide](defense/README.md) |
+| Technical report | [Markdown report](FINAL_REPORT.md) · [Existing English DOCX](HealthCar_IOT_Final_Report.docx) |
+| Architecture | [Course workflow](COURSE_ARCHITECTURE.md) · [Original pipeline](../iot/SYSTEM_ARCHITECTURE.md) |
+| Experimental results | [Held-out evaluation](../iot/COURSE_EVALUATION.md) |
+| Acceptance evidence | [Full historical replay](../iot/FULL_ACCEPTANCE_2026-11-28.md) · [Bounded MQTT run](../iot/COURSE_ACCEPTANCE_2026-11-30.md) · [Manual review rehearsal](../iot/COURSE_MANUAL_2026-11-30.md) |
 
-The bounded course loop and manual approval rehearsal passed in separate recorded runs. Classroom acceptance remains open. The [HealthCar 3.0 cockpit](../iot/HEALTHCAR_V3.md) is the browser demonstration of the product. Its synthetic telemetry and experimental forecasts supplement the historical course evidence.
+## Instructor criteria and evidence
 
-## Extended reference
+| Criterion | Demonstration |
+|---|---|
+| Real-world problem | Monitoring five EV component domains and supporting maintenance decisions |
+| Dataset as sensor replica | Historical measurements replayed through actual MQTT in the research pipeline |
+| Agentic AI | Contextual deterministic agent, evidence tools, action proposals and human approval for simulated high-risk tickets |
+| Single UI | HealthCar 3.0 cockpit; the new candidate displays historical MQTT evidence and includes a local operator review page |
 
-- [Live-demo rehearsal](DEMO_3_MIN.md), [defense Q&A](DEFENSE.md) and [original video script](VIDEO_SCRIPT.md)
+The default cockpit uses synthetic telemetry. The integrated demo uses an authorized Paderborn archive and a local broker; it is a separate historical laboratory workflow, not a physical vehicle. The new integration is pending archive-backed Windows/browser acceptance. The agent is deterministic, not an LLM.
 
-Before submitting, review the final report and AI-use disclosure, complete student fields in your private copy and check the instructor's submission requirements.
+## What has been verified
+
+- The recorded 28 November historical run passed eight source gates and restart parity, processing 900,033 measurements and 934,836 results. These are coverage counts, not predictive accuracy.
+- The recorded 30 November local course run passed a bounded 30-record historical prefix, including MQTT acknowledgements and automated approval checks. A separate manual operator rehearsal was documented.
+- Candidate CI checks run against fixtures and source integrity. See [Actions](https://github.com/sayenooo/HealthCar-IOT/actions) and the [candidate pull request](https://github.com/sayenooo/HealthCar-IOT/pull/3) for revision-specific results.
+
+## Remaining submission items
+
+- Validate the new integrated launcher and manual review with the original archive on Windows; inspect the actual browser and receiver acknowledgements.
+- Verify the official classroom broker contract if required by the instructor.
+- Record and publish the requested three-minute real application demonstration; replace outdated presentation binaries with the final approved versions.
+- Confirm student details, AI-use disclosure and final report export.
+
+## Technical reference
+
+[MQTT loop](../iot/COURSE_LOOP.md) · [Human approval](../iot/COURSE_APPROVAL.md) · [Integration contract](../iot/COURSE_CONTRACT.md) · [Course rubric](../iot/COURSE_RUBRIC.md) · [Defense Q&A](DEFENSE.md) · [Academic architecture SVG](HealthCar_Academic_Architecture.svg)
+
+Legacy media and intermediate research evidence are retained for reproducibility, not presented as the current application.
