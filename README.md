@@ -5,6 +5,20 @@ HealthCar is a research prototype for monitoring electric-vehicle components, pr
 
 **IoT + AI semester project | Sejong University**
 
+## Engineering overview
+
+**Python · MQTT · Machine learning inference · Agentic workflows · SQLite · Browser interface**
+
+An end-to-end academic IoT research system connecting historical virtual sensors to model outputs, evidence-based advisories and a unified vehicle cockpit. Synthetic cockpit telemetry and archive-backed replay are kept separate; the advisory agent uses deterministic policies and tools, not an LLM.
+
+| Historical replay (28 Nov) | Candidate browser CI (7 Dec) | Research coverage |
+| --- | --- | --- |
+| 900,033 measurement events | 10/10 checks at revision `614c35d` | 5 EV component domains; 8 historical feeds |
+
+[Architecture](semester/COURSE_ARCHITECTURE.md) · [Final technical report](semester/FINAL_REPORT.md) · [Historical replay evidence](iot/FULL_ACCEPTANCE_2026-11-28.md) · [Cockpit setup](iot/HEALTHCAR_V3.md)
+
+These are scoped verification and coverage counts, not model accuracy or real-vehicle acceptance. The system is a research prototype and does not control physical vehicles.
+
 ## 1. Start the current website
 
 **HealthCar 3.0 is the current application.** The integrated historical demonstration is included in this release candidate. The older green interface is retained only as a classic fallback.
