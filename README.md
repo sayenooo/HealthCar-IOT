@@ -52,6 +52,9 @@ These are local addresses, not public hosted links. Stop the server with Ctrl+C.
 
 ### Real historical MQTT demonstration (candidate release)
 
+**Windows one-click defense:** with the existing native Mosquitto service, prepared `.venv-iot` and original Motor ZIP, double-click `Start-HealthCar.cmd` in the repository root (manual approval mode). Run `Start-HealthCar.cmd -CheckOnly` from a terminal for a diagnostic-only preflight. For an explicitly synthetic fallback, double-click `Start-Cockpit.cmd`. See the [14 December defense-day runbook](semester/defense/DEFENSE_DAY_RUNBOOK_20261214.md). The launcher does not install dependencies or start Docker automatically.
+
+
 On Windows, with a local Mosquitto broker running on port 1883, a prepared `.venv-iot` environment and the authorized original Motor ZIP in Downloads:
 
 ```powershell
