@@ -1,4 +1,6 @@
 # HealthCar 3.0
+
+![Project overview — HealthCar IoT](docs/portfolio-cover.svg)
 ### IoT and Agentic AI-Based EV Health Monitoring and Predictive Maintenance
 
 HealthCar is a research prototype for monitoring electric-vehicle components, predicting selected future signals, and providing evidence-based maintenance advisories through a unified browser interface.
