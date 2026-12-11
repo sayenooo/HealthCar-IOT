@@ -2,7 +2,7 @@
 
 ## One-command Windows rehearsal
 
-Start Docker Desktop. Use the previously prepared research environment (.venv-iot) and authorized Motor ZIP in Downloads. From the repository root:
+Start the local Windows Mosquitto service (port 1883). Use the previously prepared research environment (.venv-iot) and authorized Motor ZIP in Downloads. Docker is optional; append `-Docker` to the launcher only when choosing the Docker broker. Do not start both brokers on the same port. From the repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\iot\run_defense_live.ps1
@@ -77,4 +77,4 @@ $env:PYTHONPATH = "$PWD\src;$PWD"
 .\.venv-iot\Scripts\python.exe -m iot.defense_live --manual
 ```
 
-Omit `--manual` for automated fixture mode. The PowerShell Docker wrapper is not needed in this configuration. Keep the broker local and do not publish private credentials.
+Omit `--manual` for automated fixture mode. The PowerShell wrapper now defaults to native local MQTT and checks TCP reachability before running the Python pipeline. The direct invocation above remains available. A reachable port is not proof of an MQTT protocol connection; the actual course runner verifies MQTT delivery and evidence. Keep the broker local and do not publish private credentials.

@@ -1,9 +1,8 @@
 name: IoT smoke tests
 on:
   pull_request:
-    paths: ['iot/**', '.github/workflows/iot-ci.yml']
   push:
-    paths: ['iot/**', '.github/workflows/iot-ci.yml']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,5 +21,12 @@ jobs:
       - run: docker compose -f iot/compose.yaml up -d
       - run: python -m unittest discover -s iot/tests -v
       - run: python -m compileall -q iot
+      - name: Parse Windows defense launcher
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'iot/run_defense_live.ps1'), [ref]$tokens, [ref]$errors)
+          if ($errors.Count -gt 0) { $errors | Write-Output; exit 1 }
       - if: always()
         run: docker compose -f iot/compose.yaml down
