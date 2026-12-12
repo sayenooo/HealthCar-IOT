@@ -1,0 +1,110 @@
+name: HealthCar 60-second demo video
+on:
+  push:
+    branches: [demo/video-60s]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Capture original cockpit and encode MP4
+        shell: bash
+        run: |
+          mkdir -p demo-output frames
+          PORT=10000 python -m iot.v3.public_demo > /tmp/healthcar-demo.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time, urllib.request, json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          root = "http://127.0.0.1:10000"
+          for _ in range(90):
+              try:
+                  with urllib.request.urlopen(root + "/api/state", timeout=2) as response:
+                      if len(json.load(response)["assets"]) >= 2: break
+              except (OSError, ValueError): pass
+              time.sleep(1)
+          else: raise RuntimeError("Synthetic telemetry did not start")
+          subtitles = [
+              (8, "HealthCar 3.0 | EV health monitoring using simulated telemetry"),
+              (8, "Digital twin | Explore five electric vehicle component domains"),
+              (10, "Battery monitoring | Incoming measurements and historical trends"),
+              (8, "Predictions | Experimental forecasts compared with persistence"),
+              (8, "Agentic AI | Evidence-based, deterministic advisory explanations"),
+              (12, "Recorded MQTT workflow | Sensor, agent, delivery and operator review"),
+              (6, "Original research | Source-specific held-out evaluation across eight feeds"),
+          ]
+          frames = 0
+          with sync_playwright() as p:
+              browser = p.chromium.launch(headless=True)
+              page = browser.new_page(viewport={"width":1920,"height":960}, device_scale_factor=1)
+              page.goto(root + "/v3/")
+              page.locator("#navigation a[href='#twin']").wait_for()
+              page.wait_for_timeout(1500)
+              def capture(seconds, step=None):
+                  global frames
+                  for i in range(seconds*2):
+                      if step: step(i)
+                      start=time.monotonic()
+                      page.screenshot(path=f"frames/{frames:04d}.png", animations="disabled")
+                      frames+=1
+                      page.wait_for_timeout(max(0, int((.5-(time.monotonic()-start))*1000)))
+              def route(name):
+                  page.locator(f"#navigation a[href='#{name}']").click()
+                  page.wait_for_timeout(350)
+              capture(8)
+              route("twin")
+              def twin_step(i):
+                  if i==4: page.locator("[data-action=hotspot][data-component=battery]").click()
+                  if i==10: page.locator("[data-action=hotspot][data-component=motor]").click()
+              capture(8,twin_step)
+              route("battery")
+              capture(10)
+              route("predictions")
+              capture(8)
+              route("assistant")
+              page.locator("[data-action=ask][data-topic=summary]").click()
+              capture(8,lambda i: page.locator("[data-action=ask][data-topic=battery]").click() if i==8 else None)
+              page.goto(root+"/v3/drive/#demo")
+              page.locator("#advance").wait_for()
+              def demo_step(i):
+                  if i in (2,7,12,17):
+                      page.locator("#advance").click()
+                      if i>=7: page.locator("#records").scroll_into_view_if_needed()
+              capture(12,demo_step)
+              page.goto(root+"/v3/#research")
+              page.locator(".study").first.wait_for()
+              page.locator(".study summary").first.click()
+              capture(6)
+              browser.close()
+          assert frames==120, frames
+          def stamp(t):
+              return f"{t//3600:02d}:{t//60%60:02d}:{t%60:02d},000"
+          t=0
+          with open("demo-output/HealthCar.en.srt","w") as f:
+              for i,(duration,caption) in enumerate(subtitles,1):
+                  f.write(f"{i}\n{stamp(t)} --> {stamp(t+duration)}\n{caption}\n\n")
+                  t+=duration
+          assert t==60
+          PY
+          ffmpeg -hide_banner -loglevel error -framerate 2 -i frames/%04d.png -vf "pad=1920:1080:0:0:color=0x0b1018,subtitles=demo-output/HealthCar.en.srt:force_style='FontName=DejaVu Sans,FontSize=20,Alignment=2,MarginV=15,Outline=0,Shadow=0',fps=30" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart -t 60 demo-output/HealthCar-IOT-Demo-60s.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json demo-output/HealthCar-IOT-Demo-60s.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HealthCar-IOT-Demo-60s
+          path: demo-output/
+          if-no-files-found: error
+      - name: Server diagnostics
+        if: failure()
+        run: cat /tmp/healthcar-demo.log || true
