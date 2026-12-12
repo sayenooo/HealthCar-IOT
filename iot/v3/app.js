@@ -375,7 +375,7 @@ function settings(asset) {
   if (!available) {
     updateRegion("settings-unavailable", empty("Settings unavailable", issues.state ? "Reconnect to the API before changing an advisory rule."
       : !asset ? "Select a normalized telemetry source to configure a rule."
-      : asset.mode === "replay" ? "Historical replay uses its archived research protocol." : "Gateway operator settings are disabled for this session."));
+      : asset.mode === "replay" ? "Historical replay uses its archived research protocol." : "Public demo: advisory rules are read-only to keep the shared simulation consistent for every visitor."));
     return;
   }
   setOptions("setting-channel", state.settings_catalog.map((item) => [item.channel, `${components[item.component]?.title} · ${item.label}`]));
@@ -461,7 +461,7 @@ function researchDetails() {
   const open = new Set([...document.querySelectorAll(".study[open]")].map((row) => row.dataset.source));
   updateRegion("studies", rows.map(([id, component, source, task, cohort, metrics]) => {
     const run = research?.sources.find((entry) => entry.source === id);
-    const stateLabel = issues.research ? "Runtime API unavailable" : run?.status || (research?.enabled ? "Waiting for run output" : "No runtime configured");
+    const stateLabel = issues.research ? "Runtime API unavailable" : run?.status || (research?.enabled ? "Waiting for run output" : "Published evidence · local runtime");
     const samples = run?.recent || [];
     return `<details class="study" data-source="${id}" ${open.has(id) ? "open" : ""}><summary>
       <span class="component-icon">${icon(component)}</span><span><strong>${source}</strong><small>${task}</small></span>
@@ -540,6 +540,11 @@ function pageContent(id) {
     <a class="text-link" href="${researchBase}iot/VEHICLE_PREFLIGHT.md" target="_blank" rel="noopener">Exporter requirements ${icon("classic")}</a>`;
   return `${title("Original research", "Inspect the source-specific models, held-out results and bounded historical runs.")}
     ${scopeNote("Historical evidence", "Each study uses its own assets, target and validation design. Gateway and synthetic telemetry are kept outside these research models.")}
+    <section class="panel">${panelTitle("Run a research experiment", "Open the public BDAPP model workspace. Historical model inference is separate from the synthetic cockpit.")}
+    <p><a class="text-link" href="https://healthcar-studio.onrender.com/driver">Battery SoH prediction &amp; baseline comparison ↗</a></p>
+    <p><a class="text-link" href="https://healthcar-studio.onrender.com/ml">Source-specific ML experiments ↗</a></p>
+    <p><a class="text-link" href="https://healthcar-studio.onrender.com/models">Model registry &amp; validation scope ↗</a></p>
+    <p><a class="text-link" href="./drive/#demo">Recorded MQTT course walkthrough ↗</a></p></section>
     <section class="panel">${panelTitle("Research library", "Eight historical feeds across five vehicle systems.", control("research-filter", "System", filters))}
     <div id="studies"></div></section>
     <a class="text-link" href="${researchBase}iot/COURSE_EVALUATION.md" target="_blank" rel="noopener">Published evaluation and provenance ${icon("classic")}</a>`;
@@ -645,7 +650,8 @@ function selectSource(key) {
 
 $("navigation").innerHTML = groups.map(([group, pages]) => `<div class="nav-group"><div class="nav-heading">${group}</div>
   ${pages.map(([id, label]) => `<a href="#${id}">${icon(id)}<span>${label}</span></a>`).join("")}</div>`).join("");
-$("classic").innerHTML = `${icon("classic")} Classic views`;
+$("classic").innerHTML = `${icon("classic")} ML experiments (BDAPP)`;
+$("classic").href = "https://healthcar-studio.onrender.com/ml";
 $("menu-toggle").addEventListener("click", () => toggleMenu(!document.body.classList.contains("menu-open")));
 $("mobile-scrim").addEventListener("click", () => toggleMenu(false));
 document.addEventListener("keydown", (event) => {
