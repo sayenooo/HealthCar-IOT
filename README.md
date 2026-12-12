@@ -7,6 +7,27 @@ HealthCar is a research prototype for monitoring electric-vehicle components, pr
 
 **IoT + AI semester project | Sejong University**
 
+## Live demo
+
+[![Open HealthCar](https://img.shields.io/badge/OPEN%20LIVE%20COCKPIT-0F766E?style=for-the-badge&logo=render&logoColor=white)](https://healthcar-iot-cockpit.onrender.com/v3/)
+
+| Public experience | Explore |
+| --- | --- |
+| Vehicle cockpit & digital twin | [Open cockpit](https://healthcar-iot-cockpit.onrender.com/v3/) · [Digital twin](https://healthcar-iot-cockpit.onrender.com/v3/#twin) |
+| Driver experience | [Driver mode](https://healthcar-iot-cockpit.onrender.com/v3/drive/) |
+| Predictive analytics & agent | [Predictions](https://healthcar-iot-cockpit.onrender.com/v3/#predictions) · [AI assistant](https://healthcar-iot-cockpit.onrender.com/v3/#assistant) |
+| Historical evidence | [Research library](https://healthcar-iot-cockpit.onrender.com/v3/#research) · [Recorded MQTT walkthrough](https://healthcar-iot-cockpit.onrender.com/v3/drive/#demo) |
+| BDAPP trained-model experiments | [ML workspace](https://healthcar-studio.onrender.com/ml) · [Model registry](https://healthcar-studio.onrender.com/models) |
+
+No account or local installation is required for the public demo. The free hosting instance may need to wake up. Public telemetry is synthetic; historical results are separate. Shared settings, live MQTT review and ingestion remain private.
+
+**One HealthCar ecosystem, two academic repositories:**
+
+- **HealthCar-IOT (this repository):** IoT ingestion, agentic advisory workflow, cockpit and MQTT evidence.
+- [HealthCar — EV predictive maintenance (BDAPP)](https://github.com/sayenooo/ev-health-monitoring-and-predictive-maintenance-system): datasets, ten ML studies, baselines, validation and reproducibility.
+
+Public cockpit deployment: [release/public-cockpit](https://github.com/sayenooo/HealthCar-IOT/tree/release/public-cockpit). Local defense and research workflows remain on `main`.
+
 ## Engineering overview
 
 **Python · MQTT · Machine learning inference · Agentic workflows · SQLite · Browser interface**
@@ -21,7 +42,7 @@ An end-to-end academic IoT research system connecting historical virtual sensors
 
 These are scoped verification and coverage counts, not model accuracy or real-vehicle acceptance. The system is a research prototype and does not control physical vehicles.
 
-## 1. Start the current website
+## 1. Run locally (optional)
 
 **HealthCar 3.0 is the current application.** The integrated historical demonstration is included in this release candidate. The older green interface is retained only as a classic fallback.
 
@@ -47,7 +68,7 @@ Cross-platform alternative (from the repository root): `python -m iot.v3.launch`
 | Legacy driver interface | http://127.0.0.1:8513/ |
 | Legacy service workspace | http://127.0.0.1:8513/service |
 
-These are local addresses, not public hosted links. Stop the server with Ctrl+C. See the [full setup guide](iot/HEALTHCAR_V3.md).
+These addresses are for optional local execution; the public links above work without installation. Stop the local server with Ctrl+C. See the [full setup guide](iot/HEALTHCAR_V3.md).
 
 
 ### Real historical MQTT demonstration (candidate release)
