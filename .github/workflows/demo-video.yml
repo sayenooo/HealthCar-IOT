@@ -98,11 +98,11 @@ jobs:
                   t+=duration
           assert t==60
           PY
-          ffmpeg -hide_banner -loglevel error -framerate 2 -i frames/%04d.png -vf "pad=1920:1080:0:0:color=0x0b1018,subtitles=demo-output/HealthCar.en.srt:force_style='FontName=DejaVu Sans,FontSize=20,Alignment=2,MarginV=15,Outline=0,Shadow=0',fps=30" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart -t 60 demo-output/HealthCar-IOT-Demo-60s.mp4
-          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json demo-output/HealthCar-IOT-Demo-60s.mp4
+          ffmpeg -hide_banner -loglevel error -framerate 2 -i frames/%04d.png -vf "pad=1920:1080:0:0:color=0x0b1018,fps=30" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart -t 60 demo-output/HealthCar-IOT-Demo-Clean.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json demo-output/HealthCar-IOT-Demo-Clean.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: HealthCar-IOT-Demo-60s
+          name: HealthCar-IOT-Demo-Clean
           path: demo-output/
           if-no-files-found: error
       - name: Server diagnostics
